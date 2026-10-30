@@ -1,0 +1,13 @@
+/Library/
+/Temp/
+/Logs/
+/obj/
+/UserSettings/
+*.csproj
+*.sln
+/Backend/node_modules/
+/Backend/dist/
+/Backend/.runtime/
+/Backend/.env
+/Builds/
+*.log

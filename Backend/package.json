@@ -1,0 +1,39 @@
+{
+  "name": "game-giao-duc-api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:database": "tsx scripts/dev-database.ts",
+    "dev:setup": "tsx scripts/dev-setup.ts",
+    "generate": "prisma generate",
+    "migrate": "tsx scripts/migrate-local.ts",
+    "seed": "tsx prisma/seed-learning-path.ts",
+    "build": "tsc --noEmit",
+    "start": "tsx src/server.ts",
+    "test": "tsx --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "3.0.3",
+    "connect-pg-simple": "10.0.0",
+    "embedded-postgres": "17.10.0-beta.17",
+    "express": "5.3.0",
+    "express-session": "1.19.0",
+    "pg": "8.23.1",
+    "prisma": "6.19.3",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/connect-pg-simple": "7.0.3",
+    "@types/express": "5.0.6",
+    "@types/express-session": "1.19.0",
+    "@types/node": "26.6.5",
+    "@types/pg": "8.23.1"
+  }
+}

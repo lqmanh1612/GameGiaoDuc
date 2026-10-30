@@ -1,0 +1,172 @@
+# GameGiaoDuc — Agent Instructions
+
+## Scope and workspace boundaries
+
+This is an educational game built with Unity and C#, targeting WebGL and Desktop.
+The project root is `C:\GameTTS\GameGiaoDuc`. Resolve all project-relative paths
+in this document against that directory, even when the shell starts elsewhere.
+
+- Keep all game source, backend and CMS source, tests, assets, build outputs, and
+  generated project documents inside this project root.
+- Treat `C:\GameTTS\claude-code-game-studios` as an external, read-only CCGS
+  framework reference. Never edit, configure, install into, or generate outputs
+  inside it. Do not run its setup, adoption, migration, or write-capable helpers
+  against the framework checkout.
+- Preserve existing user work. Do not change engine versions, dependencies, or
+  project settings incidentally. Do not commit or publish without authorization.
+
+## Product scope
+
+Current source of truth: `C:/GameTTS/GDD/GDD_QuizLearningPath_v2_0.md`.
+Preserve that external document. The authorized implementation milestone is
+Learning Path (Topic → Unit → Level) plus one complete Classic Quiz level.
+True/False, Matching Pairs and full CMS remain later MVP work; do not implement
+them in parallel with this milestone. See ADR-0005 for additive data migration.
+ADR-0002 remains authoritative for cookie sessions on Windows and WebGL; the
+GDD's opaque Bearer proposal for Windows is NOT approved.
+
+The MVP is single-player and includes:
+
+- Classic Quiz: select an answer from multiple choices.
+- True/False: answer a statement using two choices.
+- Matching Pairs: match corresponding items and complete the set.
+- Sequential level unlocking with saved completion and progression.
+- Correct-answer points, speed bonuses, and combo scoring.
+- A REST API, persistent database, and CMS for educational content management.
+- A complete playable flow: level selection, instructions, gameplay, answer
+  feedback, results, and progression to the next eligible level.
+
+Multiplayer and Knowledge Defense are future features. Keep them in a future
+backlog; do not implement networking sessions, matchmaking, replication, defense
+gameplay, or dependencies for those features as part of the MVP. The presence of
+a multiplayer-related Unity package does not expand the product scope.
+
+Do not invent settled requirements for learner age, curriculum, language,
+authentication, hosting, backend stack, CMS product, scoring constants, pass
+thresholds, or Desktop operating systems. Record assumptions and resolve these
+when they affect the task. Do not block unrelated work on an unresolved choice.
+
+## CCGS workflow compatibility
+
+Look for compatible workflows under `.agents/skills` in this project and under
+`C:\GameTTS\claude-code-game-studios\.agents\skills` in the reference checkout.
+Read the relevant `SKILL.md` and its required references before using a workflow.
+Compatible CCGS workflows were subsequently integrated in the reference
+`.agents/skills` directory. Verify the actual SKILL.md and dependencies at use
+time; do not claim an unavailable workflow ran successfully.
+
+The reference `.claude/skills` contains Claude-specific workflow sources. These
+may be read as documentation, but their slash commands, hooks, agent names, model
+settings, shell helpers, and tool permissions are not automatically available in
+this environment. Do not copy the framework wholesale or execute its embedded
+commands blindly. Apply compatible steps manually when no compatible skill is
+installed, and report the fallback. All output paths must stay under this project.
+User instructions and this project's requirements take precedence over reference
+defaults, including default engines and example game mechanics.
+
+Use this CCGS-inspired sequence, scaled to the task:
+
+1. **Inspect and establish context** (`project-stage-detect` / `start`): inspect
+   existing assets, code, project settings, and any session checkpoint. Preserve
+   the existing Unity project rather than initializing another one.
+2. **Specify behavior** (`map-systems` / `design-system`, or `quick-design` for
+   small changes): capture learning objectives, game rules, feedback, scoring,
+   progression, content requirements, scope, and testable acceptance criteria.
+3. **Define architecture** (`create-architecture` / `architecture-decision`):
+   describe client, API, database, and CMS boundaries, contracts, persistence,
+   failure behavior, and material technical decisions.
+4. **Plan work** (`create-epics` / `create-stories` / `story-readiness`): create
+   small verifiable stories with dependencies, acceptance criteria, affected
+   files, and a validation plan. Check prerequisites before implementation.
+5. **Implement** (`dev-story`): work through the authorized scope, maintain
+   traceability to the story, and validate meaningful behavior as it is built.
+6. **Review and verify** (`code-review` / `smoke-check` / `story-done`): verify
+   acceptance criteria against actual evidence. Mark completion only when
+   required checks pass; report blocked or untested criteria explicitly.
+
+Routine fixes do not need a full suite of new documents. Use brief specs for
+small changes and system designs for cross-system work. Do not add approval
+round trips for reversible work already authorized by the user. Record major
+scope or architecture decisions before dependent implementation.
+
+## Project layout
+
+Use existing conventions where present. For new project-owned content, prefer:
+
+| Path | Purpose |
+| --- | --- |
+| `Assets/_Game/Scripts/` | Unity gameplay, presentation, and client integrations |
+| `Assets/_Game/Scenes/`, `Prefabs/`, `UI/`, `Art/`, `Audio/`, `Data/` | Game assets under `Assets/_Game/` |
+| `Assets/_Game/Tests/EditMode/`, `PlayMode/` | Unity tests under `Assets/_Game/Tests/` |
+| `Backend/` | REST service, database schema, migrations, and backend tests |
+| `CMS/` | CMS source or project-specific configuration and integration |
+| `design/game-brief.md`, `design/gdd/`, `design/quick-specs/` | Product and system specifications |
+| `docs/architecture/` | Architecture, API contracts, and decision records |
+| `production/epics/` | Epics and implementation stories |
+| `production/qa/evidence/` | Test reports, screenshots, and build verification |
+| `production/session-state/active.md` | Current task, decisions, blockers, and next steps |
+| `Builds/WebGL/`, `Builds/Desktop/` | Generated builds |
+
+Create directories only when needed. Do not put authored files in `Library/`,
+`Temp/`, `Logs/`, `obj/`, or generated IDE projects. Preserve Unity `.meta` files
+and asset GUIDs when moving or renaming assets. Keep backend and CMS sources out
+of `Assets/` so Unity does not import them.
+
+## Architecture and implementation rules
+
+- Before changing authentication, scoring, progression rules or persisted data
+  contracts, read `docs/architecture/adr-index.md` and ADR-0001 through ADR-0005.
+  Do not silently replace accepted decisions. A change requires a superseding
+  ADR, impact/compatibility analysis and explicit user approval before code or
+  schema changes. Preserve applied migrations and historical result snapshots.
+
+- Use the Unity version pinned in `ProjectSettings/ProjectVersion.txt`
+  (currently `6000.3.12f1`) and inspect the package manifest before adding tools.
+- Separate reusable question evaluation, scoring, and progression logic from
+  MonoBehaviours, UI, transport, and storage. Prefer testable plain C# logic.
+- Share common session and results behavior across the three modes while keeping
+  each mode's answer validation explicit. Avoid speculative abstraction for
+  future modes or multiplayer.
+- Store content and tuning as data rather than hardcoding questions or scoring
+  constants in UI code. Use stable IDs and explicit content/schema versions.
+- Define scoring precisely before implementation: base points, eligible timing
+  window, bonus bounds, combo increase/cap/reset, incorrect answers, timeouts,
+  retries, and Matching Pairs attempts. Make evaluation deterministic and prevent
+  duplicate submissions from awarding points twice.
+- Define level completion and pass rules separately from score. Unlock only the
+  next eligible level after the required completion rule; preserve the first
+  playable level, replay behavior, save/reload consistency, and reset semantics.
+- Access backend data through a documented REST contract with DTOs, validation,
+  consistent errors, bounded timeouts, and safe retry behavior. Keep the base URL
+  configurable. Handle loading, empty content, invalid content, and service
+  failures visibly without freezing gameplay.
+- Unity clients must never connect directly to the database or contain database
+  credentials, CMS admin tokens, or server secrets. Validate writes on the server
+  and enforce authorization for CMS administration and publication.
+- Keep drafts separate from published content. Validate required fields, answer
+  correctness, pair integrity, IDs, and level order before publication. Keep
+  database migrations and reproducible development seed data in the project.
+- Treat WebGL as a target throughout development: use compatible asynchronous
+  HTTP and persistence APIs, avoid unsupported native/threading assumptions, and
+  verify CORS, HTTPS, browser storage, and deployment paths in a browser build.
+- Use clear answer feedback, readable text, keyboard and pointer interaction,
+  and feedback beyond color alone. Make instructional content reviewable by an
+  educator; do not equate fast answers with learning mastery.
+
+## Verification and handoff
+
+- Test correct and incorrect answers for all modes; for Matching Pairs include
+  mismatches, repeated selections, and completion.
+- Test scoring boundaries, timeouts, combo reset/cap, and duplicate submissions.
+- Test sequential unlocking, replay, failed levels, save/reload, and reset.
+- Test API success and failure paths, content validation, persistence, migrations,
+  and unauthorized CMS writes when those components are changed.
+- Use EditMode tests for core rules and PlayMode/integration checks for gameplay
+  and UI flows. Verify WebGL in a browser and Desktop on the selected OS targets
+  before claiming release readiness. Editor success alone is insufficient.
+- Run checks appropriate to the change. For documentation-only changes, verify
+  paths, scope, consistency, and formatting; a Unity build is unnecessary.
+- Record actual commands or tools, results, relevant evidence, and untested
+  limitations. Never fabricate test passes, screenshots, or build success.
+- For substantial work, update `production/session-state/active.md` so another
+  session can resume. Report what changed, what was verified, and remaining work.

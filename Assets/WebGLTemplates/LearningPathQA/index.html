@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hành trình tri thức</title>
+<style>body{margin:0;background:#f1f5fb;font:16px system-ui;color:#243744}main{max-width:1366px;margin:auto}canvas{display:block;width:100%;aspect-ratio:16/9;background:#f1f5fb}#status{padding:12px;text-align:center}details{margin:12px;padding:12px;background:white;border-radius:12px}input,button{padding:10px;margin:6px;border:1px solid #bcc;border-radius:8px}button{background:#269c68;color:white;cursor:pointer}</style></head>
+<body><main><div id="status">Đang tải bài học…</div><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Game học tập Unity"></canvas>
+#if DEVELOPMENT_PLAYER
+<details><summary>Kiểm thử bản development</summary><p>Chạy kiểm thử thực qua UnityWebRequest. Không lưu mật khẩu trong trình duyệt.</p>
+<label>Tài khoản QA<input id="qa-user" autocomplete="off"></label><label>Mật khẩu QA<input id="qa-password" type="password" autocomplete="off"></label><button id="qa-run" disabled>Chạy kiểm thử</button><p id="qa-status"></p></details>
+#endif
+</main><script src="Build/{{{ LOADER_FILENAME }}}"></script><script>
+let game;
+createUnityInstance(document.querySelector('#unity-canvas'),{
+dataUrl:'Build/{{{ DATA_FILENAME }}}',frameworkUrl:'Build/{{{ FRAMEWORK_FILENAME }}}',codeUrl:'Build/{{{ CODE_FILENAME }}}',streamingAssetsUrl:'StreamingAssets',companyName:{{{ JSON.stringify(COMPANY_NAME) }}},productName:{{{ JSON.stringify(PRODUCT_NAME) }}},productVersion:{{{ JSON.stringify(PRODUCT_VERSION) }}}
+},p=>document.querySelector('#status').textContent='Đang tải bài học… '+Math.round(p*100)+'%').then(instance=>{
+game=instance;document.querySelector('#status').textContent='Hành trình tri thức';
+#if DEVELOPMENT_PLAYER
+document.querySelector('#qa-run').disabled=false;
+document.querySelector('#qa-run').onclick=()=>{const password=document.querySelector('#qa-password');game.SendMessage('LearningPath','SmokeLogin',JSON.stringify({DEMO_USERNAME:document.querySelector('#qa-user').value,DEMO_PASSWORD:password.value,expiryWaitSeconds:90}));password.value='';document.querySelector('#qa-status').textContent='Đang chạy kiểm thử trong Unity…';};
+#endif
+}).catch(error=>document.querySelector('#status').textContent='Không tải được game: '+error.message);
+</script></body></html>

@@ -1,0 +1,201 @@
+openapi: 3.0.3
+info:
+  title: GameGiaoDuc Learning Path API
+  version: 2.0.0-slice
+  description: Implemented learner slice. CMS and other minigames are deferred. ADR-0002 cookie auth applies on both platforms.
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+paths:
+  /auth/csrf:
+    get:
+      security: []
+      summary: Establish cookie and get CSRF token before login
+      responses:
+        '200': {description: 'Object with csrfToken; Set-Cookie gameduc.sid'}
+  /auth/login:
+    post:
+      security: []
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      summary: Login and regenerate cookie session and CSRF token
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [username, password]
+              properties:
+                username: {type: string, minLength: 1, maxLength: 80}
+                password: {type: string, minLength: 1, maxLength: 128}
+      responses:
+        '200': {description: 'user {id, displayName, role}, csrfToken'}
+        '401': {$ref: '#/components/responses/Error'}
+        '403': {$ref: '#/components/responses/Error'}
+        '429': {$ref: '#/components/responses/Error'}
+  /auth/me:
+    get:
+      responses:
+        '200': {description: 'user {id, displayName, role}'}
+        '401': {$ref: '#/components/responses/Error'}
+  /auth/logout:
+    post:
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      responses:
+        '200': {description: 'ok true; server session destroyed and cookie cleared'}
+        '401': {$ref: '#/components/responses/Error'}
+  /topics:
+    get:
+      responses:
+        '200': {description: 'schemaVersion 2, topics [{id,title}] in published order'}
+  /topics/{id}/units:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200':
+          description: Topic path with totalLevels, completedLevels and ordered units
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  schemaVersion: {type: integer, enum: [2]}
+                  topic: {type: object, properties: {id: {type: string, format: uuid}, title: {type: string}}}
+                  totalLevels: {type: integer}
+                  completedLevels: {type: integer}
+                  units:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id: {type: string, format: uuid}
+                        title: {type: string}
+                        order: {type: integer}
+                        levels: {type: array, items: {$ref: '#/components/schemas/Level'}}
+        '404': {$ref: '#/components/responses/Error'}
+  /units/{id}/levels:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Levels'}
+        '404': {$ref: '#/components/responses/Error'}
+  /levels:
+    get:
+      description: Flattened compatibility route with v2 node fields
+      responses:
+        '200': {$ref: '#/components/responses/Levels'}
+  /me/progress:
+    get:
+      responses:
+        '200': {$ref: '#/components/responses/Levels'}
+  /game-sessions:
+    post:
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      description: Server derives mode and pins published revisions. Same requestId is idempotent per user and must retain the same levelId.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [levelId, requestId]
+              properties:
+                levelId: {type: string, format: uuid}
+                requestId: {type: string, format: uuid}
+      responses:
+        '200': {description: 'id, status, totalItems, gameMode'}
+        '403': {$ref: '#/components/responses/Error'}
+        '409': {$ref: '#/components/responses/Error'}
+        '422': {$ref: '#/components/responses/Error'}
+  /game-sessions/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      description: Reconcile before retry; scoped to authenticated owner
+      responses:
+        '200': {description: 'Result fields plus gameMode, lastItemId, feedback (nullable)'}
+        '404': {$ref: '#/components/responses/Error'}
+  /game-sessions/{id}/current-item:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      description: Starts deadline once. No answer key or explanation is returned.
+      responses:
+        '200': {description: 'QUESTION with id, sequence, totalItems, text, options [{id,text}], totalScore, streak, allowedSeconds, deadlineAt, serverTime; or status READY_TO_FINISH/COMPLETED/ABANDONED'}
+  /game-sessions/{id}/submissions:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      description: Identical item/answer replay returns original feedback. Conflicting replay returns 409. Server receipt time determines scoring.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [itemId, selectedOptionId]
+              properties:
+                itemId: {type: string, format: uuid}
+                selectedOptionId: {type: string, nullable: true, maxLength: 80}
+      responses:
+        '200': {description: 'correct, timedOut, awardedScore, speedBonus, comboBonus, totalScore, streak, correctAnswer, explanation'}
+        '409': {$ref: '#/components/responses/Error'}
+  /game-sessions/{id}/finish:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      description: POST empty object after all items submitted; idempotently persist result, best and unlock atomically
+      responses:
+        '200': {description: 'sessionId, levelId, status, score, correctUnits, totalUnits, accuracy, stars'}
+        '409': {$ref: '#/components/responses/Error'}
+  /game-sessions/{id}/abandon:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      parameters: [{$ref: '#/components/parameters/Csrf'}]
+      responses:
+        '200': {description: 'status; abandons ACTIVE session without awarding a completion'}
+  /history:
+    get:
+      responses:
+        '200': {description: 'results array of latest 50 completed result DTOs for the authenticated user'}
+components:
+  securitySchemes:
+    sessionCookie: {type: apiKey, in: cookie, name: gameduc.sid, description: 'HttpOnly SameSite Strict; Secure in production; idle 30 minutes, absolute 8 hours. POST also requires X-CSRF-Token.'}
+  parameters:
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    Csrf: {name: X-CSRF-Token, in: header, required: true, schema: {type: string, pattern: '^[a-f0-9]{64}$'}}
+  responses:
+    Error:
+      description: 'error.code; all protected routes can return 401 LOGIN_REQUIRED; POST may return 403 CSRF_INVALID/ORIGIN_DENIED; malformed requests return 400 INVALID_REQUEST'
+      content:
+        application/json:
+          schema: {type: object, properties: {error: {type: object, properties: {code: {type: string}}}}}
+    Levels:
+      description: Published levels and learner progress
+      content:
+        application/json:
+          schema: {type: object, properties: {schemaVersion: {type: integer, enum: [2]}, levels: {type: array, items: {$ref: '#/components/schemas/Level'}}}}
+  schemas:
+    Level:
+      type: object
+      properties:
+        id: {type: string, format: uuid}
+        topicId: {type: string, format: uuid}
+        unitId: {type: string, format: uuid}
+        levelRevisionId: {type: string, format: uuid}
+        title: {type: string}
+        description: {type: string}
+        order: {type: integer}
+        gameMode: {type: string}
+        count: {type: integer}
+        seconds: {type: integer}
+        passPercent: {type: integer}
+        isUnlocked: {type: boolean}
+        completed: {type: boolean}
+        available: {type: boolean}
+        bestStars: {type: integer}
+        bestScore: {type: integer}
+        state: {type: string, enum: [DISABLED, COMPLETED, CURRENT, LOCKED]}
+        reason: {type: string}

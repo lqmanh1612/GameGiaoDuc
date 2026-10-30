@@ -1,0 +1,23 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+export const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const configPath = path.join(backendRoot, '.runtime', 'config.json');
+const local = fs.existsSync(configPath) ? JSON.parse(fs.readFileSync(configPath, 'utf8')) : {};
+for (const key of ['DATABASE_URL', 'SESSION_SECRET', 'DEMO_PASSWORD']) {
+  if (!process.env[key] && local[key]) process.env[key] = local[key];
+}
+export const config = {
+  databaseUrl: process.env.DATABASE_URL ?? '',
+  secret: process.env.SESSION_SECRET ?? '',
+  port: Number(process.env.PORT ?? 3100),
+  production: process.env.NODE_ENV === 'production',
+  origin: process.env.APP_ORIGIN ?? 'http://localhost:3100',
+  webRoot: path.resolve(backendRoot, '../Builds/WebGL'),
+};
+
+export function validateConfig() {
+  if (!config.databaseUrl || config.secret.length < 32) throw new Error('Set DATABASE_URL and SESSION_SECRET (32+ characters), or run dev:setup.');
+  if (config.production && !config.origin.startsWith('https://')) throw new Error('Production requires HTTPS APP_ORIGIN.');
+}

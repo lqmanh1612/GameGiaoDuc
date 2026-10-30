@@ -1,0 +1,227 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+model User {
+  id String @id @default(uuid()) @db.Uuid
+  username String @unique
+  passwordHash String
+  displayName String
+  role String @default("STUDENT")
+  isActive Boolean @default(true)
+  sessions GameSession[]
+  progress UserLevelProgress[]
+  modeBests UserModeBest[]
+  topics Topic[]
+  questions Question[]
+  quizSets QuizSet[]
+}
+model Topic {
+  id String @id @default(uuid()) @db.Uuid
+  title String
+  status String @default("DRAFT")
+  levels Level[]
+  ownerUserId String @db.Uuid
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  sortOrder Int @default(0)
+  units Unit[]
+  quizSets QuizSet[]
+}
+model Level {
+  id String @id @default(uuid()) @db.Uuid
+  topicId String @db.Uuid
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  title String
+  sortOrder Int
+  status String @default("DRAFT")
+  rules Json
+  unitId String @db.Uuid
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  description String @default("")
+  publishedRevisionId String? @unique @db.Uuid
+  publishedRevision LevelRevision? @relation("PublishedLevel", fields: [publishedRevisionId], references: [id], onDelete: Restrict)
+  revisions LevelRevision[] @relation("LevelVersions")
+  questions LevelQuestion[]
+  sessions GameSession[]
+  progress UserLevelProgress[]
+  modeBests UserModeBest[]
+  @@unique([unitId, sortOrder])
+}
+model Question {
+  id String @id @default(uuid()) @db.Uuid
+  type String
+  status String @default("DRAFT")
+  currentRevision Int
+  ownerUserId String @db.Uuid
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  quizSetItems QuizSetItem[]
+  revisions QuestionRevision[]
+  levels LevelQuestion[]
+}
+model QuestionRevision {
+  id String @id @default(uuid()) @db.Uuid
+  questionId String @db.Uuid
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  revisionNumber Int
+  content Json
+  answerKey Json
+  publishedAt DateTime @default(now())
+  items SessionItem[]
+  quizSetItems QuizSetRevisionItem[]
+  @@unique([questionId, revisionNumber])
+}
+model LevelQuestion {
+  levelId String @db.Uuid
+  questionId String @db.Uuid
+  level Level @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  @@id([levelId, questionId])
+}
+model GameSession {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  levelId String @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  level Level @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  mode String
+  levelRevisionId String? @db.Uuid
+  levelRevision LevelRevision? @relation(fields: [levelRevisionId], references: [id], onDelete: Restrict)
+  quizSetRevisionId String? @db.Uuid
+  quizSetRevision QuizSetRevision? @relation(fields: [quizSetRevisionId], references: [id], onDelete: Restrict)
+  status String @default("ACTIVE")
+  rulesSnapshot Json
+  createKey String
+  streak Int @default(0)
+  totalScore Int @default(0)
+  correctUnits Int @default(0)
+  totalUnits Int
+  accuracy Float @default(0)
+  earnedStars Int @default(0)
+  startedAt DateTime @default(now())
+  finishedAt DateTime?
+  items SessionItem[]
+  @@unique([userId, createKey])
+  @@index([userId, startedAt])
+}
+model SessionItem {
+  id String @id @default(uuid()) @db.Uuid
+  sessionId String @db.Uuid
+  session GameSession @relation(fields: [sessionId], references: [id], onDelete: Restrict)
+  questionRevisionId String @db.Uuid
+  revision QuestionRevision @relation(fields: [questionRevisionId], references: [id], onDelete: Restrict)
+  sequence Int
+  presentation Json
+  answerKey Json
+  startedAt DateTime?
+  deadlineAt DateTime?
+  submission Submission?
+  @@unique([sessionId, sequence])
+}
+model Submission {
+  id String @id @default(uuid()) @db.Uuid
+  itemId String @unique @db.Uuid
+  item SessionItem @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  answer Json
+  correctUnits Int
+  totalUnits Int
+  awardedScore Int
+  feedback Json
+  submittedAt DateTime @default(now())
+}
+model UserLevelProgress {
+  userId String @db.Uuid
+  levelId String @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  level Level @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  bestStars Int @default(0)
+  isUnlocked Boolean @default(false)
+  lastCompletedAt DateTime?
+  @@id([userId, levelId])
+}
+model UserModeBest {
+  userId String @db.Uuid
+  levelId String @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  level Level @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  mode String
+  bestScore Int @default(0)
+  @@id([userId, levelId, mode])
+}
+model AuthSession {
+  sid String @id @db.VarChar
+  sess Json
+  expire DateTime @db.Timestamp(6)
+  @@index([expire])
+  @@map("auth_sessions")
+}
+
+model Unit {
+  id String @id @default(uuid()) @db.Uuid
+  topicId String @db.Uuid
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  title String
+  sortOrder Int
+  status String @default("DRAFT")
+  levels Level[]
+  @@unique([topicId, sortOrder])
+}
+model QuizSet {
+  id String @id @default(uuid()) @db.Uuid
+  topicId String @db.Uuid
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  ownerUserId String @db.Uuid
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict)
+  title String
+  status String @default("DRAFT")
+  publishedRevisionId String? @unique @db.Uuid
+  publishedRevision QuizSetRevision? @relation("PublishedSet", fields: [publishedRevisionId], references: [id], onDelete: Restrict)
+  revisions QuizSetRevision[] @relation("SetVersions")
+  items QuizSetItem[]
+}
+model QuizSetItem {
+  quizSetId String @db.Uuid
+  questionId String @db.Uuid
+  sortOrder Int
+  quizSet QuizSet @relation(fields: [quizSetId], references: [id], onDelete: Restrict)
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  @@id([quizSetId, questionId])
+  @@unique([quizSetId, sortOrder])
+}
+model QuizSetRevision {
+  id String @id @default(uuid()) @db.Uuid
+  quizSetId String @db.Uuid
+  quizSet QuizSet @relation("SetVersions", fields: [quizSetId], references: [id], onDelete: Restrict)
+  publishedFor QuizSet? @relation("PublishedSet")
+  revisionNumber Int
+  publishedAt DateTime @default(now())
+  items QuizSetRevisionItem[]
+  levels LevelRevision[]
+  sessions GameSession[]
+  @@unique([quizSetId, revisionNumber])
+}
+model QuizSetRevisionItem {
+  quizSetRevisionId String @db.Uuid
+  questionRevisionId String @db.Uuid
+  sortOrder Int
+  quizSetRevision QuizSetRevision @relation(fields: [quizSetRevisionId], references: [id], onDelete: Restrict)
+  questionRevision QuestionRevision @relation(fields: [questionRevisionId], references: [id], onDelete: Restrict)
+  @@id([quizSetRevisionId, questionRevisionId])
+  @@unique([quizSetRevisionId, sortOrder])
+}
+model LevelRevision {
+  id String @id @default(uuid()) @db.Uuid
+  levelId String @db.Uuid
+  level Level @relation("LevelVersions", fields: [levelId], references: [id], onDelete: Restrict)
+  publishedFor Level? @relation("PublishedLevel")
+  revisionNumber Int
+  quizSetRevisionId String @db.Uuid
+  quizSetRevision QuizSetRevision @relation(fields: [quizSetRevisionId], references: [id], onDelete: Restrict)
+  gameMode String
+  rules Json
+  publishedAt DateTime @default(now())
+  sessions GameSession[]
+  @@unique([levelId, revisionNumber])
+}

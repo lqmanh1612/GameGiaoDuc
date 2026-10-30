@@ -1,0 +1,270 @@
+{
+  "sessions": [
+    {
+      "id": "0df10bde-d10a-4b0c-a8a1-1b6bf96bdddb",
+      "userId": "42765bab-5d71-4dbf-bbda-265603f42a20",
+      "levelId": "20000000-0000-4000-8000-000000000001",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "rulesSnapshot": {
+        "base": 100,
+        "pass": 60,
+        "count": 3,
+        "stars": [
+          60,
+          80,
+          90
+        ],
+        "seconds": 15,
+        "version": 1,
+        "maxCombo": 50,
+        "maxSpeed": 50,
+        "comboStep": 10
+      },
+      "totalScore": 149,
+      "correctUnits": 1,
+      "totalUnits": 3,
+      "accuracy": 33.33333333333334,
+      "earnedStars": 0,
+      "finishedAt": "2026-10-28T02:46:35.630Z"
+    },
+    {
+      "id": "ef6f26e5-db49-4aa8-9c96-054933bc97ea",
+      "userId": "42765bab-5d71-4dbf-bbda-265603f42a20",
+      "levelId": "20000000-0000-4000-8000-000000000001",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "rulesSnapshot": {
+        "base": 100,
+        "pass": 60,
+        "count": 3,
+        "stars": [
+          60,
+          80,
+          90
+        ],
+        "seconds": 15,
+        "version": 1,
+        "maxCombo": 50,
+        "maxSpeed": 50,
+        "comboStep": 10
+      },
+      "totalScore": 269,
+      "correctUnits": 2,
+      "totalUnits": 3,
+      "accuracy": 66.66666666666667,
+      "earnedStars": 1,
+      "finishedAt": "2026-10-28T03:07:21.595Z"
+    },
+    {
+      "id": "fd2d0ed3-eab8-407b-b524-fc49a4f4501c",
+      "userId": "42765bab-5d71-4dbf-bbda-265603f42a20",
+      "levelId": "20000000-0000-4000-8000-000000000001",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "rulesSnapshot": {
+        "base": 100,
+        "pass": 60,
+        "count": 3,
+        "stars": [
+          60,
+          80,
+          90
+        ],
+        "seconds": 15,
+        "version": 1,
+        "maxCombo": 50,
+        "maxSpeed": 50,
+        "comboStep": 10
+      },
+      "totalScore": 149,
+      "correctUnits": 1,
+      "totalUnits": 3,
+      "accuracy": 33.33333333333334,
+      "earnedStars": 0,
+      "finishedAt": "2026-10-28T02:28:37.188Z"
+    }
+  ],
+  "submissions": [
+    {
+      "id": "108fdb53-cfc6-4c41-9e45-f3cdd983aa07",
+      "itemId": "a4c6452f-b33a-4003-9c34-cb4f7ef2e53c",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 0,
+      "totalUnits": 1,
+      "awardedScore": 0,
+      "feedback": {
+        "streak": 0,
+        "correct": false,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 0,
+        "totalScore": 149,
+        "awardedScore": 0
+      },
+      "submittedAt": "2026-10-28T02:46:35.462Z"
+    },
+    {
+      "id": "2039df0f-2c6a-4b6f-9002-5e5955703725",
+      "itemId": "9d2dfeae-1170-40a0-b423-ba8f819b0187",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 1,
+      "totalUnits": 1,
+      "awardedScore": 149,
+      "feedback": {
+        "streak": 1,
+        "correct": true,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 49,
+        "totalScore": 149,
+        "awardedScore": 149
+      },
+      "submittedAt": "2026-10-28T02:46:35.268Z"
+    },
+    {
+      "id": "53b20060-2a71-472a-aaac-d44994760df0",
+      "itemId": "5d906258-a607-4827-aba7-d3639062493a",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 1,
+      "totalUnits": 1,
+      "awardedScore": 149,
+      "feedback": {
+        "streak": 1,
+        "correct": true,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 49,
+        "totalScore": 149,
+        "awardedScore": 149
+      },
+      "submittedAt": "2026-10-28T02:28:37.140Z"
+    },
+    {
+      "id": "7d1ba808-b660-42e8-9948-eed0cb5e6da7",
+      "itemId": "e123f439-bdcc-48f2-a70f-c7996f599b25",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 0,
+      "totalUnits": 1,
+      "awardedScore": 0,
+      "feedback": {
+        "streak": 0,
+        "correct": false,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 0,
+        "totalScore": 0,
+        "awardedScore": 0
+      },
+      "submittedAt": "2026-10-28T02:46:35.040Z"
+    },
+    {
+      "id": "820f4f32-3b77-4714-848b-c8fbc9e08111",
+      "itemId": "0b40136d-bb1d-4756-a9e8-be8a6729f6da",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 0,
+      "totalUnits": 1,
+      "awardedScore": 0,
+      "feedback": {
+        "streak": 0,
+        "correct": false,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 0,
+        "totalScore": 0,
+        "awardedScore": 0
+      },
+      "submittedAt": "2026-10-28T03:07:04.271Z"
+    },
+    {
+      "id": "b833dda8-d426-44fd-8f42-31b8e797e0b2",
+      "itemId": "796b446c-9051-4965-9b6d-00a80720cb7f",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 0,
+      "totalUnits": 1,
+      "awardedScore": 0,
+      "feedback": {
+        "streak": 0,
+        "correct": false,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 0,
+        "totalScore": 149,
+        "awardedScore": 0
+      },
+      "submittedAt": "2026-10-28T02:28:37.161Z"
+    },
+    {
+      "id": "ca109878-863f-490e-ae8d-9fe563897a62",
+      "itemId": "155d832f-1352-43d5-a5ac-de5b7e1cee3f",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 1,
+      "totalUnits": 1,
+      "awardedScore": 136,
+      "feedback": {
+        "streak": 1,
+        "correct": true,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 36,
+        "totalScore": 136,
+        "awardedScore": 136
+      },
+      "submittedAt": "2026-10-28T03:07:10.025Z"
+    },
+    {
+      "id": "ce7ea499-f72a-47c1-aad5-2272a7f9b8a1",
+      "itemId": "9fe7b248-852c-4aef-8181-e642c9c5b31b",
+      "answer": {
+        "selectedOptionId": "b"
+      },
+      "correctUnits": 1,
+      "totalUnits": 1,
+      "awardedScore": 133,
+      "feedback": {
+        "streak": 2,
+        "correct": true,
+        "timedOut": false,
+        "comboBonus": 10,
+        "speedBonus": 23,
+        "totalScore": 269,
+        "awardedScore": 133
+      },
+      "submittedAt": "2026-10-28T03:07:20.015Z"
+    },
+    {
+      "id": "e63eea1a-99e0-4022-8cc3-095e54236f8e",
+      "itemId": "25cda104-07af-4386-b7a8-0235803ded61",
+      "answer": {
+        "selectedOptionId": "a"
+      },
+      "correctUnits": 0,
+      "totalUnits": 1,
+      "awardedScore": 0,
+      "feedback": {
+        "streak": 0,
+        "correct": false,
+        "timedOut": false,
+        "comboBonus": 0,
+        "speedBonus": 0,
+        "totalScore": 0,
+        "awardedScore": 0
+      },
+      "submittedAt": "2026-10-28T02:28:37.115Z"
+    }
+  ]
+}

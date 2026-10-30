@@ -1,0 +1,10 @@
+{
+  "verified": true,
+  "sessionId": "0df10bde-d10a-4b0c-a8a1-1b6bf96bdddb",
+  "score": 149,
+  "correctUnits": 1,
+  "totalUnits": 3,
+  "submissions": 3,
+  "database": "PostgreSQL",
+  "command": "npx tsx scripts/verify-player-result.ts ../production/qa/evidence/vertical-slice/windows-result.json"
+}

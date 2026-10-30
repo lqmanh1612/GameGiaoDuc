@@ -1,0 +1,62 @@
+[
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 01-learning-path\n",
+    "timestamp": "2026-10-29T04:37:32.721Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 02-level-detail\n",
+    "timestamp": "2026-10-29T04:37:32.755Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 03-classic-quiz\n",
+    "timestamp": "2026-10-29T04:37:32.880Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 04-feedback\n",
+    "timestamp": "2026-10-29T04:37:32.919Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 05-result\n",
+    "timestamp": "2026-10-29T04:37:33.330Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_RESULT {\"sessionId\":\"d4fff2ef-6c41-412d-a11b-4f0b63907b94\",\"levelId\":\"21000000-0000-4000-8000-000000000001\",\"status\":\"COMPLETED\",\"score\":298,\"correctUnits\":2,\"totalUnits\":10,\"stars\":0,\"accuracy\":20.0}\n",
+    "timestamp": "2026-10-29T04:37:33.331Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 06-history\n",
+    "timestamp": "2026-10-29T04:37:33.353Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_AUTH_READY_FOR_EXPIRY\n",
+    "timestamp": "2026-10-29T04:37:33.354Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_SMOKE_SCREEN 07-logout\n",
+    "timestamp": "2026-10-29T04:39:03.766Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  },
+  {
+    "level": "log",
+    "message": "LP_AUTH_PROOF {\"login\":true,\"authenticated\":true,\"expired\":true,\"relogin\":true,\"logout\":true,\"transport\":\"UnityWebRequest cookie\",\"platform\":\"WebGLPlayer\"}\n",
+    "timestamp": "2026-10-29T04:39:03.766Z",
+    "url": "http://localhost:3100/game/Build/WebGL.framework.js"
+  }
+]
