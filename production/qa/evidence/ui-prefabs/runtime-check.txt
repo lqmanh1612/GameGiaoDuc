@@ -1,0 +1,1 @@
+PASS: all 11 screens/dialogs, 12-node path, 2 answers, callback and prefab root layout; no backend writes.

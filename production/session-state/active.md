@@ -95,3 +95,25 @@ Story ready for review; remaining manual error-injection/accessibility/educator
 and production QA listed in report.md. Do not confuse earlier failed/deferred
 attempts with this final successful runtime verification. Normal browser /game/;
 qa.html development harness separate. API3100 and PostgreSQL55432 running.
+
+## Active task — 2026-10-30
+Convert all Learning Path UI screens into editable prefabs. Backed up old view
+and scene under production/recovery/ui-prefab-migration. Runtime view rewritten
+for LearningUiCatalog + UiScreen/UiShell serialized bindings. Editor-only legacy
+layout source + UiPrefabMigration build initial assets once, refuse overwrite.
+Compilation/reload in progress. NEXT: check errors, run Convert Existing Screens
+To Prefabs menu on saved LearningPath scene; run Play Mode prefab runtime checks,
+real flow and inspect scene/prefabs. Do not claim conversion completed until
+assets exist and validated. Backend/auth/scoring unchanged; old builds predate UI.
+
+## Completed UI prefab conversion — 2026-10-30
+16 real editable prefab assets + LearningUiCatalog now in Assets/_Game/Prefabs/UI/Screens.
+LearningPath scene linked, same GUID; Edit Mode Canvas/Auth preview visible.
+Runtime LearningPathView binds data/events, instantiates prefabs, no static layout
+reconstruction. Dynamic data rows use templates/layout groups. Editor-only legacy
+layout source retained for one-time conversion; refuses overwrite; Prepare safe.
+Play Mode all-screen checks passed. Separate Windows player Builds/UiPrefabWindows
+ran full API smoke and cookie expiry/logout; DB result verified. QA report:
+production/qa/evidence/ui-prefabs/report.md. Latest WebGL was NOT rebuilt for this UI
+change; previous Windows/WebGL builds retained. Editing guide docs/ui-prefab-editing.md.
+Scene/source before-state backup production/recovery/ui-prefab-migration/.

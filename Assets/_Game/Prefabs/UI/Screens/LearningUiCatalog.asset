@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41949e45b77975b46b09d4f268ffd56e, type: 3}
+  m_Name: LearningUiCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.LearningUiCatalog
+  shell: {fileID: 3810876890459653769, guid: 1705e391f38cac84e88e774bc73a1a9e, type: 3}
+  splash: {fileID: 7932201321067017043, guid: fe18fc06d3cf3b04ba441628aa899a18, type: 3}
+  login: {fileID: 2183390898465899396, guid: 62d12b74c73ff9046959d6c7d1208094, type: 3}
+  topics: {fileID: 705795624632556981, guid: 937716e201cf2f74699e802bf91bd7e6, type: 3}
+  path: {fileID: 2987085307102337377, guid: 13d1576dc72fbeb41919efd9b30e9b7d, type: 3}
+  detail: {fileID: 599941588310929737, guid: 904772053677f77478b07fa15a51a1ed, type: 3}
+  question: {fileID: 3986433825178626783, guid: 2592945a0b5ba26459856d6fd74f9bf5, type: 3}
+  feedback: {fileID: 2022575819403192141, guid: 74ff52b67e7eee84baabab40d5ee9449, type: 3}
+  result: {fileID: 9099128792734248967, guid: ec1473cccd8535d41943590e4b6c4d23, type: 3}
+  history: {fileID: 2518968521146749385, guid: 3d33b707462f09749a1bf058f72df11c, type: 3}
+  leave: {fileID: 4299949930727749345, guid: a00c391479f086d48a77b43c99dfb736, type: 3}
+  error: {fileID: 3947200905052821292, guid: 020f5baee6cb1ae4c94c40bc8695c5f5, type: 3}
+  topicCard: {fileID: 1608433955578496843, guid: a3d414503850ff040b078eecf3c985dc, type: 3}
+  unitHeader: {fileID: 4439497924666685801, guid: fc3a61ac1ae6af54bb03a43e1025d5ab, type: 3}
+  levelNode: {fileID: 7680332324781623612, guid: d23fcbf5799ac7a4d957b734b3e78ab7, type: 3}
+  historyRow: {fileID: 7251685359631783109, guid: 4a51d2a865f5d3546bb69c4f325765da, type: 3}
+  nodeLeft: 190
+  nodeRight: 430

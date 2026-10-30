@@ -18,6 +18,8 @@ public static class LearningPathBuild
     [MenuItem("GameGiaoDuc/Learning Path/Prepare Scene")]
     public static void Prepare()
     {
+        if(AssetDatabase.LoadAssetAtPath<LearningUiCatalog>("Assets/_Game/Prefabs/UI/Screens/LearningUiCatalog.asset"))
+        {Debug.Log("Prefab UI already configured. Edit screen prefabs directly; Prepare will not overwrite authored UI.");return;}
         Directory.CreateDirectory("Assets/_Game/UI/Fonts");Directory.CreateDirectory("Assets/_Game/Prefabs/UI");Directory.CreateDirectory("Assets/_Game/Scenes");
         if(!File.Exists("Assets/TextMesh Pro/Fonts/LiberationSans.ttf"))
         {
