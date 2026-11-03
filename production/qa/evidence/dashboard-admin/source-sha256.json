@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T10:30:31.907Z",
+  "schemaUnchanged": true,
+  "scoreRulesUnchanged": true,
+  "cookieCsrfTtlBlockUnchanged": true,
+  "protectedGameplayTablesUnchanged": [
+    "GameSession",
+    "SessionItem",
+    "Submission",
+    "UserLevelProgress",
+    "UserModeBest"
+  ],
+  "beforeAdminBackupSha256": "831b4642ad257210fa01b2341cad6cc0008341bb8582b6a8f0e6de4f3b432348",
+  "gddSha256": "223ff43dc17a5b48cdec6707b55e839daa79fe7b0af05036a7dd34d7f2059642",
+  "sources": {
+    "src/app.ts": "4f191963fbae6b957dcd4a33fa4d210ad3d20b8d64ea581a78bc7e634a3ccbde",
+    "src/admin.ts": "0ccea8fdfae60e0e178d71803dd3af78fe21cd66e75b4e18eb7550df1adb3704",
+    "src/reporting.ts": "96c6d28dd912386afaa82ec58d8fbfb4b50934d21559d1682c405d29ffe2a0e6",
+    "src/cms.ts": "1c759a2993a897c5ca56870100b5f45849fbbeb78af81726e4cef0568a1559c8",
+    "src/learning-path.ts": "a39d77b0c31cff307001b3013b4d892b1e49fa93354d57e3b929c645988d7885",
+    "prisma/schema.prisma": "e9425eace104ba96ae96b5dc48c85d114604c7a409e64ca59f1d5ce2f493bc7b",
+    "../CMS/src.tsx": "32790eefbe086775fe7739871f1fa7aac8ed6c55cf81007eb29f281f9a47ff7e",
+    "../CMS/AdminPanel.tsx": "6be2219affc7bb77c8447efc3e4952908bd76b09486e709d74a425c902708f8c",
+    "../CMS/ReportsPanel.tsx": "1022d587bee0f95fd4366257d07c1599c256000aaeef5050342089d1e55e0da2"
+  }
+}

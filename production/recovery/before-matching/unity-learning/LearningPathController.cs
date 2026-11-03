@@ -1,0 +1,203 @@
+using System;
+using System.Collections;
+using System.Linq;
+using GameGiaoDuc.Slice;
+using UnityEngine;
+namespace GameGiaoDuc.Learning
+{
+    public sealed partial class LearningPathController : MonoBehaviour
+    {
+        public LearningPathView view;
+        private readonly SliceApi api=new SliceApi();
+        private string endpoint="http://localhost:3100/api/v1", lastError, sessionId, pendingAnswer, pendingItem;
+        private bool busy;
+        private TopicsDto topics;
+        private TopicDto topic;
+        private PathDto path;
+        private PathLevelDto selected;
+        private PathQuestionDto question;
+        private ResultDto result;
+        private float deadline, scrollPosition=1;
+        private string currentMode;
+        private void Start()
+        {
+            Application.runInBackground=true; view.Initialize();view.Splash();
+            if(Application.platform==RuntimePlatform.WebGLPlayer&&Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var uri)) endpoint=uri.GetLeftPart(UriPartial.Authority)+"/api/v1";
+            api.BaseUrl=endpoint;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+            var args=Environment.GetCommandLineArgs();
+            if(Array.IndexOf(args,"--path-layout-qa")>=0){busy=true;StartCoroutine(LayoutQa());return;}
+            for(int i=0;i+1<args.Length;i++) if(args[i]=="--path-smoke-credentials")
+            { SmokeLogin(System.IO.File.ReadAllText(args[i+1])); return; }
+#endif
+            Run(Boot(),()=>Run(Boot(),ShowLogin));
+        }
+        private void OnDestroy(){api.Cancel();StopAllCoroutines();}
+        private void Update()
+        {
+            if(view.Screen!="question"||question==null)return;
+            float remaining=deadline-Time.realtimeSinceStartup;view.Timer(remaining,question.allowedSeconds);
+            if(remaining<=0&&!busy&&lastError==null)Answer(null);
+        }
+        private void Run(IEnumerator action,Action retry)
+        {
+            if(busy)return;busy=true;lastError=null;view.Busy(true);StartCoroutine(RunFlow(action,retry));
+        }
+        private IEnumerator RunFlow(IEnumerator action,Action retry)
+        {
+            yield return action; busy=false;view.Busy(false);
+            if(lastError!=null)view.Error(Message(lastError),retry??ShowLogin,ShowLogin);
+        }
+        private IEnumerator Call<T>(string route,string body,Action<T> success)
+        {
+            lastError=null;yield return api.Send<T>(route,body,success,e=>lastError=e);
+        }
+        private static string Message(string code)
+        {
+            switch(code)
+            {
+                case "LOGIN_REQUIRED": return "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại; kết quả đã lưu vẫn được giữ.";
+                case "INVALID_CREDENTIALS": return "Tên đăng nhập hoặc mật khẩu chưa đúng.";
+                case "LEVEL_LOCKED": return "Bạn cần hoàn thành bài trước để mở bài này.";
+                case "INSUFFICIENT_QUESTIONS": return "Bài học chưa có đủ câu hỏi. Vui lòng chọn bài khác.";
+                case "MODE_OR_CONTENT_UNAVAILABLE": return "Phiên bản game chưa hỗ trợ bài này hoặc nội dung đã ngừng phát hành.";
+                case "LOGIN_RATE_LIMIT": return "Bạn đã thử đăng nhập nhiều lần. Vui lòng chờ trước khi thử lại.";
+                case "CSRF_INVALID": return "Phiên bảo mật đã thay đổi. Vui lòng đăng nhập lại.";
+                default: return "Chưa nhận được kết quả xác nhận. Kiểm tra kết nối rồi thử lại; hệ thống sẽ kiểm tra trạng thái trước khi gửi lại đáp án.";
+            }
+        }
+        private IEnumerator Boot()
+        {
+            yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
+            yield return Call<AuthReply>("/auth/me",null,_=>{});
+            if(lastError=="LOGIN_REQUIRED"){lastError=null;ShowLogin();yield break;}
+            if(lastError==null)yield return LoadTopics();
+        }
+        private void ShowLogin(){lastError=null;view.Login(endpoint,Login);}
+        private void Login(string username,string password,string url)
+        {endpoint=url;api.BaseUrl=url;Run(LoginFlow(username,password),ShowLogin);}
+        private IEnumerator LoginFlow(string username,string password)
+        {
+            yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
+            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>api.Csrf=r.csrfToken);
+            if(lastError==null)yield return LoadTopics();
+        }
+        private IEnumerator LoadTopics()
+        {
+            yield return Call<TopicsDto>("/topics",null,r=>topics=r);if(lastError!=null)yield break;
+            view.Topics(topics,t=>{topic=t;scrollPosition=1;Run(LoadPath(true),RefreshPath);},History,Logout);
+        }
+        private void RefreshPath(){Run(LoadPath(true),RefreshPath);}
+        private IEnumerator LoadPath(bool render)
+        {
+            yield return Call<PathDto>("/topics/"+topic.id+"/units",null,r=>path=r);if(lastError!=null)yield break;
+            if(render)RenderPath();
+        }
+        private void RenderPath(){view.Path(path,scrollPosition,Detail,()=>Run(LoadTopics(),ShowLogin),History,Logout);}
+        private void Detail(PathLevelDto level){selected=level;scrollPosition=view.ScrollPosition;view.Detail(level,StartLevel);}
+        private void StartLevel()
+        {
+            var request=JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=Guid.NewGuid().ToString()});
+            Action retry=null;retry=()=>Run(StartFlow(request),retry);retry();
+        }
+        private IEnumerator StartFlow(string body)
+        {
+            yield return Call<PathSessionDto>("/game-sessions",body,r=>{sessionId=r.id;currentMode=r.gameMode;if(r.gameMode!="CLASSIC_QUIZ"&&r.gameMode!="TRUE_FALSE")lastError="MODE_OR_CONTENT_UNAVAILABLE";});
+            if(lastError==null)yield return Current();
+        }
+        private void Next(){Run(Current(),Next);}
+        private IEnumerator Current()
+        {
+            PathQuestionDto item=null;yield return Call<PathQuestionDto>("/game-sessions/"+sessionId+"/current-item",null,r=>item=r);if(lastError!=null)yield break;
+            if(item.status=="READY_TO_FINISH"||item.status=="COMPLETED"){yield return FinishFlow();yield break;}
+            if(item.status!="QUESTION"){lastError="SESSION_INCOMPLETE";yield break;}
+            question=item;deadline=Time.realtimeSinceStartup+(float)(DateTimeOffset.Parse(item.deadlineAt)-DateTimeOffset.Parse(item.serverTime)).TotalSeconds;
+            view.Question(item,Answer,Abandon,currentMode=="TRUE_FALSE");
+        }
+        private void Answer(string selectedOption)
+        {
+            if(busy)return;
+            pendingItem=question.id;
+            pendingAnswer=selectedOption==null?"{\"itemId\":\""+pendingItem+"\",\"selectedOptionId\":null}":JsonUtility.ToJson(new AnswerBody{itemId=pendingItem,selectedOptionId=selectedOption});
+            Run(Submit(false),()=>Run(Submit(true),()=>Run(Submit(true),ShowLogin)));
+        }
+        private IEnumerator Submit(bool reconcile)
+        {
+            if(reconcile)
+            {
+                SessionStateDto state=null;yield return Call<SessionStateDto>("/game-sessions/"+sessionId,null,r=>state=r);if(lastError!=null)yield break;
+                if(state.lastItemId==pendingItem&&state.feedback!=null){view.Feedback(state.feedback,Next);yield break;}
+                PathQuestionDto current=null;yield return Call<PathQuestionDto>("/game-sessions/"+sessionId+"/current-item",null,r=>current=r);if(lastError!=null)yield break;
+                if(current.id!=pendingItem){lastError="SUBMISSION_CONFLICT";yield break;}
+            }
+            yield return Call<PathFeedbackDto>("/game-sessions/"+sessionId+"/submissions",pendingAnswer,r=>view.Feedback(r,Next));
+        }
+        private IEnumerator FinishFlow()
+        {
+            SessionStateDto state=null;yield return Call<SessionStateDto>("/game-sessions/"+sessionId,null,r=>state=r);if(lastError!=null)yield break;
+            if(state.status=="COMPLETED")result=state;
+            else {yield return Call<ResultDto>("/game-sessions/"+sessionId+"/finish","{}",r=>result=r);if(lastError!=null)yield break;}
+            yield return LoadPath(false);if(lastError!=null)yield break;
+            var nodes=path.units.SelectMany(u=>u.levels).ToArray();int index=Array.FindIndex(nodes,l=>l.id==result.levelId);
+            var best=index>=0?nodes[index]:selected;var next=index>=0&&index+1<nodes.Length?nodes[index+1]:null;
+            view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null)Detail(next);});
+        }
+        private void History(){if(view.Screen=="path")scrollPosition=view.ScrollPosition;Run(HistoryFlow(),History);}
+        private IEnumerator HistoryFlow()
+        {
+            yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else Run(LoadTopics(),ShowLogin);}));
+        }
+        private void Logout(){Run(LogoutFlow(),Logout);}
+        private IEnumerator LogoutFlow(){yield return Call<AuthReply>("/auth/logout","{}",_=>{});if(lastError==null){api.Csrf=null;sessionId=null;topic=null;ShowLogin();}}
+        private void Abandon()
+        {
+            view.ConfirmLeave(()=>Run(AbandonFlow(),RefreshPath));
+        }
+        private IEnumerator AbandonFlow(){yield return Call<SessionReply>("/game-sessions/"+sessionId+"/abandon","{}",_=>{});if(lastError==null)yield return LoadPath(true);}
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        public void SmokeLogin(string json)
+        {
+            if(busy)return;var input=JsonUtility.FromJson<SmokeInput>(json);api.BaseUrl=endpoint;busy=true;StartCoroutine(Smoke(input));
+        }
+        private string EvidenceDirectory()
+        {
+            var args=Environment.GetCommandLineArgs();for(int i=0;i+1<args.Length;i++)if(args[i]=="--path-evidence")return args[i+1];return null;
+        }
+        private IEnumerator Capture(string name)
+        {
+            yield return null;yield return new WaitForEndOfFrame();var dir=EvidenceDirectory();
+            if(dir!=null&&Application.platform!=RuntimePlatform.WebGLPlayer){System.IO.Directory.CreateDirectory(dir);ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(dir,name+".png"));}
+            Debug.Log("LP_SMOKE_SCREEN "+name);
+        }
+        private IEnumerator Smoke(SmokeInput input)
+        {
+            var proof=new AuthProof{platform=Application.platform.ToString()};
+            yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);if(lastError!=null){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}proof.login=true;
+            yield return Call<AuthReply>("/auth/me",null,_=>proof.authenticated=true);
+            topic=string.IsNullOrEmpty(input.topicId)?topics.topics[0]:topics.topics.Single(t=>t.id==input.topicId);
+            yield return LoadPath(true);yield return Capture("01-learning-path");
+            selected=path.units.SelectMany(u=>u.levels).First(l=>l.isUnlocked&&l.available&&(string.IsNullOrEmpty(input.levelId)||l.id==input.levelId));view.Detail(selected,StartLevel);yield return Capture("02-level-detail");view.CloseModal();
+            yield return StartFlow(JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=Guid.NewGuid().ToString()}));
+            int safety=0;
+            while(view.Screen=="question"&&safety++<100&&lastError==null)
+            {
+                if(safety==1)yield return Capture("03-classic-quiz");
+                pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new AnswerBody{itemId=question.id,selectedOptionId=question.options[0].id});
+                yield return Submit(false);if(safety==1)yield return Capture("04-feedback");if(lastError!=null)break;yield return Current();
+            }
+            if(lastError!=null||view.Screen!="result"){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}
+            yield return Capture("05-result");Debug.Log("LP_SMOKE_RESULT "+JsonUtility.ToJson(result));
+            var dir=EvidenceDirectory();if(dir!=null)System.IO.File.WriteAllText(System.IO.Path.Combine(dir,"windows-result.json"),JsonUtility.ToJson(result,true));
+            yield return HistoryFlow();yield return Capture("06-history");
+            Debug.Log("LP_AUTH_READY_FOR_EXPIRY");
+            yield return new WaitForSecondsRealtime(Mathf.Max(20,input.expiryWaitSeconds));
+            yield return Call<AuthReply>("/auth/me",null,_=>{});proof.expired=lastError=="LOGIN_REQUIRED";
+            lastError=null;yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);proof.relogin=lastError==null;
+            yield return LogoutFlow();yield return Call<AuthReply>("/auth/me",null,_=>{});proof.logout=lastError=="LOGIN_REQUIRED";lastError=null;
+            yield return Capture("07-logout");Debug.Log("LP_AUTH_PROOF "+JsonUtility.ToJson(proof));
+            if(dir!=null)System.IO.File.WriteAllText(System.IO.Path.Combine(dir,"windows-auth.json"),JsonUtility.ToJson(proof,true));
+            busy=false;view.Busy(false);
+        }
+#endif
+    }
+}

@@ -32,3 +32,16 @@ Menu Convert Existing Screens To Prefabs chỉ dùng một lần, từ chối gh
 Prepare Scene được chặn khi catalog tồn tại để giữ UI đã thiết kế. Bản sao trước
 chuyển đổi: production/recovery/ui-prefab-migration/. Build Windows/WebGL cũ cần
 build lại nếu muốn phân phối UI prefab mới; chúng không tự cập nhật theo source.
+
+True/False: chỉnh TrueFalseScreen.prefab trong cùng thư mục Screens; đây là asset
+riêng được gắn ở LearningUiCatalog.trueFalse. Hai nút đáp án tạo từ AnswerButton
+và GridLayoutGroup của prefab. Menu Prepare TrueFalse Prefab chỉ tạo khi chưa có,
+không ghi đè prefab đã chỉnh. Classic và TF dùng chung Feedback/Result/Retry.
+
+Matching: chỉnh MatchingScreen.prefab, MatchingCard.prefab và
+MatchingFeedbackScreen.prefab trong Screens. LearningUiCatalog.matching và
+matchingFeedback giữ liên kết. MatchingBoardView bind hai cột, nút nộp, tóm tắt,
+vùng đọc chi tiết và MatchingLines. Mỗi cột dùng VerticalLayoutGroup, tối đa6thẻ;
+giữ đủ chiều cao cho hàng thứ6. Thẻ dài có ellipsis; chạm thẻ đọc nội dung đầy đủ
+trong scroll phía trên. Đường nối và tóm tắt số cặp bổ sung thông tin ngoài màu.
+Prepare Matching Prefabs chỉ tạo asset thiếu, không ghi đè bản đã chỉnh.

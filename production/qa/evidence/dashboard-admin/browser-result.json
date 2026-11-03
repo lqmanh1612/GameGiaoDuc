@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T10:18:22.585Z",
+  "teacherCompletedAttemptsInDatabase": 8,
+  "loading": true,
+  "error500Retry": true,
+  "teacherOwnScope": true,
+  "adminGlobalDashboard": true,
+  "createAccount": true,
+  "roleChangeRevokesBrowserCookie": true,
+  "deactivateRevokesBrowserCookie": true,
+  "reactivateRequiresLogin": true,
+  "selfChangeDisabled": true,
+  "archiveOwnQaTopic": true,
+  "pageErrors": []
+}

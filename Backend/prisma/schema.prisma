@@ -49,8 +49,10 @@ model Level {
   progress UserLevelProgress[]
   modeBests UserModeBest[]
   @@unique([unitId, sortOrder])
+  draft LevelDraft?
 }
 model Question {
+  draft QuestionDraft?
   id String @id @default(uuid()) @db.Uuid
   type String
   status String @default("DRAFT")
@@ -159,6 +161,7 @@ model AuthSession {
 }
 
 model Unit {
+  levelDrafts LevelDraft[]
   id String @id @default(uuid()) @db.Uuid
   topicId String @db.Uuid
   topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
@@ -191,6 +194,7 @@ model QuizSetItem {
   @@unique([quizSetId, sortOrder])
 }
 model QuizSetRevision {
+  levelDrafts LevelDraft[]
   id String @id @default(uuid()) @db.Uuid
   quizSetId String @db.Uuid
   quizSet QuizSet @relation("SetVersions", fields: [quizSetId], references: [id], onDelete: Restrict)
@@ -224,4 +228,29 @@ model LevelRevision {
   publishedAt DateTime @default(now())
   sessions GameSession[]
   @@unique([levelId, revisionNumber])
+}
+
+model QuestionDraft {
+  questionId String @id @db.Uuid
+  question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
+  type String
+  content Json
+  answerKey Json
+  version Int @default(1)
+  updatedAt DateTime @default(now()) @db.Timestamp(3)
+}
+model LevelDraft {
+  levelId String @id @db.Uuid
+  level Level @relation(fields: [levelId], references: [id], onDelete: Restrict)
+  title String
+  description String @default("")
+  unitId String @db.Uuid
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  sortOrder Int
+  quizSetRevisionId String? @db.Uuid
+  quizSetRevision QuizSetRevision? @relation(fields: [quizSetRevisionId], references: [id], onDelete: Restrict)
+  gameMode String
+  rules Json
+  version Int @default(1)
+  updatedAt DateTime @default(now()) @db.Timestamp(3)
 }

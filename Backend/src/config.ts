@@ -15,6 +15,7 @@ export const config = {
   production: process.env.NODE_ENV === 'production',
   origin: process.env.APP_ORIGIN ?? 'http://localhost:3100',
   webRoot: path.resolve(backendRoot, '../Builds/WebGL'),
+  cmsRoot:path.resolve(backendRoot,'../CMS/dist'),
 };
 
 export function validateConfig() {

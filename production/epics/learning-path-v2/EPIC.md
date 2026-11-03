@@ -1,13 +1,36 @@
 # Learning Path + Classic Quiz v2
 
-Status: In Progress. User scope: Learning Path và một Level Classic hoàn chỉnh
+Status: Scoped technical acceptance complete 2026-10-30. User scope: Learning Path và một Level Classic hoàn chỉnh
 trước TF/Matching/CMS. Source: C:/GameTTS/GDD/GDD_QuizLearningPath_v2_0.md.
 Workflow standard; QA standard; automation guided; review lean (project.yaml).
 ADRs 0001–0004 retained except content linkage superseded by 0005 (2026-10-28).
 No manifest/TR registry: use exact GDD LP IDs, not fabricated TR registrations.
-Prior WebGL acceptance dependency is deferred by user's earlier Windows handoff;
-this does not waive reporting WebGL as unverified. No independent sign-off.
+WebGL prefab build and real UI network recovery now verified; see
+production/qa/evidence/slice-acceptance/report.md. No independent sign-off.
 
 | Story | Type | State |
 |---|---|---|
-| 002-learning-path-classic.md | Integration, secondary UI/Config | In Progress |
+| 002-learning-path-classic.md | Integration, secondary UI/Config | Done (technical scope) |
+| story-003-ui-prefabs.md | UI/Integration | Done (technical scope) |
+
+ADR-0006 explicitly approved2026-10-30; minimum CMS implemented, Ready for Review.
+See story-004-minimum-cms.md and minimum-cms/report.md. Full MVP remains incomplete.
+
+## Authorized continuation — 2026-11-01
+User authorized strict order Windows/docs → CMS/Classic acceptance → TF →
+Matching ADR then Matching → Dashboard/Admin → full MVP acceptance.
+| Story | Type | State |
+|---|---|---|
+| story-004-minimum-cms.md | Integration/UI | Done, scoped technical acceptance |
+| story-005-true-false.md | Integration/UI | Done, Windows/WebGL technical acceptance |
+| story-006-matching.md | Integration/UI | Done, Windows/WebGL technical acceptance |
+| story-007-dashboard-admin.md | Integration/UI | Done, scoped API/CMS technical acceptance |
+| story-008-mvp-acceptance.md | Integration/UI/Config | Planned after all features |
+| story-009-authoring-completion.md | Integration/UI/Data | Backlog; user keeps current CMS |
+No central story index or control manifest found; direct GDD LP trace retained.
+
+Latest2026-11-01: CMS/Classic and True/False technical gates complete. Matching
+ADR0008 explicitly accepted; Matching Windows/WebGL and shared history verified.
+User conditionally approved ADR0009; prerequisite now satisfied. Full MVP not complete.
+Story007 now technically complete. User deferred ADR0010 authoring extensions;
+retain current CMS and its existing schema. No TopicDraft/UnitDraft migration.

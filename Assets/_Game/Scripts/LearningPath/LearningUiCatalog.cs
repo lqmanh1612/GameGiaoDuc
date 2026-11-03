@@ -6,6 +6,8 @@ namespace GameGiaoDuc.Learning
         public UiShell shell;
         public UiScreen splash,login,topics,path,detail,question,feedback,result,history,leave,error;
         public UiScreen topicCard,unitHeader,levelNode,historyRow;
+        public UiScreen trueFalse;
+        public UiScreen matching,matchingFeedback;
         public float nodeLeft=190,nodeRight=430;
     }
 }

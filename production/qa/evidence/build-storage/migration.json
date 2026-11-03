@@ -1,0 +1,13 @@
+{
+  "CompletedAt": "2026-11-01T13:45:22.5716214Z",
+  "SourcePath": "C:\\GameTTS\\GameGiaoDuc\\Builds",
+  "PhysicalDestination": "D:\\GameTTS\\GameGiaoDuc\\Builds",
+  "LinkType": "Junction",
+  "VerifiedFiles": 1959,
+  "Bytes": 1604079352.0,
+  "SHA256VerifiedBeforeCutover": true,
+  "SHA256VerifiedThroughJunction": true,
+  "OriginalRemovedAfterVerification": true,
+  "CFreeBeforeBytes": 2861043712,
+  "CFreeAfterBytes": 4467040256
+}

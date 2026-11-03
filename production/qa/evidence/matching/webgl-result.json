@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T10:04:49.207Z",
+  "sessionId": "17241c5e-ea23-40fb-a5c6-dd117f8e2b42",
+  "levelId": "bfceeae0-9db2-47f9-925b-a8cb8c65807f",
+  "gameMode": "MATCHING_PAIRS",
+  "score": 2446,
+  "correctUnits": 17,
+  "totalUnits": 20,
+  "stars": 2,
+  "accuracy": 85,
+  "storedSubmissions": 5,
+  "submissionRequests": 5,
+  "wrongPairs": true,
+  "partialTimeout": true,
+  "retryAfterCommit": true,
+  "pageErrors": []
+}

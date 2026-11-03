@@ -1,6 +1,6 @@
 # Story 002 — Learning Path + Classic 10 câu
 
-Status: Ready for Review — latest Windows and WebGL builds and real cookie/gameplay smoke verified 2026-10-29. Estimate L.
+Status: Done — scoped technical acceptance 2026-10-30, backed by slice-acceptance/report.md; not full MVP or independent/human sign-off. Estimate L.
 ADRs: 0001,0002,0003,0004 (retained history),0005 (new content).
 GDD v2 §3–6,8–10; LP-02(Classic),03,04,05,06,07,08,10,13,17,18,19.
 

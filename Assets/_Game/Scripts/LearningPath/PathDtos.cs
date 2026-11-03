@@ -13,10 +13,14 @@ namespace GameGiaoDuc.Learning
         public bool isUnlocked, completed, available;
     }
     [Serializable] public class CreateSessionDto { public string levelId, requestId; }
-    [Serializable] public class PathQuestionDto : QuestionDto { public int totalScore, streak, allowedSeconds; }
-    [Serializable] public class PathFeedbackDto : FeedbackDto { public string correctAnswer, explanation; }
+    [Serializable] public class MatchingCardDto { public string id,text; }
+    [Serializable] public class MatchingPairDto { public string leftId,rightId; }
+    [Serializable] public class MatchingSubmitDto { public string itemId;public MatchingPairDto[] pairs; }
+    [Serializable] public class MatchingTextAnswer { public string boardText,leftText,rightText; }
+    [Serializable] public class PathQuestionDto : QuestionDto { public int totalScore, streak, allowedSeconds,totalPairs;public MatchingCardDto[] left,right; }
+    [Serializable] public class PathFeedbackDto : FeedbackDto { public string correctAnswer, explanation;public int correctPairs,totalPairs;public bool acceptedWithinGrace;public MatchingPairDto[] correctMappings; }
     [Serializable] public class SessionStateDto : ResultDto { public string gameMode, lastItemId; public PathFeedbackDto feedback; }
     [Serializable] public class PathSessionDto : SessionReply { public string gameMode; }
-    [Serializable] public class SmokeInput { public string DEMO_USERNAME, DEMO_PASSWORD; public int expiryWaitSeconds = 20; }
+    [Serializable] public class SmokeInput { public string DEMO_USERNAME, DEMO_PASSWORD, topicId, levelId; public int expiryWaitSeconds = 20;public MatchingTextAnswer[] matchingAnswers;public bool matchingTimeoutFirst; }
     [Serializable] public class AuthProof { public bool login, authenticated, expired, relogin, logout; public string transport = "UnityWebRequest cookie", platform; }
 }

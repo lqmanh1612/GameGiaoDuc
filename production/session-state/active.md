@@ -117,3 +117,209 @@ ran full API smoke and cookie expiry/logout; DB result verified. QA report:
 production/qa/evidence/ui-prefabs/report.md. Latest WebGL was NOT rebuilt for this UI
 change; previous Windows/WebGL builds retained. Editing guide docs/ui-prefab-editing.md.
 Scene/source before-state backup production/recovery/ui-prefab-migration/.
+
+## Slice acceptance hardening — user authorized 2026-10-30
+Order: fix label -> interaction/network recovery tests -> rebuild/test WebGL ->
+accept slice -> minimal CMS. CMS must wait for evidence gates. Motion label now
+reads saved preference at Initialize. Extended UiPrefabChecks passed 27 actual
+button/label/layout checks in Play Mode; interaction-check.txt. These are UI
+callbacks, NOT real transport fault-injection proof. WebGL rebuild being started.
+Remaining: real dropped response/500/timeout recovery including no duplicate
+submission/finish, WebGL runtime latest UI, review/closure, then CMS minimal.
+No auth/scoring/schema changes in this hardening phase.
+
+## Slice hardening verified — 2026-10-30
+27 interaction checks PASS, TS PASS, 5/5 backend test groups PASS. WebGL latest
+built job build-49be03eba7; actual Chromium UI recovery test PASS after harness
+wait-for-login correction. Result683e1ef6-e0ec-451f-b98e-090b8ac20eb9, 12 HTTP
+submission attempts but 10 stored rows, one finish request, no page errors.
+Technical acceptance report production/qa/evidence/slice-acceptance/report.md.
+No independent/human release approval claimed. CMS blocked only on required
+specific schema approval: docs/architecture/adr-0006-cms-drafts-proposed.md plus
+proposals/cms-draft-schema.sql. No schema/migration/CMS implementation applied.
+User authorized sequence; next action after approval is CMS minimum Teacher
+content chain. Auth/scoring/snapshots unchanged. Do not use old Windows player
+as proof of latest motion label; WebGL/source and Editor have the fix.
+
+## CMS implementation authorized — 2026-10-30
+User accepted ADR-0006 and CMS. Status updated Accepted in ADR (filename retained).
+Applied additive202610300003_cms_drafts after verified private transactional JSON
+backup of19 public tables. Compared GameSession/SessionItem/Submission/progress/
+bests unchanged after migration. Backup lives Backend/.runtime/backups (private).
+Schema has QuestionDraft + LevelDraft, no other data contract changes. React19.3.1,
+ReactDOM19.3.1/esbuild0.28.2 pinned from npm official metadata. API/UI/tests pending,
+Story004 In Progress. Do not claim CMS complete; next implement role/owner/draft/
+publish API, React workflow, regression and browser/Unity dynamic-content proof.
+
+## Current handoff — minimum CMS implemented 2026-10-30
+ADR-0006 approved, migration applied. API3100/PG55432 running; React CMS at
+http://localhost:3100/cms/. Teacher credentials private Backend/.runtime/config.json.
+Story004 Ready for Review. Six backend groups pass; CMS strict TS/build pass.
+Actual CMS UI published10 MCQs and full chain; same WebGL loaded without rebuild
+and completed10/10,1838points; session d75c4f67-33cf-4905-bbf4-4b96c85a6b8d.
+Report production/qa/evidence/minimum-cms/report.md; browser.json latest pass.
+Source hashes in source-sha256.json. Early failure files retained, superseded.
+Teacher QA content retained labeledCMS QA; do not delete user data.
+Auth/scoring/history contracts unchanged; approved two draft tables only.
+New CMS content on Windows NOT RETESTED; independent/production release review
+not done. Next: review minimum CMS with user/educator and Windows new-content
+smoke; do not expand to TF/Matching/full CMS or change schema without approval.
+No Git repo. External framework/GDD unchanged. Prior checkpoint sections historical.
+
+## Editor connection recovery — 2026-11-01
+User reported connection error in Unity Editor. localhost:3100 refused connection;
+local PostgreSQL/API were not available. Ran Backend/scripts/start-local.ps1:
+PostgreSQL55432 and API3100 ready, no pending migrations, existing seed preserved.
+Verified GET /api/v1/auth/csrf HTTP200. Entered Play Mode on LearningPath scene;
+MCP hierarchy confirms runtime AuthScreen(Clone) active, Overlay inactive.
+Left Editor in Play Mode at login for user. No source/auth/scoring/schema changes.
+MCP execute_code unsupported by installed editor package; used hierarchy instead.
+To resume after machine restart, run Backend/scripts/start-local.ps1 before Play.
+
+## MVP continuation checkpoint — 2026-11-01
+User authorized full ordered MVP continuation. Current gate CMS/Classic Windows
+visual proof still pending: build34bc062e0b succeeded195.56MB128.69s,22logged
+errors487warnings (not clean production). First build79d1507ec9 failed Editor/player
+SmokeInput layout mismatch; forced script refresh resolved it. New Windows
+player13092 tested exact CMSlevel b86bd5ad-565b-4b38-b3ab-1497e81eb156, result
+164b6faa-20a7-43eb-8960-a1273e4395a1 completed10/10,1840points verifiedDB.
+Cookie login/auth/expiry/relogin/logout alltrue. BUT all screenshots black from
+hidden window; NOT visual acceptance. Asked asynchronously permission for visible
+interactive window; await answer before visible launch. No True/False code yet.
+Docs README/OpenAPI34paths/ERD/env example synchronized. Duplicate MCQ answertext
+validation fixed API+CMS;6backendgroupspass,frontendTS/buildpass. ADR0007 records
+TF adapter with same option/snapshot shape; ADR0008 Matching proposed pending
+explicit grace/payload approval. Stories005–008 planned, no false completion.
+
+Final current gate: source-sha256.json and report.md at cms-classic-acceptance.
+verify-cms-platforms.ts PASS same account/level/history; visualVerified=false.
+Asynchronous user question still pending visible interactive launch permission.
+Do not confuse black images or planned stories with accepted/implemented work.
+
+## Current True/False continuation — 2026-11-01
+User approved visible Windows QA. CMS/Classic closed technically: visible run
+280f2dfd-0d71-48ba-83fb-ac3161bef45d,10/10,1840points; allcookieflags true;
+Windows/WebGL sameaccount/level/history verified. Story004 Done technical scope.
+TF implemented using existing option/key JSON, no newmigration/schema/auth/scoring
+change. API/CMS support typeTRUE_FALSE and modeTRUE_FALSE, mixed QuizSets publish
+>=1valid question; each Level requires10matchingtype. Existing MCQ regressions
+adapted: insufficient5checked at Level publication, unsupportedfixture nowMatching.
+7backendtestgroups PASS, frontendTS/build PASS, QA browser scripts TS pass with
+--ignoreConfig --types node.31UnityPlayMode button/layout checks PASS; actual
+TrueFalseScreen prefab generated by TrueFalseUiSetup menu, preserves authoredasset.
+CMSUI created10TF+1MCQset/newtopic, publicfixture true-false/cms-content.json.
+TFWindows build63dfcd384e succeeded195.58MB275.49s (5errors491warnings, notclean).
+TFWindows visibleQA result2e459fd4-0b40-42fa-aae9-17ea2972d36f,10/10,1840,verified
+DB; screenshots inspected twoĐúng/Sai buttons and result, allcookieflags true.
+TFWebGL build5c36c17cf2 currently pending. Old build preserved
+Builds/ClassicWebGLBeforeTrueFalse; qa.html points Build/WebGL files and remains.
+Cfree~1.8GB while build running; do not delete user data or assumebuildsuccess.
+Next wait for WebGLbuild, run Backend/scripts/verify-true-false-webgl.ts; actual
+UI script expects8/10 (onewrong,onetimeout), inject500/retry, recordsDB10rows.
+Then verify TFplatformhistory, self-review/docs/evidence closure. ADR0008 Matching
+stillPROPOSED; ask user to approve concrete2000msgrace/pairJSON/rulesv2 only after
+TF gate. Dashboard/Admin and fullMVP not implemented. No subagents, noGit repo.
+
+## FINAL current handoff — True/False complete2026-11-01
+CMS/Classic and Story005 TF closed technically, sequential self-review only.
+TF WebGL build5c36c17cf2 succeeded590.17s118.34MB0errors370warnings; current
+/game/ and Windows TrueFalseWindows have TF. Actual browser clicked10answers
+includingwrong,auto-timeout,500retry; c3656bbf-3830-401e-a38f-174ac805f00a
+completed8/10,1389points,2stars,11HTTPrequests/10rows, pageErrors[]. First harness
+run response-body protocol issue fixed by persisted timeout verification; no
+gameplay change. Screenshots inspected. TFWindows2e459fd4...10/10,1840,3stars,
+authflags alltrue. Platformproof PASS sameaccount/level/history and preservedbest.
+7backendgroups PASS including correctfalse/newrevision/abandon;31PlayModeUIchecks;
+CMS TS/build and scripts TS pass. Report true-false/report.md; hashes source-sha256.json.
+Cfree~8GB after user freed space; no user data deleted. OldClassicWebGL preserved.
+Asked asynchronously to approve ADR0008 Matching (5boards45s3–6pairs,grace2sec,
+pairJSON/rulesv2/per-pairaccuracy). Waiting answer; do not implement untilapproved.
+Matching/Dashboard/Admin/fullMVP remain incomplete. Source artifacts all GameGiaoDuc;
+externalGDD/framework untouched; noGit repo/subagents. API18380/PG19180running.
+Editor open notplaying, buildtargetWebGL; testplayers wecreatedclosed.
+# Matching continuation — 2026-11-01
+User explicitly approved ADR-0008 and implementation. ADR filename retained;
+status ACCEPTED. Story006 In Progress. No SQL migration, auth transport change,
+old-result mutation or external framework/GDD change.
+Backend build and all10 test groups passed, including canonical replay, grace
+edges and delayed complete-body receipt. Before-Matching DB backup verified;
+protected baseline history unchanged before new live QA. CMS real browser create,
+preview and publish passed: production/qa/evidence/matching/cms-content.json.
+Unity Matching prefabs generated; waiting for Editor Play Mode domain reload to
+run expanded UI callback checks, then Windows/WebGL builds and real gameplay.
+Matching must not be marked accepted before both platform gates pass.
+
+Update:43Unity PlayMode UI checks passed. Windows build96d3215d70 succeeded
+322.739s195.61MB(2loggederrors511warnings); visible real runtime completed
+9f2cec35-5495-4c4d-bce7-83b762b94164,19/20pairs2924points3stars. Firstboard
+real45second timeout kept3/4pairs300points speed0. DB5submissions verified;
+all5cookie auth flags true. QA window closed normally. WebGL build73e8fd656f
+running; originalTFWebGL preserved in Builds/TrueFalseWebGLBeforeMatching.
+Added Matching→Classic locked/unlocked successor integration test, PASS.
+ADR0009 user APPROVED CONDITIONALLY on Matching passing verification; do not
+implement Admin/report policies until that gate. Story007 plan prepared.
+Isolated backup restore rehearsal underway; never overwrite application DB.
+
+Latest2026-11-01: Matching complete technical. WebGL73e8fd656f succeeded1067.054s,
+118.47MB0errors370warnings. Browser17241c5e...17/20,2446,2stars,5requests/5rows,
+45second partialtimeout300speed0, wrongpairs, committed-response-loss GETretry,
+pageErrors[]. Platformproofsameaccount/level/historybest3/2924preserved. Report
+matching/report.md; Story006Done. InitialCDPbodyeviction fixedinharnessfetchclone,
+no productchange; failureartifactsretained. Backuprestore21tablesallrowspassed
+isolatedDB; v1 Date rehydration requiresAsia/Saigon, no liveDBoverwrite.
+ADR0009 activatedACCEPTED afteruserconditionalapproval andMatchinggatespassed.
+Story007InProgress: Backend admin.ts/reporting.ts; cms globalAdmin/Teacheractor;
+app diagnostics/routes/new-sessionQuestionarchiveguard; path archivedQuestion
+availability; CMS ReportsPanel/AdminPanel, explicitdevonlyseed-adminCLI.
+ALL11backendgroups PASS9354ms; BackendTSC/CMSstrictTS+build PASS. BrowserQA
+verify-admin-browser.ts PASS withloading/500retry/scopedreports/globaldashboard,
+newQAaccountrole/activecookie revocation, freshloginreactivation,selfdisabled,
+archiveQA Topic; ownfixturesdeletedaftertest. Images03/07opened/inspected.
+LocalAdmincreatedexplicitly, secretsONLYBackend/.runtime/config.json. No existing
+user promoted/overwritten. APIrestartedPID20016;PG19180persistent. Cfree~2.8GB;
+userexplicitlychosecontinuewithcurrentdisk; no deletionofuserdata. No new Unity
+source changes afterMatchingbuilds. ADR0009 reports read-only and adminpolicy
+extendsauthsecurityONLY asapproved; no transport/TTL/scoring/schema change.
+BeforeAdminDBsnapshot before-admin-1793527641863.json.gz SHA831b4642ad257210fa01b2341cad6cc0008341bb8582b6a8f0e6de4f3b432348.
+Next: finishOpenAPI/docs/Story007self-review+evidenceclosure; auditfullGDD/MVPmatrix
+and delivery(onboarding,video,etc). Do not call fullMVPcomplete: GDD§7 authoring
+gaps still need explicit assessment (Topic/Unitmetadata/reorder,inlinequestions,
+previewGUI vs text); defaults10/15/pass60 andMatching5/45 remainADRlocked.
+No externalframework/GDDedits, noGit/subagents. Story008notcomplete; human
+educator/usabilitysignoff mustremainexternal. Standard/Guided QAstandard lean;
+compatible story-done absent, manualAGENTSclosure. Do not use anyoldwaitingapproval
+paragraph above ascurrentstate; latestentries supersede them.
+
+Latest user steering2026-11-01: KEEP CURRENT CMS; backlog ADR0010/Story009.
+ADR0010 markedDeferred, NOTAccepted; TopicDraft/UnitDraft DDL proposal only,
+no schema/migration/source implementation. Do not ask for that approval again
+unless user reopens it. Stories006Matching and007Dashboard/Admin technicallyDone;
+reports/evidence/manualclosure updated. OpenAPI2.3 actual38paths validated.
+AdmincompatibilityPASS: Prisma/schema and scoreRules unchanged, cookie/CSRF/TTL
+block identical, all5gameplay/history/progress tables exactly match beforeAdmin
+backup after fixture cleanup. RootREADMEcreated; externalGDD/frameworkuntouched.
+MCP portability: copied same9.6.1-beta.3 package552originalfiles SHA256identical
+fromD: into Packages/com.coplaydev.unity-mcp, includedMITlicense; removedabsolute
+manifestentry. Unity auto-updatedpackages-lock sourceembedded/file:com.coplaydev.
+Explicit refresh_unity was NOTexecuted: automaticapprovalreviewfailed dueusage
+limit (notunsafeverdict). Do notbypassviaalternateactions. PostpackagingEditor
+compilation/MCP reconnect stillNOTVERIFIED; no newgamebuildrequiredclaimed.
+User chosecontinuewithavailabledisk; last~2.8GBfree. API20016/PG19180 remainrunning.
+Pending delivery: finalsamepath3modedemonstration/video, cleanmachineproof and
+externaleducator/usabilitysignoff. Do notmarkfullMVPcomplete orchangeprojectstage
+settingssilently. NoactiveQAprocessesknown; onlyintentionalAPI/PG/Editor services.
+
+Build storage relocation — user explicitly authorized2026-11-01:
+All9existingbuildfolders moved fromC:\GameTTS\GameGiaoDuc\Builds to
+D:\GameTTS\GameGiaoDuc\Builds. CBuilds nowJunction→Dtarget; AGENTS scope exception
+recorded.1959files/1604079352bytes SHA256verified atsource,destination,andthrough
+junction before deleting ONLY the renamedoriginalCdirectory. Allolderbuildsretained
+onD. No source/database/docs/GDD/framework/cache moved. Backendconfig/menuBuilds
+paths unchanged; futurewritesunderBuilds reachD. No Editorrefresh/buildneeded.
+VerificationPASS: write-throughprobeD,loaderHTTP200SHAequal,wasmHEAD200,Windows
+exeaccessibleviaCpath. Evidenceproduction/qa/evidence/build-storage/*.json;
+docs/build-storage.md andREADMEupdated. Cfree4.16GiB,Dfree66.67GiB atverification.
+Library/Bee/Artifacts/PackageCache/Temp/systempaging remainC; do notclaimallbuild
+temporarystorage moved. API/PGnotrestarted. Neverrecursive-deleteBuildsjunction
+assumingordinaryCdirectory; inspectrealpaths. Source/Data scopeotherwiseunchanged.
+

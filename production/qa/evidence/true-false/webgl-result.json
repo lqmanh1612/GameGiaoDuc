@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T08:46:17.010Z",
+  "sessionId": "c3656bbf-3830-401e-a38f-174ac805f00a",
+  "levelId": "e77d454c-1407-41ef-9898-54614f9f889a",
+  "gameMode": "TRUE_FALSE",
+  "score": 1389,
+  "correctUnits": 8,
+  "totalUnits": 10,
+  "stars": 2,
+  "accuracy": 80,
+  "storedSubmissions": 10,
+  "submissionRequests": 11,
+  "wrong": true,
+  "timeout": true,
+  "retryAfter500": true,
+  "pageErrors": []
+}

@@ -1,7 +1,7 @@
-# GameGiaoDuc Learning Path + Classic API
+# GameGiaoDuc Learning Path + Classic/TrueFalse API
 
 Node.js 22+; Express + TypeScript; PostgreSQL 17; Prisma 6.19.3. Versions are
-locked in package-lock.json. React CMS is deferred; seed creates published demo
+locked in package-lock.json. React Teacher CMS is implemented (see ../CMS/README.md); seed creates published demo
 content and a random-password `demo` account without embedding credentials in Unity.
 
 ## Local Windows setup
@@ -10,7 +10,7 @@ For this already-installed handoff, run `pwsh -File scripts/start-local.ps1`
 from Backend to start/reuse local PostgreSQL and the API in background. The
 script applies pending migrations and idempotent seed, checks API readiness,
 and stores process IDs/logs in .runtime. It never prints passwords. Then open
-`../Builds/LearningPathWindows/GameGiaoDuc.exe`. First-time installation steps follow.
+`../Builds/TrueFalseWindows/GameGiaoDuc.exe`. First-time installation steps follow.
 
 Run in `C:\GameTTS\GameGiaoDuc\Backend`:
 
@@ -18,24 +18,23 @@ Run in `C:\GameTTS\GameGiaoDuc\Backend`:
 npm.cmd ci
 npm.cmd run dev:setup
 npm.cmd run generate
-npm.cmd run dev:database
+pwsh -File scripts/start-local.ps1
 ```
 
-Keep the database terminal running. In another terminal:
+The startup helper runs PostgreSQL/API in background, migrations and idempotent seed.
+For verification in the same Backend directory:
 
 ```powershell
-npx.cmd tsx scripts/migrate-local.ts
-npm.cmd run seed
 npm.cmd run build
 npm.cmd test
-npm.cmd start
 ```
 
 Database binds `127.0.0.1:55432`, API binds `127.0.0.1:3100`. Database files and
 generated secrets live in `.runtime/` and are gitignored. Read `DEMO_USERNAME`
 and `DEMO_PASSWORD` locally in `.runtime/config.json`; never commit or share
 that file. Re-running setup/seed preserves existing credentials, revisions and results.
-Use Ctrl+C to stop the API and database gracefully. UTF-8 is explicit so Windows
+When using the foreground dev:database/start commands, Ctrl+C stops that service.
+The startup helper uses background services; closing its terminal does not stop them. UTF-8 is explicit so Windows
 locale cannot corrupt Vietnamese text. External PostgreSQL can instead be used
 by setting `DATABASE_URL` and `SESSION_SECRET` in the process environment.
 
@@ -69,3 +68,49 @@ Zod was updated to 4.6.7 after audit. Prisma 6.19.3's CLI configuration dependen
 `deepmerge-ts` still has a reported recursive-object stack-exhaustion advisory.
 The API does not merge untrusted Prisma configuration. Do not apply a forced
 Prisma major upgrade: review migration/config compatibility before production.
+
+## Team onboarding and CMS
+Copy source/lockfiles, not node_modules or Backend/.runtime. Each developer generates
+private credentials and a separate persistent database. CMS-authored content on
+another developer machine is not automatically transferred by source control.
+Build CMS with npm ci then npm run build in CMS; seed-teacher.ts in Backend
+creates a local Teacher (credentials only in .runtime/config.json). Open /cms/.
+The development server reads process environment or .runtime/config.json; it does
+not auto-load .env. See .env.example for documented process-variable names.
+Packages/manifest.json currently references MCP at file:D:/UnityMCP/...; a new
+machine needs that tool path installed or an agreed portable package reference.
+Do not silently remove/upgrade the package or Unity version.
+
+Current continuation2026-11-01: True/False uses the same question option DTO and
+cookie/scoring/snapshot contract. Latest TF-capable Windows output is
+Builds/TrueFalseWindows/GameGiaoDuc.exe. Older Windows builds only support
+Classic and remain historical evidence. WebGL TF readiness recorded separately
+in production/qa/evidence/true-false/report.md; build success alone is not runtime QA.
+
+TF verification completed2026-11-01: Windows/WebGL actual runtime, typecheck/API
+7testgroups,31UnityUIchecks; see linked evidence. Normal /game/ now includes
+Classic+TF. This paragraph records the TF checkpoint; Matching supersedes it below.
+
+Matching accepted2026-11-01 under ADR0008. Latest Windows build:
+Builds/MatchingWindows/GameGiaoDuc.exe; current /game/ WebGL supports all3modes.
+CMS can publish3–6pair boards and5board Matching Levels.43UnityUIchecks,
+10backendgroups, Windows/WebGL runtime and shared history verified; see
+production/qa/evidence/matching/report.md. Old Windows/backup WebGL builds are
+historical and do not support Matching. Dashboard/Admin subsequently passed scoped
+technical acceptance under ADR0009; see dashboard-admin/report.md. User retained
+the current CMS and deferred ADR0010/Story009 authoring extensions to backlog.
+No TopicDraft/UnitDraft migration was applied. Final delivery/human acceptance
+remains separate.
+
+Portable package update: MCP9.6.1-beta.3 is embedded at
+Packages/com.coplaydev.unity-mcp with MIT license; packages-lock resolves embedded.
+This supersedes the D:/UnityMCP setup warning above. Post-packaging Unity compile/
+MCP reconnect remains unverified because explicit refresh did not execute after
+automatic approval review failed from usage limits. See docs/third-party-mcp.md.
+
+Build storage2026-11-01: all existing builds moved to
+D:/GameTTS/GameGiaoDuc/Builds and C:/GameTTS/GameGiaoDuc/Builds retained as a
+directory junction. config.webRoot and localhost:3100/game/ remain unchanged;
+HTTP loader checksum and WASM availability verified after moving. Future Unity
+outputs under Builds also reach D; Library/Temp compilation storage stays on C.
+See docs/build-storage.md and production/qa/evidence/build-storage/.

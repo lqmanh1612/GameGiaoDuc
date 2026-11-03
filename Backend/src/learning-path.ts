@@ -1,11 +1,12 @@
 import { Prisma } from '@prisma/client';
 import { rulesSchema } from './rules.js';
+import {typeForMode} from './content.js';
 
 export async function publishedPath(db: Prisma.TransactionClient, userId: string, topicId?: string) {
   const levels = await db.level.findMany({ where: { ...(topicId ? { topicId } : {}), status: 'PUBLISHED',
     topic: { status: 'PUBLISHED' }, unit: { status: 'PUBLISHED' }, publishedRevisionId: { not: null } },
     orderBy: [{ topic: { sortOrder: 'asc' } }, { topicId: 'asc' }, { unit: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
-    include: { unit: true, publishedRevision: { include: { quizSetRevision: { include: { quizSet: true } } } },
+    include: { unit: true, publishedRevision: { include: { quizSetRevision: { include: { quizSet: true,items:{orderBy:{sortOrder:'asc'},select:{questionRevision:{select:{question:{select:{type:true,status:true}}}}}} } } } },
       progress: { where: { userId } }, modeBests: { where: { userId } } } });
   const previous = new Map<string, typeof levels[number]>();
   return levels.map(level => {
@@ -14,8 +15,9 @@ export async function publishedPath(db: Prisma.TransactionClient, userId: string
     const rules = rulesSchema.parse(revision.rules);
     const isUnlocked = !prior || !!progress?.isUnlocked || (prior.progress[0]?.bestStars || 0) >= 1;
     const completed = (progress?.bestStars || 0) >= 1;
-    const supported = revision.gameMode === 'CLASSIC_QUIZ';
-    const available = supported && revision.quizSetRevision.quizSet.status === 'PUBLISHED';
+    const supported = typeForMode(revision.gameMode)!==null && (revision.gameMode==='MATCHING_PAIRS'?rules.version===2:rules.version===1);
+    const selectedQuestions=revision.quizSetRevision.items.filter(i=>i.questionRevision.question.type===typeForMode(revision.gameMode)).slice(0,rules.count);
+    const available = supported && revision.quizSetRevision.quizSet.status === 'PUBLISHED'&&selectedQuestions.every(i=>i.questionRevision.question.status==='PUBLISHED');
     return { id: level.id, topicId: level.topicId, unitId: level.unitId, title: level.title,
       description: level.description, order: level.sortOrder, gameMode: revision.gameMode,
       levelRevisionId: revision.id, count: rules.count, seconds: rules.seconds, passPercent: rules.pass,

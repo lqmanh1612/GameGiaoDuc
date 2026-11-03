@@ -6,6 +6,8 @@
 *.csproj
 *.sln
 /Backend/node_modules/
+/CMS/node_modules/
+/CMS/dist/
 /Backend/dist/
 /Backend/.runtime/
 /Backend/.env

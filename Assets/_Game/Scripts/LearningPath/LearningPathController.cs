@@ -18,6 +18,7 @@ namespace GameGiaoDuc.Learning
         private PathQuestionDto question;
         private ResultDto result;
         private float deadline, scrollPosition=1;
+        private string currentMode;
         private void Start()
         {
             Application.runInBackground=true; view.Initialize();view.Splash();
@@ -34,9 +35,9 @@ namespace GameGiaoDuc.Learning
         private void OnDestroy(){api.Cancel();StopAllCoroutines();}
         private void Update()
         {
-            if(view.Screen!="question"||question==null)return;
+            if((view.Screen!="question"&&view.Screen!="board")||question==null)return;
             float remaining=deadline-Time.realtimeSinceStartup;view.Timer(remaining,question.allowedSeconds);
-            if(remaining<=0&&!busy&&lastError==null)Answer(null);
+            if(remaining<=0&&!busy&&lastError==null){if(currentMode=="MATCHING_PAIRS")AnswerBoard(view.BoardPairs());else Answer(null);}
         }
         private void Run(IEnumerator action,Action retry)
         {
@@ -101,7 +102,7 @@ namespace GameGiaoDuc.Learning
         }
         private IEnumerator StartFlow(string body)
         {
-            yield return Call<PathSessionDto>("/game-sessions",body,r=>{sessionId=r.id;if(r.gameMode!="CLASSIC_QUIZ")lastError="MODE_OR_CONTENT_UNAVAILABLE";});
+            yield return Call<PathSessionDto>("/game-sessions",body,r=>{sessionId=r.id;currentMode=r.gameMode;if(r.gameMode!="CLASSIC_QUIZ"&&r.gameMode!="TRUE_FALSE"&&r.gameMode!="MATCHING_PAIRS")lastError="MODE_OR_CONTENT_UNAVAILABLE";});
             if(lastError==null)yield return Current();
         }
         private void Next(){Run(Current(),Next);}
@@ -109,9 +110,9 @@ namespace GameGiaoDuc.Learning
         {
             PathQuestionDto item=null;yield return Call<PathQuestionDto>("/game-sessions/"+sessionId+"/current-item",null,r=>item=r);if(lastError!=null)yield break;
             if(item.status=="READY_TO_FINISH"||item.status=="COMPLETED"){yield return FinishFlow();yield break;}
-            if(item.status!="QUESTION"){lastError="SESSION_INCOMPLETE";yield break;}
+            if(item.status!=(currentMode=="MATCHING_PAIRS"?"BOARD":"QUESTION")){lastError="SESSION_INCOMPLETE";yield break;}
             question=item;deadline=Time.realtimeSinceStartup+(float)(DateTimeOffset.Parse(item.deadlineAt)-DateTimeOffset.Parse(item.serverTime)).TotalSeconds;
-            view.Question(item,Answer,Abandon);
+            if(currentMode=="MATCHING_PAIRS")view.Board(item,AnswerBoard,Abandon);else view.Question(item,Answer,Abandon,currentMode=="TRUE_FALSE");
         }
         private void Answer(string selectedOption)
         {
@@ -120,16 +121,21 @@ namespace GameGiaoDuc.Learning
             pendingAnswer=selectedOption==null?"{\"itemId\":\""+pendingItem+"\",\"selectedOptionId\":null}":JsonUtility.ToJson(new AnswerBody{itemId=pendingItem,selectedOptionId=selectedOption});
             Run(Submit(false),()=>Run(Submit(true),()=>Run(Submit(true),ShowLogin)));
         }
+        private void AnswerBoard(MatchingPairDto[] pairs)
+        {
+            if(busy)return;view.LockBoard();pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new MatchingSubmitDto{itemId=pendingItem,pairs=pairs});Run(Submit(false),()=>Run(Submit(true),()=>Run(Submit(true),ShowLogin)));
+        }
+        private void ShowFeedback(PathFeedbackDto feedback){if(currentMode=="MATCHING_PAIRS")view.BoardFeedback(feedback,question,Next);else view.Feedback(feedback,Next);}
         private IEnumerator Submit(bool reconcile)
         {
             if(reconcile)
             {
                 SessionStateDto state=null;yield return Call<SessionStateDto>("/game-sessions/"+sessionId,null,r=>state=r);if(lastError!=null)yield break;
-                if(state.lastItemId==pendingItem&&state.feedback!=null){view.Feedback(state.feedback,Next);yield break;}
+                if(state.lastItemId==pendingItem&&state.feedback!=null){ShowFeedback(state.feedback);yield break;}
                 PathQuestionDto current=null;yield return Call<PathQuestionDto>("/game-sessions/"+sessionId+"/current-item",null,r=>current=r);if(lastError!=null)yield break;
                 if(current.id!=pendingItem){lastError="SUBMISSION_CONFLICT";yield break;}
             }
-            yield return Call<PathFeedbackDto>("/game-sessions/"+sessionId+"/submissions",pendingAnswer,r=>view.Feedback(r,Next));
+            yield return Call<PathFeedbackDto>("/game-sessions/"+sessionId+"/submissions",pendingAnswer,r=>ShowFeedback(r));
         }
         private IEnumerator FinishFlow()
         {
@@ -139,7 +145,7 @@ namespace GameGiaoDuc.Learning
             yield return LoadPath(false);if(lastError!=null)yield break;
             var nodes=path.units.SelectMany(u=>u.levels).ToArray();int index=Array.FindIndex(nodes,l=>l.id==result.levelId);
             var best=index>=0?nodes[index]:selected;var next=index>=0&&index+1<nodes.Length?nodes[index+1]:null;
-            view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null)Detail(next);});
+            view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null)Detail(next);},currentMode=="MATCHING_PAIRS");
         }
         private void History(){if(view.Screen=="path")scrollPosition=view.ScrollPosition;Run(HistoryFlow(),History);}
         private IEnumerator HistoryFlow()
@@ -173,15 +179,19 @@ namespace GameGiaoDuc.Learning
             var proof=new AuthProof{platform=Application.platform.ToString()};
             yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);if(lastError!=null){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}proof.login=true;
             yield return Call<AuthReply>("/auth/me",null,_=>proof.authenticated=true);
-            topic=topics.topics[0];yield return LoadPath(true);yield return Capture("01-learning-path");
-            selected=path.units.SelectMany(u=>u.levels).First(l=>l.isUnlocked&&l.available);view.Detail(selected,StartLevel);yield return Capture("02-level-detail");view.CloseModal();
+            topic=string.IsNullOrEmpty(input.topicId)?topics.topics[0]:topics.topics.Single(t=>t.id==input.topicId);
+            yield return LoadPath(true);yield return Capture("01-learning-path");
+            selected=path.units.SelectMany(u=>u.levels).First(l=>l.isUnlocked&&l.available&&(string.IsNullOrEmpty(input.levelId)||l.id==input.levelId));view.Detail(selected,StartLevel);yield return Capture("02-level-detail");view.CloseModal();
             yield return StartFlow(JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=Guid.NewGuid().ToString()}));
             int safety=0;
-            while(view.Screen=="question"&&safety++<100&&lastError==null)
+            while((view.Screen=="question"||view.Screen=="board")&&safety++<100&&lastError==null)
             {
-                if(safety==1)yield return Capture("03-classic-quiz");
-                pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new AnswerBody{itemId=question.id,selectedOptionId=question.options[0].id});
-                yield return Submit(false);if(safety==1)yield return Capture("04-feedback");if(lastError!=null)break;yield return Current();
+                if(currentMode=="MATCHING_PAIRS")
+                {
+                    foreach(var left in question.left.Take(input.matchingTimeoutFirst&&safety==1?question.left.Length-1:question.left.Length)){var expected=input.matchingAnswers.First(a=>a.boardText==question.text&&a.leftText==left.text);var right=question.right.First(r=>r.text==expected.rightText);view.SelectBoardPair(left.id,right.id);}if(safety==1)yield return Capture("03-matching-board");pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new MatchingSubmitDto{itemId=question.id,pairs=view.BoardPairs()});
+                }
+                else {if(safety==1)yield return Capture("03-classic-quiz");pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new AnswerBody{itemId=question.id,selectedOptionId=question.options[0].id});}
+                if(currentMode=="MATCHING_PAIRS"&&input.matchingTimeoutFirst&&safety==1){busy=false;while(view.Screen=="board"&&lastError==null)yield return null;while(busy)yield return null;busy=true;}else{if(currentMode=="MATCHING_PAIRS")view.LockBoard();yield return Submit(false);}if(safety==1)yield return Capture("04-feedback");if(lastError!=null)break;yield return Current();
             }
             if(lastError!=null||view.Screen!="result"){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}
             yield return Capture("05-result");Debug.Log("LP_SMOKE_RESULT "+JsonUtility.ToJson(result));

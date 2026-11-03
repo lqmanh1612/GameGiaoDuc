@@ -1,0 +1,12 @@
+{
+  "VerifiedAt": "2026-11-01T13:46:31.1919290Z",
+  "PhysicalBuildRoot": "D:\\GameTTS\\GameGiaoDuc\\Builds",
+  "JunctionVerified": true,
+  "WriteThroughVerified": true,
+  "LoaderHttpStatus": 200,
+  "LoaderSHA256Matches": true,
+  "WasmHeadStatus": 200,
+  "ExistingWindowsPathAccessible": true,
+  "CFreeGiB": 4.16,
+  "DFreeGiB": 66.67
+}

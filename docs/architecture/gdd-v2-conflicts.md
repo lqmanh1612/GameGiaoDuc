@@ -18,3 +18,10 @@ complete 10-question Classic Quiz level; not all three modes simultaneously.
 Cookie verification required: login, authenticated API, expiry and logout through
 real UnityWebRequest on Windows and WebGL. If Windows cookie transport fails,
 report it and propose a superseding ADR; do not implement Bearer without approval.
+
+## Continuation2026-11-01
+The original deferral table above is historical. Minimum Teacher CMS is now
+implemented under acceptedADR0006, with Windows gameplay/auth proof added and
+visual proof pending. User authorized TF→MatchingADR→Matching→Dashboard/Admin
+next. Fixed thresholds/cookie policy remain authoritative; Matching grace still
+requires explicit approval. OpenAPI now covers CMS and ERD includes both drafts.

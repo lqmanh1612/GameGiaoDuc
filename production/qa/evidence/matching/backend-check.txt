@@ -1,0 +1,8 @@
+Observed 2026-11-01: npm test in Backend, exit0.
+10 tests,10 pass,0 fail/cancelled/skipped. Duration7576.789ms.
+Includes CMS ownership/draft/revision, auth/deadlines/idempotency, progression,
+Matching grace exact boundaries, opaque snapshots/canonical pairs, weighted
+accuracy and delayed complete-body receipt, real HTTP lost-response recovery,
+unchanged score formula/stars and True/False regression.
+OpenAPI generator: node --import tsx scripts/sync-openapi.ts, exit0,
+JSON/YAML1.2 contract with actual Express route coverage34 paths.

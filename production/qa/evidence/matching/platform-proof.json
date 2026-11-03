@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T10:05:30.688Z",
+  "sameAccount": true,
+  "sameLevel": true,
+  "bothInHistory": true,
+  "bestStarsPreservedAfterLowerReplay": true,
+  "bestStars": 3,
+  "windowsSession": "9f2cec35-5495-4c4d-bce7-83b762b94164",
+  "webglSession": "17241c5e-ea23-40fb-a5c6-dd117f8e2b42",
+  "windowsCorrect": 19,
+  "webglCorrect": 17,
+  "windowsScore": 2924,
+  "webglScore": 2446,
+  "storedSubmissionsPerSession": 5,
+  "totalPairsPerSession": 20,
+  "partialTimeoutBoth": true,
+  "auth": {
+    "login": true,
+    "authenticated": true,
+    "expired": true,
+    "relogin": true,
+    "logout": true,
+    "transport": "UnityWebRequest cookie",
+    "platform": "WindowsPlayer"
+  }
+}

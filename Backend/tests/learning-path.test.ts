@@ -64,7 +64,7 @@ test('GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinne
     assert.deepEqual(afterPublish,beforePublish); // New publication cannot rewrite active content, answer keys or rules.
     assert.equal((await request(`/game-sessions/${pinnedStart.body.id}/current-item`)).body.totalItems,10);
     assert.equal((await request('/game-sessions',{levelId:levels[1].id,requestId:randomUUID()})).status,422);
-    const unsupported=await db.levelRevision.create({data:{levelId:levels[1].id,revisionNumber:3,gameMode:'TRUE_FALSE',quizSetRevisionId:seed.publishedRevision!.quizSetRevisionId,rules:seed.rules!}});
+    const unsupported=await db.levelRevision.create({data:{levelId:levels[1].id,revisionNumber:3,gameMode:'UNKNOWN_MODE',quizSetRevisionId:seed.publishedRevision!.quizSetRevisionId,rules:seed.rules!}});
     await db.level.update({where:{id:levels[1].id},data:{publishedRevisionId:unsupported.id}});
     const disabled=(await path()).units[1].levels[0];assert.equal(disabled.available,false);assert.equal(disabled.state,'DISABLED');assert.ok(disabled.reason);
     assert.equal((await request('/game-sessions',{levelId:levels[1].id,requestId:randomUUID()})).status,409);

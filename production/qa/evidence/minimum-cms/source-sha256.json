@@ -1,0 +1,27 @@
+{
+  "capturedAt": "2026-10-30T13:20:22.938Z",
+  "files": {
+    "Backend/src/cms.ts": "58bc2b3ce580fa6846c5d2f62ebc65c05a6c82eb904529f445cad208433f8f30",
+    "Backend/src/errors.ts": "6e0b39779ba3950b98fecf9a29a5c76a31bec0b3b43fae69c65a502894d48ce5",
+    "Backend/src/app.ts": "c81a4f2554b12584fb6f44ffbdcbbfc03a21dcee07611989a848a2876fc71398",
+    "Backend/src/config.ts": "e5a5ecacfc324618b1bdf9a35a15c2961b7dcff1fdcbc3d21ad900164b0384d4",
+    "Backend/prisma/schema.prisma": "e9425eace104ba96ae96b5dc48c85d114604c7a409e64ca59f1d5ce2f493bc7b",
+    "Backend/prisma/migrations/202610300003_cms_drafts/migration.sql": "c353e9309db64774310aeb5b86271ade45a97e1356a9d70aac21b3fc9fa7b6ba",
+    "Backend/tests/cms.test.ts": "c0198156642ab8a7cf07da6ef026d6b4e1c219883acba2288e3ae8040228efdb",
+    "Backend/scripts/backup-before-cms.ts": "17b3d34e7341b7fb81e0b47c97822a755c296deed651a2d99888d2e1183d3d57",
+    "Backend/scripts/seed-teacher.ts": "3e24e2c5fb3ef232b2d32b525b6b5abdd98f248919cc6a11617520e314f347d7",
+    "Backend/scripts/verify-cms-browser.ts": "d87f67bcaa5402659576576b99b8ea83858620afc939b4dac822b3756a11e52b",
+    "CMS/build.mjs": "ff7888b5e8a11bd8dcae2ad33cb5f1fd3669cee649f32edbec1d149e8c70a5b6",
+    "CMS/package-lock.json": "876ad874528d9c20ffac3ec1606bd84f97f12ebc8fbfb66d950c87f82127c467",
+    "CMS/package.json": "deb18f9b41c1b653260321279ce7584e980bbc37a4300477c57ff99b7889b499",
+    "CMS/README.md": "b470cd7518446edddc11ee1ea0017a0ff2486244e67b323dd3ed20532bb00453",
+    "CMS/src.tsx": "b6aafc596c96629f008e8f7217c81a220632cca147701f84ca6b0490b9993a54",
+    "CMS/style.css": "cb7717e724971feb3ce8da2b4bc813c7c8ff3e02ac1058e2759d018655085edf",
+    "CMS/style.d.ts": "da5bf71d48cf909584a01c80b445f730507068f5b34c920f352e2bfcf0315e4c",
+    "CMS/tsconfig.json": "c32ce58f60f131f709f8d14f691003fa237c98eb82a69637cd275d6f5ee4c51a",
+    "CMS/dist/app.js": "e6fb65d84cb2848c7d654b02488fdfd3279eb32cae5328374d4c43042c0ff6c1",
+    "CMS/dist/app.css": "5d71c9f144de6fe036997a44cdce4530ffa623ceb98176810b7cbaa52840b4f0",
+    "CMS/dist/index.html": "86d2e2925fc6e1b761eb1975a9424791954afbc30f138a54cfa733754b239681",
+    "Builds/WebGL/Build/WebGL.wasm": "8866b328f762e1a2b7d70d5590e2f1121c8a7b0d257ac719793d29c3e39751f1"
+  }
+}

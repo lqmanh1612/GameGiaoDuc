@@ -1,0 +1,45 @@
+PASS 43 checks
+saved motion label
+motion toggle on
+motion toggle off
+login callback once
+prefab root layout
+topic/history/logout buttons
+path buttons and 12 nodes
+detail close
+detail start
+locked start disabled
+answer payload B
+abandon callback
+feedback next
+TF two choices
+TF labels without MCQ prefix
+TF true payload
+TF false payload
+Matching6cards and empty submit disabled
+Matching left selection hint
+Matching line created
+Matching one-to-one reassignment
+Matching unpair
+Matching six connections
+Matching sixth row fits
+Matching payload submit
+Matching locked input
+Matching leave
+Matching partial timeout feedback
+Matching feedback continue
+passing continue/back
+failed replay
+history back
+leave cancel
+leave confirm
+Mất kết nối shown
+Mất kết nối retry closes modal
+HTTP 500 shown
+HTTP 500 retry closes modal
+Timeout shown
+Timeout retry closes modal
+error relogin
+empty topics
+empty history
+UI callbacks only: real transport/retry/idempotency requires separate fault-injection verification.

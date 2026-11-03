@@ -5,7 +5,7 @@ Các quyết định đã chốt cho Vertical Slice, ngày 2026-10-28:
 | ADR | Quyết định | Trạng thái |
 | --- | --- | --- |
 | [0001](adr-0001-stack-and-boundaries.md) | Unity; React/TypeScript CMS; Express/TypeScript; PostgreSQL/Prisma; giới hạn slice | Accepted |
-| [0002](adr-0002-server-session-auth.md) | Server-side session, cookie opaque, PostgreSQL session store; không JWT | Accepted; Windows transport đã chạy thật, WebGL còn chờ kiểm chứng |
+| [0002](adr-0002-server-session-auth.md) | Server-side session, cookie opaque, PostgreSQL session store; không JWT | Accepted; Windows/WebGL runtime verified; revoke policy extended by0009 |
 | [0003](adr-0003-authoritative-scoring.md) | Server authority; base/speed/combo; accuracy mở khóa; snapshot rules; deadline | Accepted |
 | [0004](adr-0004-data-contract-and-snapshots.md) | Revisions/snapshots; một submission/item; transaction finish/progress; migrations | Accepted |
 
@@ -14,6 +14,10 @@ thế toàn bộ quyết định sản phẩm còn mở trong GDD. Ba câu demo 
 MVP vẫn gồm Classic Quiz, True/False và Matching Pairs. CMS đầy đủ làm sau slice.
 
 ## Quy tắc thay đổi
+
+Accepted 2026-10-30: [ADR-0006 CMS drafts](adr-0006-cms-drafts-proposed.md).
+User explicitly approved QuestionDraft/LevelDraft and minimum Teacher CMS.
+Applied additive migration202610300003 after verified backup.
 
 Update 2026-10-28: [ADR-0005](adr-0005-learning-path-v2.md) supersedes the direct
 LevelQuestion linkage for new sessions following the user's GDD v2 adoption.
@@ -28,3 +32,18 @@ giữ snapshot cũ. Cập nhật contract, migration và kiểm thử cùng thay
 Nguồn yêu cầu: GDD gốc tại `C:/GameTTS/GDD/GDD_Quiz_Minigame_Education_MVP.md`.
 Không sửa hay nhân bản GDD. Architecture tổng thể v0.2 vẫn là bản nháp; các ADR
 này chốt phần cần thiết cho Vertical Slice do người dùng yêu cầu triển khai.
+
+## Continuation2026-11-01
+[ADR0007](adr-0007-true-false-compatible-options.md) records the user-authorized
+TF scope using the existing option/key/snapshot shape; Windows/WebGL technical
+acceptance is recorded in production/qa/evidence/true-false/report.md.
+[ADR0008](adr-0008-matching-proposed.md) is ACCEPTED by explicit user approval
+2026-11-01: five 45-second boards, 3–6 pairs, server-controlled 2000ms grace,
+pair payload and rules version2. Both platform gates passed; see matching/report.md.
+Existing cookie/scoring/history decisions remain unchanged.
+
+[ADR0009](adr-0009-admin-operations-proposed.md) ACCEPTED2026-11-01: conditional
+user approval activated after Matching verification. Admin account/role/active
+operations with last-Admin protection, revoke-on-change, global CMS moderation;
+scoped reports. Cookie transport/TTL/scoring/schema unchanged; extends security
+policy explicitly. Story007 may proceed.

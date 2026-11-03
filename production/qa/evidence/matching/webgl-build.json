@@ -1,0 +1,15 @@
+{
+  "jobId":"build-73e8fd656f",
+  "result":"succeeded",
+  "platform":"WebGL",
+  "unityVersion":"6000.3.12f1",
+  "outputPath":"Builds/WebGL",
+  "development":true,
+  "startedAt":"2026-11-01T09:43:02.3698714Z",
+  "completedAt":"2026-11-01T10:00:49.4237216Z",
+  "durationSeconds":1067.0538502,
+  "totalSizeMb":118.47,
+  "loggedErrors":0,
+  "warnings":370,
+  "note":"Build success alone does not prove runtime acceptance; see browser evidence."
+}

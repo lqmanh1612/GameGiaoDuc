@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-01T08:16:43.861Z",
+  "passed": true,
+  "windowsSession": "280f2dfd-0d71-48ba-83fb-ac3161bef45d",
+  "webglSession": "d75c4f67-33cf-4905-bbf4-4b96c85a6b8d",
+  "sameAccount": true,
+  "sameCmsLevel": true,
+  "bothInHistory": true,
+  "storedSubmissions": 10,
+  "windowsScore": 1840,
+  "windowsCorrectUnits": 10,
+  "auth": {
+    "login": true,
+    "authenticated": true,
+    "expired": true,
+    "relogin": true,
+    "logout": true,
+    "transport": "UnityWebRequest cookie",
+    "platform": "WindowsPlayer"
+  },
+  "visualVerification": "OBSERVED: screenshots inspected by agent"
+}

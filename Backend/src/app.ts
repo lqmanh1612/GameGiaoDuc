@@ -9,12 +9,15 @@ import { z } from 'zod';
 import { config } from './config.js';
 import { rulesSchema, scoreUnits, starsFor } from './rules.js';
 import { publishedPath } from './learning-path.js';
+import { ApiError } from './errors.js';
+import { cmsRouter } from './cms.js';
+import {typeForMode,questionProblems} from './content.js';
+import {boardSnapshot,canonicalPairs,evaluateBoard,type Board,type Pair} from './matching.js';
+import {adminRouter} from './admin.js';
+import {reportingRouter,type Diagnostics} from './reporting.js';
 
 declare module 'express-session' {
   interface SessionData { userId?: string; csrf?: string; createdAt?: number }
-}
-class ApiError extends Error {
-  constructor(public status: number, public code: string) { super(code); }
 }
 const token = () => randomBytes(32).toString('hex');
 const uuid = z.string().uuid();
@@ -27,6 +30,8 @@ const resultDto = (s: { id: string; levelId: string; totalScore: number; correct
 
 export function createApp(db: PrismaClient) {
   const app = express();
+  const diagnostics:Diagnostics={startedAt:new Date().toISOString(),clientErrors:0,serverErrors:0};
+  app.use((req,res,next)=>{if(req.path.startsWith('/api/'))res.once('finish',()=>{if(res.statusCode>=500)diagnostics.serverErrors++;else if(res.statusCode>=400)diagnostics.clientErrors++;});next();});
   const pool = new pg.Pool({ connectionString: config.databaseUrl });
   const Store = connectPgSimple(session);
   const store = new Store({ pool, tableName: 'auth_sessions', createTableIfMissing: false });
@@ -38,7 +43,9 @@ export function createApp(db: PrismaClient) {
     if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
     next();
   });
+  app.use('/api/v1/cms',express.json({limit:'64kb'})); // Bounded Unicode board authoring; gameplay/auth limits unchanged.
   app.use('/api', express.json({ limit: '16kb' }));
+  app.use('/api/v1/game-sessions',(_req,res,next)=>{res.locals.bodyReceivedAt=Date.now();next();}); // Complete body, before session-store/authorization/row-lock waits.
   app.use('/api', session({
     name: 'gameduc.sid', secret: config.secret, store, resave: false,
     saveUninitialized: false, rolling: true,
@@ -93,6 +100,9 @@ export function createApp(db: PrismaClient) {
   app.get('/api/v1/levels', async (_req, res) => {
     res.json({ schemaVersion: 2, levels: await publishedPath(db, res.locals.user.id) });
   });
+  app.use('/api/v1/cms',cmsRouter(db));
+  app.use('/api/v1/admin',adminRouter(db));
+  app.use('/api/v1/reports',reportingRouter(db,diagnostics));
   app.get('/api/v1/topics', async (_req, res) => {
     const topics = await db.topic.findMany({ where: { status: 'PUBLISHED' }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
     res.json({ schemaVersion: 2, topics: topics.map(t => ({ id: t.id, title: t.title })) });
@@ -123,7 +133,7 @@ export function createApp(db: PrismaClient) {
       return previous;
     };
     const previous = await replay();
-    if (previous) return res.json({ id: previous.id, status: previous.status, totalItems: previous.totalUnits, gameMode: previous.mode });
+    if (previous) return res.json({ id: previous.id, status: previous.status, totalItems: previous.mode==='MATCHING_PAIRS'?rulesSchema.parse(previous.rulesSnapshot).count:previous.totalUnits, gameMode: previous.mode });
     const node = (await publishedPath(db, userId)).find(l => l.id === b.levelId);
     if (!node) throw new ApiError(404, 'LEVEL_NOT_FOUND');
     if (!node.isUnlocked) throw new ApiError(403, 'LEVEL_LOCKED');
@@ -132,20 +142,24 @@ export function createApp(db: PrismaClient) {
       quizSetRevision: { include: { items: { orderBy: { sortOrder: 'asc' }, include: { questionRevision: { include: { question: true } } } } } } } });
     const rules = rulesSchema.parse(revision.rules);
     const revisions = revision.quizSetRevision.items.map(i => i.questionRevision)
-      .filter(q => q.question.type === 'MULTIPLE_CHOICE').slice(0, rules.count);
+      .filter(q => q.question.type === typeForMode(revision.gameMode)).slice(0, rules.count);
     if (revisions.length !== rules.count) throw new ApiError(422, 'INSUFFICIENT_QUESTIONS');
+    if(revisions.some(q=>q.question.status!=='PUBLISHED'))throw new ApiError(409,'CONTENT_ARCHIVED');
+    if(revisions.some(r=>questionProblems(r.content,r.answerKey,typeForMode(revision.gameMode)!).length))throw new ApiError(422,'CONTENT_INVALID');
+    const snapshots=revisions.map(r=>revision.gameMode==='MATCHING_PAIRS'?boardSnapshot(r.content as unknown as Board,r.answerKey as unknown as {pairs:Pair[]}):{presentation:r.content,answerKey:r.answerKey});
+    const totalUnits=revision.gameMode==='MATCHING_PAIRS'?snapshots.reduce((n,r)=>n+(r.presentation as Board).left.length,0):revisions.length;
     let created;
     try {
       created = await db.gameSession.create({ data: { userId, levelId: node.id, mode: revision.gameMode, createKey: b.requestId,
         levelRevisionId: revision.id, quizSetRevisionId: revision.quizSetRevisionId,
-        rulesSnapshot: json(rules), totalUnits: revisions.length, items: { create: revisions.map((r, i) => ({
-          questionRevisionId: r.id, sequence: i + 1, presentation: json(r.content), answerKey: json(r.answerKey),
+        rulesSnapshot: json(rules), totalUnits, items: { create: revisions.map((r, i) => ({
+          questionRevisionId: r.id, sequence: i + 1, presentation: json(snapshots[i].presentation), answerKey: json(snapshots[i].answerKey),
         })) } } });
     } catch (e) {
       if (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002') throw e;
       created = await replay(); if (!created) throw e;
     }
-    res.json({ id: created.id, status: created.status, totalItems: created.totalUnits, gameMode: created.mode });
+    res.json({ id: created.id, status: created.status, totalItems: created.mode==='MATCHING_PAIRS'?rulesSchema.parse(created.rulesSnapshot).count:created.totalUnits, gameMode: created.mode });
   });
   async function locked(tx: Prisma.TransactionClient, id: string, userId: string) {
     uuid.parse(id);
@@ -178,6 +192,7 @@ export function createApp(db: PrismaClient) {
       if (!item.startedAt) item = { ...item, ...await tx.sessionItem.update({ where: { id: item.id }, data: {
         startedAt: now, deadlineAt: new Date(now.getTime() + rulesSchema.parse(s.rulesSnapshot).seconds * 1000),
       } }) };
+      if(s.mode==='MATCHING_PAIRS'){const board=item.presentation as unknown as Board;return {status:'BOARD',id:item.id,sequence:item.sequence,totalItems:s.items.length,totalPairs:board.left.length,text:board.text,left:board.left,right:board.right,totalScore:s.totalScore,streak:s.streak,allowedSeconds:rulesSchema.parse(s.rulesSnapshot).seconds,deadlineAt:item.deadlineAt!.toISOString(),serverTime:now.toISOString()};}
       const content = item.presentation as { text: string; options: { id: string; text: string }[] };
       return { status: 'QUESTION', id: item.id, sequence: item.sequence, totalItems: s.totalUnits,
         text: content.text, options: content.options, totalScore: s.totalScore, streak: s.streak,
@@ -187,11 +202,23 @@ export function createApp(db: PrismaClient) {
     res.json(data);
   });
   app.post('/api/v1/game-sessions/:id/submissions', async (req, res) => {
-    const b = z.object({ itemId: uuid, selectedOptionId: z.string().max(80).nullable() }).strict().parse(req.body);
+    const receivedBodyAt=res.locals.bodyReceivedAt as number; // Matching only; option modes retain receivedAt.
+    const b = z.union([z.object({ itemId: uuid, selectedOptionId: z.string().max(80).nullable() }).strict(),z.object({itemId:uuid,pairs:z.array(z.object({leftId:z.string().min(1).max(80),rightId:z.string().min(1).max(80)}).strict()).max(6)}).strict()]).parse(req.body);
     const feedback = await db.$transaction(async tx => {
       const s = await locked(tx, req.params.id as string, res.locals.user.id);
       const item = s.items.find(i => i.id === b.itemId);
       if (!item) throw new ApiError(404, 'ITEM_NOT_FOUND');
+      if(s.mode==='MATCHING_PAIRS'){
+        if(!('pairs'in b))throw new ApiError(400,'INVALID_PAIRS');const board=item.presentation as unknown as Board;
+        const answer={pairs:canonicalPairs(b.pairs,board)};
+        if(item.submission){if(JSON.stringify(item.submission.answer)!==JSON.stringify(answer))throw new ApiError(409,'SUBMISSION_CONFLICT');return item.submission.feedback;}
+        if(s.status!=='ACTIVE'||s.items.find(i=>!i.submission)?.id!==item.id||!item.deadlineAt)throw new ApiError(409,'ITEM_NOT_ACTIVE');
+        const evaluated=evaluateBoard(board,item.answerKey as unknown as {pairs:Pair[]},answer.pairs,s.streak,item.deadlineAt.getTime()-receivedBodyAt,rulesSchema.parse(s.rulesSnapshot));
+        const feedback={...evaluated,totalScore:s.totalScore+evaluated.awardedScore};
+        await tx.submission.create({data:{itemId:item.id,answer:json(answer),correctUnits:evaluated.correctPairs,totalUnits:evaluated.totalPairs,awardedScore:evaluated.awardedScore,feedback:json(feedback),submittedAt:new Date(receivedBodyAt)}});
+        await tx.gameSession.update({where:{id:s.id},data:{totalScore:feedback.totalScore,streak:evaluated.streak,correctUnits:s.correctUnits+evaluated.correctPairs}});return feedback;
+      }
+      if(!('selectedOptionId'in b))throw new ApiError(400,'INVALID_OPTION');
       if (item.submission) {
         if (JSON.stringify(item.submission.answer) !== JSON.stringify({ selectedOptionId: b.selectedOptionId })) throw new ApiError(409, 'SUBMISSION_CONFLICT');
         return item.submission.feedback;
@@ -251,9 +278,11 @@ export function createApp(db: PrismaClient) {
   });
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND')));
   app.use('/game', express.static(config.webRoot));
+  app.use('/cms',express.static(config.cmsRoot));
   app.get('/', (_req, res) => res.redirect('/game/'));
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    if (err instanceof ApiError) return res.status(err.status).json({ error: { code: err.code } });
+    if (err instanceof ApiError) return res.status(err.status).json({ error: { code: err.code, ...(err.details?{details:err.details}:{}) } });
+    if((err as {type?:string})?.type==='entity.too.large')return res.status(413).json({error:{code:'PAYLOAD_TOO_LARGE'}});
     if (err instanceof z.ZodError || err instanceof SyntaxError) return res.status(400).json({ error: { code: 'INVALID_REQUEST' } });
     console.error('API request failed', err instanceof Prisma.PrismaClientKnownRequestError ? err.code : 'INTERNAL');
     res.status(500).json({ error: { code: 'INTERNAL_ERROR' } });

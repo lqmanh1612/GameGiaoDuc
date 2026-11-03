@@ -1,0 +1,15 @@
+{
+  "jobId":"build-96d3215d70",
+  "result":"succeeded",
+  "platform":"StandaloneWindows64",
+  "unityVersion":"6000.3.12f1",
+  "outputPath":"Builds/MatchingWindows/GameGiaoDuc.exe",
+  "development":true,
+  "startedAt":"2026-11-01T09:36:01.7643551Z",
+  "completedAt":"2026-11-01T09:41:24.5036883Z",
+  "durationSeconds":322.7393332,
+  "totalSizeMb":195.61,
+  "loggedErrors":2,
+  "warnings":511,
+  "note":"Unity reported build success despite logged package/transport errors; this is a development QA build, not a clean production release."
+}

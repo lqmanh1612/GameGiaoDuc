@@ -6,8 +6,9 @@ This is an educational game built with Unity and C#, targeting WebGL and Desktop
 The project root is `C:\GameTTS\GameGiaoDuc`. Resolve all project-relative paths
 in this document against that directory, even when the shell starts elsewhere.
 
-- Keep all game source, backend and CMS source, tests, assets, build outputs, and
-  generated project documents inside this project root.
+- Keep all game source, backend and CMS source, tests, assets, and generated
+  project documents inside this project root. Build-output storage has the explicit
+  user-authorized exception below; do not move source or documents with it.
 - Treat `C:\GameTTS\claude-code-game-studios` as an external, read-only CCGS
   framework reference. Never edit, configure, install into, or generate outputs
   inside it. Do not run its setup, adoption, migration, or write-capable helpers
@@ -17,11 +18,23 @@ in this document against that directory, even when the shell starts elsewhere.
 
 ## Product scope
 
+### Build storage exception — user authorization2026-11-01
+The user explicitly authorized moving builds to drive D to free C space.
+Physical output root: `D:\GameTTS\GameGiaoDuc\Builds`. Local project path
+`C:\GameTTS\GameGiaoDuc\Builds` is intended to remain a directory junction to
+that root, preserving existing backend/menu/script paths. Verify actual link
+state before file operations. This exception covers generated builds, including
+retained older builds, and future writes through this junction. It does not
+authorize moving/deleting Library, source, GDD, framework, database or documents.
+Before moving/removing directories verify resolved paths; never recursively
+delete Builds assuming it is an ordinary C directory. Storage migration evidence
+is under production/qa/evidence/build-storage when completed.
+
 Current source of truth: `C:/GameTTS/GDD/GDD_QuizLearningPath_v2_0.md`.
-Preserve that external document. The authorized implementation milestone is
-Learning Path (Topic → Unit → Level) plus one complete Classic Quiz level.
-True/False, Matching Pairs and full CMS remain later MVP work; do not implement
-them in parallel with this milestone. See ADR-0005 for additive data migration.
+Preserve that external document. The initially authorized milestone was Learning Path plus Classic.
+The user authorized ordered full MVP continuation2026-11-01 (see final section).
+Complete each verified slice before implementing the next; Matching has an explicit
+ADR approval gate. See ADR-0005 for additive data migration.
 ADR-0002 remains authoritative for cookie sessions on Windows and WebGL; the
 GDD's opaque Bearer proposal for Windows is NOT approved.
 
@@ -115,7 +128,7 @@ of `Assets/` so Unity does not import them.
 ## Architecture and implementation rules
 
 - Before changing authentication, scoring, progression rules or persisted data
-  contracts, read `docs/architecture/adr-index.md` and ADR-0001 through ADR-0005.
+  contracts, read `docs/architecture/adr-index.md` and ADR-0001 through ADR-0006.
   Do not silently replace accepted decisions. A change requires a superseding
   ADR, impact/compatibility analysis and explicit user approval before code or
   schema changes. Preserve applied migrations and historical result snapshots.
@@ -170,3 +183,15 @@ of `Assets/` so Unity does not import them.
   limitations. Never fabricate test passes, screenshots, or build success.
 - For substantial work, update `production/session-state/active.md` so another
   session can resume. Report what changed, what was verified, and remaining work.
+
+## Authorized minimum CMS — 2026-10-30
+User accepted ADR-0006 and QuestionDraft/LevelDraft migration. Minimum Teacher
+CMS content chain is authorized after scoped slice acceptance; full CMS,
+TF/Matching and dashboards remain deferred. See CMS/README.md and Story004.
+
+## MVP continuation authorized — 2026-11-01
+User explicitly authorized this order: Windows validation/docs sync; CMS/Classic
+technical acceptance; True/False; Matching ADR approval then implementation;
+Dashboard/Admin; full MVP acceptance. Earlier scope deferrals are superseded for
+this sequence. Authentication/scoring/data change control remains binding.
+Do not call the full MVP complete before all evidence gates pass.

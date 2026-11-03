@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T09:26:48.680Z",
+  "stamp": 1793525201225,
+  "topicId": "278c2068-07ac-4584-9ec4-4f703b0f035e",
+  "levelId": "bfceeae0-9db2-47f9-925b-a8cb8c65807f",
+  "levelTitle": "Ghép cặp CMS 1793525201225",
+  "gameMode": "MATCHING_PAIRS",
+  "boards": 5,
+  "pairsPerBoard": 4,
+  "pageErrors": []
+}

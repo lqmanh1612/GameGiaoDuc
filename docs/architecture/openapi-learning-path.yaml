@@ -1,201 +1,2390 @@
-openapi: 3.0.3
-info:
-  title: GameGiaoDuc Learning Path API
-  version: 2.0.0-slice
-  description: Implemented learner slice. CMS and other minigames are deferred. ADR-0002 cookie auth applies on both platforms.
-servers:
-  - url: /api/v1
-security:
-  - sessionCookie: []
-paths:
-  /auth/csrf:
-    get:
-      security: []
-      summary: Establish cookie and get CSRF token before login
-      responses:
-        '200': {description: 'Object with csrfToken; Set-Cookie gameduc.sid'}
-  /auth/login:
-    post:
-      security: []
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      summary: Login and regenerate cookie session and CSRF token
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [username, password]
-              properties:
-                username: {type: string, minLength: 1, maxLength: 80}
-                password: {type: string, minLength: 1, maxLength: 128}
-      responses:
-        '200': {description: 'user {id, displayName, role}, csrfToken'}
-        '401': {$ref: '#/components/responses/Error'}
-        '403': {$ref: '#/components/responses/Error'}
-        '429': {$ref: '#/components/responses/Error'}
-  /auth/me:
-    get:
-      responses:
-        '200': {description: 'user {id, displayName, role}'}
-        '401': {$ref: '#/components/responses/Error'}
-  /auth/logout:
-    post:
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      responses:
-        '200': {description: 'ok true; server session destroyed and cookie cleared'}
-        '401': {$ref: '#/components/responses/Error'}
-  /topics:
-    get:
-      responses:
-        '200': {description: 'schemaVersion 2, topics [{id,title}] in published order'}
-  /topics/{id}/units:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    get:
-      responses:
-        '200':
-          description: Topic path with totalLevels, completedLevels and ordered units
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  schemaVersion: {type: integer, enum: [2]}
-                  topic: {type: object, properties: {id: {type: string, format: uuid}, title: {type: string}}}
-                  totalLevels: {type: integer}
-                  completedLevels: {type: integer}
-                  units:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        id: {type: string, format: uuid}
-                        title: {type: string}
-                        order: {type: integer}
-                        levels: {type: array, items: {$ref: '#/components/schemas/Level'}}
-        '404': {$ref: '#/components/responses/Error'}
-  /units/{id}/levels:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    get:
-      responses:
-        '200': {$ref: '#/components/responses/Levels'}
-        '404': {$ref: '#/components/responses/Error'}
-  /levels:
-    get:
-      description: Flattened compatibility route with v2 node fields
-      responses:
-        '200': {$ref: '#/components/responses/Levels'}
-  /me/progress:
-    get:
-      responses:
-        '200': {$ref: '#/components/responses/Levels'}
-  /game-sessions:
-    post:
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      description: Server derives mode and pins published revisions. Same requestId is idempotent per user and must retain the same levelId.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [levelId, requestId]
-              properties:
-                levelId: {type: string, format: uuid}
-                requestId: {type: string, format: uuid}
-      responses:
-        '200': {description: 'id, status, totalItems, gameMode'}
-        '403': {$ref: '#/components/responses/Error'}
-        '409': {$ref: '#/components/responses/Error'}
-        '422': {$ref: '#/components/responses/Error'}
-  /game-sessions/{id}:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    get:
-      description: Reconcile before retry; scoped to authenticated owner
-      responses:
-        '200': {description: 'Result fields plus gameMode, lastItemId, feedback (nullable)'}
-        '404': {$ref: '#/components/responses/Error'}
-  /game-sessions/{id}/current-item:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    get:
-      description: Starts deadline once. No answer key or explanation is returned.
-      responses:
-        '200': {description: 'QUESTION with id, sequence, totalItems, text, options [{id,text}], totalScore, streak, allowedSeconds, deadlineAt, serverTime; or status READY_TO_FINISH/COMPLETED/ABANDONED'}
-  /game-sessions/{id}/submissions:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    post:
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      description: Identical item/answer replay returns original feedback. Conflicting replay returns 409. Server receipt time determines scoring.
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [itemId, selectedOptionId]
-              properties:
-                itemId: {type: string, format: uuid}
-                selectedOptionId: {type: string, nullable: true, maxLength: 80}
-      responses:
-        '200': {description: 'correct, timedOut, awardedScore, speedBonus, comboBonus, totalScore, streak, correctAnswer, explanation'}
-        '409': {$ref: '#/components/responses/Error'}
-  /game-sessions/{id}/finish:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    post:
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      description: POST empty object after all items submitted; idempotently persist result, best and unlock atomically
-      responses:
-        '200': {description: 'sessionId, levelId, status, score, correctUnits, totalUnits, accuracy, stars'}
-        '409': {$ref: '#/components/responses/Error'}
-  /game-sessions/{id}/abandon:
-    parameters: [{$ref: '#/components/parameters/Id'}]
-    post:
-      parameters: [{$ref: '#/components/parameters/Csrf'}]
-      responses:
-        '200': {description: 'status; abandons ACTIVE session without awarding a completion'}
-  /history:
-    get:
-      responses:
-        '200': {description: 'results array of latest 50 completed result DTOs for the authenticated user'}
-components:
-  securitySchemes:
-    sessionCookie: {type: apiKey, in: cookie, name: gameduc.sid, description: 'HttpOnly SameSite Strict; Secure in production; idle 30 minutes, absolute 8 hours. POST also requires X-CSRF-Token.'}
-  parameters:
-    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
-    Csrf: {name: X-CSRF-Token, in: header, required: true, schema: {type: string, pattern: '^[a-f0-9]{64}$'}}
-  responses:
-    Error:
-      description: 'error.code; all protected routes can return 401 LOGIN_REQUIRED; POST may return 403 CSRF_INVALID/ORIGIN_DENIED; malformed requests return 400 INVALID_REQUEST'
-      content:
-        application/json:
-          schema: {type: object, properties: {error: {type: object, properties: {code: {type: string}}}}}
-    Levels:
-      description: Published levels and learner progress
-      content:
-        application/json:
-          schema: {type: object, properties: {schemaVersion: {type: integer, enum: [2]}, levels: {type: array, items: {$ref: '#/components/schemas/Level'}}}}
-  schemas:
-    Level:
-      type: object
-      properties:
-        id: {type: string, format: uuid}
-        topicId: {type: string, format: uuid}
-        unitId: {type: string, format: uuid}
-        levelRevisionId: {type: string, format: uuid}
-        title: {type: string}
-        description: {type: string}
-        order: {type: integer}
-        gameMode: {type: string}
-        count: {type: integer}
-        seconds: {type: integer}
-        passPercent: {type: integer}
-        isUnlocked: {type: boolean}
-        completed: {type: boolean}
-        available: {type: boolean}
-        bestStars: {type: integer}
-        bestScore: {type: integer}
-        state: {type: string, enum: [DISABLED, COMPLETED, CURRENT, LOCKED]}
-        reason: {type: string}
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "GameGiaoDuc Learning Path + Teacher CMS API",
+    "version": "2.3.0-admin-reports",
+    "description": "Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; existing history unchanged."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "security": [
+    {
+      "sessionCookie": []
+    }
+  ],
+  "paths": {
+    "/auth/csrf": {
+      "get": {
+        "description": "Establish anonymous cookie and return csrfToken",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Establish anonymous cookie and return csrfToken"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "description": "Return user{id,displayName,role}, csrfToken; regenerate session",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "username",
+                  "password"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 128
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return user{id,displayName,role}, csrfToken; regenerate session"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "description": "Authenticated user{id,displayName,role}",
+        "responses": {
+          "200": {
+            "description": "Authenticated user{id,displayName,role}"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "description": "Destroy session and clear cookie; {ok:true}",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Destroy session and clear cookie; {ok:true}"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/topics": {
+      "get": {
+        "description": "schemaVersion2; topics[{id,title}], published ordered only",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; topics[{id,title}], published ordered only"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/topics/{id}/units": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "schemaVersion2; topic{id,title}, totalLevels, completedLevels, units[{id,title,order,levels:Level[]}]",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; topic{id,title}, totalLevels, completedLevels, units[{id,title,order,levels:Level[]}]"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/levels": {
+      "get": {
+        "description": "schemaVersion2; levels:Level[], published learner view",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; levels:Level[], published learner view"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/units/{id}/levels": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "schemaVersion2; levels:Level[], published learner view",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; levels:Level[], published learner view"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/me/progress": {
+      "get": {
+        "description": "schemaVersion2; levels:Level[], published learner view",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; levels:Level[], published learner view"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions": {
+      "post": {
+        "description": "Server pins LevelRevision/QuizSetRevision and rules. Returns id,status,totalItems,gameMode. requestId idempotent per user.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "levelId",
+                  "requestId"
+                ],
+                "properties": {
+                  "levelId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "format": "uuid"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Server pins LevelRevision/QuizSetRevision and rules. Returns id,status,totalItems,gameMode. requestId idempotent per user."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "Owner-scoped result DTO plus gameMode,lastItemId,nullable feedback; reconcile before retry",
+        "responses": {
+          "200": {
+            "description": "Owner-scoped result DTO plus gameMode,lastItemId,nullable feedback; reconcile before retry"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions/{id}/current-item": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "QUESTION{id,sequence,totalItems,text,options[{id,text}],totalScore,streak,allowedSeconds,deadlineAt,serverTime}; Matching BOARD adds left/right[{id,text}],totalPairs and omits options. totalItems counts boards (5), not pairs. Or status READY_TO_FINISH/COMPLETED/ABANDONED. Starts timer once; no key/explanation.",
+        "responses": {
+          "200": {
+            "description": "QUESTION{id,sequence,totalItems,text,options[{id,text}],totalScore,streak,allowedSeconds,deadlineAt,serverTime}; Matching BOARD adds left/right[{id,text}],totalPairs and omits options. totalItems counts boards (5), not pairs. Or status READY_TO_FINISH/COMPLETED/ABANDONED. Starts timer once; no key/explanation."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions/{id}/submissions": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Return correct,timedOut,awardedScore,speedBonus,comboBonus,totalScore,streak,correctAnswer,explanation. Matching adds correctPairs,totalPairs,acceptedWithinGrace,correctMappings AFTER submit. Canonically equivalent pair order idempotent; changed map409; duplicate/foreign IDs400. Matching complete-body receipt before DB waits: grace2000ms inclusive, speed0 at deadline; later zero. Classic/TF unchanged.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "itemId",
+                      "selectedOptionId"
+                    ],
+                    "properties": {
+                      "itemId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "selectedOptionId": {
+                        "type": "string",
+                        "maxLength": 80,
+                        "nullable": true
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "itemId",
+                      "pairs"
+                    ],
+                    "properties": {
+                      "itemId": {
+                        "type": "string",
+                        "format": "uuid"
+                      },
+                      "pairs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "leftId",
+                            "rightId"
+                          ],
+                          "properties": {
+                            "leftId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            },
+                            "rightId": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 80
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Return correct,timedOut,awardedScore,speedBonus,comboBonus,totalScore,streak,correctAnswer,explanation. Matching adds correctPairs,totalPairs,acceptedWithinGrace,correctMappings AFTER submit. Canonically equivalent pair order idempotent; changed map409; duplicate/foreign IDs400. Matching complete-body receipt before DB waits: grace2000ms inclusive, speed0 at deadline; later zero. Classic/TF unchanged."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions/{id}/finish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Atomic idempotent Result + best/progress/unlock; requires all items submitted",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {}
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Atomic idempotent Result + best/progress/unlock; requires all items submitted"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/game-sessions/{id}/abandon": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Mark ACTIVE as ABANDONED, no completion awarded",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Mark ACTIVE as ABANDONED, no completion awarded"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/history": {
+      "get": {
+        "description": "results:Result[]; latest50 completed sessions owned by caller",
+        "responses": {
+          "200": {
+            "description": "results:Result[]; latest50 completed sessions owned by caller"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/reports": {
+      "get": {
+        "description": "Teacher OWN_CONTENT / Admin SYSTEM only. COMPLETED sessions: summary, published counts, byMode, byLevel(mode-pinned), byQuizSetRevision. Metrics: completedAttempts,distinctLearners,passedAttempts,meanAccuracy(equal weight/session),weightedAccuracy(100*correctUnits/totalUnits),correctUnits,totalUnits. Empty accuracies null. difficultQuestions revision-specific with>=5completed attempts, no keys/secrets. Admin system accounts/active/completed sessions and process-lifetime4xx/5xx counters. Student403.",
+        "responses": {
+          "200": {
+            "description": "Teacher OWN_CONTENT / Admin SYSTEM only. COMPLETED sessions: summary, published counts, byMode, byLevel(mode-pinned), byQuizSetRevision. Metrics: completedAttempts,distinctLearners,passedAttempts,meanAccuracy(equal weight/session),weightedAccuracy(100*correctUnits/totalUnits),correctUnits,totalUnits. Empty accuracies null. difficultQuestions revision-specific with>=5completed attempts, no keys/secrets. Admin system accounts/active/completed sessions and process-lifetime4xx/5xx counters. Student403."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/users": {
+      "get": {
+        "description": "Admin only; users[{id,username,displayName,role,isActive}]. Never password hashes/session rows.",
+        "responses": {
+          "200": {
+            "description": "Admin only; users[{id,username,displayName,role,isActive}]. Never password hashes/session rows."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "description": "Admin only; create new account (no overwrite); bcryptcost12, password>=12characters and<=72UTF8bytes, generated hash never returned.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "username",
+                  "displayName",
+                  "password",
+                  "role"
+                ],
+                "properties": {
+                  "username": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80
+                  },
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "password": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 72,
+                    "description": "Also bounded to72UTF8bytes server-side"
+                  },
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENT",
+                      "TEACHER",
+                      "ADMIN"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Admin only; create new account (no overwrite); bcryptcost12, password>=12characters and<=72UTF8bytes, generated hash never returned."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/users/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Admin only; self-change409. Transaction locks activeAdmins, rechecks actor, protects lastAdmin. Optimistic expectedRole/expectedActive mismatch409. Changed role/active deletes all target auth_sessions atomically; reactivate requires fresh login; preserve gameplay history.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "role",
+                  "isActive",
+                  "expectedRole",
+                  "expectedActive"
+                ],
+                "properties": {
+                  "role": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENT",
+                      "TEACHER",
+                      "ADMIN"
+                    ]
+                  },
+                  "isActive": {
+                    "type": "boolean"
+                  },
+                  "expectedRole": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENT",
+                      "TEACHER",
+                      "ADMIN"
+                    ]
+                  },
+                  "expectedActive": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Admin only; self-change409. Transaction locks activeAdmins, rechecks actor, protects lastAdmin. Optimistic expectedRole/expectedActive mismatch409. Changed role/active deletes all target auth_sessions atomically; reactivate requires fresh login; preserve gameplay history."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/admin/moderation": {
+      "post": {
+        "description": "Admin only; archive existing content with expectedStatus concurrency check. Question archive blocks new sessions using pinned question; Topic/Unit/Level hide path; QuizSet unavailable. Active snapshots/history/progress retained. Restore via existing validated publication, no hard delete.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "kind",
+                  "id",
+                  "expectedStatus"
+                ],
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "Topic",
+                      "Unit",
+                      "Level",
+                      "QuizSet",
+                      "Question"
+                    ]
+                  },
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "expectedStatus": {
+                    "type": "string",
+                    "enum": [
+                      "DRAFT",
+                      "PUBLISHED",
+                      "ARCHIVED"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Admin only; archive existing content with expectedStatus concurrency check. Question archive blocks new sessions using pinned question; Topic/Unit/Level hide path; QuizSet unavailable. Active snapshots/history/progress retained. Restore via existing validated publication, no hard delete."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/content": {
+      "get": {
+        "description": "Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO.",
+        "responses": {
+          "200": {
+            "description": "Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/topics": {
+      "post": {
+        "description": "Owned DRAFT Topic",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "sortOrder"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "sortOrder": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Owned DRAFT Topic"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/topics/{id}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Publish owned Topic",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publish owned Topic"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/units": {
+      "post": {
+        "description": "DRAFT Unit in owned Topic",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topicId",
+                  "title",
+                  "sortOrder"
+                ],
+                "properties": {
+                  "topicId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "sortOrder": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DRAFT Unit in owned Topic"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/units/{id}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Publish Unit only after Topic published",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Publish Unit only after Topic published"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/questions": {
+      "post": {
+        "description": "Create owned MCQ/TRUE_FALSE/MATCHING Question and QuestionDraft (incomplete draft allowed); immutable type. Matching publication requires3–6 unambiguous pairs.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "explanation",
+                      "options",
+                      "correctOptionId"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "MULTIPLE_CHOICE",
+                          "TRUE_FALSE"
+                        ],
+                        "default": "MULTIPLE_CHOICE"
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 4
+                      },
+                      "correctOptionId": {
+                        "type": "string",
+                        "maxLength": 40
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "text",
+                      "explanation",
+                      "left",
+                      "right",
+                      "pairs"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "MATCHING"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "left": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      },
+                      "right": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      },
+                      "pairs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "leftId",
+                            "rightId"
+                          ],
+                          "properties": {
+                            "leftId": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "rightId": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Create owned MCQ/TRUE_FALSE/MATCHING Question and QuestionDraft (incomplete draft allowed); immutable type. Matching publication requires3–6 unambiguous pairs."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/questions/{id}/open-draft": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Get owned draft, lazily copy latest immutable revision if missing",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get owned draft, lazily copy latest immutable revision if missing"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/questions/{id}/draft": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Save QuestionDraft; optimistic version increments; stale409",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "text",
+                      "explanation",
+                      "options",
+                      "correctOptionId",
+                      "version"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "MULTIPLE_CHOICE",
+                          "TRUE_FALSE"
+                        ],
+                        "default": "MULTIPLE_CHOICE"
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "options": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 4
+                      },
+                      "correctOptionId": {
+                        "type": "string",
+                        "maxLength": 40
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "type",
+                      "text",
+                      "explanation",
+                      "left",
+                      "right",
+                      "pairs",
+                      "version"
+                    ],
+                    "properties": {
+                      "type": {
+                        "type": "string",
+                        "enum": [
+                          "MATCHING"
+                        ]
+                      },
+                      "text": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "explanation": {
+                        "type": "string",
+                        "maxLength": 4000
+                      },
+                      "left": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      },
+                      "right": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "id",
+                            "text"
+                          ],
+                          "properties": {
+                            "id": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 40
+                            },
+                            "text": {
+                              "type": "string",
+                              "maxLength": 600
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      },
+                      "pairs": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "additionalProperties": false,
+                          "required": [
+                            "leftId",
+                            "rightId"
+                          ],
+                          "properties": {
+                            "leftId": {
+                              "type": "string",
+                              "maxLength": 40
+                            },
+                            "rightId": {
+                              "type": "string",
+                              "maxLength": 40
+                            }
+                          }
+                        },
+                        "maxItems": 6
+                      },
+                      "version": {
+                        "type": "integer",
+                        "minimum": 1
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Save QuestionDraft; optimistic version increments; stale409"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/questions/{id}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Validate matching question type; immutable QuestionRevision + pointer + draft version atomic",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validate matching question type; immutable QuestionRevision + pointer + draft version atomic"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/quiz-sets": {
+      "post": {
+        "description": "Owned DRAFT QuizSet; ordered unique owned question IDs",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "topicId",
+                  "title",
+                  "questionIds"
+                ],
+                "properties": {
+                  "topicId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "questionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "maxItems": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Owned DRAFT QuizSet; ordered unique owned question IDs"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/quiz-sets/{id}/items": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Save draft membership under parent lock; hash mismatch409",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "questionIds",
+                  "expectedHash"
+                ],
+                "properties": {
+                  "questionIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "maxItems": 100
+                  },
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Save draft membership under parent lock; hash mismatch409"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/quiz-sets/{id}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Require >=1 valid published supported question; pin immutable revisions; each Level separately requires10 MCQ/TF questions or5 MATCHING boards. Identical ordered revisions reuse current revision and restore PUBLISHED.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedHash"
+                ],
+                "properties": {
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Require >=1 valid published supported question; pin immutable revisions; each Level separately requires10 MCQ/TF questions or5 MATCHING boards. Identical ordered revisions reuse current revision and restore PUBLISHED."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/quiz-sets/{id}/archive": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Archive under lock; new sessions blocked, history preserved",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Archive under lock; new sessions blocked, history preserved"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/levels": {
+      "post": {
+        "description": "DRAFT Level + LevelDraft: Classic/TF rulesv1 fixed10/15s; Matching rulesv2 fixed5/45s/grace2000ms. Pass60.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "description",
+                  "unitId",
+                  "sortOrder",
+                  "quizSetRevisionId"
+                ],
+                "properties": {
+                  "gameMode": {
+                    "type": "string",
+                    "enum": [
+                      "CLASSIC_QUIZ",
+                      "TRUE_FALSE",
+                      "MATCHING_PAIRS"
+                    ],
+                    "default": "CLASSIC_QUIZ"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "unitId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sortOrder": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "quizSetRevisionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "DRAFT Level + LevelDraft: Classic/TF rulesv1 fixed10/15s; Matching rulesv2 fixed5/45s/grace2000ms. Pass60."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/levels/{id}/open-draft": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Get owned LevelDraft or lazily copy published supported configuration",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Get owned LevelDraft or lazily copy published supported configuration"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/levels/{id}/draft": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Save draft; same Topic; published move/reorder denied409",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "description",
+                  "unitId",
+                  "sortOrder",
+                  "quizSetRevisionId",
+                  "version"
+                ],
+                "properties": {
+                  "gameMode": {
+                    "type": "string",
+                    "enum": [
+                      "CLASSIC_QUIZ",
+                      "TRUE_FALSE",
+                      "MATCHING_PAIRS"
+                    ],
+                    "default": "CLASSIC_QUIZ"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "unitId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "sortOrder": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                  },
+                  "quizSetRevisionId": {
+                    "type": "string",
+                    "format": "uuid",
+                    "nullable": true
+                  },
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Save draft; same Topic; published move/reorder denied409"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/levels/{id}/preview": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes",
+        "responses": {
+          "200": {
+            "description": "Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/levels/{id}/publish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "version"
+                ],
+                "properties": {
+                  "version": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "sessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "gameduc.sid",
+        "description": "HttpOnly SameSite Strict; Secure production; idle30m absolute8h; POST requires CSRF"
+      }
+    },
+    "parameters": {
+      "Id": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "Csrf": {
+        "name": "X-CSRF-Token",
+        "in": "header",
+        "required": true,
+        "schema": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "responses": {
+      "Error": {
+        "description": "error.code; optional error.details:string[]. 401 LOGIN_REQUIRED; 403 CSRF_INVALID/ORIGIN_DENIED/CMS_FORBIDDEN/CONTENT_FORBIDDEN; 409 DRAFT_VERSION_CONFLICT/ORDER_OR_REVISION_CONFLICT; 422 CONTENT_INVALID.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "error": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "maxItems": 100
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Level": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "topicId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "unitId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "levelRevisionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 160
+          },
+          "description": {
+            "type": "string"
+          },
+          "order": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          },
+          "gameMode": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer"
+          },
+          "seconds": {
+            "type": "integer"
+          },
+          "passPercent": {
+            "type": "integer"
+          },
+          "isUnlocked": {
+            "type": "boolean"
+          },
+          "completed": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "boolean"
+          },
+          "bestStars": {
+            "type": "integer"
+          },
+          "bestScore": {
+            "type": "integer"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "DISABLED",
+              "COMPLETED",
+              "CURRENT",
+              "LOCKED"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      },
+      "Result": {
+        "type": "object",
+        "properties": {
+          "sessionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "levelId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "score": {
+            "type": "integer"
+          },
+          "correctUnits": {
+            "type": "integer"
+          },
+          "totalUnits": {
+            "type": "integer"
+          },
+          "accuracy": {
+            "type": "number"
+          },
+          "stars": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

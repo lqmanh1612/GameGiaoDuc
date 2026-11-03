@@ -1,0 +1,18 @@
+{
+  "capturedAt": "2026-11-01T08:14:18.612Z",
+  "files": {
+    "Assets/_Game/Scripts/LearningPath/PathDtos.cs": "4b2e386772cfb6c781180b1ffe1b80ffe8371e8054411d563a6ff824b8f2e293",
+    "Assets/_Game/Scripts/LearningPath/LearningPathController.cs": "2a22b86eec40653402af935682edc3ec933fe7d453d8323cb02bb45f6aeaaa72",
+    "Backend/src/cms.ts": "8af7745c955dd84f762adf00fba7cdeb3efe98b297abc5535027f33a57dfc217",
+    "Backend/tests/cms.test.ts": "caced3c426d1775d734485cb2ab90a292af444277fdd3ff41fbe6e4b0474273d",
+    "CMS/src.tsx": "35d66d0930d8d40224574d9c59dd65548001b9e1e72dfdf78f2dde56f726150c",
+    "CMS/dist/app.js": "e9b6953d53e9ef5dbf35ffc1e8d5e8ae88d8f4bcdddeb34162d8c4fc6bea40a4",
+    "Backend/scripts/sync-openapi.ts": "67db0358a9e05d62cab880ecf459f63f8851b1cabcf9b4fec172068477ddb0fe",
+    "Backend/scripts/verify-cms-platforms.ts": "a79962ceebb7a44e1b14974acace7a5a9014becb67ebe449b47762ebc9c87ccd",
+    "Backend/README.md": "fcebcabb4b36811ceba4a0e1a8c0412ce5c947b2f400657969793eb59134aafe",
+    "Backend/.env.example": "7d2718e612cef0ce3112630cf6e8bcaf099ae5386eb2cfb0c358bc7be9e26b50",
+    "docs/architecture/learning-path-data.md": "e1faaade7ac8c52af73b008adf9839227065ac05bd39b50a675948bd55bb4623",
+    "docs/architecture/openapi-learning-path.yaml": "f57f0b9a0aa676cfc0f5b4638a9d3817e6efbb2c2ba14dd1aa5ed2a8d56257b8",
+    "Builds/CmsClassicWindows/GameGiaoDuc.exe": "2a0a53cec3d7c7fbd57b3d5aca7f8c7cc4e4cedea28e638a1da349a3c891931b"
+  }
+}

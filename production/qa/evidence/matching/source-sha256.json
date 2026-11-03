@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-01T09:38:08.026Z",
+  "authBlockUnchanged": true,
+  "scoreFunctionsUnchanged": true,
+  "prismaSchemaUnchanged": true,
+  "schemaSha256": "e9425eace104ba96ae96b5dc48c85d114604c7a409e64ca59f1d5ce2f493bc7b",
+  "gddSha256": "223ff43dc17a5b48cdec6707b55e839daa79fe7b0af05036a7dd34d7f2059642",
+  "sources": {
+    "src/app.ts": "7cc5ad73cf467e6af2be16a7889f9e730f95915ebd332f786f8950a58470795c",
+    "src/matching.ts": "cff19576fe95b85010ca62135f6c711b90d60cad634e8954761008113b569e0c",
+    "src/rules.ts": "44dc9a3949728bfa19e4570128eeca762bfe28671f218cb73cdc36c7339c85ac",
+    "src/cms.ts": "5879a251d3f3cdd7c89c005b300ecbbe964e7da7ce82dfd77154d576b3b38212",
+    "../CMS/src.tsx": "86755e4733bc50d49e86484ffc0efcae3086743c6fcdb372c18e3719df36aac6",
+    "../Assets/_Game/Scripts/LearningPath/MatchingBoardView.cs": "e9736e68fdfecf4190cd54a27316e25fb8992d3c04df4b0b4f35a4ca1ef67889"
+  }
+}

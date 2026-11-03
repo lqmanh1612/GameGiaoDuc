@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "sessionId": "683e1ef6-e0ec-451f-b98e-090b8ac20eb9",
+  "faults": [
+    "drop-after",
+    "before500",
+    "timeout-after",
+    "drop-before",
+    "finish-after500"
+  ],
+  "submissionRequests": 12,
+  "storedSubmissions": 10,
+  "finishRequests": 1,
+  "score": 295,
+  "correctUnits": 2,
+  "totalUnits": 10,
+  "pageErrors": []
+}
