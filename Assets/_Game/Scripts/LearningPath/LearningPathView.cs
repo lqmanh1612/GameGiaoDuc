@@ -41,14 +41,60 @@ namespace GameGiaoDuc.Learning
   public void Splash(){Show("splash",ui.splash);}
   public void Login(string url,Action<string,string,string> submit)
   {
-   var s=Show("login",ui.login);s.inputs[0].text="demo";s.inputs[1].text="";s.inputs[2].text=url;
-   s.inputs[2].gameObject.SetActive(Application.platform!=RuntimePlatform.WebGLPlayer);
+   var s=Show("login",ui.login);s.inputs[0].text="";s.inputs[1].text="";s.inputs[2].text=url;
+   var links=s.GetComponent<LoginPortalLinks>();
+   if(links)
+   {
+    links.Initialize(url);
+    links.accountHelp.text="Chưa có tài khoản? Chọn Đăng ký học sinh ở bên phải.";
+    foreach(var text in s.GetComponentsInChildren<TextMeshProUGUI>(true))
+    {
+     if(text.text=="Dùng tài khoản học sinh do Admin cấp.")text.text="Đăng nhập để học theo giáo trình hoặc vào lớp.";
+     if(text.text.StartsWith("Liên hệ Admin của đơn vị"))text.text="Tạo tài khoản học sinh trong trình duyệt, sau đó quay lại đây để đăng nhập.";
+    }
+    UiKit.Button(s.transform,"Đăng ký học sinh",920,260,264,50,theme,links.RegisterStudent);
+   }
+   else s.inputs[2].gameObject.SetActive(Application.platform!=RuntimePlatform.WebGLPlayer);
    s.Click(0,()=>submit(s.inputs[0].text,s.inputs[1].text,s.inputs[2].text));
   }
-  public void Topics(TopicsDto data,Action<TopicDto> choose,Action history,Action logout)
+  public void Topics(TopicsDto data,Action<TopicDto> choose,Action history,Action logout,Action switchSection=null,string heading=null,string switchLabel="Lớp của tôi")
   {
    var s=Show("topics",ui.topics);s.Click(0,history);s.Click(1,logout);s.emptyState.SetActive(data.topics.Length==0);
+   if(heading!=null)
+   {
+    s.Text(0,heading);
+    s.texts[0].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,560);
+   }
+   if(switchSection!=null)UiKit.Button(s.transform,switchLabel,588,0,240,48,theme,switchSection);
    foreach(var topic in data.topics){var row=Instantiate(ui.topicCard,s.content);row.Text(0,topic.title);row.Click(0,()=>choose(topic));}
+   LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);
+  }
+  public void Classrooms(ClassroomsDto data,Action<ClassroomDto> choose,Action<string> join,Action curriculum,Action history,Action logout,string error)
+  {
+   var s=Show("classrooms",ui.topics);
+   s.Text(0,"Lớp của tôi");
+   s.texts[0].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,560);
+   s.Click(0,history);s.Click(1,logout);
+   UiKit.Button(s.transform,"Giáo trình",588,0,240,48,theme,curriculum);
+   var code=UiKit.Input(s.transform,"Nhập mã lớp",0,62,324,theme);
+   code.characterLimit=10;
+   var submit=UiKit.Button(s.transform,"Tham gia lớp",340,62,220,52,theme,()=>join(code.text));
+   submit.interactable=false;
+   code.onValueChanged.AddListener(value=>submit.interactable=value.Trim().Length==10);
+   code.onSubmit.AddListener(value=>{if(submit.interactable)join(value);});
+   UiKit.Text(s.transform,error??"Mã lớp do giáo viên chia sẻ.",588,70,575,52,theme,21,error==null?theme.muted:new Color(.65f,.12f,.18f));
+   var scroll=(RectTransform)s.scrolls[0].transform;
+   scroll.anchoredPosition=new Vector2(scroll.anchoredPosition.x,-142);
+   scroll.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,414);
+   s.scrolls[0].viewport.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,414);
+   s.emptyState.SetActive(false);
+   if(data.classrooms.Length==0)UiKit.Text(s.transform,"Bạn chưa tham gia lớp nào.",24,200,850,52,theme,26);
+   foreach(var classroom in data.classrooms)
+   {
+    var row=Instantiate(ui.topicCard,s.content);
+    row.Text(0,classroom.name);row.Click(0,()=>choose(classroom));
+    row.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text="Mở lớp  →";
+   }
    LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);
   }
   public void Path(PathDto data,float position,Action<PathLevelDto> select,Action back,Action history,Action logout)
@@ -106,12 +152,12 @@ namespace GameGiaoDuc.Learning
   }
   public void Timer(float seconds,float allowed){if((Screen!="question"&&Screen!="board")||!current)return;current.Text(2,"Còn "+Mathf.CeilToInt(Mathf.Max(0,seconds))+" giây"+(seconds<5?" — Sắp hết giờ":""));current.timerFill.fillAmount=Mathf.Clamp01(seconds/Mathf.Max(1,allowed));current.timerFill.color=seconds<5?theme.gold:theme.primary;}
   public void Feedback(PathFeedbackDto f,Action next){var s=Show("feedback",ui.feedback);s.Text(0,f.timedOut?"Hết giờ":f.correct?"Đúng rồi!":"Cùng tìm hiểu nhé");s.texts[0].color=f.correct?theme.primary:theme.error;s.Text(1,"Đáp án đúng: "+f.correctAnswer);s.Text(2,f.explanation);s.Text(3,"+"+f.awardedScore+" điểm   ·   Tốc độ +"+f.speedBonus+"   ·   Combo +"+f.comboBonus);s.Click(0,next);}
-  public void Results(ResultDto r,PathLevelDto best,PathLevelDto next,Action replay,Action back,Action continueNext,bool matching=false)
+  public void Results(ResultDto r,PathLevelDto best,PathLevelDto next,Action replay,Action back,Action continueNext,bool matching=false,bool canReplay=true)
   {
    var s=Show("result",ui.result);s.Text(0,r.stars>0?"Hoàn thành bài học!":"Chưa đạt — thử lại nhé");for(int i=0;i<3;i++)s.stars[i].color=i<r.stars?theme.gold:new Color32(218,225,231,255);
    s.Text(1,r.score+" điểm");s.Text(2,r.correctUnits+" / "+r.totalUnits+(matching?" cặp đúng   ·   ":" đúng   ·   ")+r.accuracy.ToString("0.#")+"%");
-   s.Text(3,"Tốt nhất: "+(best?.bestScore??r.score)+" điểm  ·  "+(best?.bestStars??r.stars)+"/3 sao\n"+(next!=null&&next.isUnlocked?"Bài tiếp theo đã mở":"Kết quả đã lưu. Bạn có thể quay lại luyện tập."));
-   s.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text=r.stars>0?"Tiếp tục":"Chơi lại";s.Click(0,r.stars>0?continueNext:replay);s.Click(1,back);
+   s.Text(3,"Tốt nhất: "+Math.Max(best?.bestScore??0,r.score)+" điểm  ·  "+Math.Max(best?.bestStars??0,r.stars)+"/3 sao\n"+(!canReplay?"Kết quả đã lưu. Quyền vào bài của lớp đã thay đổi.":next!=null&&next.isUnlocked?"Bài tiếp theo đã mở":"Kết quả đã lưu. Bạn có thể quay lại luyện tập."));
+   s.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text=!canReplay?"Về lớp của tôi":r.stars>0?"Tiếp tục":"Chơi lại";s.Click(0,!canReplay?back:r.stars>0?continueNext:replay);s.Click(1,back);
   }
   public void History(HistoryReply history,Action back){var s=Show("history",ui.history);s.Click(0,back);s.emptyState.SetActive(history.results.Length==0);foreach(var r in history.results){var row=Instantiate(ui.historyRow,s.content);row.Text(0,r.score+" điểm     "+r.correctUnits+"/"+r.totalUnits+" đúng     "+r.accuracy.ToString("0.#")+"%     "+r.stars+"/3 sao");}LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);}
   public void ConfirmLeave(Action leave){var s=Modal(ui.leave);s.Click(0,CloseModal);s.Click(1,()=>{CloseModal();leave();});}

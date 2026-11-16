@@ -26,7 +26,7 @@ try{
  await restore.query('COMMIT');
  for(const table of names)assert.ok(JSON.stringify(rows((await restore.query('SELECT * FROM '+quote(table))).rows))===JSON.stringify(rows(snapshot.tables[table])),'Restored table differs: '+table); // Never dump private row values on failure.
  const result={passed:true,observedAt:new Date().toISOString(),backup:path.basename(backup),backupSha256:createHash('sha256').update(bytes).digest('hex'),sourceTimezone,tables:names.length,rows:counts,isolatedDatabase:true,allRowsCompared:true,configuredApplicationDatabaseUntouched:true};
- fs.writeFileSync('../production/qa/evidence/matching/backup-restore.json',JSON.stringify(result,null,2));console.log('ISOLATED_BACKUP_RESTORE_PASS '+names.length+' tables; application database untouched.');
+ fs.writeFileSync(process.argv.includes('--acceptance')?'../production/qa/evidence/mvp-acceptance/backup-restore.json':'../production/qa/evidence/matching/backup-restore.json',JSON.stringify(result,null,2));console.log('ISOLATED_BACKUP_RESTORE_PASS '+names.length+' tables; application database untouched.');
 }finally{
  if(restore)await restore.end();if(created){assert.match(name,/^gameduc_restore_[a-f0-9]{32}$/);assert.notEqual(url.pathname,'/'+name);await admin.query('DROP DATABASE '+quote(name));}await admin.end();
 }

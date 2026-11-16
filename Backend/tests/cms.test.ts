@@ -28,6 +28,7 @@ test('CMS Teacher content chain, ownership, draft isolation, immutable sessions 
  const same=await teacher.req('/cms/quiz-sets/'+set.id+'/publish',{expectedHash:set.draftHash});assert.equal(same.body.id,set1.body.id);
  const fields={unitId:unit.id,title:'Published title',description:'Goal',sortOrder:1,quizSetRevisionId:set1.body.id};
  const l=(await teacher.req('/cms/levels',fields)).body;assert.ok(l.draft);assert.equal((await teacher.req('/cms/levels/'+l.id+'/publish',{version:1})).status,422);assert.equal(await db.levelRevision.count({where:{levelId:l.id}}),0);
+ await db.topic.update({where:{id:t.id},data:{distribution:'CURRICULUM'}});
  await teacher.req('/cms/topics/'+t.id+'/publish',{});await teacher.req('/cms/units/'+unit.id+'/publish',{});
  assert.equal((await student.req('/topics/'+t.id+'/units')).body.units[0].levels.length,0);
  const preview=await teacher.req('/cms/levels/'+l.id+'/preview');assert.equal(preview.body.problems.length,0);assert.equal(preview.body.questions.length,10);
@@ -53,8 +54,8 @@ test('CMS Teacher content chain, ownership, draft isolation, immutable sessions 
  }finally{
  await new Promise<void>(r=>server.close(()=>r()));await service.close();const ids=users.map(u=>u.id);
  await db.submission.deleteMany({where:{item:{session:{userId:{in:ids}}}}});await db.sessionItem.deleteMany({where:{session:{userId:{in:ids}}}});await db.gameSession.deleteMany({where:{userId:{in:ids}}});await db.userLevelProgress.deleteMany({where:{userId:{in:ids}}});await db.userModeBest.deleteMany({where:{userId:{in:ids}}});
- const owned={topic:{ownerUserId:{in:ids}}};await db.levelDraft.deleteMany({where:{level:owned}});await db.level.updateMany({where:owned,data:{publishedRevisionId:null}});await db.levelRevision.deleteMany({where:{level:owned}});await db.level.deleteMany({where:owned});await db.unit.deleteMany({where:{topic:{ownerUserId:{in:ids}}}});
+ const owned={topic:{ownerUserId:{in:ids}}};await db.levelDraft.deleteMany({where:{level:owned}});await db.level.updateMany({where:owned,data:{publishedRevisionId:null}});await db.levelRevision.deleteMany({where:{level:owned}});await db.level.deleteMany({where:owned});await db.unitDraft.deleteMany({where:{unit:{topic:{ownerUserId:{in:ids}}}}}); await db.unit.deleteMany({where:{topic:{ownerUserId:{in:ids}}}});
  await db.quizSet.updateMany({where:{ownerUserId:{in:ids}},data:{publishedRevisionId:null}});await db.quizSetRevisionItem.deleteMany({where:{quizSetRevision:{quizSet:{ownerUserId:{in:ids}}}}});await db.quizSetRevision.deleteMany({where:{quizSet:{ownerUserId:{in:ids}}}});await db.quizSetItem.deleteMany({where:{quizSet:{ownerUserId:{in:ids}}}});await db.quizSet.deleteMany({where:{ownerUserId:{in:ids}}});
- await db.questionDraft.deleteMany({where:{question:{ownerUserId:{in:ids}}}});await db.questionRevision.deleteMany({where:{question:{ownerUserId:{in:ids}}}});await db.question.deleteMany({where:{ownerUserId:{in:ids}}});await db.topic.deleteMany({where:{ownerUserId:{in:ids}}});await db.user.deleteMany({where:{id:{in:ids}}});await db.$disconnect();
+ await db.questionDraft.deleteMany({where:{question:{ownerUserId:{in:ids}}}});await db.questionRevision.deleteMany({where:{question:{ownerUserId:{in:ids}}}});await db.question.deleteMany({where:{ownerUserId:{in:ids}}});await db.topicDraft.deleteMany({where:{topic:{ownerUserId:{in:ids}}}}); await db.topic.deleteMany({where:{ownerUserId:{in:ids}}});await db.user.deleteMany({where:{id:{in:ids}}});await db.$disconnect();
  }
 });

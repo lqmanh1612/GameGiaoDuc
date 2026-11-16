@@ -25,3 +25,10 @@ The explicit refresh/compile request was NOT executed: automatic approval review
 could not complete because of the account usage limit. This was not an unsafe
 action verdict. Compilation and MCP reconnect after packaging remain unverified;
 no alternate action was used to bypass the failed review.
+
+Update2026-11-03 Story008: MCP tools became available again; selecting the same
+GameGiaoDuc instance and requesting refresh/compile through the normal tool
+succeeded. After reload the Editor reported ready/notcompiling/notpending and
+console errorCS filter returned0. Post-packaging compilation/reconnect gap is
+resolved; see mvp-acceptance/unity-compile.json. Fresh other-machine Unity import
+is still not claimed.

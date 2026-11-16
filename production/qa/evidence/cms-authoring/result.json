@@ -1,0 +1,12 @@
+{
+  "checkedAt": "2026-11-15T18:18:24.947Z",
+  "passed": true,
+  "modes": [
+    "CLASSIC_QUIZ",
+    "TRUE_FALSE",
+    "MATCHING_PAIRS"
+  ],
+  "staleQuizSetDraftRejected": true,
+  "publishedQuizSetRevisionPreserved": true,
+  "gameplayWrites": 0
+}

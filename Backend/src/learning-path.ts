@@ -2,9 +2,9 @@ import { Prisma } from '@prisma/client';
 import { rulesSchema } from './rules.js';
 import {typeForMode} from './content.js';
 
-export async function publishedPath(db: Prisma.TransactionClient, userId: string, topicId?: string) {
+export async function publishedPath(db: Prisma.TransactionClient, userId: string, topicId?: string, scope?: Prisma.TopicWhereInput) {
   const levels = await db.level.findMany({ where: { ...(topicId ? { topicId } : {}), status: 'PUBLISHED',
-    topic: { status: 'PUBLISHED' }, unit: { status: 'PUBLISHED' }, publishedRevisionId: { not: null } },
+    topic: scope ?? { status: 'PUBLISHED' }, unit: { status: 'PUBLISHED' }, publishedRevisionId: { not: null } },
     orderBy: [{ topic: { sortOrder: 'asc' } }, { topicId: 'asc' }, { unit: { sortOrder: 'asc' } }, { sortOrder: 'asc' }],
     include: { unit: true, publishedRevision: { include: { quizSetRevision: { include: { quizSet: true,items:{orderBy:{sortOrder:'asc'},select:{questionRevision:{select:{question:{select:{type:true,status:true}}}}}} } } } },
       progress: { where: { userId } }, modeBests: { where: { userId } } } });

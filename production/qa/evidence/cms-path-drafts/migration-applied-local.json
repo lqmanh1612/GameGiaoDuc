@@ -1,0 +1,183 @@
+{
+  "result": "PASS",
+  "appliedAt": "2026-11-16T06:21:33.224Z",
+  "existingClassificationVerified": true,
+  "migration": "202611160005_cms_path_drafts",
+  "migrationSha256": "bc195b550061cd2b6bb2ae5293ebe25235792026beb8f6268667fdfec4840c92",
+  "database": "gameduc",
+  "backup": ".runtime/backups/adr0010-before-1794810091764.json.gz",
+  "backupSha256": "8af58cb218761ed6107c907e72fb9d0a830802d5ab518e8c76c637caf1cdeb20",
+  "topicUuids": {
+    "count": 8,
+    "added": [],
+    "missing": []
+  },
+  "classification": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "distribution": "CURRICULUM"
+    },
+    {
+      "id": "11000000-0000-4000-8000-000000000001",
+      "distribution": "CURRICULUM"
+    },
+    {
+      "id": "13f9df54-0bd5-4dc5-95d3-33d19b8446f4",
+      "distribution": "CLASSROOM"
+    },
+    {
+      "id": "278c2068-07ac-4584-9ec4-4f703b0f035e",
+      "distribution": "CLASSROOM"
+    },
+    {
+      "id": "5bc3a07b-e9c8-4157-9bd2-e44b6f3c0e9b",
+      "distribution": "CLASSROOM"
+    },
+    {
+      "id": "aadd8e08-497b-4935-ab81-175ecbe554d2",
+      "distribution": "CLASSROOM"
+    },
+    {
+      "id": "c7ef69a5-f0d4-45d3-927e-102b031933c1",
+      "distribution": "CLASSROOM"
+    },
+    {
+      "id": "c8ebc66a-53aa-4ec2-8c24-61ce432400f8",
+      "distribution": "CLASSROOM"
+    }
+  ],
+  "tablesCompared": {
+    "ClassEnrollment": {
+      "before": 0,
+      "after": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "ClassTopic": {
+      "before": 0,
+      "after": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "Classroom": {
+      "before": 0,
+      "after": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "GameSession": {
+      "before": 33,
+      "after": 33,
+      "sha256": "b5294d6a92cc0861c43e094913d269d85ff3059e3be14a4f610fafd6c6d9b6e2"
+    },
+    "Level": {
+      "before": 9,
+      "after": 9,
+      "sha256": "e0b4d8b14f7008fb2dd25440735b651a868a26ef4563c1cc878fade9feb757dc"
+    },
+    "LevelDraft": {
+      "before": 7,
+      "after": 7,
+      "sha256": "3f29b7cc7f8796fe7526d17f80bbf8d1ebfe2f2521388ea0583f076aca36ef19"
+    },
+    "LevelQuestion": {
+      "before": 3,
+      "after": 3,
+      "sha256": "d9960acaef16e5ef67ea2c20a8a5aa5e697531a8441bdc939c6b67fb0f386025"
+    },
+    "LevelRevision": {
+      "before": 9,
+      "after": 9,
+      "sha256": "b2a5a1d2f14b65968380048e2b22e623434ad680d792c8fc54857ea08a88b552"
+    },
+    "Question": {
+      "before": 63,
+      "after": 63,
+      "sha256": "2b38d555caaf136bc4711d8ee24af48ebf468dbc4f9bdec362a11c707139e588"
+    },
+    "QuestionDraft": {
+      "before": 50,
+      "after": 50,
+      "sha256": "a56effce53e16e0c2a34d1c4f783a8a556a8e545146ff9d93e7c629c6ad345d8"
+    },
+    "QuestionRevision": {
+      "before": 58,
+      "after": 58,
+      "sha256": "d5761bba173c3f07262da76707c40f9a6602b71cc52bbf2d077dc2bc8c406e43"
+    },
+    "QuizSet": {
+      "before": 7,
+      "after": 7,
+      "sha256": "139ce4ceee799bb86425639b46eaf97a7a979c9da29f8b825b2bf7dbcf59b623"
+    },
+    "QuizSetItem": {
+      "before": 64,
+      "after": 64,
+      "sha256": "bf7f4fea188707365e699adba50696e6709e0a82ce393701b1e7e48c9427b5d5"
+    },
+    "QuizSetRevision": {
+      "before": 7,
+      "after": 7,
+      "sha256": "1edd06da92d98fd919bcd477d1ac39f79d3060bc8fd6548367ae46da757909fc"
+    },
+    "QuizSetRevisionItem": {
+      "before": 74,
+      "after": 74,
+      "sha256": "883abff86c4e19624bc920971bcf3de3b1e7630d62ecc32765b99f90b40aa7d6"
+    },
+    "SessionItem": {
+      "before": 277,
+      "after": 277,
+      "sha256": "cb4a4a0f2585522f5ad24d829619c34cf120ab18e9435b316894edd95ee1be7a"
+    },
+    "Submission": {
+      "before": 238,
+      "after": 238,
+      "sha256": "455d9cb594abc6045e233f8f6a7a4d67d450ff7e6cbcb8d15dbc58abb4d1eedb"
+    },
+    "Topic": {
+      "before": 8,
+      "after": 8,
+      "sha256": "98a948c99e3c80b00c0a8c28aaeff020f650cbee80fa4b04a383030f1fe82072"
+    },
+    "Unit": {
+      "before": 7,
+      "after": 7,
+      "sha256": "c6eeb13a4127543dfb8cf810f20a5eb8cbb2c90314ff38d2b5f8d7812ec1dd2a"
+    },
+    "User": {
+      "before": 6,
+      "after": 6,
+      "sha256": "ae810bc4be1457da1fcfbfd48a551d578cad9d8f3a496cdd0eb39bea75c28b4f"
+    },
+    "UserLevelProgress": {
+      "before": 12,
+      "after": 12,
+      "sha256": "7aa1a1b46ca453d857e9ed4372877527ba97cbee968114295f36da3149f6e726"
+    },
+    "UserModeBest": {
+      "before": 11,
+      "after": 11,
+      "sha256": "64eda66275d530941b92fe6a12b2de8f3025738f8c9cbb9f45e1650af7620186"
+    },
+    "_prisma_migrations": {
+      "before": 4,
+      "after": 4,
+      "sha256": "3d731db06637286079aa505ca9be57746237f0c670ce209a054c99ddbd4e9f60"
+    },
+    "auth_sessions": {
+      "before": 0,
+      "after": 0,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    }
+  },
+  "emptyTables": [
+    "TopicDraft",
+    "UnitDraft"
+  ],
+  "historicalSessionsWithClassroom": 0,
+  "liveApiSmoke": {
+    "cmsPage": 200,
+    "bundleContainsDraftControls": true,
+    "teacherLogin": 200,
+    "content": 200,
+    "draftFieldsReturned": true
+  }
+}

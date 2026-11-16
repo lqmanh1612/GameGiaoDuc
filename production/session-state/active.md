@@ -1,5 +1,160 @@
 # Session checkpoint — Learning Path + Classic
 
+## ADR-0010 đã hoàn tất CMS cục bộ
+
+Người dùng đã duyệt ADR-0010. CMS hỗ trợ đổi tên chủ đề/chương qua lưu nháp
+và xuất bản, cùng sắp xếp hai chương hoặc hai bài nháp liền kề.
+Chromium QA đã kiểm tra dữ liệu nháp riêng tư, tên sau xuất bản, đổi thứ tự,
+khóa vị trí đã xuất bản và xung đột phiên bản. Hồi quy backend đạt 12/12.
+Prisma migration 202611160005_cms_path_drafts đã áp dụng trên gameduc sau
+khi sao lưu. 24 bảng cũ khớp trước/sau, gồm 33 lượt chơi, 238 bài nộp và
+12 bản ghi tiến độ. API 3100 phục vụ CMS mới và đã qua smoke với giáo viên.
+Story009 hoàn tất trong phạm vi CMS cục bộ. Kiểm thử trên máy thành viên
+khác AC3 tiếp tục chờ kết quả thực tế. Bằng chứng:
+production/qa/evidence/cms-path-drafts.
+
+## Công việc GDD còn lại
+
+OpenAPI đã đồng bộ ADR-0011, kiểm tra khớp 46 đường dẫn. Story009 AC3/AC4
+đã triển khai và qua browser QA trên database riêng: tạo câu hỏi từ Quiz Set,
+chặn cập nhật nháp khi hash cũ, giữ revision đang phát hành, xem trước 3 mode
+và không gọi API tạo/nộp lượt chơi. Bằng chứng ở
+production/qa/evidence/cms-authoring/result.json.
+AC1/AC2 cần duyệt thay đổi dữ liệu ADR-0010 (TopicDraft, UnitDraft).
+Story008 AC3 cần chạy trên máy khác. Hướng dẫn ở
+docs/verify-on-another-machine.md, kết quả máy thứ hai chưa có.
+
+## Đường dẫn WebGL ADR-0011 đã chuyển
+
+Backend cổng 3100 phục vụ /game/ từ Builds/ADR0011WebGL. Đã kiểm tra trong Chromium
+rằng WASM mới tải được, Unity khởi động tới màn hình đăng nhập có nút đăng ký và
+CMS hiển thị biểu mẫu tạo tài khoản. Báo cáo tại
+production/qa/evidence/adr-0011/platforms/live-web-route.json.
+
+## ADR-0011 đã áp dụng trên PostgreSQL cục bộ
+
+Ngày 15/11/2026 đã sao lưu database gameduc, áp dụng Prisma migration
+`202611150004_registration_and_classrooms` và khởi động lại API cổng 3100.
+8 UUID khớp danh sách đã chốt. Toàn bộ dữ liệu trên các cột cũ của 21 bảng
+khớp, gồm 32 lượt chơi, 228 bài nộp và 11 bản ghi tiến độ.
+API đã kiểm tra đăng nhập, hai chủ đề Giáo trình, danh sách lớp, chặn chủ
+đề chưa gắn lớp, lịch sử và đăng xuất. Bằng chứng ở
+production/qa/evidence/adr-0011/migration-applied-local.json.
+Build ADR-0011 đã QA nằm tại Builds/ADR0011Windows và Builds/ADR0011WebGL.
+
+## ADR-0011 đã nối CMS và Unity
+
+CMS đã có đăng ký thật và quản lý lớp. Unity có lối đăng ký học sinh, Giáo
+trình, Lớp của tôi, nhập mã và chơi bài theo phạm vi lớp. Hai build QA nằm
+tại Builds/ADR0011Windows và Builds/ADR0011WebGL.
+
+Đã chạy luồng Classic trên PostgreSQL QA tách riêng cổng 3101, tạo lớp trong
+CMS, hoàn thành trên Windows (1840 điểm), WebGL (1820 điểm), mỗi lượt 10/10
+và 3 sao. Cả hai thấy lại lớp sau đăng nhập. CMS hạch toán đúng hai thành
+viên và hai lượt hoàn thành, API lịch sử và tiến độ khớp cho từng tài khoản.
+Xem production/qa/evidence/adr-0011/platforms/report.md. Máy chủ và database
+QA đã được dọn. PostgreSQL đang dùng chưa áp dụng migration ADR-0011.
+
+## Backend ADR-0011 đã tích hợp và kiểm thử
+
+Schema và migration chính thức `202611150004_registration_and_classrooms`
+đã được tích hợp. Backend có đăng ký STUDENT/TEACHER, mã lớp và thành viên,
+phân phối bài theo lớp, bảo vệ đường dẫn trực tiếp và ghi ngữ cảnh lớp khi
+mở lượt chơi. Chủ lớp/Admin xem sĩ số và thống kê tổng hợp. Hợp đồng API nằm
+tại docs/architecture/adr-0011-api.md.
+
+Prisma deploy đã qua kiểm thử trên database mới và bản sao của dữ liệu hiện
+tại. Bản sao khớp cả 21 bảng cũ theo mọi cột cũ, và 2/6 chủ đề được phân loại.
+Bộ kiểm thử backend đạt 12/12 trên database tạm. Kiểm tra chênh lệch schema
+chỉ báo khác biệt ON UPDATE đã có của QuestionDraft và LevelDraft.
+Database đang dùng chưa chạy migration mới. Bước tiếp theo là nối CMS/Unity
+và kiểm tra luồng trên Windows/WebGL.
+
+## ADR-0011 đã thử migration trên bản sao
+
+Đối chiếu lại PostgreSQL khớp 8 UUID đã chốt. Dùng truy vấn chỉ đọc để lấy
+snapshot nhất quán rồi khôi phục vào database tạm riêng. SQL tại
+Backend/prisma/rehearsals/adr-0011.sql đã chạy thành công trên bản sao.
+Cả 21 bảng cũ khớp toàn bộ dữ liệu trên các cột có sẵn. Hai chủ đề được
+phân loại Giáo trình và sáu chủ đề vào nội dung lớp. Cả 32 lượt chơi cũ có
+classroomId trống. Bản sao tạm đã được dọn. Xem
+production/qa/evidence/adr-0011/migration-rehearsal.json.
+SQL hiện nằm ngoài đường dẫn Prisma tự áp dụng. Còn tích hợp migration và
+Prisma schema với backend ADR-0011 trước khi chuyển database thật.
+
+## ADR-0011 đã duyệt
+
+Người dùng duyệt ADR-0011 và yêu cầu chốt phân loại. Ngày 15/11/2026 đã đối
+chiếu PostgreSQL cục bộ với backup 03/11 và chốt bảng theo UUID tại
+docs/architecture/adr-0011-legacy-topic-mapping.md. Hai chủ đề seed vào Giáo
+trình. Sáu chủ đề QA/nghiệm thu vào nội dung lớp, giữ trạng thái nháp hoặc
+đã xuất bản và chưa gắn lớp. Chủ đề MVP acceptance tăng từ 6 lên 9 lượt chơi
+và từ 3 lên 6 bản ghi tiến độ. Kiểm tra lại UUID và thử migration trên bản sao
+trước khi chuyển dữ liệu.
+Backend, schema và migration tính năng mới chưa được triển khai ở bước này.
+
+## Bản mẫu mở rộng đăng ký và lớp học
+
+Preview cục bộ tại http://localhost:3120/. Học sinh và giáo viên có thể thử
+biểu mẫu đăng ký, đăng nhập mẫu và vào khu vực theo vai trò. Giáo viên tạo lớp,
+chọn chủ đề và nhận mã. Học sinh xem Giáo trình hoặc nhập mã một lần trong
+Lớp của tôi. Mã có sẵn TOAN7HOC24. Lớp và danh sách thành viên mẫu lưu trong
+cùng trình duyệt. Không có tài khoản thật hoặc mật khẩu lưu lại.
+
+## Latest product decisions: self-registration and classes2026-11-03
+
+User confirms Teacher self-registers and uses CMS immediately (no Admin review).
+Two content sources: Admin-authored curriculum and Teacher-authored lessons via
+class code. Explicit async answer: join ONCE, persist membership and show “Lớp
+của tôi” on subsequent logins. Do not ask these settled product questions again.
+ADR0011 at docs/architecture/adr-0011-registration-and-classrooms-proposed.md
+records decisions and a reviewable technical proposal: roles allowlist, same
+cookie/CSRF/TTL, classroom/enrollment/topic links, explicit distribution kind,
+server access checks everywhere, migration mapping and historical preservation.
+Details such as whole-topic sharing, shared progress, code rotation/removal,
+class-session attribution and old-data mapping remain proposals to approve.
+No registration/backend/schema/class implementation or prototype changes yet in
+this task. Existing published topics are globally listed; merely hiding UI is
+insufficient. Next: review ADR/UX, then authorized stories; no ADR0010 reopening.
+
+## Latest task: entry/login design prototype2026-11-03
+
+User requested prototype landing/login before applying a Blooket-inspired visual
+direction. Complete standalone files design/prototypes/entry-login/index.html,
+style.css,app.js andREADME. Original teal/mint/yellow owl/book artwork, proposed
+“tri thức” wordmark, Student/Teacher CTAs, separate Admin entry, role-specific
+login, password toggle/account-help/local-only submit dialog. No actual auth.
+Preview http://localhost:3120/ via Backend/scripts/serve-ui-prototype.mjs
+(localhost only; PID in .runtime/ui-prototype.pid). Can open index.html directly.
+CMS/API/Unity source/binaries unchanged in this task. Source remains inside game
+root; no external GDD/framework edits. CUA browser QA routes/forms/dialogs PASS,
+responsive320/390/768/1440 no overflow, screenshots and report in
+production/qa/evidence/entry-login-prototype. JavaScript syntax checks PASS.
+Prototype ready for design feedback; no approval to apply this design inferred.
+Story010 actual role-entry feature below remains complete; ADRs and backlog intact.
+
+## Current task2026-11-03: Story010 role entry
+
+User requests clear Student/Teacher/Admin flows before more features. Implemented
+CMS three-role entry, issued-account guidance, actual-role workspace defaults,
+friendly Student redirect, accurate report label (completed learners, not enrollment).
+Root / redirects /cms/; no API/auth/scoring/schema changes. Unity Auth prefab has
+Teacher/Admin portal links, empty username and desktop advanced endpoint control.
+CMS role browser QA PASS, backend11groups PASS, Unity refreshed PlayMode51checks
+PASS. Windows build build-2617cac0b5 succeeded218.19s; native layout inspected,
+Classic10/10score1840 persisted, cookie login/auth/expiry/relogin/logout PASS.
+WebGL build-8c71654f37 succeeded511.29s to Builds/WebGL through D junction;
+actual canvas Teacher/Admin CMS popups and Student login/auth topics PASS,
+pageerrors0, layout inspected with desktop controls hidden. Story010 now Done
+for scoped technical verification; no new human usability sign-off invented.
+Both build summaries include nonfatal error/warning counts, with MCP disposed-
+stream errors captured, not a zero-error build claim. Old WebGL preserved in
+Builds/BeforeRoleEntryWebGL. C free2.8GB; no cleanup authorization. Evidence
+production/qa/evidence/role-entry; source backup production/recovery/before-role-entry.
+No registration/classrooms/teacher-individual-tracking added.
+ADR0010/Story009 deferred, Story008 local acceptance exception persists. Latest
+historical checkpoint below predates this current task.
+
 Updated: 2026-10-29 Asia/Saigon. Work in progress; do not mark Done yet.
 
 - Authorized: GDD v2 Learning Path UI + one complete Classic level first.
@@ -322,4 +477,62 @@ docs/build-storage.md andREADMEupdated. Cfree4.16GiB,Dfree66.67GiB atverificatio
 Library/Bee/Artifacts/PackageCache/Temp/systempaging remainC; do notclaimallbuild
 temporarystorage moved. API/PGnotrestarted. Neverrecursive-deleteBuildsjunction
 assumingordinaryCdirectory; inspectrealpaths. Source/Data scopeotherwiseunchanged.
+
+Story008 acceptance execution2026-11-03 — IN PROGRESS, not Done:
+User explicitly requested Story008. Standard/Guided QAstandard lean self-review;
+manualclosurebecausecompatible story-doneabsent. QAplan-story008-2026-11-03.md.
+Backend11/11freshgroups8623ms PASS. Newprivatefixture .runtime/mvp-acceptance.json:
+freshStudentQA andTeacher-published mixed25questions Topic1/Unit1/Levels3modes.
+Existingbinariesunchanged: WebGLmouse/keyboardinitiallocks[T,F,F], sequential
+Classic10/10→TF10/10→Matching20/20,all3stars. NativevisiblecurrentMatchingWindows
+exe replayed sameaccount/path3modes,6completedtotal/50storedsubmissions verifiedDB.
+Windows scores1840,1840,3380; all5authflags eachmode true afterfixture-onlyexpiry.
+Windows player windowsclosednormally; API/PG/Editor leftrunning. Demo/original
+user sessionsnotexpired; helperoptionalinputcredentials parameter targetsQAuser.
+WebGLharnessinitialAuthbootrace fixedbywaitingauth/me (notgame/authchange).
+Video3originalclips CMSpreview→WebGLwholepath→Teacherreports, mvp-demo.html;
+decodedChromium clips6.32/53.72/6.12seconds. No claimuninterruptedpublishrecording.
+BundledFFmpegconcatunsupported; keptoriginalplayableplaylist. Screenshots04path
+andNativeMatchingresultopened/inspected. Report/matrix/EPIC/Story008updated.
+MCPUnitytoolsreturned; readskillorchestrator, pinnedGameGiaoDuc@f1709031, normal
+refresh/compile requestPASSED/executed; afterreloadready/notcompiling/notpending,
+errorCSfilter0. Postembeddedpackagecompilation/reconnectgapresolved. Do nottreat
+historicalNovember1usagereviewfailureascurrentblock. No Assets/_Game mtimesafter
+existingWebGLbuild; native/wasmSHA matchbuild-storageoriginalmanifest.
+Freshisolatedsource/lockfilesinstallationPASS Backend/CMSnpmci,Prismagenerate,
+3migrations,seed/Teacher,Backendtypecheck,CMSbuild,isolated3101APIauth/role/logout.
+NewUTF8localeCtestDBdropped; liveDBuntouched. Notphysicalothermachine/Unityfresh
+importproof. RootREADMEfixedmissingdev:setup/generate. Harnessoriginaltemplate
+WIN1258initializationwrong (sourcehelperalreadyUTF8) fixed.5owntempinstallfolders
+cleanedwithverifiedpaths, main.runtime/postgrespreserved. NewQAhelpersTSCpass.
+Freshprivatebackup mvp-acceptance-1793695829379.json.gz SHAce97fcbe7a1608fc902305470944ff332403bf4107ff4776b6fb040d45492b24:
+restoredNEWisolatedDBall21tables/allrowsPASS incl29GameSessions; no liveoverwrite.
+Evidence production/qa/evidence/mvp-acceptance/ platform-proof, onboarding,
+unity-compile,backup-restore,video-verification,build-baseline-check JSONs.
+Askedasync2REQUIREDexternalconfirmations afterconcretereport/video/checklistready:
+humanplayed/reviewedacceptance and teammateother-machine setup outcome. Noanswer
+isnotapproval; keepAC4pending,AC3physicalproofunverified. Do notcloseStory008or
+markfullMVPcompletewithoutrealfeedback/explicitscopewaiver. ADR0010/Story009still
+backlogperuser;no implementation. Stageprojectyaml/stage.txt unchangedSystemsDesign.
+No deployments/commits/sourcegameplaychanges/externalframeworkGDDwrites/subagents.
+
+Latest user confirmation2026-11-03: explicit “Đã xem/chơi, chấp nhận phạm vi MVP
+hiện tại” completes AC4 USER/usability sign-off. Do not invent reviewer name,
+educator role or independent certification. Also explicit “Chưa kiểm tra trên máy
+khác”: AC3 separate-machine setup remains unverified, no waiver. Story008 remains
+In Progress, NOT Done. Report, human-review, user-acceptance.json, matrix, EPIC and
+README updated. Next required step is teammate source/lockfile setup with private
+DB/config on another machine and factual outcome; no repeated human approval
+request needed for already-accepted current scope. ADR0010/Story009 still backlog.
+
+Latest user steering2026-11-03: explicitly requests temporarily skipping the
+other-machine check to proceed. Acceptance exception recorded, not a PASS.
+Story008 now Done for agreed LOCAL MVP scope with AC3 other-machine setup deferred;
+original test remains NOT VERIFIED and follow-up retained. Evidence acceptance-
+exception.md and updated user-acceptance.json/report/EPIC/README/matrix. No schema,
+auth/scoring, game source or stage settings changed. ADR0010/Story009 still
+backlog; no automatic implementation. Next recommended work is preparing a
+Windows/WebGL demo/handoff package from current verified builds with secret-free
+setup notes, rather than reopening deferred authoring or claiming production
+deployment. Separate-machine follow-up resumes when teammate available.
 

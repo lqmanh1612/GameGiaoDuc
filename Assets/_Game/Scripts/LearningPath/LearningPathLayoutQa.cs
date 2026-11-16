@@ -10,6 +10,7 @@ namespace GameGiaoDuc.Learning
         // Presentation fixtures only: never sent to the API or persisted as progress.
         private IEnumerator LayoutQa()
         {
+            view.Login(endpoint,(u,p,url)=>{});yield return Capture("layout-00-role-login");
             var levels=Enumerable.Range(1,12).Select(i=>new PathLevelDto{
                 id="layout-"+i,title="Bài "+i+": Nhận biết và so sánh phân số",description="Bài kiểm tra bố cục tiếng Việt.",
                 gameMode="CLASSIC_QUIZ",count=10,seconds=15,passPercent=60,isUnlocked=i<=2,completed=i==1,

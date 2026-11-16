@@ -13,7 +13,7 @@ const topicId = '10000000-0000-4000-8000-000000000001';
 const levelId = '20000000-0000-4000-8000-000000000001';
 const ownerUserId = '00000000-0000-4000-8000-000000000001';
 await db.user.upsert({ where: { id: ownerUserId }, update: {}, create: { id: ownerUserId, username: '__content_migration_owner', passwordHash: '!disabled', displayName: 'Legacy content owner', role: 'TEACHER', isActive: false } });
-await db.topic.upsert({ where: { id: topicId }, update: {}, create: { id: topicId, ownerUserId, title: 'Khoa học cơ bản', status: 'PUBLISHED' } });
+await db.topic.upsert({ where: { id: topicId }, update: {}, create: { id: topicId, ownerUserId, title: 'Khoa học cơ bản', distribution: 'CURRICULUM', status: 'PUBLISHED' } });
 await db.unit.upsert({ where: { id: topicId }, update: {}, create: { id: topicId, topicId, title: 'Bài học nền tảng', sortOrder: 1, status: 'PUBLISHED' } });
 await db.level.upsert({ where: { id: levelId }, update: {}, create: {
   id: levelId, topicId, unitId: topicId, title: 'Khám phá đầu tiên', sortOrder: 1, status: 'PUBLISHED', rules: sliceRules,

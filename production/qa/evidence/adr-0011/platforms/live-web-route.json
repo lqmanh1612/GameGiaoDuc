@@ -1,0 +1,9 @@
+{
+  "verifiedAt": "2026-11-15T18:01:36.921Z",
+  "authenticated": false,
+  "game": "/game/",
+  "webgl": "ADR0011WebGL",
+  "wasmLoaded": true,
+  "unityReachedAuth": true,
+  "cmsRegistrationVisible": true
+}

@@ -1,5 +1,10 @@
 # Chỉnh sửa UI bằng prefab
 
+Story010: `AuthScreen.prefab` có hướng dẫn ba vai trò và component
+`LoginPortalLinks`. Giữ các tham chiếu Teacher/Admin/settings/endpoint/accountHelp
+khi chỉnh bố cục. API Windows nằm sau nút Cấu hình kết nối; WebGL ẩn nút này.
+CMS UI nằm trong `CMS/RoleAccess.tsx`, không nằm trong Unity prefab.
+
 Sau khi chuyển đổi thành công, mở `Assets/_Game/Prefabs/UI/Screens/` trong Project.
 Double-click prefab để vào Prefab Mode; sửa RectTransform, font, màu, sprite và
 layout, rồi Save. Thay đổi trực tiếp tại prefab gốc là cách dùng được qua mọi

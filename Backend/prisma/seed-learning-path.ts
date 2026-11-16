@@ -21,7 +21,7 @@ try {
   const topicId = '11000000-0000-4000-8000-000000000001';
   const unitId = '12000000-0000-4000-8000-000000000001';
   const levelId = '21000000-0000-4000-8000-000000000001';
-  await db.topic.upsert({ where: { id: topicId }, update: {}, create: { id: topicId, ownerUserId, title: 'Khám phá phân số', sortOrder: -1, status: 'PUBLISHED' } });
+  await db.topic.upsert({ where: { id: topicId }, update: {}, create: { id: topicId, ownerUserId, title: 'Khám phá phân số', distribution: 'CURRICULUM', sortOrder: -1, status: 'PUBLISHED' } });
   await db.unit.upsert({ where: { id: unitId }, update: {}, create: { id: unitId, topicId, title: 'Làm quen với phân số', sortOrder: 1, status: 'PUBLISHED' } });
   await db.level.upsert({ where: { id: levelId }, update: {}, create: { id: levelId, topicId, unitId, title: 'Nhận biết phân số',
     description: 'Nhận biết tử số, mẫu số và các phần bằng nhau qua 10 câu hỏi. Đạt ít nhất 60% để hoàn thành bài.',

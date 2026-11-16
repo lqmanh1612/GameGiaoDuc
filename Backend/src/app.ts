@@ -15,12 +15,15 @@ import {typeForMode,questionProblems} from './content.js';
 import {boardSnapshot,canonicalPairs,evaluateBoard,type Board,type Pair} from './matching.js';
 import {adminRouter} from './admin.js';
 import {reportingRouter,type Diagnostics} from './reporting.js';
+import { registrationRouter } from './registration.js';
+import { classroomRouter, lockClass, visibleTopic } from './classrooms.js';
 
 declare module 'express-session' {
   interface SessionData { userId?: string; csrf?: string; createdAt?: number }
 }
 const token = () => randomBytes(32).toString('hex');
 const uuid = z.string().uuid();
+const classScope = (req: express.Request) => uuid.optional().parse(req.query.classroomId);
 const json = (value: unknown) => value as Prisma.InputJsonValue;
 const publicUser = (u: { id: string; displayName: string; role: string }) => ({ id: u.id, displayName: u.displayName, role: u.role });
 const resultDto = (s: { id: string; levelId: string; totalScore: number; correctUnits: number; totalUnits: number; accuracy: number; earnedStars: number; status: string }) => ({
@@ -65,6 +68,7 @@ export function createApp(db: PrismaClient) {
     req.session.csrf ||= token();
     res.json({ csrfToken: req.session.csrf });
   });
+  app.use('/api/v1/auth/register', registrationRouter(db));
   const attempts = new Map<string, { count: number; until: number }>();
   app.post('/api/v1/auth/login', async (req, res) => {
     const body = z.object({ username: z.string().min(1).max(80), password: z.string().min(1).max(128) }).strict().parse(req.body);
@@ -97,64 +101,89 @@ export function createApp(db: PrismaClient) {
     res.clearCookie('gameduc.sid', { httpOnly: true, sameSite: 'strict', secure: config.production });
     res.json({ ok: true });
   });
-  app.get('/api/v1/levels', async (_req, res) => {
-    res.json({ schemaVersion: 2, levels: await publishedPath(db, res.locals.user.id) });
+  app.use('/api/v1/classrooms', classroomRouter(db));
+  app.get(['/api/v1/levels', '/api/v1/me/progress'], async (req, res) => {
+    const user = res.locals.user;
+    const scope = visibleTopic(user, classScope(req));
+    res.json({ schemaVersion: 2, levels: await publishedPath(db, user.id, undefined, scope) });
   });
   app.use('/api/v1/cms',cmsRouter(db));
   app.use('/api/v1/admin',adminRouter(db));
   app.use('/api/v1/reports',reportingRouter(db,diagnostics));
-  app.get('/api/v1/topics', async (_req, res) => {
-    const topics = await db.topic.findMany({ where: { status: 'PUBLISHED' }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
+  app.get('/api/v1/topics', async (req, res) => {
+    const topics = await db.topic.findMany({ where: visibleTopic(res.locals.user, classScope(req)), orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
     res.json({ schemaVersion: 2, topics: topics.map(t => ({ id: t.id, title: t.title })) });
   });
   app.get('/api/v1/topics/:id/units', async (req, res) => {
-    const topic = await db.topic.findFirst({ where: { id: uuid.parse(req.params.id), status: 'PUBLISHED' } });
-    if (!topic) throw new ApiError(404, 'TOPIC_NOT_FOUND');
-    const units = await db.unit.findMany({ where: { topicId: topic.id, status: 'PUBLISHED' }, orderBy: { sortOrder: 'asc' } });
-    const levels = await publishedPath(db, res.locals.user.id, topic.id);
+    const user = res.locals.user;
+    const scope = visibleTopic(user, classScope(req));
+    const topicId = uuid.parse(req.params.id);
+    const { topic, units, levels } = await db.$transaction(async tx => {
+      const topic = await tx.topic.findFirst({ where: { ...scope, id: topicId } });
+      if (!topic) throw new ApiError(404, 'TOPIC_NOT_FOUND');
+      const units = await tx.unit.findMany({ where: { topicId, status: 'PUBLISHED' }, orderBy: { sortOrder: 'asc' } });
+      const levels = await publishedPath(tx, user.id, topicId, scope);
+      return { topic, units, levels };
+    }, { isolationLevel: 'RepeatableRead' });
     res.json({ schemaVersion: 2, topic: { id: topic.id, title: topic.title }, totalLevels: levels.length,
       completedLevels: levels.filter(l => l.completed).length,
       units: units.map(u => ({ id: u.id, title: u.title, order: u.sortOrder, levels: levels.filter(l => l.unitId === u.id) })) });
   });
   app.get('/api/v1/units/:id/levels', async (req, res) => {
-    const unit = await db.unit.findFirst({ where: { id: uuid.parse(req.params.id), status: 'PUBLISHED', topic: { status: 'PUBLISHED' } } });
-    if (!unit) throw new ApiError(404, 'UNIT_NOT_FOUND');
-    res.json({ schemaVersion: 2, levels: (await publishedPath(db, res.locals.user.id, unit.topicId)).filter(l => l.unitId === unit.id) });
-  });
-  app.get('/api/v1/me/progress', async (_req, res) => {
-    res.json({ schemaVersion: 2, levels: await publishedPath(db, res.locals.user.id) });
+    const user = res.locals.user;
+    const scope = visibleTopic(user, classScope(req));
+    const unitId = uuid.parse(req.params.id);
+    const levels = await db.$transaction(async tx => {
+      const unit = await tx.unit.findFirst({ where: { id: unitId, status: 'PUBLISHED', topic: scope } });
+      if (!unit) throw new ApiError(404, 'UNIT_NOT_FOUND');
+      return (await publishedPath(tx, user.id, unit.topicId, scope)).filter(l => l.unitId === unit.id);
+    }, { isolationLevel: 'RepeatableRead' });
+    res.json({ schemaVersion: 2, levels });
   });
   app.post('/api/v1/game-sessions', async (req, res) => {
-    const b = z.object({ levelId: uuid, requestId: uuid }).strict().parse(req.body);
-    const userId = res.locals.user.id as string;
+    const b = z.object({ levelId: uuid, requestId: uuid, classroomId: uuid.optional() }).strict().parse(req.body);
+    const user = res.locals.user;
+    const userId = user.id as string;
     const replay = async () => {
       const previous = await db.gameSession.findUnique({ where: { userId_createKey: { userId, createKey: b.requestId } } });
-      if (previous && previous.levelId !== b.levelId) throw new ApiError(409, 'CREATE_CONFLICT');
+      if (previous && (previous.levelId !== b.levelId || previous.classroomId !== (b.classroomId ?? null))) throw new ApiError(409, 'CREATE_CONFLICT');
       return previous;
     };
     const previous = await replay();
     if (previous) return res.json({ id: previous.id, status: previous.status, totalItems: previous.mode==='MATCHING_PAIRS'?rulesSchema.parse(previous.rulesSnapshot).count:previous.totalUnits, gameMode: previous.mode });
-    const node = (await publishedPath(db, userId)).find(l => l.id === b.levelId);
-    if (!node) throw new ApiError(404, 'LEVEL_NOT_FOUND');
-    if (!node.isUnlocked) throw new ApiError(403, 'LEVEL_LOCKED');
-    if (!node.available) throw new ApiError(409, 'MODE_OR_CONTENT_UNAVAILABLE');
-    const revision = await db.levelRevision.findUniqueOrThrow({ where: { id: node.levelRevisionId }, include: {
-      quizSetRevision: { include: { items: { orderBy: { sortOrder: 'asc' }, include: { questionRevision: { include: { question: true } } } } } } } });
-    const rules = rulesSchema.parse(revision.rules);
-    const revisions = revision.quizSetRevision.items.map(i => i.questionRevision)
-      .filter(q => q.question.type === typeForMode(revision.gameMode)).slice(0, rules.count);
-    if (revisions.length !== rules.count) throw new ApiError(422, 'INSUFFICIENT_QUESTIONS');
-    if(revisions.some(q=>q.question.status!=='PUBLISHED'))throw new ApiError(409,'CONTENT_ARCHIVED');
-    if(revisions.some(r=>questionProblems(r.content,r.answerKey,typeForMode(revision.gameMode)!).length))throw new ApiError(422,'CONTENT_INVALID');
-    const snapshots=revisions.map(r=>revision.gameMode==='MATCHING_PAIRS'?boardSnapshot(r.content as unknown as Board,r.answerKey as unknown as {pairs:Pair[]}):{presentation:r.content,answerKey:r.answerKey});
-    const totalUnits=revision.gameMode==='MATCHING_PAIRS'?snapshots.reduce((n,r)=>n+(r.presentation as Board).left.length,0):revisions.length;
     let created;
     try {
-      created = await db.gameSession.create({ data: { userId, levelId: node.id, mode: revision.gameMode, createKey: b.requestId,
-        levelRevisionId: revision.id, quizSetRevisionId: revision.quizSetRevisionId,
-        rulesSnapshot: json(rules), totalUnits, items: { create: revisions.map((r, i) => ({
-          questionRevisionId: r.id, sequence: i + 1, presentation: json(snapshots[i].presentation), answerKey: json(snapshots[i].answerKey),
-        })) } } });
+      created = await db.$transaction(async tx => {
+        if (b.classroomId) {
+          await lockClass(tx, b.classroomId);
+          const current = await tx.user.findUnique({ where: { id: userId }, select: { id: true, role: true, isActive: true } });
+          if (!current?.isActive) throw new ApiError(401, 'LOGIN_REQUIRED');
+          if (current.role !== 'STUDENT') throw new ApiError(403, 'STUDENT_REQUIRED');
+        }
+        const scope = visibleTopic(user, b.classroomId);
+        const level = await tx.level.findFirst({ where: { id: b.levelId, topic: scope }, select: { topicId: true } });
+        if (!level) throw new ApiError(404, 'LEVEL_NOT_FOUND');
+        const node = (await publishedPath(tx, userId, level.topicId, scope)).find(l => l.id === b.levelId);
+        if (!node) throw new ApiError(404, 'LEVEL_NOT_FOUND');
+        if (!node.isUnlocked) throw new ApiError(403, 'LEVEL_LOCKED');
+        if (!node.available) throw new ApiError(409, 'MODE_OR_CONTENT_UNAVAILABLE');
+        const revision = await tx.levelRevision.findUniqueOrThrow({ where: { id: node.levelRevisionId }, include: {
+          quizSetRevision: { include: { items: { orderBy: { sortOrder: 'asc' }, include: { questionRevision: { include: { question: true } } } } } } } });
+        const rules = rulesSchema.parse(revision.rules);
+        const revisions = revision.quizSetRevision.items.map(i => i.questionRevision)
+          .filter(q => q.question.type === typeForMode(revision.gameMode)).slice(0, rules.count);
+        if (revisions.length !== rules.count) throw new ApiError(422, 'INSUFFICIENT_QUESTIONS');
+        if(revisions.some(q=>q.question.status!=='PUBLISHED'))throw new ApiError(409,'CONTENT_ARCHIVED');
+        if(revisions.some(r=>questionProblems(r.content,r.answerKey,typeForMode(revision.gameMode)!).length))throw new ApiError(422,'CONTENT_INVALID');
+        const snapshots=revisions.map(r=>revision.gameMode==='MATCHING_PAIRS'?boardSnapshot(r.content as unknown as Board,r.answerKey as unknown as {pairs:Pair[]}):{presentation:r.content,answerKey:r.answerKey});
+        const totalUnits=revision.gameMode==='MATCHING_PAIRS'?snapshots.reduce((n,r)=>n+(r.presentation as Board).left.length,0):revisions.length;
+        return tx.gameSession.create({ data: { userId, levelId: node.id, mode: revision.gameMode, createKey: b.requestId,
+            classroomId: b.classroomId,
+            levelRevisionId: revision.id, quizSetRevisionId: revision.quizSetRevisionId,
+            rulesSnapshot: json(rules), totalUnits, items: { create: revisions.map((r, i) => ({
+              questionRevisionId: r.id, sequence: i + 1, presentation: json(snapshots[i].presentation), answerKey: json(snapshots[i].answerKey),
+            })) } } });
+      });
     } catch (e) {
       if (!(e instanceof Prisma.PrismaClientKnownRequestError) || e.code !== 'P2002') throw e;
       created = await replay(); if (!created) throw e;
@@ -279,7 +308,7 @@ export function createApp(db: PrismaClient) {
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND')));
   app.use('/game', express.static(config.webRoot));
   app.use('/cms',express.static(config.cmsRoot));
-  app.get('/', (_req, res) => res.redirect('/game/'));
+  app.get('/', (_req, res) => res.redirect('/cms/'));
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     if (err instanceof ApiError) return res.status(err.status).json({ error: { code: err.code, ...(err.details?{details:err.details}:{}) } });
     if((err as {type?:string})?.type==='entity.too.large')return res.status(413).json({error:{code:'PAYLOAD_TOO_LARGE'}});

@@ -1,8 +1,16 @@
-PASS 43 checks
+PASS 51 checks
 saved motion label
 motion toggle on
 motion toggle off
+login starts without demo account
 login callback once
+role portal prefab binding
+connection hidden initially
+teacher portal URL
+admin portal URL
+advanced connection shown
+advanced connection collapsed
+portal rejects non-http URL
 prefab root layout
 topic/history/logout buttons
 path buttons and 12 nodes

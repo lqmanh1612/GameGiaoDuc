@@ -19,7 +19,7 @@ async function shot(name:string){await page.screenshot({path:path.join(folder,na
 const equivalents:Record<string,string>={'1/2':'2/4','1/3':'2/6','1/4':'2/8','3/4':'6/8'};
 try{
  const boot=page.waitForResponse((r:any)=>r.url().endsWith('/auth/me'));await page.goto('http://localhost:3100/game/qa.html');await page.waitForFunction(()=>{const b=document.querySelector('#qa-run')as HTMLButtonElement;return b&&!b.disabled;},null,{timeout:120000});await boot;await page.waitForTimeout(700);
- await click(640,416);await page.keyboard.type(local.DEMO_PASSWORD);const topics=await reply('/topics',()=>click(640,565));const index=topics.topics.findIndex((t:any)=>t.id===content.topicId);assert.ok(index>=0);
+ await click(640,316);await page.waitForTimeout(200);await page.keyboard.type(local.DEMO_USERNAME,{delay:20});await click(640,416);await page.waitForTimeout(200);await page.keyboard.type(local.DEMO_PASSWORD);const topics=await reply('/topics',()=>click(640,565));const index=topics.topics.findIndex((t:any)=>t.id===content.topicId);assert.ok(index>=0);
  const offset=Math.max(0,Math.ceil(topics.topics.length/2)*176-20-470);if(offset){const b=await page.locator('canvas').boundingBox();await page.mouse.move(b!.x+b!.width*.7,b!.y+b!.height*.55);await page.mouse.wheel(0,10000);await page.waitForTimeout(500);}
  await shot('04-webgl-topic');await reply('/topics/'+content.topicId+'/units',()=>click(337+(index%2)*600,314+Math.floor(index/2)*176-offset));await shot('05-webgl-path');await click(620,260);await page.waitForTimeout(300);await shot('06-webgl-detail');
  const beforeStart=await cursor();const start=await reply('/game-sessions',()=>click(640,495));assert.equal(start.gameMode,'MATCHING_PAIRS');assert.equal(start.totalItems,5);sessionId=start.id;

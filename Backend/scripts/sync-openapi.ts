@@ -13,11 +13,60 @@ function route(method:string,path:string,description:string,body?:unknown,public
 route('get','/auth/csrf','Establish anonymous cookie and return csrfToken',undefined,true);
 route('post','/auth/login','Return user{id,displayName,role}, csrfToken; regenerate session',object({username:{...text,minLength:1,maxLength:80},password:{...text,minLength:1,maxLength:128}}),true);
 paths['/auth/login'].post.responses['429']={$ref:'#/components/responses/Error'};
+const rateLimited={$ref:'#/components/responses/Error'};
+const classroomResponse=object({id:uuid,name:text,isActive:{type:'boolean'}});
+const codeResponse=object({classroom:classroomResponse,joinCode:{...text,pattern:'^[A-HJ-NP-Z2-9]{10}$'}});
+function response(path:string,method:string,status:number,description:string,schema:unknown){
+ const responses=paths[path][method].responses;
+ if(status!==200)delete responses['200'];
+ responses[String(status)]={description,content:{'application/json':{schema}}};
+}
+route('post','/auth/register','Register an active STUDENT or TEACHER. Obtain anonymous session and CSRF token through /auth/csrf first. Use /auth/login after registration.',object({
+ username:{...text,minLength:1,maxLength:80},
+ displayName:{...text,minLength:1,maxLength:160},
+ password:{...text,minLength:12,maxLength:72,description:'At most 72 UTF-8 bytes.'},
+ role:{...text,enum:['STUDENT','TEACHER']}
+}),true);
+response('/auth/register','post',201,'Account created. No authenticated session is issued.',object({
+ user:object({id:uuid,displayName:text,role:{...text,enum:['STUDENT','TEACHER']}})
+}));
+paths['/auth/register'].post.responses['429']=rateLimited;
+route('get','/classrooms','Active memberships for STUDENT, owned classes for TEACHER, all classes for ADMIN.');
+response('/classrooms','get',200,'Classes visible to the actor.',object({classrooms:{type:'array',items:classroomResponse}}));
+route('post','/classrooms','Teacher creates a class. Store the returned code before leaving this screen.',object({name:{...text,minLength:1,maxLength:120}}));
+response('/classrooms','post',201,'Class created with a join code.',codeResponse);
+route('post','/classrooms/join','Student joins using a valid code. Repeated join is idempotent. Removed students cannot rejoin by code.',object({
+ code:{...text,minLength:10,maxLength:10,pattern:'^[A-HJ-NP-Z2-9a-hj-np-z]{10}$',description:'Trimmed and normalized to uppercase before validation.'}
+}));
+response('/classrooms/join','post',200,'Membership established or already active.',object({classroom:classroomResponse}));
+paths['/classrooms/join'].post.responses['429']=rateLimited;
+route('get','/classrooms/{id}','Class owner or Admin. Active members and aggregates of completed attempts attributed to the class.');
+response('/classrooms/{id}','get',200,'Class, roster, shared topics and report.',object({
+ classroom:object({...classroomResponse.properties,ownerUserId:uuid,hasJoinCode:{type:'boolean'}}),
+ memberCount:{type:'integer',minimum:0},
+ enrollments:{type:'array',items:object({joinedAt:{...text,format:'date-time'},student:object({id:uuid,displayName:text})})},
+ topics:{type:'array',items:object({id:uuid,title:text,status:text})},
+ report:object({completedAttempts:{type:'integer',minimum:0},learnersWithCompletedAttempts:{type:'integer',minimum:0},averageAccuracy:{type:'number',minimum:0,maximum:100,nullable:true}})
+}));
+route('post','/classrooms/{id}/code','Class owner or Admin rotates the code if enabled, or disables future joins.',object({enabled:{type:'boolean'}}));
+response('/classrooms/{id}/code','post',200,'Current class and a code only when enabled.',object({classroom:classroomResponse,joinCode:{...text,pattern:'^[A-HJ-NP-Z2-9]{10}$'}},['classroom']));
+route('post','/classrooms/{id}/topics','Attach a published class topic belonging to the class owner, or detach it.',object({topicId:uuid,enabled:{type:'boolean'}}));
+response('/classrooms/{id}/topics','post',200,'Sharing updated.',object({ok:{type:'boolean',enum:[true]}}));
+route('post','/classrooms/{id}/members/{studentId}/remove','Class owner or Admin removes the membership. Existing play history is preserved.',object({}));
+paths['/classrooms/{id}/members/{studentId}/remove'].parameters.push({name:'studentId',in:'path',required:true,schema:uuid});
+response('/classrooms/{id}/members/{studentId}/remove','post',200,'Membership operation complete.',object({ok:{type:'boolean',enum:[true]}}));
+route('post','/classrooms/{id}/close','Class owner or Admin closes the class and disables the code.',object({}));
+response('/classrooms/{id}/close','post',200,'Class closed.',object({classroom:classroomResponse}));
 route('get','/auth/me','Authenticated user{id,displayName,role}');route('post','/auth/logout','Destroy session and clear cookie; {ok:true}');
 route('get','/topics','schemaVersion2; topics[{id,title}], published ordered only');
 route('get','/topics/{id}/units','schemaVersion2; topic{id,title}, totalLevels, completedLevels, units[{id,title,order,levels:Level[]}]');
 for(const p of ['/levels','/units/{id}/levels','/me/progress'])route('get',p,'schemaVersion2; levels:Level[], published learner view');
-route('post','/game-sessions','Server pins LevelRevision/QuizSetRevision and rules. Returns id,status,totalItems,gameMode. requestId idempotent per user.',object({levelId:uuid,requestId:uuid}));
+for(const endpoint of ['/topics','/topics/{id}/units','/levels','/units/{id}/levels','/me/progress']){
+ const operation=paths[endpoint].get;
+ operation.description+=' Defaults to published curriculum. A student can specify an active class they belong to.';
+ operation.parameters=[{name:'classroomId',in:'query',required:false,schema:uuid}];
+}
+route('post','/game-sessions','Server pins revisions and rules. Returns id,status,totalItems,gameMode. Class lessons require classroomId and membership. requestId replay requires the same level and classroom.',object({levelId:uuid,requestId:uuid,classroomId:uuid},['levelId','requestId']));
 route('get','/game-sessions/{id}','Owner-scoped result DTO plus gameMode,lastItemId,nullable feedback; reconcile before retry');
 route('get','/game-sessions/{id}/current-item','QUESTION{id,sequence,totalItems,text,options[{id,text}],totalScore,streak,allowedSeconds,deadlineAt,serverTime}; Matching BOARD adds left/right[{id,text}],totalPairs and omits options. totalItems counts boards (5), not pairs. Or status READY_TO_FINISH/COMPLETED/ABANDONED. Starts timer once; no key/explanation.');
 const submittedPair=object({leftId:{...text,minLength:1,maxLength:80},rightId:{...text,minLength:1,maxLength:80}});
@@ -35,8 +84,19 @@ const card=object({id:{...text,minLength:1,maxLength:40},text:{...text,maxLength
 const board={type:{...text,enum:['MATCHING']},text:{...text,maxLength:4000},explanation:{...text,maxLength:4000},left:array(card,6),right:array(card,6),pairs:array(object({leftId:{...text,maxLength:40},rightId:{...text,maxLength:40}}),6)};
 const l={gameMode:{type:'string',enum:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS'],default:'CLASSIC_QUIZ'},title,description:{...text,maxLength:2000},unitId:uuid,sortOrder:order,quizSetRevisionId:{...uuid,nullable:true}};
 route('get','/cms/content','Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO.');
-route('post','/cms/topics','Owned DRAFT Topic',object({title,sortOrder:order}));route('post','/cms/topics/{id}/publish','Publish owned Topic');
-route('post','/cms/units','DRAFT Unit in owned Topic',object({topicId:uuid,title,sortOrder:order}));route('post','/cms/units/{id}/publish','Publish Unit only after Topic published');
+route('post','/cms/topics','Create owned DRAFT Topic and private metadata draft.',object({title,sortOrder:order}));
+route('post','/cms/units','Create DRAFT Unit in an owned Topic with a private metadata draft.',object({topicId:uuid,title,sortOrder:order}));
+for(const kind of ['topics','units']){
+ const resource='/cms/'+kind+'/{id}';
+ route('post',resource+'/open-draft','Open existing private metadata draft or copy current metadata on first use.',object({}));
+ route('post',resource+'/draft','Save metadata using the expected draft version. Published positions are locked.',object({title,sortOrder:{type:'integer',description:'Keep the existing position for Units and published Topics.'},version}));
+ route('post',resource+'/publish','Atomically publish metadata. Units require a published Topic. Send the current version. Legacy empty requests are allowed for a version-1 draft.',object({version},[]));
+}
+for(const kind of ['units','levels']){
+ route('post','/cms/'+kind+'/{id}/move-draft','Swap adjacent unpublished siblings and increment both draft versions atomically.',object({
+  direction:{...text,enum:['up','down']},version,neighborId:uuid,neighborVersion:version
+ }));
+}
 route('post','/cms/questions','Create owned MCQ/TRUE_FALSE/MATCHING Question and QuestionDraft (incomplete draft allowed); immutable type. Matching publication requires3–6 unambiguous pairs.',{oneOf:[object(q,Object.keys(q).filter(k=>k!=='type')),object(board)]});
 route('post','/cms/questions/{id}/open-draft','Get owned draft, lazily copy latest immutable revision if missing');
 route('post','/cms/questions/{id}/draft','Save QuestionDraft; optimistic version increments; stale409',{oneOf:[object({...q,version},[...Object.keys(q).filter(k=>k!=='type'),'version']),object({...board,version})]});
@@ -50,13 +110,19 @@ route('post','/cms/levels/{id}/open-draft','Get owned LevelDraft or lazily copy 
 route('post','/cms/levels/{id}/draft','Save draft; same Topic; published move/reorder denied409',object({...l,version},[...Object.keys(l).filter(k=>k!=='gameMode'),'version']));
 route('get','/cms/levels/{id}/preview','Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes');
 route('post','/cms/levels/{id}/publish','Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version',object({version}));
-const spec={openapi:'3.0.3',info:{title:'GameGiaoDuc Learning Path + Teacher CMS API',version:'2.3.0-admin-reports',description:'Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; existing history unchanged.'},servers:[{url:'/api/v1'}],security:[{sessionCookie:[]}],paths,components:{securitySchemes:{sessionCookie:{type:'apiKey',in:'cookie',name:'gameduc.sid',description:'HttpOnly SameSite Strict; Secure production; idle30m absolute8h; POST requires CSRF'}},parameters:{Id:{name:'id',in:'path',required:true,schema:uuid},Csrf:{name:'X-CSRF-Token',in:'header',required:true,schema:{...text,pattern:'^[a-f0-9]{64}$'}}},responses:{Error:{description:'error.code; optional error.details:string[]. 401 LOGIN_REQUIRED; 403 CSRF_INVALID/ORIGIN_DENIED/CMS_FORBIDDEN/CONTENT_FORBIDDEN; 409 DRAFT_VERSION_CONFLICT/ORDER_OR_REVISION_CONFLICT; 422 CONTENT_INVALID.',content:{'application/json':{schema:{type:'object',properties:{error:{type:'object',properties:{code:text,details:array(text)}}}}}}}},schemas:{Level:{type:'object',properties:{id:uuid,topicId:uuid,unitId:uuid,levelRevisionId:uuid,title,description:text,order,gameMode:text,count:{type:'integer'},seconds:{type:'integer'},passPercent:{type:'integer'},isUnlocked:{type:'boolean'},completed:{type:'boolean'},available:{type:'boolean'},bestStars:{type:'integer'},bestScore:{type:'integer'},state:{...text,enum:['DISABLED','COMPLETED','CURRENT','LOCKED']},reason:text}},Result:{type:'object',properties:{sessionId:uuid,levelId:uuid,status:text,score:{type:'integer'},correctUnits:{type:'integer'},totalUnits:{type:'integer'},accuracy:{type:'number'},stars:{type:'integer'}}}}}};
-fs.writeFileSync('../docs/architecture/openapi-learning-path.yaml',JSON.stringify(spec,null,2)+'\n');
+const spec={openapi:'3.0.3',info:{title:'GameGiaoDuc Learning Path + Teacher CMS API',version:'2.4.0-classrooms',description:'Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; ADR0011 adds Student/Teacher self-registration and class-scoped learning content.'},servers:[{url:'/api/v1'}],security:[{sessionCookie:[]}],paths,components:{securitySchemes:{sessionCookie:{type:'apiKey',in:'cookie',name:'gameduc.sid',description:'HttpOnly SameSite Strict; Secure production; idle30m absolute8h; POST requires CSRF'}},parameters:{Id:{name:'id',in:'path',required:true,schema:uuid},Csrf:{name:'X-CSRF-Token',in:'header',required:true,schema:{...text,pattern:'^[a-f0-9]{64}$'}}},responses:{Error:{description:'error.code; optional error.details:string[]. 401 LOGIN_REQUIRED; 403 CSRF_INVALID/ORIGIN_DENIED/CMS_FORBIDDEN/CONTENT_FORBIDDEN; 409 DRAFT_VERSION_CONFLICT/ORDER_OR_REVISION_CONFLICT; 422 CONTENT_INVALID.',content:{'application/json':{schema:{type:'object',properties:{error:{type:'object',properties:{code:text,details:array(text)}}}}}}}},schemas:{Level:{type:'object',properties:{id:uuid,topicId:uuid,unitId:uuid,levelRevisionId:uuid,title,description:text,order,gameMode:text,count:{type:'integer'},seconds:{type:'integer'},passPercent:{type:'integer'},isUnlocked:{type:'boolean'},completed:{type:'boolean'},available:{type:'boolean'},bestStars:{type:'integer'},bestScore:{type:'integer'},state:{...text,enum:['DISABLED','COMPLETED','CURRENT','LOCKED']},reason:text}},Result:{type:'object',properties:{sessionId:uuid,levelId:uuid,status:text,score:{type:'integer'},correctUnits:{type:'integer'},totalUnits:{type:'integer'},accuracy:{type:'number'},stars:{type:'integer'}}}}}};
 // Route coverage checks against the actual Express source, including CMS prefix.
-for(const [file,prefix] of [['src/app.ts',''],['src/cms.ts','/api/v1/cms'],['src/admin.ts','/api/v1/admin'],['src/reporting.ts','/api/v1/reports']]){
+for(const [file,prefix] of [['src/app.ts',''],['src/cms.ts','/api/v1/cms'],['src/path-drafts.ts','/api/v1/cms'],['src/admin.ts','/api/v1/admin'],['src/reporting.ts','/api/v1/reports'],['src/registration.ts','/api/v1/auth/register'],['src/classrooms.ts','/api/v1/classrooms']]){
  const source=fs.readFileSync(file,'utf8');for(const m of source.matchAll(/(?:app|router)\.(get|post)\('([^']+)'/g)){
-  const actual=(prefix+m[2]).replace(/^\/api\/v1/,'').replace(/:id/g,'{id}').replace(/\/$/,'');if(!actual.startsWith('/')||actual==='/')continue;
+  const actual=(prefix+m[2]).replace(/^\/api\/v1/,'').replace(/:(\w+)/g,'{$1}').replace(/\/$/,'');if(!actual.startsWith('/')||actual==='/')continue;
   if(!paths[actual]?.[m[1]])throw Error('Undocumented route '+m[1]+' '+actual);
  }
+ for(const grouped of source.matchAll(/(?:app|router)\.(get|post)\(\[([^\]]+)\]/g)){
+  for(const [, routePath] of grouped[2].matchAll(/'([^']+)'/g)){
+   const actual=(prefix+routePath).replace(/^\/api\/v1/,'').replace(/:(\w+)/g,'{$1}');
+   if(!paths[actual]?.[grouped[1]])throw Error('Undocumented grouped route '+grouped[1]+' '+actual);
+  }
+ }
 }
+fs.writeFileSync('../docs/architecture/openapi-learning-path.yaml', JSON.stringify(spec, null, 2)+'\n');
 console.log('OpenAPI JSON/YAML1.2 valid; actual Express route coverage verified: '+Object.keys(paths).length+' paths.');

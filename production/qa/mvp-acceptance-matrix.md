@@ -1,5 +1,31 @@
 # GDD v2 MVP evidence matrix — 2026-11-01
 
+Latest scope exception2026-11-03: after user acceptance, user explicitly authorized
+temporarily skipping other-machine setup to proceed. Story008 closed for LOCAL
+MVP scope with exception; external setup stays NOT VERIFIED, not a pass. See
+mvp-acceptance/acceptance-exception.md. Supersedes earlier open-gate notes only
+for acceptance disposition; it does not manufacture external test evidence.
+
+Latest user confirmation2026-11-03: viewed/played and accepted current MVP scope.
+User/usability sign-off AC4 recorded in mvp-acceptance/user-acceptance.json; no
+independent educator certification asserted. User explicitly has NOT tested setup
+on another machine. AC3 external setup stays unverified; Story008 remains open.
+This supersedes earlier human-review-pending notes, not the other-machine gap.
+
+Update2026-11-03 Story008: current npmtest11/11; same new QA account/path
+Classic→TF→Matching completed in WebGL then Windows,6sessions/50submissions,
+all3stars; content created after binaries, initial locks true/false/false.
+See mvp-acceptance/platform-proof.json,webgl-path.json and windows-0..2.
+All3Windows auth proofs passed. Fresh isolated npmci/generate/migrate/seed/build/
+API login/role/logout passed; separate physical machine and fresh Unity import
+still NOT VERIFIED. Current backup restored21tables/allrows in isolatedDB.
+MCP package refresh/compile/reconnect now verified after tools returned:
+Editor6000.3.12f1 ready and notcompiling; errorCS filter0. This supersedes the
+earlier unavailable-refresh limitation. Actual3clip video playlist decoded;
+human review pending. Story009 remains user-deferred. Earlier remaining columns
+about final same-path demonstration are satisfied by this new evidence; human
+usability and external-machine rows remain open. Story008 is not Done.
+
 Source C:/GameTTS/GDD/GDD_QuizLearningPath_v2_0.md §12. No percentage/full-MVP
 acceptance inferred from a passing slice. Sequential self-review; human sign-off separate.
 

@@ -18,6 +18,8 @@ model User {
   topics Topic[]
   questions Question[]
   quizSets QuizSet[]
+  ownedClassrooms Classroom[]
+  classEnrollments ClassEnrollment[]
 }
 model Topic {
   id String @id @default(uuid()) @db.Uuid
@@ -29,6 +31,49 @@ model Topic {
   sortOrder Int @default(0)
   units Unit[]
   quizSets QuizSet[]
+  distribution TopicDistribution @default(CLASSROOM)
+  classTopics ClassTopic[]
+  draft TopicDraft?
+}
+
+enum TopicDistribution {
+  CURRICULUM
+  CLASSROOM
+}
+
+model Classroom {
+  id String @id @default(uuid()) @db.Uuid
+  ownerUserId String @db.Uuid
+  owner User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  name String
+  isActive Boolean @default(true)
+  joinCodeHash String? @unique
+  createdAt DateTime @default(now()) @db.Timestamp(3)
+  updatedAt DateTime @default(now()) @updatedAt @db.Timestamp(3)
+  enrollments ClassEnrollment[]
+  topics ClassTopic[]
+  sessions GameSession[]
+  @@index([ownerUserId])
+}
+
+model ClassEnrollment {
+  classroomId String @db.Uuid
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  studentUserId String @db.Uuid
+  student User @relation(fields: [studentUserId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  isActive Boolean @default(true)
+  joinedAt DateTime @default(now()) @db.Timestamp(3)
+  @@id([classroomId, studentUserId])
+  @@index([studentUserId])
+}
+
+model ClassTopic {
+  classroomId String @db.Uuid
+  classroom Classroom @relation(fields: [classroomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  topicId String @db.Uuid
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@id([classroomId, topicId])
+  @@index([topicId])
 }
 model Level {
   id String @id @default(uuid()) @db.Uuid
@@ -105,6 +150,9 @@ model GameSession {
   startedAt DateTime @default(now())
   finishedAt DateTime?
   items SessionItem[]
+  classroomId String? @db.Uuid
+  classroom Classroom? @relation(fields: [classroomId], references: [id], onDelete: Restrict, onUpdate: NoAction)
+  @@index([classroomId])
   @@unique([userId, createKey])
   @@index([userId, startedAt])
 }
@@ -169,7 +217,24 @@ model Unit {
   sortOrder Int
   status String @default("DRAFT")
   levels Level[]
+  draft UnitDraft?
   @@unique([topicId, sortOrder])
+}
+model TopicDraft {
+  topicId String @id @db.Uuid
+  topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
+  title String
+  sortOrder Int
+  version Int @default(1)
+  updatedAt DateTime @default(now()) @db.Timestamp(3)
+}
+model UnitDraft {
+  unitId String @id @db.Uuid
+  unit Unit @relation(fields: [unitId], references: [id], onDelete: Restrict)
+  title String
+  sortOrder Int
+  version Int @default(1)
+  updatedAt DateTime @default(now()) @db.Timestamp(3)
 }
 model QuizSet {
   id String @id @default(uuid()) @db.Uuid

@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-03T08:36:08.825Z",
+  "samePath": true,
+  "initialLocks": [
+    true,
+    false,
+    false
+  ],
+  "sequentialCompletion": true,
+  "sessions": [
+    "5621c672-73c8-4de7-a366-843001279071",
+    "13cc3e2d-67b7-477a-994b-c897a963c44b",
+    "0bdb0f3e-e880-42fa-8a48-3d1a7aa28d47"
+  ],
+  "modes": [
+    "CLASSIC_QUIZ",
+    "TRUE_FALSE",
+    "MATCHING_PAIRS"
+  ],
+  "stars": [
+    3,
+    3,
+    3
+  ],
+  "contentCreatedAfterBuild": true,
+  "pageErrors": []
+}

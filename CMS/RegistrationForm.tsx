@@ -1,0 +1,41 @@
+import React, { useState } from 'react';
+
+type Role = 'STUDENT' | 'TEACHER';
+type Registration = { role: Role; username: string; displayName: string; password: string };
+
+export function RegistrationForm({ initialRole, busy, submit }: {
+  initialRole: Role;
+  busy: boolean;
+  submit: (registration: Registration) => Promise<void>;
+}) {
+  const [role, setRole] = useState(initialRole);
+  const [username, setUsername] = useState('');
+  const [displayName, setDisplayName] = useState('');
+  const [password, setPassword] = useState('');
+  const [confirmation, setConfirmation] = useState('');
+  const [error, setError] = useState('');
+
+  return <form id="cms-register" className="card" onSubmit={event => {
+    event.preventDefault();
+    setError('');
+    if (password !== confirmation) { setError('Mật khẩu xác nhận chưa khớp.'); return; }
+    if (new TextEncoder().encode(password).length > 72) { setError('Mật khẩu vượt 72 byte UTF-8.'); return; }
+    void submit({ role, username: username.trim(), displayName: displayName.trim(), password }).finally(() => {
+      setPassword(''); setConfirmation('');
+    });
+  }}>
+    <h2>Tạo tài khoản</h2>
+    <p>Giáo viên có thể dùng CMS ngay sau khi đăng nhập. Học sinh đăng nhập trong game.</p>
+    {error && <p role="alert" className="error">{error}</p>}
+    <fieldset disabled={busy}>
+      <label>Vai trò đăng ký<select value={role} onChange={event => setRole(event.target.value as Role)}>
+        <option value="STUDENT">Học sinh</option><option value="TEACHER">Giáo viên</option>
+      </select></label>
+      <label>Tên hiển thị<input required maxLength={160} autoComplete="nickname" value={displayName} onChange={event => setDisplayName(event.target.value)}/></label>
+      <label>Tên đăng nhập mới<input required maxLength={80} autoComplete="username" value={username} onChange={event => setUsername(event.target.value)}/></label>
+      <label>Mật khẩu mới<input required minLength={12} maxLength={72} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)}/></label>
+      <label>Xác nhận mật khẩu<input required type="password" autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)}/></label>
+      <button>Tạo tài khoản</button>
+    </fieldset>
+  </form>;
+}

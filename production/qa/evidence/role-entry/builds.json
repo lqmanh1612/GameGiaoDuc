@@ -1,0 +1,21 @@
+{
+  "windows": {
+    "jobId": "build-2617cac0b5",
+    "result": "succeeded",
+    "path": "Builds/RoleEntryWindows/GameGiaoDuc.exe",
+    "durationSeconds": 218.1926295,
+    "sizeMb": 195.66,
+    "summaryErrors": 10,
+    "summaryWarnings": 497
+  },
+  "webgl": {
+    "jobId": "build-8c71654f37",
+    "result": "succeeded",
+    "path": "Builds/WebGL",
+    "durationSeconds": 511.2900062,
+    "sizeMb": 118.48,
+    "summaryErrors": 23,
+    "summaryWarnings": 381
+  },
+  "note": "Success is the Unity BuildReport result, not a zero-error claim. See diagnostics and runtime verification."
+}

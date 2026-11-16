@@ -13,6 +13,10 @@ namespace GameGiaoDuc.Learning
         private bool busy;
         private TopicsDto topics;
         private TopicDto topic;
+        private ClassroomDto classroom;
+        private ClassroomsDto classrooms;
+        private bool showingClassrooms;
+        private string role;
         private PathDto path;
         private PathLevelDto selected;
         private PathQuestionDto question;
@@ -63,42 +67,82 @@ namespace GameGiaoDuc.Learning
                 case "MODE_OR_CONTENT_UNAVAILABLE": return "Phiên bản game chưa hỗ trợ bài này hoặc nội dung đã ngừng phát hành.";
                 case "LOGIN_RATE_LIMIT": return "Bạn đã thử đăng nhập nhiều lần. Vui lòng chờ trước khi thử lại.";
                 case "CSRF_INVALID": return "Phiên bảo mật đã thay đổi. Vui lòng đăng nhập lại.";
+                case "TOPIC_NOT_FOUND":
+                case "LEVEL_NOT_FOUND": return "Bài học hoặc chủ đề không còn truy cập được. Hãy mở lại danh sách.";
+                case "CLASS_CODE_INVALID": return "Mã lớp không còn hiệu lực. Hãy hỏi giáo viên.";
+                case "CLASS_MEMBERSHIP_REMOVED": return "Bạn đã được gỡ khỏi lớp. Hãy liên hệ giáo viên.";
+                case "CLASS_JOIN_RATE_LIMIT": return "Bạn đã thử quá nhiều lần. Hãy chờ rồi thử lại.";
                 default: return "Chưa nhận được kết quả xác nhận. Kiểm tra kết nối rồi thử lại; hệ thống sẽ kiểm tra trạng thái trước khi gửi lại đáp án.";
             }
         }
         private IEnumerator Boot()
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<AuthReply>("/auth/me",null,_=>{});
+            yield return Call<AuthReply>("/auth/me",null,r=>role=r.user.role);
             if(lastError=="LOGIN_REQUIRED"){lastError=null;ShowLogin();yield break;}
             if(lastError==null)yield return LoadTopics();
         }
-        private void ShowLogin(){lastError=null;view.Login(endpoint,Login);}
+        private void ShowLogin(){lastError=null;classroom=null;topic=null;showingClassrooms=false;view.Login(endpoint,Login);}
         private void Login(string username,string password,string url)
         {endpoint=url;api.BaseUrl=url;Run(LoginFlow(username,password),ShowLogin);}
         private IEnumerator LoginFlow(string username,string password)
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>api.Csrf=r.csrfToken);
+            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;});
             if(lastError==null)yield return LoadTopics();
         }
         private IEnumerator LoadTopics()
         {
-            yield return Call<TopicsDto>("/topics",null,r=>topics=r);if(lastError!=null)yield break;
-            view.Topics(topics,t=>{topic=t;scrollPosition=1;Run(LoadPath(true),RefreshPath);},History,Logout);
+            yield return Call<TopicsDto>("/topics"+ClassQuery,null,r=>topics=r);if(lastError!=null)yield break;
+            topic=null;
+            showingClassrooms=false;
+            Action switchSection=role=="STUDENT"?OpenClassrooms:null;
+            view.Topics(topics,t=>{topic=t;scrollPosition=1;Run(LoadPath(true),RefreshPath);},History,Logout,
+                switchSection,classroom==null?"Giáo trình":classroom.name);
         }
+        private string ClassQuery=>classroom==null?"":"?classroomId="+Uri.EscapeDataString(classroom.id);
+        private void OpenCurriculum(){classroom=null;topic=null;Run(LoadTopics(),OpenCurriculum);}
+        private void OpenClassrooms(){Run(LoadClassrooms(),OpenClassrooms);}
+        private IEnumerator LoadClassrooms()
+        {
+            yield return Call<ClassroomsDto>("/classrooms",null,r=>classrooms=r);
+            if(lastError!=null)yield break;
+            classroom=null;topic=null;showingClassrooms=true;RenderClassrooms();
+        }
+        private void RenderClassrooms(string error=null)
+        {
+            view.Classrooms(classrooms,chosen=>{classroom=chosen;Run(LoadTopics(),OpenClassrooms);},
+                code=>Run(JoinClass(code),OpenClassrooms),OpenCurriculum,History,Logout,error);
+        }
+        private IEnumerator JoinClass(string code)
+        {
+            yield return Call<JoinClassReply>("/classrooms/join",JsonUtility.ToJson(new JoinClassBody{code=code}),_=>{});
+            if(lastError=="CLASS_CODE_INVALID"||lastError=="CLASS_MEMBERSHIP_REMOVED"||lastError=="CLASS_JOIN_RATE_LIMIT")
+            {
+                var message=Message(lastError);lastError=null;RenderClassrooms(message);yield break;
+            }
+            if(lastError==null)yield return LoadClassrooms();
+        }
+        private void BackToTopics(){Run(LoadTopics(),classroom==null?OpenCurriculum:OpenClassrooms);}
         private void RefreshPath(){Run(LoadPath(true),RefreshPath);}
         private IEnumerator LoadPath(bool render)
         {
-            yield return Call<PathDto>("/topics/"+topic.id+"/units",null,r=>path=r);if(lastError!=null)yield break;
+            yield return Call<PathDto>("/topics/"+topic.id+"/units"+ClassQuery,null,r=>path=r);if(lastError!=null)yield break;
             if(render)RenderPath();
         }
-        private void RenderPath(){view.Path(path,scrollPosition,Detail,()=>Run(LoadTopics(),ShowLogin),History,Logout);}
+        private void RenderPath(){view.Path(path,scrollPosition,Detail,BackToTopics,History,Logout);}
         private void Detail(PathLevelDto level){selected=level;scrollPosition=view.ScrollPosition;view.Detail(level,StartLevel);}
         private void StartLevel()
         {
-            var request=JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=Guid.NewGuid().ToString()});
+            var request=NewSessionBody();
             Action retry=null;retry=()=>Run(StartFlow(request),retry);retry();
+        }
+        private string NewSessionBody()
+        {
+            var key=Guid.NewGuid().ToString();
+            return classroom==null
+                ?JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=key})
+                :JsonUtility.ToJson(new CreateClassSessionDto{levelId=selected.id,requestId=key,classroomId=classroom.id});
         }
         private IEnumerator StartFlow(string body)
         {
@@ -142,7 +186,14 @@ namespace GameGiaoDuc.Learning
             SessionStateDto state=null;yield return Call<SessionStateDto>("/game-sessions/"+sessionId,null,r=>state=r);if(lastError!=null)yield break;
             if(state.status=="COMPLETED")result=state;
             else {yield return Call<ResultDto>("/game-sessions/"+sessionId+"/finish","{}",r=>result=r);if(lastError!=null)yield break;}
-            yield return LoadPath(false);if(lastError!=null)yield break;
+            yield return LoadPath(false);
+            if(lastError=="TOPIC_NOT_FOUND"&&classroom!=null)
+            {
+                lastError=null;
+                view.Results(result,selected,null,OpenClassrooms,OpenClassrooms,OpenClassrooms,currentMode=="MATCHING_PAIRS",false);
+                yield break;
+            }
+            if(lastError!=null)yield break;
             var nodes=path.units.SelectMany(u=>u.levels).ToArray();int index=Array.FindIndex(nodes,l=>l.id==result.levelId);
             var best=index>=0?nodes[index]:selected;var next=index>=0&&index+1<nodes.Length?nodes[index+1]:null;
             view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null)Detail(next);},currentMode=="MATCHING_PAIRS");
@@ -150,7 +201,7 @@ namespace GameGiaoDuc.Learning
         private void History(){if(view.Screen=="path")scrollPosition=view.ScrollPosition;Run(HistoryFlow(),History);}
         private IEnumerator HistoryFlow()
         {
-            yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else Run(LoadTopics(),ShowLogin);}));
+            yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else if(showingClassrooms)OpenClassrooms();else BackToTopics();}));
         }
         private void Logout(){Run(LogoutFlow(),Logout);}
         private IEnumerator LogoutFlow(){yield return Call<AuthReply>("/auth/logout","{}",_=>{});if(lastError==null){api.Csrf=null;sessionId=null;topic=null;ShowLogin();}}
@@ -162,7 +213,7 @@ namespace GameGiaoDuc.Learning
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
         public void SmokeLogin(string json)
         {
-            if(busy)return;var input=JsonUtility.FromJson<SmokeInput>(json);api.BaseUrl=endpoint;busy=true;StartCoroutine(Smoke(input));
+            if(busy)return;var input=JsonUtility.FromJson<SmokeInput>(json);if(!string.IsNullOrEmpty(input.apiRoot))endpoint=input.apiRoot;api.BaseUrl=endpoint;busy=true;StartCoroutine(Smoke(input));
         }
         private string EvidenceDirectory()
         {
@@ -179,10 +230,20 @@ namespace GameGiaoDuc.Learning
             var proof=new AuthProof{platform=Application.platform.ToString()};
             yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);if(lastError!=null){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}proof.login=true;
             yield return Call<AuthReply>("/auth/me",null,_=>proof.authenticated=true);
+            if(!string.IsNullOrEmpty(input.classCode))
+            {
+                yield return LoadClassrooms();
+                if(lastError==null)yield return JoinClass(input.classCode);
+                classroom=classrooms?.classrooms.SingleOrDefault();
+                if(classroom==null||lastError!=null){Debug.LogError("LP_SMOKE_CLASS_ERROR "+lastError);busy=false;yield break;}
+                yield return Capture("00-class-membership");
+                yield return LoadTopics();
+                if(lastError!=null){Debug.LogError("LP_SMOKE_CLASS_ERROR "+lastError);busy=false;yield break;}
+            }
             topic=string.IsNullOrEmpty(input.topicId)?topics.topics[0]:topics.topics.Single(t=>t.id==input.topicId);
             yield return LoadPath(true);yield return Capture("01-learning-path");
             selected=path.units.SelectMany(u=>u.levels).First(l=>l.isUnlocked&&l.available&&(string.IsNullOrEmpty(input.levelId)||l.id==input.levelId));view.Detail(selected,StartLevel);yield return Capture("02-level-detail");view.CloseModal();
-            yield return StartFlow(JsonUtility.ToJson(new CreateSessionDto{levelId=selected.id,requestId=Guid.NewGuid().ToString()}));
+            yield return StartFlow(NewSessionBody());
             int safety=0;
             while((view.Screen=="question"||view.Screen=="board")&&safety++<100&&lastError==null)
             {
@@ -197,6 +258,16 @@ namespace GameGiaoDuc.Learning
             yield return Capture("05-result");Debug.Log("LP_SMOKE_RESULT "+JsonUtility.ToJson(result));
             var dir=EvidenceDirectory();if(dir!=null)System.IO.File.WriteAllText(System.IO.Path.Combine(dir,"windows-result.json"),JsonUtility.ToJson(result,true));
             yield return HistoryFlow();yield return Capture("06-history");
+            if(!string.IsNullOrEmpty(input.classCode))
+            {
+                string joinedId=classroom.id;
+                yield return LogoutFlow();
+                if(lastError==null)yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);
+                if(lastError==null)yield return LoadClassrooms();
+                if(lastError==null&&classrooms.classrooms.Any(item=>item.id==joinedId))Debug.Log("LP_CLASS_RELOGIN_PASS");
+                else Debug.LogError("LP_SMOKE_CLASS_RELOGIN_ERROR "+lastError);
+                busy=false;view.Busy(false);yield break;
+            }
             Debug.Log("LP_AUTH_READY_FOR_EXPIRY");
             yield return new WaitForSecondsRealtime(Mathf.Max(20,input.expiryWaitSeconds));
             yield return Call<AuthReply>("/auth/me",null,_=>{});proof.expired=lastError=="LOGIN_REQUIRED";

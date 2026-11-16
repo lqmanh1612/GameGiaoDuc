@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-11-16T06:19:12.709Z",
+  "passed": true,
+  "modes": [
+    "CLASSIC_QUIZ",
+    "TRUE_FALSE",
+    "MATCHING_PAIRS"
+  ],
+  "staleQuizSetDraftRejected": true,
+  "publishedQuizSetRevisionPreserved": true,
+  "gameplayWrites": 0,
+  "pathDraftChecks": {
+    "privateUntilPublished": true,
+    "foreignAndStudentDenied": true,
+    "unitAndLevelMoves": true,
+    "bothVersionsIncremented": true,
+    "staleAndPublishedNeighborRejected": true
+  }
+}

@@ -14,7 +14,7 @@ export const config = {
   port: Number(process.env.PORT ?? 3100),
   production: process.env.NODE_ENV === 'production',
   origin: process.env.APP_ORIGIN ?? 'http://localhost:3100',
-  webRoot: path.resolve(backendRoot, '../Builds/WebGL'),
+  webRoot: path.resolve(backendRoot, '../Builds/ADR0011WebGL'),
   cmsRoot:path.resolve(backendRoot,'../CMS/dist'),
 };
 

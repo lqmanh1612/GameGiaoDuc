@@ -1,8 +1,24 @@
 # Teacher CMS tối thiểu
 
+## Lối vào theo vai trò — Story010
+
+Mở http://localhost:3100/ sau khi triển khai backend và migration ADR-0011.
+Học sinh có thể tự đăng ký trên trang CMS, sau đó đăng nhập trong game để vào
+**Giáo trình** hoặc **Lớp của tôi**. Mã lớp nhập một lần để gia nhập.
+Giáo viên chọn **Đăng nhập giáo viên**, soạn câu hỏi, chuẩn bị chủ đề/chương,
+tạo Quiz Set, tạo bài học, xem trước và xuất bản, rồi xem báo cáo nội dung sở hữu.
+Admin chọn **Đăng nhập Admin**; sau đăng nhập mở ngay Quản trị để cấp tài khoản,
+quản lý quyền/trạng thái, hoặc chuyển sang quản trị nội dung và báo cáo hệ thống.
+Quyền thật lấy từ server; chọn nút Admin không cấp thêm quyền cho tài khoản.
+
+Trong **Lớp học**, giáo viên tạo lớp, gắn chủ đề đã xuất bản, nhận mã, quản lý
+thành viên và xem báo cáo tổng hợp. Giao diện hiển thị mã khi tạo hoặc đổi mã.
+Sĩ số lớp và số học sinh có lượt hoàn thành được hiển thị riêng. Chi tiết API
+tại `docs/architecture/adr-0011-api.md`.
+
 Mở http://localhost:3100/cms/ sau khi API chạy. Giao diện React/TypeScript dùng
 API cùng origin, cookie session và CSRF theo ADR-0002. Không lưu mật khẩu vào
-localStorage/PlayerPrefs. Chỉ Teacher/Admin xem được nội dung do chính mình sở hữu.
+localStorage/PlayerPrefs. Teacher quản lý nội dung sở hữu; Admin quản trị toàn hệ thống theo ADR-0009.
 
 Tại `C:/GameTTS/GameGiaoDuc/CMS`:
 
@@ -38,7 +54,8 @@ chưa phải chương trình học đã được giáo viên thẩm định.
 
 Giới hạn: Classic/Đúng-Sai 10 câu, 15 giây/câu, pass60%; chưa chỉnh luật chấm điểm,
 chưa chuyển vị trí bài đã publish, chưa sửa metadata Topic/Unit đã phát hành,
-Matching cố định5 bảng,45 giây/bảng theo ADR0008. Chưa có tài khoản tự đăng ký hoặc dashboard báo cáo.
+Matching cố định 5 bảng, 45 giây/bảng theo ADR-0008. Báo cáo tổng hợp và Admin
+đã có theo Story007. Tự đăng ký và quản lý lớp dùng API ADR-0011.
 
 Kiểm thử backend: `npm test` trong Backend. Browser QA:
 `node --import tsx scripts/verify-cms-browser.ts` (cần Playwright/Chromium tại

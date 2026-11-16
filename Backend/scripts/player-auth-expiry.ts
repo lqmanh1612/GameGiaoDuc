@@ -13,7 +13,7 @@ try {
       await new Promise(r => setTimeout(r, 500));
     }
   }
-  const local = JSON.parse(fs.readFileSync('.runtime/config.json', 'utf8'));
+  const local = JSON.parse(fs.readFileSync(process.argv[3] || '.runtime/config.json', 'utf8'));
   const user = await db.user.findUniqueOrThrow({ where: { username: local.DEMO_USERNAME } });
   const changed = await db.authSession.updateMany({where:{sess:{path:['userId'],equals:user.id}},data:{expire:new Date(Date.now()-1000)}});
   if (!changed.count) throw new Error('No authenticated session found to expire.');

@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-03T10:11:16.329Z",
+  "publicThreeRoles": true,
+  "mobileNoHorizontalOverflow": true,
+  "adminChoiceDoesNotElevateTeacher": true,
+  "teacherGuidanceAndReports": true,
+  "adminStartsWithAccountManagement": true,
+  "studentGetsGameLinkWithoutCms": true,
+  "noSelfRegistration": true,
+  "pageErrors": []
+}

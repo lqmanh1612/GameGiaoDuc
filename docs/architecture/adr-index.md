@@ -47,3 +47,15 @@ user approval activated after Matching verification. Admin account/role/active
 operations with last-Admin protection, revoke-on-change, global CMS moderation;
 scoped reports. Cookie transport/TTL/scoring/schema unchanged; extends security
 policy explicitly. Story007 may proceed.
+
+[ADR0011](adr-0011-registration-and-classrooms-proposed.md) ACCEPTED:
+user confirmed immediate Teacher self-registration, Admin curriculum versus
+Teacher lessons through class codes, and persistent one-time class enrollment.
+The technical policy is approved. Prisma migration, backend, CMS and Unity were
+verified together on an isolated database with Windows and WebGL. The
+[legacy-topic mapping](adr-0011-legacy-topic-mapping.md) was finalized after
+comparison with the live database on 2026-11-15.
+
+[ADR0010](adr-0010-cms-path-drafts-proposed.md) ACCEPTED and applied locally.
+Story009 covers private Topic/Unit metadata drafts and draft sibling ordering,
+plus the inline question and visual preview authoring flows.

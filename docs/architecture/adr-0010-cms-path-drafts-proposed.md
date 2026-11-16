@@ -1,8 +1,6 @@
 # ADR-0010 — Topic/Unit metadata drafts and final authoring controls
 
-Status: DEFERRED TO BACKLOG2026-11-01. User explicitly chose to keep the current
-CMS and backlog these items. This ADR is NOT accepted; no schema/implementation
-is authorized by it. DDL remains an unapplied proposal outside migrations.
+Status: ACCEPTED. The user authorized ADR-0010 to finish CMS authoring.
 Depends on accepted ADR0002/0004/0005/0006/0008/0009. GDD v2 §7, LP19 and delivery.
 ADR0006 explicitly deferred published Topic/Unit metadata edits until a draft design.
 
@@ -12,7 +10,7 @@ Add TopicDraft and UnitDraft, each one-to-one with its existing parent, with
 title,sortOrder,version,updatedAt. Immutable owner/Topic links remain on existing
 Topic/Unit; drafts cannot transfer ownership or move Unit to another Topic.
 Migration creates two EMPTY tables only, no backfill or gameplay/history rewrite.
-DDL proposal: proposals/cms-path-draft-schema.sql (not an applied migration).
+Implemented as additive migration `202611160005_cms_path_drafts`.
 Opening an editor lazily copies current metadata into a missing draft; new Topic/
 Unit creation also initializes its private draft. Saving checks actor ownership
 (Admin global), locks parent, requires expected version; stale409. Draft metadata
@@ -59,10 +57,10 @@ planned: public Topic/Unit DTOs are unchanged. Old clients continue to read only
 published metadata. Rollback disables new authoring endpoints/UI while retaining
 draft tables and all content/history; no destructive down migration.
 
-## Acceptance and approval
+## Acceptance
 
-Approve the two tables, lazy draft copy, title-only published edits and locked
-published order before implementation. Test student never sees draft names,
+The approved implementation adds two tables, lazy draft copy, title-only
+published edits and locked published order. Test student never sees draft names,
 foreignTeacher403, Admin global edits preserve owner, optimistic/concurrent409,
 atomic publish and parent validation, unpublished adjacent Up/Down, published
 neighbor denied with no partial swap, legacy order preservation, immutable active
@@ -70,3 +68,7 @@ sessions/history/progress, inline question stale hash behavior, visual preview
 has no gameplay writes, and actual browser controls/loading/errors.
 This closes authoring gaps; it does not substitute for educator/usability sign-off
 or claim hosted production deployment. All files stay inside GameGiaoDuc.
+
+Local migration and checks passed. See
+`production/qa/evidence/cms-path-drafts/result.json` and
+`production/qa/evidence/cms-path-drafts/migration-applied-local.json`.

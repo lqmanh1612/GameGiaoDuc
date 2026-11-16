@@ -14,7 +14,7 @@ test('GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinne
   const username = 'lp-' + randomUUID(), password = randomUUID();
   const user = await db.user.create({ data: { username, passwordHash: await bcrypt.hash(password, 4), displayName: 'LP Test' } });
   const seed = await db.level.findUniqueOrThrow({ where: { id: '21000000-0000-4000-8000-000000000001' }, include: { publishedRevision: true } });
-  const topic = await db.topic.create({ data: { ownerUserId: '00000000-0000-4000-8000-000000000001', title: 'LP test fixture', status: 'PUBLISHED' } });
+  const topic = await db.topic.create({ data: { ownerUserId: '00000000-0000-4000-8000-000000000001', title: 'LP test fixture', distribution: 'CURRICULUM', status: 'PUBLISHED' } });
   const units = await Promise.all([1,2,3].map(sortOrder => db.unit.create({ data: { topicId: topic.id, title: 'Unit ' + sortOrder, sortOrder, status: 'PUBLISHED' } })));
   const levels: Level[] = [];
   for (let i=0;i<2;i++) {
@@ -83,6 +83,6 @@ test('GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinne
     await db.sessionItem.deleteMany({where:{session:{userId:user.id}}}); await db.gameSession.deleteMany({where:{userId:user.id}});
     await db.userLevelProgress.deleteMany({where:{userId:user.id}}); await db.userModeBest.deleteMany({where:{userId:user.id}});
     await db.level.updateMany({where:{topicId:topic.id},data:{publishedRevisionId:null}}); await db.levelRevision.deleteMany({where:{level:{topicId:topic.id}}});
-    await db.level.deleteMany({where:{topicId:topic.id}}); await db.unit.deleteMany({where:{topicId:topic.id}}); await db.topic.delete({where:{id:topic.id}}); await db.user.delete({where:{id:user.id}}); await db.$disconnect();
+    await db.level.deleteMany({where:{topicId:topic.id}}); await db.unitDraft.deleteMany({where:{unit:{topicId:topic.id}}}); await db.unit.deleteMany({where:{topicId:topic.id}}); await db.topicDraft.deleteMany({where:{topic:{id:topic.id}}}); await db.topic.delete({where:{id:topic.id}}); await db.user.delete({where:{id:user.id}}); await db.$disconnect();
   }
 });

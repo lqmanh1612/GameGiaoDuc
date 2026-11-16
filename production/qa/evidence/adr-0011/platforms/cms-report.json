@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "memberCount": 2,
+  "report": {
+    "completedAttempts": 2,
+    "learnersWithCompletedAttempts": 2,
+    "averageAccuracy": 100
+  },
+  "platformResults": {
+    "windows": {
+      "sessionId": "5f977c11-1da0-4ddd-bb81-a9e786d12344",
+      "levelId": "999e00f7-250f-40b1-a18d-bfb612500a02",
+      "score": 1840,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED"
+    },
+    "webgl": {
+      "sessionId": "6736f46f-509a-4100-86a9-c5a2cdd5acc2",
+      "levelId": "999e00f7-250f-40b1-a18d-bfb612500a02",
+      "score": 1820,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED"
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-03T08:42:11.248Z",
+  "sameAccount": true,
+  "samePath": true,
+  "savedCompletedSessions": 6,
+  "storedSubmissions": 50,
+  "allStars": 3,
+  "windowsAuthAllModes": true,
+  "sourceGameBuildsUnmodified": true,
+  "windowsExeSha256": "2a0a53cec3d7c7fbd57b3d5aca7f8c7cc4e4cedea28e638a1da349a3c891931b",
+  "webglWasmSha256": "3b40ef9936d404b037f01137d9e2170ac58fd24329ebd60b373f175b42b3334a",
+  "sessions": [
+    {
+      "id": "f6be03ad-2b8a-4b47-80c0-aaf83e8df498",
+      "mode": "CLASSIC_QUIZ",
+      "levelId": "1b08b267-fc1d-402c-a9fd-f6f7070550d1",
+      "score": 1840,
+      "correctUnits": 10,
+      "totalUnits": 10
+    },
+    {
+      "id": "40064c36-b98b-4c39-a4cb-bf2934495110",
+      "mode": "TRUE_FALSE",
+      "levelId": "bd818130-9c97-48d3-9025-23b4479ddf5c",
+      "score": 1840,
+      "correctUnits": 10,
+      "totalUnits": 10
+    },
+    {
+      "id": "c9dfd41c-6bd7-4db6-af8f-93ae25847a8e",
+      "mode": "MATCHING_PAIRS",
+      "levelId": "88fdd3d8-94e3-490a-af71-dc01c326ef2b",
+      "score": 3380,
+      "correctUnits": 20,
+      "totalUnits": 20
+    },
+    {
+      "id": "13cc3e2d-67b7-477a-994b-c897a963c44b",
+      "mode": "TRUE_FALSE",
+      "levelId": "bd818130-9c97-48d3-9025-23b4479ddf5c",
+      "score": 1829,
+      "correctUnits": 10,
+      "totalUnits": 10
+    },
+    {
+      "id": "5621c672-73c8-4de7-a366-843001279071",
+      "mode": "CLASSIC_QUIZ",
+      "levelId": "1b08b267-fc1d-402c-a9fd-f6f7070550d1",
+      "score": 1828,
+      "correctUnits": 10,
+      "totalUnits": 10
+    },
+    {
+      "id": "0bdb0f3e-e880-42fa-8a48-3d1a7aa28d47",
+      "mode": "MATCHING_PAIRS",
+      "levelId": "88fdd3d8-94e3-490a-af71-dc01c326ef2b",
+      "score": 3360,
+      "correctUnits": 20,
+      "totalUnits": 20
+    }
+  ]
+}

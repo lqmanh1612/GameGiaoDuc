@@ -1,0 +1,44 @@
+[
+  {
+    "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\AuthScreen.prefab",
+    "bytes": 151821,
+    "sha256": "9283B69107049C15BBC383AC4C6361A9BB49F9452DC1C7BE233353BA14DE97D6",
+    "modified": "2026-11-03T09:47:36.9081938Z"
+  },
+  {
+    "path": "Assets\\_Game\\Scripts\\LearningPath\\LoginPortalLinks.cs",
+    "bytes": 1668,
+    "sha256": "3EA92E5617856E8795EC0B8AB95EDEB7F33F443F53B28360A7B60098B15583F5",
+    "modified": "2026-11-03T09:46:43.9520097Z"
+  },
+  {
+    "path": "CMS\\dist\\app.js",
+    "bytes": 266582,
+    "sha256": "A9332B2BB442222E3998BCB31204CA76DF0AE96901B536D1BA4B192C16295080",
+    "modified": "2026-11-03T10:11:03.4540364Z"
+  },
+  {
+    "path": "CMS\\dist\\app.css",
+    "bytes": 3122,
+    "sha256": "975345CC8EC8F283F12442BB808216C554C62FC30F643B5A980616ED05550879",
+    "modified": "2026-11-03T10:11:03.4535202Z"
+  },
+  {
+    "path": "Builds\\RoleEntryWindows\\GameGiaoDuc_Data\\Managed\\Assembly-CSharp.dll",
+    "bytes": 81920,
+    "sha256": "3DDCA5EA73AE1BED2FCB554720CB13115016956DE31F55E9DE4F2FA7A4CC9590",
+    "modified": "2026-11-03T09:59:12.544113Z"
+  },
+  {
+    "path": "Builds\\WebGL\\Build\\WebGL.wasm",
+    "bytes": 108409824,
+    "sha256": "99D79326748F7B7B9BB452DA48D9F2ED5DD6CBD4839DBFC6C0A8B2D3D0E1FF77",
+    "modified": "2026-11-03T10:07:34.7970484Z"
+  },
+  {
+    "path": "Builds\\WebGL\\Build\\WebGL.data",
+    "bytes": 14961979,
+    "sha256": "3C8A205B76B6941FAFA263E8EDFA2F6E24AC6CCBFB20AC0B2CD29DBE69DBC7D6",
+    "modified": "2026-11-03T10:07:34.526468Z"
+  }
+]

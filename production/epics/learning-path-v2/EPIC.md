@@ -25,8 +25,9 @@ Matching ADR then Matching → Dashboard/Admin → full MVP acceptance.
 | story-005-true-false.md | Integration/UI | Done, Windows/WebGL technical acceptance |
 | story-006-matching.md | Integration/UI | Done, Windows/WebGL technical acceptance |
 | story-007-dashboard-admin.md | Integration/UI | Done, scoped API/CMS technical acceptance |
-| story-008-mvp-acceptance.md | Integration/UI/Config | Planned after all features |
-| story-009-authoring-completion.md | Integration/UI/Data | Backlog; user keeps current CMS |
+| story-008-mvp-acceptance.md | Integration/UI/Config | Done for agreed local MVP; other-machine AC3 deferred by user exception2026-11-03 |
+| story-009-authoring-completion.md | Integration/UI/Data | Done for local CMS scope; ADR-0010 migration applied and browser checks passed |
+| story-010-role-entry.md | UI/Integration | Done, scoped technical verification; three roles, CMS/Windows/WebGL |
 No central story index or control manifest found; direct GDD LP trace retained.
 
 Latest2026-11-01: CMS/Classic and True/False technical gates complete. Matching

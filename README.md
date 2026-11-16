@@ -4,6 +4,12 @@ Unity educational single-player MVP: Learning Path, Classic Quiz, True/False,
 Matching Pairs, Express API/PostgreSQL, React Teacher CMS and Admin/reporting.
 Current technical gates: Stories004–007 passed. Full GDD/delivery acceptance is
 tracked separately; do not infer it from a successful build.
+Story008 technical run2026-11-03 passed same-path3mode Windows/WebGL,11backend
+groups, isolated installation and backup restore. User accepted current MVP after
+viewing/playing2026-11-03 and authorized temporarily deferring other-machine setup.
+Story008 is closed for local MVP scope with that exception; portability is still
+untested. See production/qa/evidence/mvp-acceptance/acceptance-exception.md and report.md
+and mvp-demo.html (three original video clips in a playable playlist).
 
 ## Run locally
 
@@ -13,6 +19,8 @@ embedded-postgres dependency, Prisma6.19.3. Keep lockfiles. From this project:
 ```powershell
 Set-Location Backend
 npm.cmd ci
+npm.cmd run dev:setup
+npm.cmd run generate
 powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1
 node --import tsx scripts/seed-teacher.ts
 # Explicit optional local Admin bootstrap, never automatic or for production:
@@ -23,8 +31,11 @@ npm.cmd run build
 ```
 
 API binds localhost:3100; persistent development PostgreSQL uses55432.
-Open http://localhost:3100/cms/ or http://localhost:3100/game/.
-Latest Windows: Builds/MatchingWindows/GameGiaoDuc.exe. In Unity, open
+Open http://localhost:3100/cms/ to register as a student or teacher and to manage
+content and classrooms. http://localhost:3100/game/ serves Builds/ADR0011WebGL.
+Students sign in there to access the curriculum and join classes by code.
+See docs/architecture/adr-0011-api.md.
+Latest Windows: Builds/ADR0011Windows/GameGiaoDuc.exe. In Unity, open
 Assets/_Game/Scenes/LearningPath.unity and Play with the backend running.
 On this machine Builds is a junction to D:/GameTTS/GameGiaoDuc/Builds; existing
 paths and localhost/game/ remain valid and future output under Builds goes to D.
@@ -33,6 +44,8 @@ Credentials are generated privately in Backend/.runtime/config.json (DEMO_*,
 TEACHER_*, ADMIN_*). Do not commit/share that file or a colleague's database.
 Each teammate runs setup for a separate database/credentials; CMS content is
 database data and does not transfer automatically with source files.
+Use `docs/verify-on-another-machine.md` to record setup and build verification
+on a separate machine.
 
 Backend/.env.example documents process variables; the server does not auto-load
 .env. Both clients use server cookie sessions and CSRF. No Bearer/JWT or credentials

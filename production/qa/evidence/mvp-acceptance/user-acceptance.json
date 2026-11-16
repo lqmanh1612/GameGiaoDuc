@@ -1,0 +1,16 @@
+{
+  "recordedDate": "2026-11-03",
+  "source": "Explicit user reply in this chat",
+  "reviewer": "User; name and educator role not provided",
+  "reviewResponse": "Đã xem/chơi, chấp nhận phạm vi MVP hiện tại",
+  "currentMvpScopeAccepted": true,
+  "ac4UserSignOff": true,
+  "independentEducatorCertificationClaimed": false,
+  "otherMachineResponse": "Chưa kiểm tra trên máy khác",
+  "otherMachineVerified": false,
+  "ac3ExternalSetupWaived": true,
+  "waiverScope": "Temporarily defer other-machine setup; NOT VERIFIED, not passed",
+  "waiverSource": "có thể tạm thời bỏ qua để chuyển qua bước tiếp theo không",
+  "story008Status": "Done — agreed local MVP scope with external-machine exception",
+  "deferredScope": "ADR0010/Story009 remains backlog; retain current CMS"
+}

@@ -1,0 +1,22 @@
+{
+  "observedAt": "2026-11-03T08:26:16.280Z",
+  "topicId": "aadd8e08-497b-4935-ab81-175ecbe554d2",
+  "unitId": "19b39b65-3f5b-41cb-ba39-11f4446849e9",
+  "quizSetRevisionId": "71403dc2-2819-46bc-8e67-4c19351ecfc9",
+  "levels": [
+    {
+      "id": "1b08b267-fc1d-402c-a9fd-f6f7070550d1",
+      "mode": "CLASSIC_QUIZ"
+    },
+    {
+      "id": "bd818130-9c97-48d3-9025-23b4479ddf5c",
+      "mode": "TRUE_FALSE"
+    },
+    {
+      "id": "88fdd3d8-94e3-490a-af71-dc01c326ef2b",
+      "mode": "MATCHING_PAIRS"
+    }
+  ],
+  "questions": 25,
+  "createdAfterExistingGameBuilds": true
+}
