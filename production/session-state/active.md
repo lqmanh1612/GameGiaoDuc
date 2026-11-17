@@ -1,5 +1,18 @@
 # Session checkpoint — Learning Path + Classic
 
+## Nút trở về bộ câu hỏi — 2026-11-18
+
+Đã thêm nút Trở về bộ câu hỏi vào màn kết quả Monster Brawl và Knowledge
+Defense cho lượt Chơi tự chọn. PracticeRunClient tạo URL giữ classroomId
+và quizSetId; WebGL dùng PracticeNavigation.jslib để điều hướng cùng tab.
+Các kết quả Classic/TF/Matching cũng dùng nhãn Trở về bộ câu hỏi.
+Hai build WebGL thành công, mỗi build 0 lỗi, 353 cảnh báo. Browser QA đạt:
+chơi hết cả hai trò, bấm nút ở màn kết quả và về đúng classroomId/quizSetId
+trong cùng tab, giữ phiên. Classic/TF/Matching cũng đạt; lịch sử và tiến độ
+chính thức không đổi. Database QA riêng đã được dọn sau kiểm thử.
+Bằng chứng: production/qa/evidence/practice-return/report.md.
+Chưa build/kiểm thử Windows cho thay đổi này.
+
 ## Sửa đường mở bộ từ Unity — 2026-11-18
 
 User báo TestLopHoc mở màn lộ trình rỗng. Đã đọc DB cục bộ: hai bộ cùng tên

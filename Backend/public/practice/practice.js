@@ -178,7 +178,7 @@ async function question(id, run, index, correct, total) {
     app.replaceChildren(card('Hoàn thành lượt luyện tập', element('p', correct + '/' + total + ' ' +
       (run.mode === 'MATCHING_PAIRS' ? 'cặp đúng' : 'câu đúng')),
       button('Chơi lại bộ này', () => begin(run.classroomId, run.quizSetId, run.mode)),
-      button('Đổi minigame', back, true)));
+      button('Trở về bộ câu hỏi', back, true)));
     return;
   }
   const title = element('h2', run.title);

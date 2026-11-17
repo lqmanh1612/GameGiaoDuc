@@ -274,6 +274,8 @@ namespace GameGiaoDuc.MonsterBrawl
                 winner ? "Bạn đã sống sót và hoàn thành ba câu hỏi." : "Hãy nhặt tinh thể để có thêm cơ hội nâng cấp.");
             Label(sidebar, $"{run.Correct}/{run.Answered} câu đúng", 24, 228, 329, 40, 27, Ink, true);
             Label(sidebar, $"{run.Xp} tinh thể  ·  {Mathf.FloorToInt(run.TimeAlive)} giây", 24, 283, 329, 40, 22, Muted);
+            if (practice != null)
+                Button("Trở về bộ câu hỏi", 370, Green, practice.ReturnToSet);
             Primary("Chơi lại", () =>
             {
                 if (practice == null) ResetRun();

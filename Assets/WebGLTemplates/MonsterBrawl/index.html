@@ -22,6 +22,15 @@
       link.href = '/practice/';
       link.textContent = 'Về Chơi tự chọn';
       document.body.appendChild(link);
+      const runId = new URLSearchParams(location.search).get('run');
+      fetch('/api/v1/practice/runs/' + encodeURIComponent(runId))
+        .then(response => response.ok ? response.json() : null)
+        .then(run => {
+          if (!run?.classroomId || !run?.quizSetId) return;
+          link.href = '/practice/?classroomId=' + encodeURIComponent(run.classroomId) +
+            '&quizSetId=' + encodeURIComponent(run.quizSetId);
+          link.textContent = 'Trở về bộ câu hỏi';
+        }).catch(() => {});
     }
     const canvas = document.querySelector('#game');
     const status = document.querySelector('#status');

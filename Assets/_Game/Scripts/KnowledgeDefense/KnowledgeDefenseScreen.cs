@@ -301,6 +301,8 @@ namespace GameGiaoDuc.KnowledgeDefense
             Label(controls, $"{run.Correct}/{run.Answered} câu đúng", 26, 251, 375, 39, 28, Ink, true);
             Label(controls, $"Qua {run.WavesCleared}/{content.waves.Length} đợt · Còn {run.Health} máu",
                 26, 306, 375, 55, 23, Muted);
+            if (practice != null)
+                Action(controls, "Trở về bộ câu hỏi", 26, 402, 375, 48, Frost, practice.ReturnToSet);
             Primary("Chơi lại", () =>
             {
                 if (practice == null) StartOver();

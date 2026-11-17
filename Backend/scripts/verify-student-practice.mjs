@@ -9,7 +9,7 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
   'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const origin = 'http://localhost:3101';
-const folder = path.resolve('../production/qa/evidence/student-practice');
+const folder = path.resolve(process.env.PRACTICE_EVIDENCE_DIR ?? '../production/qa/evidence/student-practice');
 mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
@@ -93,7 +93,7 @@ async function playBrowser(label, count, match) {
   await studentPage.getByText(total + '/' + total + (match ? ' cặp đúng' : ' câu đúng'), { exact: true }).waitFor();
   core.push({ label, total });
   if (label !== 'Classic Quiz') {
-    await button('Đổi minigame').click();
+    await button('Trở về bộ câu hỏi').click();
     return;
   }
   const replay = studentPage.waitForResponse(r => r.url().endsWith('/practice/runs') && r.request().method() === 'POST');
@@ -124,11 +124,12 @@ async function playArcade(label, slug, coordinates) {
   async function answer(index) {
     const answerIndex = run.questions[index].options.findIndex(option => option.text === '4');
     await waitForCanvasButton(coordinates.probe, coordinates.y);
-    const feedback = studentPage.waitForResponse(r => r.url().endsWith('/answers') && r.request().method() === 'POST');
+    const feedback = studentPage.waitForResponse(r => r.url().endsWith('/answers') && r.request().method() === 'POST')
+      .then(async response => ({ status: response.status(), body: await response.json() }));
     await click(coordinates.x, coordinates.y + coordinates.step * answerIndex);
     const reply = await feedback;
-    assert.equal(reply.status(), 200);
-    assert.equal((await reply.json()).correct, true);
+    assert.equal(reply.status, 200);
+    assert.equal(reply.body.correct, true);
     await waitForCanvasButton(coordinates.probe, coordinates.start[1]);
     if (index === 0) await screenshot(slug + '-feedback');
     await primary();
@@ -171,15 +172,16 @@ async function playArcade(label, slug, coordinates) {
     await waitForLog(/^MB_RESULT won correct=3 answered=3/);
   }
   await screenshot(slug + '-complete');
-  await waitForCanvasButton(coordinates.probe, coordinates.start[1]);
-  const replayResponse = studentPage.waitForResponse(r => r.url().endsWith('/practice/runs') && r.request().method() === 'POST');
-  await primary();
-  assert.equal((await replayResponse).status(), 200);
-  arcade.push({ label, questions: run.questions.length, gradedByServer: true, won: true, replay: true });
-  await studentPage.goBack();
-  await studentPage.reload();
-  await button('Chọn lớp').click();
-  await button('Chọn bộ').click();
+  const returnY = slug === 'knowledge-defense' ? 559 : 531;
+  await studentPage.mouse.click(coordinates.start[0], returnY, { delay: 75 });
+  await studentPage.waitForURL('**/practice/?classroomId=*&quizSetId=*');
+  const returned = new URL(studentPage.url()).searchParams;
+  assert.equal(returned.get('classroomId'), run.classroomId);
+  assert.equal(returned.get('quizSetId'), run.quizSetId);
+  await studentPage.getByRole('heading', { name: run.title, exact: true }).waitFor();
+  await button('Chơi ' + label).waitFor();
+  await screenshot(slug + '-returned-to-set');
+  arcade.push({ label, questions: run.questions.length, gradedByServer: true, won: true, returnToSameSet: true });
 }
 
 async function waitForLog(pattern) {

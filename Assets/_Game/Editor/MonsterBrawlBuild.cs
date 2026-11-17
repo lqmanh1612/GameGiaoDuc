@@ -58,6 +58,7 @@ public static class MonsterBrawlBuild
         {
             PlayerSettings.WebGL.template = template;
             PlayerSettings.WebGL.compressionFormat = compression;
+            AssetDatabase.SaveAssets();
         }
     }
 }

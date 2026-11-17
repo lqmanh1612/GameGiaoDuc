@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
 using UnityEngine.Networking;
@@ -26,6 +27,25 @@ namespace GameGiaoDuc.Practice
         private string runId;
         private string csrf;
         public PracticeRunData Data { get; private set; }
+
+#if UNITY_WEBGL && !UNITY_EDITOR
+        [DllImport("__Internal")]
+        private static extern void PracticeReturnToSet(string url);
+#endif
+
+        public void ReturnToSet()
+        {
+            var origin = new Uri(apiRoot).GetLeftPart(UriPartial.Authority);
+            var url = origin + "/practice/";
+            if (Data != null)
+                url += "?classroomId=" + Uri.EscapeDataString(Data.classroomId) +
+                    "&quizSetId=" + Uri.EscapeDataString(Data.quizSetId);
+#if UNITY_WEBGL && !UNITY_EDITOR
+            PracticeReturnToSet(url);
+#else
+            Application.OpenURL(url);
+#endif
+        }
 
         private PracticeRunClient(Uri uri, string id, string mode)
         {
