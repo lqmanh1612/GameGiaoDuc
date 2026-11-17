@@ -1,5 +1,18 @@
 # Session checkpoint — Learning Path + Classic
 
+## Tích hợp giao diện đăng nhập bản mẫu — 2026-11-18
+
+CMS dùng EntryAccess mới từ thiết kế entry-login, có trang /cms/#home,
+đăng nhập và đăng ký thật cho học sinh/giáo viên, lối vào Admin riêng.
+Học sinh đăng nhập xong mở Chơi tự chọn; practice yêu cầu đăng nhập chuyển
+sang cổng chung và giữ query bộ/lớp. Giáo viên/Admin dùng quyền tài khoản
+thực tế để mở CMS. Không thay auth API/cookie/schema. CMS build và tsc đạt.
+Browser QA trên DB riêng đạt ENTRY_ACCESS_PASS, có đăng ký hai vai trò,
+đăng nhập ba vai trò, sai mật khẩu, đăng xuất, mobile không tràn ngang.
+Bằng chứng: production/qa/evidence/entry-access/report.md.
+Localhost:3100 đã phục vụ tài nguyên mới. Giao diện đăng nhập bên trong
+Unity /game/, Editor và Windows chưa thay trong đợt cổng web này.
+
 ## Nút trở về bộ câu hỏi — 2026-11-18
 
 Đã thêm nút Trở về bộ câu hỏi vào màn kết quả Monster Brawl và Knowledge

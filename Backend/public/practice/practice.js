@@ -89,16 +89,8 @@ function form(fields, label, submit) {
 
 function login() {
   logout.hidden = true;
-  const [userLabel, username] = input('Tên đăng nhập');
-  username.autocomplete = 'username';
-  const [passLabel, password] = input('Mật khẩu', 'password');
-  password.autocomplete = 'current-password';
-  const register = element('a', 'Đăng ký học sinh');
-  register.href = '/cms/?register=student#cms-register';
-  app.replaceChildren(card('Đăng nhập học sinh', form([userLabel, passLabel], 'Đăng nhập', async () => {
-    await api('/auth/login', { username: username.value, password: password.value });
-    await load();
-  }), element('p', null, register)));
+  const next = encodeURIComponent(location.pathname + location.search);
+  location.replace('/cms/?portal=student&next=' + next + '#login/student');
 }
 
 async function load() {

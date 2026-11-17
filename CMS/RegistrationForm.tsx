@@ -34,6 +34,7 @@ export function RegistrationForm({ initialRole, busy, submit }: {
       <label>Tên hiển thị<input required maxLength={160} autoComplete="nickname" value={displayName} onChange={event => setDisplayName(event.target.value)}/></label>
       <label>Tên đăng nhập mới<input required maxLength={80} autoComplete="username" value={username} onChange={event => setUsername(event.target.value)}/></label>
       <label>Mật khẩu mới<input required minLength={12} maxLength={72} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)}/></label>
+      <p className="form-hint">Sử dụng ít nhất 12 ký tự cho mật khẩu.</p>
       <label>Xác nhận mật khẩu<input required type="password" autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)}/></label>
       <button>Tạo tài khoản</button>
     </fieldset>

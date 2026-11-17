@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "teacherRegistration": true,
+  "studentRegistration": true,
+  "adminLogin": true,
+  "invalidPassword": true,
+  "passwordVisibility": true,
+  "logout": true,
+  "returnToPractice": true,
+  "mobileNoOverflow": true,
+  "pageErrors": []
+}
