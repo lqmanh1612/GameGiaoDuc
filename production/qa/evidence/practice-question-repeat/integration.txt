@@ -1,0 +1,9 @@
+✔ ADR-0011 registers immediate teachers and scopes lessons to active class members (4413.3434ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5074.2163

@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "outcome": "won",
+      "correct": 9,
+      "answered": 9,
+      "waves": 3,
+      "health": 5
+    },
+    {
+      "outcome": "lost",
+      "correct": 0,
+      "answered": 3,
+      "waves": 0,
+      "health": 0
+    }
+  ],
+  "pageErrors": []
+}

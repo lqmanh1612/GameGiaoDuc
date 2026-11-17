@@ -8,6 +8,7 @@ import {ClassroomsPanel} from './ClassroomsPanel';
 import {RegistrationForm} from './RegistrationForm';
 import {VisualLessonPreview} from './VisualLessonPreview';
 import {PathMetadata,PathMoveButtons} from './PathDraftControls';
+import {MySetsPanel} from './MySetsPanel';
 type Content={topics:any[];questions:any[];quizSets:any[]};
 const tfOptions=[{id:'true',text:'Đúng'},{id:'false',text:'Sai'}];
 const blankQuestion={type:'MULTIPLE_CHOICE',id:'',version:1,text:'',explanation:'',options:[{id:'a',text:''},{id:'b',text:''},{id:'c',text:''},{id:'d',text:''}],correctOptionId:'a'};
@@ -28,7 +29,7 @@ function App(){
  async function load(){const d=await api('/cms/content');setData(d);return d as Content;}
  async function run(action:()=>Promise<void>){setBusy(true);setError('');setNotice('');try{await action();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  useEffect(()=>{void run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;try{const r=await api('/auth/me');resetEditors();setUser(r.user);if(['TEACHER','ADMIN'].includes(r.user.role))await load();}catch{/* unauthenticated: show login */}});},[]);
- useEffect(()=>{setTab(user?.role==='ADMIN'?'admin':'questions');},[user?.id]);
+ useEffect(()=>{setTab(user?.role==='ADMIN'?'admin':'mysets');},[user?.id]);
  const qDirty=JSON.stringify(q)!==qSaved.current,levelDirty=JSON.stringify(level)!==levelSaved.current;
  const selectedTopic=data.topics.find(t=>t.id===topicId);const units=data.topics.flatMap(t=>t.units);const allLevels=units.flatMap(u=>u.levels);const selectedUnit=units.find(u=>u.id===level.unitId);
  async function editQuestion(item:any){setInlineSet(null);const d=await api('/cms/questions/'+item.id+'/open-draft',{});const value={id:item.id,version:d.version,type:item.type,...d.content,...(item.type==='MATCHING'?{right:d.content.left.map((l:any)=>d.content.right.find((r:any)=>r.id===d.answerKey.pairs.find((p:any)=>p.leftId===l.id)?.rightId)),pairs:d.answerKey.pairs}:{correctOptionId:d.answerKey.optionId})};qSaved.current=JSON.stringify(value);setQ(value);}
@@ -47,13 +48,14 @@ function App(){
   setTab('sets');
   setNotice('Đã thêm câu hỏi vào Quiz Set nháp. Bản đang phát hành chưa thay đổi.');
  }
- return <main><header><div><h1>Hành trình tri thức · CMS</h1><p>Soạn và xuất bản Classic / Đúng–Sai / Ghép cặp</p></div>{user&&<div>{user.displayName} <button disabled={busy} onClick={()=>run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';})}>Đăng xuất</button></div>}</header>
+ return <main><header><div><h1>Hành trình tri thức · CMS</h1><p>Bộ câu hỏi · Lớp học · Luyện tập</p></div>{user&&<div>{user.displayName} <button disabled={busy} onClick={()=>run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';})}>Đăng xuất</button></div>}</header>
  {error&&<div role="alert" className="error">{error}</div>}{notice&&<div role="status" className="notice">{notice}</div>}{busy&&<p role="status">Đang xử lý…</p>}
  {!user?<><AccessChoices portal={portal} select={setPortal} selectRegistration={setRegistration}/><div className="access-login"><RegistrationForm key={registration} initialRole={registration==='TEACHER'?'TEACHER':'STUDENT'} busy={busy} submit={body=>run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;await api('/auth/register',body);setUsername(body.username);setPortal(body.role==='TEACHER'?'teacher':'');setNotice(body.role==='TEACHER'?'Đã tạo tài khoản giáo viên. Đăng nhập để mở CMS.':'Đã tạo tài khoản học sinh. Mở game và đăng nhập bằng tài khoản vừa tạo.');})}/><form id="cms-login" className="card login" onSubmit={e=>{e.preventDefault();void run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;try{const r=await api('/auth/login',{username,password});csrf.current=r.csrfToken;resetEditors();setUser(r.user);if(['TEACHER','ADMIN'].includes(r.user.role))await load();}finally{setPassword('');}});}}><h2>{portal==='admin'?'Đăng nhập quản trị viên':portal==='teacher'?'Đăng nhập giáo viên':'Đăng nhập giáo viên / Admin'}</h2><p>Quyền truy cập được xác định sau khi đăng nhập.</p><label>Tên đăng nhập<input aria-label="Tên đăng nhập" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required/></label><label>Mật khẩu<input aria-label="Mật khẩu" type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label><button disabled={busy}>Đăng nhập</button></form></div></>:!['TEACHER','ADMIN'].includes(user.role)?<section className="card"><h2>Bạn đang dùng tài khoản học sinh</h2><p>Vào game để chọn bài học, luyện tập và xem lịch sử cá nhân. Soạn bài và quản trị tài khoản dành cho giáo viên/Admin. Nếu cần dùng tài khoản khác, hãy đăng xuất trước.</p><a className="action-link" href="/game/">Vào game học sinh</a></section>:<>
- <WorkspaceGuide role={user.role} go={setTab}/>
- <nav aria-label="Quản lý nội dung">{[['questions','Ngân hàng câu hỏi'],['path','Chủ đề và bài học'],['sets','Quiz Set'],['classes','Lớp học'],['reports','Báo cáo'],...(user.role==='ADMIN'?[['admin','Quản trị']]:[])].map(([key,label])=><button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{setTab(key);setError('');setNotice('');}}>{label}</button>)}<button onClick={()=>run(async()=>{await load();setNotice('Đã tải lại nội dung.');})} disabled={busy}>Tải lại</button></nav>
+ {tab!=='mysets'&&<WorkspaceGuide role={user.role} go={setTab}/>}
+ <nav aria-label="Quản lý nội dung">{(user.role==='TEACHER'?[['mysets','Bộ câu hỏi của tôi'],['classes','Lớp học'],['reports','Báo cáo']]:[['mysets','Bộ câu hỏi của tôi'],['questions','Ngân hàng câu hỏi'],['path','Chủ đề và bài học'],['sets','Quiz Set'],['classes','Lớp học'],['reports','Báo cáo'],['admin','Quản trị']]).map(([key,label])=><button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{setTab(key);setError('');setNotice('');}}>{label}</button>)}<button onClick={()=>run(async()=>{await load();setNotice('Đã tải lại nội dung.');})} disabled={busy}>Tải lại</button></nav>
  <fieldset disabled={busy}>
- {tab==='classes'&&<ClassroomsPanel api={api} role={user.role} topics={data.topics}/>}
+ {tab==='mysets'&&<MySetsPanel api={api}/>}
+ {tab==='classes'&&<ClassroomsPanel api={api} role={user.role} topics={data.topics} openSets={()=>setTab('mysets')}/>}
  {tab==='reports'&&<ReportsPanel api={api}/>}
  {tab==='admin'&&user.role==='ADMIN'&&<AdminPanel api={api} actorId={user.id} content={data} refresh={load}/>}
  {tab==='questions'&&<div className="columns"><section className="card"><h2>Ngân hàng câu hỏi</h2><button onClick={()=>{setInlineSet(null);setQ({...blankQuestion,options:blankQuestion.options.map(o=>({...o}))});}}>Câu hỏi mới</button>{data.questions.length===0&&<p>Chưa có câu hỏi.</p>}<ul>{data.questions.map(item=><li key={item.id}><b>{item.draft?.content.text||item.revisions[0]?.content.text||'Câu hỏi chưa có nội dung'}</b><p>{item.status} · {item.currentRevision>0?'Đã có bản xuất bản':'Chưa xuất bản'}</p><button onClick={()=>run(()=>editQuestion(item))}>Chỉnh câu hỏi</button></li>)}</ul></section>
@@ -66,6 +68,6 @@ function App(){
  <section className="card"><h2>Danh sách bài học</h2>{allLevels.length===0&&<p>Chưa có bài học.</p>}{allLevels.map(l=>{const siblings=units.find(u=>u.id===l.unitId)?.levels??[];return <article key={l.id}><b>{l.title}</b><p>{l.status}</p><button onClick={()=>run(()=>editLevel(l))}>Chỉnh bài học</button><PathMoveButtons kind="levels" rows={siblings} index={siblings.findIndex((item:any)=>item.id===l.id)} api={api} run={run} reload={load} editingLevel={!!level.id}/></article>;})}</section>
  {preview&&<VisualLessonPreview key={preview.levelId} preview={preview}/>}</>}
  </fieldset></>}
- <footer>CMS ba minigame · Bản nháp chỉ dành cho người soạn · <a href="/game/">Mở game</a></footer></main>;
+ <footer><a href="/practice/">Mở Chơi tự chọn</a> · <a href="/game/">Mở lộ trình học</a></footer></main>;
 }
 createRoot(document.getElementById('root')!).render(<App/>);

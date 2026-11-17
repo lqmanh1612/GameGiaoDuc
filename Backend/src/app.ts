@@ -17,6 +17,7 @@ import {adminRouter} from './admin.js';
 import {reportingRouter,type Diagnostics} from './reporting.js';
 import { registrationRouter } from './registration.js';
 import { classroomRouter, lockClass, visibleTopic } from './classrooms.js';
+import { practiceRouter } from './practice.js';
 
 declare module 'express-session' {
   interface SessionData { userId?: string; csrf?: string; createdAt?: number }
@@ -46,6 +47,7 @@ export function createApp(db: PrismaClient) {
     if (req.path.startsWith('/api/')) res.setHeader('Cache-Control', 'no-store');
     next();
   });
+  app.use('/api/v1/cms/my-sets', express.json({ limit: '2mb' })); // Up to 100 question drafts saved together.
   app.use('/api/v1/cms',express.json({limit:'64kb'})); // Bounded Unicode board authoring; gameplay/auth limits unchanged.
   app.use('/api', express.json({ limit: '16kb' }));
   app.use('/api/v1/game-sessions',(_req,res,next)=>{res.locals.bodyReceivedAt=Date.now();next();}); // Complete body, before session-store/authorization/row-lock waits.
@@ -102,6 +104,7 @@ export function createApp(db: PrismaClient) {
     res.json({ ok: true });
   });
   app.use('/api/v1/classrooms', classroomRouter(db));
+  app.use('/api/v1/practice', practiceRouter(db));
   app.get(['/api/v1/levels', '/api/v1/me/progress'], async (req, res) => {
     const user = res.locals.user;
     const scope = visibleTopic(user, classScope(req));
@@ -111,8 +114,18 @@ export function createApp(db: PrismaClient) {
   app.use('/api/v1/admin',adminRouter(db));
   app.use('/api/v1/reports',reportingRouter(db,diagnostics));
   app.get('/api/v1/topics', async (req, res) => {
-    const topics = await db.topic.findMany({ where: visibleTopic(res.locals.user, classScope(req)), orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] });
-    res.json({ schemaVersion: 2, topics: topics.map(t => ({ id: t.id, title: t.title })) });
+    const classroomId = classScope(req);
+    const topics = await db.topic.findMany({
+      where: visibleTopic(res.locals.user, classroomId), orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }],
+      select: { id: true, title: true,
+        _count: { select: { levels: { where: { status: 'PUBLISHED', unit: { status: 'PUBLISHED' }, publishedRevisionId: { not: null } } } } } }
+    });
+    res.json({ schemaVersion: 2, topics: topics.map(t => ({
+      id: t.id, title: t.title,
+      ...(classroomId && t._count.levels === 0 ? {
+        practiceUrl: '/practice/?classroomId=' + encodeURIComponent(classroomId) + '&topicId=' + encodeURIComponent(t.id)
+      } : {})
+    })) });
   });
   app.get('/api/v1/topics/:id/units', async (req, res) => {
     const user = res.locals.user;
@@ -307,6 +320,9 @@ export function createApp(db: PrismaClient) {
   });
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND')));
   app.use('/game', express.static(config.webRoot));
+  app.use('/practice/knowledge-defense', express.static(config.defenseRoot));
+  app.use('/practice/monster-brawl', express.static(config.brawlRoot));
+  app.use('/practice', express.static(config.practiceRoot));
   app.use('/cms',express.static(config.cmsRoot));
   app.get('/', (_req, res) => res.redirect('/cms/'));
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {

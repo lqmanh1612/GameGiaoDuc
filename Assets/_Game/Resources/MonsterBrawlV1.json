@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "duration": 40,
+  "maxHealth": 6,
+  "playerSpeed": 190,
+  "pickupRadius": 182,
+  "attackRange": 228,
+  "attackDelay": 0.56,
+  "baseDamage": 20,
+  "xpGates": [0, 2, 5],
+  "upgrades": [
+    { "name": "Tia mạnh", "description": "+10 sát thương mỗi đòn", "value": 10 },
+    { "name": "Bước nhanh", "description": "+50 tốc độ di chuyển", "value": 50 },
+    { "name": "Khiên lá", "description": "+1 máu tối đa và hồi 2 máu", "value": 2 }
+  ],
+  "questions": [
+    { "text": "Hình vuông cạnh 5 cm có chu vi là bao nhiêu?", "choices": ["10 cm", "20 cm", "25 cm"], "answer": 1, "explanation": "Chu vi bằng 4 lần độ dài cạnh. Ta có 4 × 5 = 20 cm." },
+    { "text": "Hình chữ nhật dài 8 cm, rộng 3 cm có diện tích là bao nhiêu?", "choices": ["24 cm²", "22 cm²", "11 cm²"], "answer": 0, "explanation": "Diện tích bằng chiều dài nhân chiều rộng. Ta có 8 × 3 = 24 cm²." },
+    { "text": "Hình chữ nhật dài 7 cm, rộng 4 cm có chu vi là bao nhiêu?", "choices": ["28 cm", "11 cm", "22 cm"], "answer": 2, "explanation": "Cộng chiều dài và chiều rộng, rồi nhân đôi. Ta có (7 + 4) × 2 = 22 cm." }
+  ]
+}

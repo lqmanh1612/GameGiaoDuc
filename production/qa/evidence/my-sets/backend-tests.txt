@@ -1,0 +1,22 @@
+✔ Admin policy, scoped real 3-learner/3-mode reports, moderation and preserved history (7385.2513ms)
+✔ ADR-0011 registers immediate teachers and scopes lessons to active class members (5860.4688ms)
+✔ CMS Teacher content chain, ownership, draft isolation, immutable sessions and optimistic publish (3540.9304ms)
+✔ PostgreSQL: auth, private snapshots, concurrent replay, deadline, finish, restart persistence (2426.7411ms)
+✔ GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinned revisions and auth expiry (3477.5906ms)
+✔ Matching grace exact boundaries, per-pair points and perfect-board streak (44.2122ms)
+✔ Matching immutable opaque session IDs, canonical replay and malformed board/pairs (4.195ms)
+✔ Matching CMS validation, opaque snapshots, weighted accuracy, grace, replay and complete-body receipt (5808.5995ms)
+✔ real HTTP recovery: before-write 500, lost create response, submission timeout, lost finish response (2069.7008ms)
+✔ a single question supplies all required arcade prompts without mutating the source (7.3461ms)
+✔ question cycles exhaust the set before repeats and avoid adjacent repeats (1.8585ms)
+✔ server formula: time floor, clamping, combo cap, wrong reset (3.0175ms)
+✔ stars use accuracy including blanks, independent of points (2.865ms)
+✔ True/False mixed publication, per-mode count, boolean input, replay, timeout and mode-revision isolation (3617.8471ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8931.9318

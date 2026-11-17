@@ -46,6 +46,7 @@ response('/classrooms/{id}','get',200,'Class, roster, shared topics and report.'
  memberCount:{type:'integer',minimum:0},
  enrollments:{type:'array',items:object({joinedAt:{...text,format:'date-time'},student:object({id:uuid,displayName:text})})},
  topics:{type:'array',items:object({id:uuid,title:text,status:text})},
+ quizSets:{type:'array',items:object({id:uuid,title:text,questionCount:{type:'integer',minimum:0}})},
  report:object({completedAttempts:{type:'integer',minimum:0},learnersWithCompletedAttempts:{type:'integer',minimum:0},averageAccuracy:{type:'number',minimum:0,maximum:100,nullable:true}})
 }));
 route('post','/classrooms/{id}/code','Class owner or Admin rotates the code if enabled, or disables future joins.',object({enabled:{type:'boolean'}}));
@@ -58,7 +59,24 @@ response('/classrooms/{id}/members/{studentId}/remove','post',200,'Membership op
 route('post','/classrooms/{id}/close','Class owner or Admin closes the class and disables the code.',object({}));
 response('/classrooms/{id}/close','post',200,'Class closed.',object({classroom:classroomResponse}));
 route('get','/auth/me','Authenticated user{id,displayName,role}');route('post','/auth/logout','Destroy session and clear cookie; {ok:true}');
-route('get','/topics','schemaVersion2; topics[{id,title}], published ordered only');
+const practiceSets='/practice/quiz-sets';
+route('get',practiceSets,'Student catalogue for one active class. Empty for students with no access to the class. Counts published questions in each shared set; no questions or keys returned.');
+paths[practiceSets].get.parameters=[{name:'classroomId',in:'query',required:true,schema:uuid}];
+const questionCount={type:'integer',minimum:0};
+response(practiceSets,'get',200,'Quiz Sets visible to the student.',object({
+ quizSets:{type:'array',items:object({id:uuid,title,topic:object({id:uuid,title}),teacher:text,counts:object({
+  MULTIPLE_CHOICE:questionCount,TRUE_FALSE:questionCount,MATCHING:questionCount
+ })})},
+ modes:{type:'object',additionalProperties:object({type:text,count:questionCount,repeat:{type:'boolean'}})}
+}));
+const practiceMode={...text,enum:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS','KNOWLEDGE_DEFENSE','MONSTER_BRAWL']};
+route('post','/practice/runs','Start a temporary student practice run from a shared set. Knowledge Defense and Monster Brawl need at least one published MCQ and draw shuffled cycles to fill 9 or 3 prompts, respectively. Other modes retain their required counts. Replaces the student’s prior practice run. No progress, result or report writes.',object({classroomId:uuid,quizSetId:uuid,mode:practiceMode}));
+response('/practice/runs','post',200,'Temporary run ID.',object({id:uuid}));
+route('get','/practice/runs/{id}','Owner-only pinned question presentation and feedback for answers already submitted.');
+route('post','/practice/runs/{id}/answers','Grade the next answer without a timer. Identical replays return the same feedback. Answer keys are disclosed for this item only after submission.',object({
+ index:questionCount,optionId:text,pairs:array(object({leftId:uuid,rightId:uuid}),6)
+},['index']));
+route('get','/topics','schemaVersion2; topics[{id,title,practiceUrl?}], published ordered only. Classroom topics without published levels include a same-origin practice link scoped to the topic.');
 route('get','/topics/{id}/units','schemaVersion2; topic{id,title}, totalLevels, completedLevels, units[{id,title,order,levels:Level[]}]');
 for(const p of ['/levels','/units/{id}/levels','/me/progress'])route('get',p,'schemaVersion2; levels:Level[], published learner view');
 for(const endpoint of ['/topics','/topics/{id}/units','/levels','/units/{id}/levels','/me/progress']){
@@ -84,6 +102,16 @@ const card=object({id:{...text,minLength:1,maxLength:40},text:{...text,maxLength
 const board={type:{...text,enum:['MATCHING']},text:{...text,maxLength:4000},explanation:{...text,maxLength:4000},left:array(card,6),right:array(card,6),pairs:array(object({leftId:{...text,maxLength:40},rightId:{...text,maxLength:40}}),6)};
 const l={gameMode:{type:'string',enum:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS'],default:'CLASSIC_QUIZ'},title,description:{...text,maxLength:2000},unitId:uuid,sortOrder:order,quizSetRevisionId:{...uuid,nullable:true}};
 route('get','/cms/content','Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO.');
+route('get','/cms/my-sets','Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility.');
+route('post','/cms/my-sets','Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries.',object({id:uuid,title}));
+route('get','/cms/my-sets/{id}','Owned set editor. Includes private answers for authoring.');
+route('post','/cms/my-sets/{id}/copy','Copy a legacy set into dedicated storage with private question drafts. Original stays referenced by existing levels.',object({id:uuid,expectedHash:{...text,minLength:64,maxLength:64}}));
+route('post','/cms/my-sets/{id}/save','Save entire ordered draft under set/question locks and expected hash. Shared questions use copy-on-write. At most100 questions.',object({
+ title,expectedHash:{...text,minLength:64,maxLength:64},questions:array(object({id:uuid,value:{oneOf:[object(q,Object.keys(q).filter(k=>k!=='type')),object(board)]}}))
+}));
+route('post','/cms/my-sets/{id}/share','Validate and publish all questions and QuizSet revisions, then set exact owned active classes. Atomic transaction. Empty classes withdraw sharing. Hash mismatch409; invalid question422 with numbered errors.',object({
+ expectedHash:{...text,minLength:64,maxLength:64},classroomIds:array(uuid)
+}));
 route('post','/cms/topics','Create owned DRAFT Topic and private metadata draft.',object({title,sortOrder:order}));
 route('post','/cms/units','Create DRAFT Unit in an owned Topic with a private metadata draft.',object({topicId:uuid,title,sortOrder:order}));
 for(const kind of ['topics','units']){
@@ -112,7 +140,7 @@ route('get','/cms/levels/{id}/preview','Private {levelId,draft,problems[],availa
 route('post','/cms/levels/{id}/publish','Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version',object({version}));
 const spec={openapi:'3.0.3',info:{title:'GameGiaoDuc Learning Path + Teacher CMS API',version:'2.4.0-classrooms',description:'Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; ADR0011 adds Student/Teacher self-registration and class-scoped learning content.'},servers:[{url:'/api/v1'}],security:[{sessionCookie:[]}],paths,components:{securitySchemes:{sessionCookie:{type:'apiKey',in:'cookie',name:'gameduc.sid',description:'HttpOnly SameSite Strict; Secure production; idle30m absolute8h; POST requires CSRF'}},parameters:{Id:{name:'id',in:'path',required:true,schema:uuid},Csrf:{name:'X-CSRF-Token',in:'header',required:true,schema:{...text,pattern:'^[a-f0-9]{64}$'}}},responses:{Error:{description:'error.code; optional error.details:string[]. 401 LOGIN_REQUIRED; 403 CSRF_INVALID/ORIGIN_DENIED/CMS_FORBIDDEN/CONTENT_FORBIDDEN; 409 DRAFT_VERSION_CONFLICT/ORDER_OR_REVISION_CONFLICT; 422 CONTENT_INVALID.',content:{'application/json':{schema:{type:'object',properties:{error:{type:'object',properties:{code:text,details:array(text)}}}}}}}},schemas:{Level:{type:'object',properties:{id:uuid,topicId:uuid,unitId:uuid,levelRevisionId:uuid,title,description:text,order,gameMode:text,count:{type:'integer'},seconds:{type:'integer'},passPercent:{type:'integer'},isUnlocked:{type:'boolean'},completed:{type:'boolean'},available:{type:'boolean'},bestStars:{type:'integer'},bestScore:{type:'integer'},state:{...text,enum:['DISABLED','COMPLETED','CURRENT','LOCKED']},reason:text}},Result:{type:'object',properties:{sessionId:uuid,levelId:uuid,status:text,score:{type:'integer'},correctUnits:{type:'integer'},totalUnits:{type:'integer'},accuracy:{type:'number'},stars:{type:'integer'}}}}}};
 // Route coverage checks against the actual Express source, including CMS prefix.
-for(const [file,prefix] of [['src/app.ts',''],['src/cms.ts','/api/v1/cms'],['src/path-drafts.ts','/api/v1/cms'],['src/admin.ts','/api/v1/admin'],['src/reporting.ts','/api/v1/reports'],['src/registration.ts','/api/v1/auth/register'],['src/classrooms.ts','/api/v1/classrooms']]){
+for(const [file,prefix] of [['src/app.ts',''],['src/cms.ts','/api/v1/cms'],['src/path-drafts.ts','/api/v1/cms'],['src/admin.ts','/api/v1/admin'],['src/reporting.ts','/api/v1/reports'],['src/registration.ts','/api/v1/auth/register'],['src/classrooms.ts','/api/v1/classrooms'],['src/practice.ts','/api/v1/practice'],['src/my-sets.ts','/api/v1/cms']]){
  const source=fs.readFileSync(file,'utf8');for(const m of source.matchAll(/(?:app|router)\.(get|post)\('([^']+)'/g)){
   const actual=(prefix+m[2]).replace(/^\/api\/v1/,'').replace(/:(\w+)/g,'{$1}').replace(/\/$/,'');if(!actual.startsWith('/')||actual==='/')continue;
   if(!paths[actual]?.[m[1]])throw Error('Undocumented route '+m[1]+' '+actual);

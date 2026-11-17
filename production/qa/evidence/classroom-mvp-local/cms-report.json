@@ -1,0 +1,81 @@
+{
+  "passed": true,
+  "memberCount": 2,
+  "report": {
+    "completedAttempts": 6,
+    "learnersWithCompletedAttempts": 2,
+    "averageAccuracy": 100
+  },
+  "platformResults": {
+    "windows": [
+      {
+        "sessionId": "8095ab1c-07a7-4bc8-9b43-4ea52adc2b5f",
+        "levelId": "04e1063b-9209-4a50-997e-ddc4cc274dd3",
+        "score": 1840,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "CLASSIC_QUIZ"
+      },
+      {
+        "sessionId": "226828a3-8b02-4f67-bec6-0682fe254ea3",
+        "levelId": "f9fec811-decf-4990-aac0-bd199ab079bb",
+        "score": 1840,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "TRUE_FALSE"
+      },
+      {
+        "sessionId": "d88d669b-3d99-49e5-bb86-65e72553a316",
+        "levelId": "5e1c718b-9f58-4741-8c19-d8ce32ddf741",
+        "score": 2535,
+        "correctUnits": 15,
+        "totalUnits": 15,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "MATCHING_PAIRS"
+      }
+    ],
+    "webgl": [
+      {
+        "sessionId": "0792a7fb-73ee-4fcb-8b17-e9d307f24f02",
+        "levelId": "04e1063b-9209-4a50-997e-ddc4cc274dd3",
+        "score": 1819,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "CLASSIC_QUIZ"
+      },
+      {
+        "sessionId": "0d53f2dd-9391-455b-8bb0-36df584a224b",
+        "levelId": "f9fec811-decf-4990-aac0-bd199ab079bb",
+        "score": 1819,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "TRUE_FALSE"
+      },
+      {
+        "sessionId": "bb25466c-a9b6-4587-b7de-475e1da7a7c7",
+        "levelId": "5e1c718b-9f58-4741-8c19-d8ce32ddf741",
+        "score": 2499,
+        "correctUnits": 15,
+        "totalUnits": 15,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "MATCHING_PAIRS"
+      }
+    ]
+  }
+}

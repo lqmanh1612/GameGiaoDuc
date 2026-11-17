@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "startCoins": 60,
+  "startHealth": 5,
+  "answerReward": 30,
+  "upgradeCost": 45,
+  "towers": [
+    { "id": "arrow", "label": "Tháp tia sáng", "description": "Bắn nhanh vào quái trong tầm.", "cost": 60, "range": 155, "damage": 16, "interval": 0.52, "slowFactor": 1 },
+    { "id": "frost", "label": "Tháp băng", "description": "Làm chậm quái để tháp khác bắn thêm.", "cost": 55, "range": 145, "damage": 5, "interval": 0.58, "slowFactor": 0.52 }
+  ],
+  "waves": [
+    { "count": 7, "health": 36, "speed": 100, "spawnInterval": 0.7 },
+    { "count": 9, "health": 55, "speed": 111, "spawnInterval": 0.6 },
+    { "count": 12, "health": 75, "speed": 121, "spawnInterval": 0.5 }
+  ],
+  "questions": [
+    { "id": "denominator", "text": "Mẫu số của phân số 3/8 là số nào?", "choices": ["3", "8", "11"], "answer": 1, "explanation": "Mẫu số nằm dưới vạch phân số, nên mẫu số là 8." },
+    { "id": "numerator", "text": "Tử số của phân số 2/7 là số nào?", "choices": ["2", "7", "9"], "answer": 0, "explanation": "Tử số nằm trên vạch phân số, nên tử số là 2." },
+    { "id": "quarters", "text": "Chia một chiếc bánh thành 4 phần bằng nhau, lấy 3 phần. Đó là bao nhiêu chiếc bánh?", "choices": ["1/4", "4/3", "3/4"], "answer": 2, "explanation": "Có 4 phần bằng nhau và lấy 3 phần, nên được 3/4 chiếc bánh." },
+    { "id": "same-base", "text": "Phân số nào lớn hơn 2/9?", "choices": ["1/9", "5/9", "2/9"], "answer": 1, "explanation": "Cùng mẫu số 9, phân số 5/9 lớn hơn vì 5 lớn hơn 2." },
+    { "id": "half", "text": "Phân số nào bằng 1/2?", "choices": ["2/4", "2/3", "1/4"], "answer": 0, "explanation": "Nhân cả tử và mẫu của 1/2 với 2, ta được 2/4." },
+    { "id": "whole", "text": "Phân số nào bằng 1?", "choices": ["3/4", "1/5", "5/5"], "answer": 2, "explanation": "Lấy 5 trong 5 phần bằng nhau là lấy cả một đơn vị." },
+    { "id": "sum", "text": "Kết quả của 1/7 + 3/7 là gì?", "choices": ["4/14", "4/7", "3/7"], "answer": 1, "explanation": "Hai phân số cùng mẫu số: cộng hai tử số và giữ mẫu số 7." },
+    { "id": "remaining", "text": "Ăn 2/6 chiếc bánh. Còn lại bao nhiêu phần chiếc bánh?", "choices": ["4/6", "2/6", "2/4"], "answer": 0, "explanation": "Cả chiếc bánh là 6/6. Bớt 2/6 thì còn 4/6." },
+    { "id": "reduce", "text": "Rút gọn 3/9 được phân số nào?", "choices": ["3/3", "3/1", "1/3"], "answer": 2, "explanation": "Chia cả tử và mẫu cho 3, ta được 1/3." }
+  ]
+}

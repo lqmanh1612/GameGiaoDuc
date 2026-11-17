@@ -1,5 +1,9 @@
 # Architecture Decision Records
 
+[ADR-0013](adr-0013-my-sets-authoring.md) Accepted for the user-authorized
+My Sets editor. Saves draft questions within a set and publishes/shares the
+complete set atomically through existing revisions and classroom permissions.
+
 Các quyết định đã chốt cho Vertical Slice, ngày 2026-10-28:
 
 | ADR | Quyết định | Trạng thái |
@@ -59,3 +63,7 @@ comparison with the live database on 2026-11-15.
 [ADR0010](adr-0010-cms-path-drafts-proposed.md) ACCEPTED and applied locally.
 Story009 covers private Topic/Unit metadata drafts and draft sibling ordering,
 plus the inline question and visual preview authoring flows.
+
+[ADR0012](adr-0012-student-choice-practice-proposed.md) ACCEPTED for practice
+only. Students choose published teacher Quiz Sets and compatible modes in class.
+Practice runs remain temporary and separate from official progression and reports.

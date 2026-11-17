@@ -97,7 +97,15 @@ namespace GameGiaoDuc.Learning
             topic=null;
             showingClassrooms=false;
             Action switchSection=role=="STUDENT"?OpenClassrooms:null;
-            view.Topics(topics,t=>{topic=t;scrollPosition=1;Run(LoadPath(true),RefreshPath);},History,Logout,
+            view.Topics(topics,t=>{
+                if (!string.IsNullOrEmpty(t.practiceUrl))
+                {
+                    var server = new Uri(endpoint).GetLeftPart(UriPartial.Authority);
+                    Application.OpenURL(server + t.practiceUrl);
+                    return;
+                }
+                topic=t;scrollPosition=1;Run(LoadPath(true),RefreshPath);
+            },History,Logout,
                 switchSection,classroom==null?"Giáo trình":classroom.name);
         }
         private string ClassQuery=>classroom==null?"":"?classroomId="+Uri.EscapeDataString(classroom.id);

@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "core": [
+    {
+      "label": "Classic Quiz",
+      "total": 10
+    },
+    {
+      "label": "Đúng / Sai",
+      "total": 10
+    },
+    {
+      "label": "Ghép cặp",
+      "total": 15
+    }
+  ],
+  "arcade": [
+    {
+      "label": "Knowledge Defense",
+      "questions": 9,
+      "gradedByServer": true,
+      "won": true,
+      "replay": true
+    },
+    {
+      "label": "Monster Brawl",
+      "questions": 3,
+      "gradedByServer": true,
+      "won": true,
+      "replay": true
+    }
+  ],
+  "historyUnchanged": true,
+  "classCompletedAttempts": 0,
+  "replay": true
+}

@@ -1,7 +1,7 @@
 # Story 008 — Full MVP acceptance
-Status: Done — local MVP scope accepted2026-11-03 with user-authorized deferral
+Status: Done — local MVP scope reverified2026-11-16 with user-authorized deferral
 of AC3 separate-machine setup. That test remains NOT VERIFIED, not passed.
-Last Updated2026-11-03. Type Integration/UI/Config, Estimate M. Standard/Guided.
+Last Updated2026-11-16. Type Integration/UI/Config, Estimate M. Standard/Guided.
 AC1: LP01–LP20 mapped individually to actual tests/evidence; unverified remains explicit.
 AC2: Same account Windows/WebGL end-to-end across all3modes, content published without
 game rebuild, progress/history persistence, expiry/logout, network failures verified.
@@ -51,3 +51,13 @@ Close Story008 for the agreed LOCAL MVP scope with this disclosed exception;
 retain external-machine validation as a follow-up when a teammate is available.
 No gameplay/security/schema decisions or project stage settings changed.
 Story009/ADR0010 remain backlog and are not automatically authorized next work.
+
+## Current local regression — 2026-11-16
+
+Classroom regression after ADR-0010 and ADR-0011 passed on the current Windows
+and WebGL players. The teacher published and shared three lessons from CMS.
+Both learners completed all three modes in order with three stars. The
+teacher's class report and student history/progress matched all six sessions.
+See [classroom regression evidence](../../qa/evidence/classroom-mvp-local/report.md).
+Story009 is now complete for local CMS scope. The separate-machine AC3
+exception remains in effect.

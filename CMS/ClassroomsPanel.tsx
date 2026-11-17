@@ -8,10 +8,11 @@ type Details = {
   memberCount: number;
   enrollments: { student: { id: string; displayName: string } }[];
   topics: Topic[];
+  quizSets: { id: string; title: string; questionCount: number }[];
   report: { completedAttempts: number; learnersWithCompletedAttempts: number; averageAccuracy: number | null };
 };
 
-export function ClassroomsPanel({ api, role, topics }: { api: Api; role: string; topics: Topic[] }) {
+export function ClassroomsPanel({ api, role, topics, openSets }: { api: Api; role: string; topics: Topic[]; openSets?: () => void }) {
   const [classes, setClasses] = useState<Classroom[]>([]);
   const [detail, setDetail] = useState<Details>();
   const [name, setName] = useState('');
@@ -78,7 +79,13 @@ export function ClassroomsPanel({ api, role, topics }: { api: Api; role: string;
             <button type="button" disabled={!detail.classroom.hasJoinCode} onClick={() => void run(() => mutate('/code', { enabled: false }))}>Tắt mã</button>
             <button type="button" onClick={() => setConfirmation('close')}>Đóng lớp</button>
           </div>}
-          <h4>Chủ đề chia sẻ</h4>
+          {role === 'TEACHER' && <section aria-label="Bộ câu hỏi đã chia sẻ">
+            <h4>Bộ câu hỏi đã chia sẻ</h4>
+            {!detail.quizSets?.length && <p>Chưa có bộ câu hỏi đã phát hành cho lớp này.</p>}
+            <ul>{detail.quizSets?.map(set => <li key={set.id}>{set.title} · {set.questionCount} câu</li>)}</ul>
+            <button type="button" onClick={openSets}>Quản lý bộ câu hỏi</button>
+          </section>}
+          {role === 'ADMIN' && <><h4>Chủ đề chia sẻ</h4>
           {!detail.topics.length && <p>Chưa gắn chủ đề nào.</p>}
           <ul>{detail.topics.map(item => <li key={item.id}>{item.title} <button type="button" onClick={() =>
             void run(() => mutate('/topics', { topicId: item.id, enabled: false }))}>Bỏ chia sẻ</button></li>)}</ul>
@@ -92,6 +99,7 @@ export function ClassroomsPanel({ api, role, topics }: { api: Api; role: string;
             </select></label>
             <button disabled={!topic}>Gắn vào lớp</button>
           </form>}
+          </>}
           <h4>Thành viên ({detail.memberCount})</h4>
           <ul>{detail.enrollments.map(({ student }) => <li key={student.id}>{student.displayName} <button type="button"
             onClick={() => setConfirmation(student.id)}>Gỡ khỏi lớp</button></li>)}</ul>

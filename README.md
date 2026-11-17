@@ -1,5 +1,17 @@
 # GameGiaoDuc
 
+## Teacher My Sets
+
+Open `/cms/?portal=teacher` and sign in as a teacher. **Bộ câu hỏi của tôi**
+opens by default. Enter a set title, choose **Tạo bộ**, then author questions
+inside the set using **Lưu câu** or **Lưu và thêm tiếp**. Choose **Chia sẻ
+cho lớp**, tick the classes, and choose **Lưu và chia sẻ** to publish all
+saved questions together. Students open the set through `/practice/`.
+If a question is incomplete, the publication transaction returns numbered
+validation errors. Students continue using the previous published revision.
+Older sets that share a topic or a learning path offer **Tạo bản riêng để
+soạn**. This creates a separate draft copy with its own classroom sharing.
+
 Unity educational single-player MVP: Learning Path, Classic Quiz, True/False,
 Matching Pairs, Express API/PostgreSQL, React Teacher CMS and Admin/reporting.
 Current technical gates: Stories004–007 passed. Full GDD/delivery acceptance is
@@ -32,7 +44,22 @@ npm.cmd run build
 
 API binds localhost:3100; persistent development PostgreSQL uses55432.
 Open http://localhost:3100/cms/ to register as a student or teacher and to manage
-content and classrooms. http://localhost:3100/game/ serves Builds/ADR0011WebGL.
+content and classrooms. http://localhost:3100/game/ serves Builds/PracticeEntryWebGL.
+Classroom sets opened from Unity lead to the matching set catalogue in
+Chơi tự chọn. Classroom topics that have published lessons still open their
+learning path.
+
+Student practice is available at http://localhost:3100/practice/. In CMS,
+publish a Quiz Set and share its topic with a class. Students join that class,
+choose the set and select any compatible minigame. Teacher-authored levels are
+optional for this flow. Students can replay the set or switch games. Learning
+Path scores, stars and reports use the existing rules. Practice feedback lives
+only in the temporary practice run.
+
+For the two Unity practice games, build `PracticeWebGlBuild.Build` in Unity
+6000.3.12f1 batch mode with `-buildTarget WebGL`. Express serves
+`Builds/KnowledgeDefenseWebGL` and `Builds/MonsterBrawlWebGL` on the same
+origin as the lesson catalogue.
 Students sign in there to access the curriculum and join classes by code.
 See docs/architecture/adr-0011-api.md.
 Latest Windows: Builds/ADR0011Windows/GameGiaoDuc.exe. In Unity, open

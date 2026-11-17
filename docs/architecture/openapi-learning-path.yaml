@@ -496,6 +496,7 @@
                     "memberCount",
                     "enrollments",
                     "topics",
+                    "quizSets",
                     "report"
                   ],
                   "properties": {
@@ -587,6 +588,31 @@
                           },
                           "status": {
                             "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "quizSets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "title",
+                          "questionCount"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "questionCount": {
+                            "type": "integer",
+                            "minimum": 0
                           }
                         }
                       }
@@ -1043,12 +1069,361 @@
         }
       }
     },
-    "/topics": {
+    "/practice/quiz-sets": {
       "get": {
-        "description": "schemaVersion2; topics[{id,title}], published ordered only Defaults to published curriculum. A student can specify an active class they belong to.",
+        "description": "Student catalogue for one active class. Empty for students with no access to the class. Counts published questions in each shared set; no questions or keys returned.",
         "responses": {
           "200": {
-            "description": "schemaVersion2; topics[{id,title}], published ordered only"
+            "description": "Quiz Sets visible to the student.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "quizSets",
+                    "modes"
+                  ],
+                  "properties": {
+                    "quizSets": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "id",
+                          "title",
+                          "topic",
+                          "teacher",
+                          "counts"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "title": {
+                            "type": "string",
+                            "minLength": 1,
+                            "maxLength": 160
+                          },
+                          "topic": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "id",
+                              "title"
+                            ],
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "format": "uuid"
+                              },
+                              "title": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 160
+                              }
+                            }
+                          },
+                          "teacher": {
+                            "type": "string"
+                          },
+                          "counts": {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": [
+                              "MULTIPLE_CHOICE",
+                              "TRUE_FALSE",
+                              "MATCHING"
+                            ],
+                            "properties": {
+                              "MULTIPLE_CHOICE": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "TRUE_FALSE": {
+                                "type": "integer",
+                                "minimum": 0
+                              },
+                              "MATCHING": {
+                                "type": "integer",
+                                "minimum": 0
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "modes": {
+                      "type": "object",
+                      "additionalProperties": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "type",
+                          "count",
+                          "repeat"
+                        ],
+                        "properties": {
+                          "type": {
+                            "type": "string"
+                          },
+                          "count": {
+                            "type": "integer",
+                            "minimum": 0
+                          },
+                          "repeat": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "classroomId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ]
+      }
+    },
+    "/practice/runs": {
+      "post": {
+        "description": "Start a temporary student practice run from a shared set. Knowledge Defense and Monster Brawl need at least one published MCQ and draw shuffled cycles to fill 9 or 3 prompts, respectively. Other modes retain their required counts. Replaces the student’s prior practice run. No progress, result or report writes.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "classroomId",
+                  "quizSetId",
+                  "mode"
+                ],
+                "properties": {
+                  "classroomId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "quizSetId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "mode": {
+                    "type": "string",
+                    "enum": [
+                      "CLASSIC_QUIZ",
+                      "TRUE_FALSE",
+                      "MATCHING_PAIRS",
+                      "KNOWLEDGE_DEFENSE",
+                      "MONSTER_BRAWL"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Temporary run ID.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "id"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/practice/runs/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "Owner-only pinned question presentation and feedback for answers already submitted.",
+        "responses": {
+          "200": {
+            "description": "Owner-only pinned question presentation and feedback for answers already submitted."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/practice/runs/{id}/answers": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Grade the next answer without a timer. Identical replays return the same feedback. Answer keys are disclosed for this item only after submission.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "index"
+                ],
+                "properties": {
+                  "index": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "optionId": {
+                    "type": "string"
+                  },
+                  "pairs": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "leftId",
+                        "rightId"
+                      ],
+                      "properties": {
+                        "leftId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "rightId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      }
+                    },
+                    "maxItems": 6
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Grade the next answer without a timer. Identical replays return the same feedback. Answer keys are disclosed for this item only after submission."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/topics": {
+      "get": {
+        "description": "schemaVersion2; topics[{id,title,practiceUrl?}], published ordered only. Classroom topics without published levels include a same-origin practice link scoped to the topic. Defaults to published curriculum. A student can specify an active class they belong to.",
+        "responses": {
+          "200": {
+            "description": "schemaVersion2; topics[{id,title,practiceUrl?}], published ordered only. Classroom topics without published levels include a same-origin practice link scoped to the topic."
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -1887,6 +2262,495 @@
         "responses": {
           "200": {
             "description": "Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets": {
+      "get": {
+        "description": "Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility.",
+        "responses": {
+          "200": {
+            "description": "Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "post": {
+        "description": "Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "title"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "get": {
+        "description": "Owned set editor. Includes private answers for authoring.",
+        "responses": {
+          "200": {
+            "description": "Owned set editor. Includes private answers for authoring."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets/{id}/copy": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Copy a legacy set into dedicated storage with private question drafts. Original stays referenced by existing levels.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "id",
+                  "expectedHash"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Copy a legacy set into dedicated storage with private question drafts. Original stays referenced by existing levels."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets/{id}/save": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Save entire ordered draft under set/question locks and expected hash. Shared questions use copy-on-write. At most100 questions.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "title",
+                  "expectedHash",
+                  "questions"
+                ],
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  },
+                  "questions": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "id",
+                        "value"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "value": {
+                          "oneOf": [
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "text",
+                                "explanation",
+                                "options",
+                                "correctOptionId"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "MULTIPLE_CHOICE",
+                                    "TRUE_FALSE"
+                                  ],
+                                  "default": "MULTIPLE_CHOICE"
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "explanation": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "options": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "id",
+                                      "text"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 600
+                                      }
+                                    }
+                                  },
+                                  "maxItems": 4
+                                },
+                                "correctOptionId": {
+                                  "type": "string",
+                                  "maxLength": 40
+                                }
+                              }
+                            },
+                            {
+                              "type": "object",
+                              "additionalProperties": false,
+                              "required": [
+                                "type",
+                                "text",
+                                "explanation",
+                                "left",
+                                "right",
+                                "pairs"
+                              ],
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "MATCHING"
+                                  ]
+                                },
+                                "text": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "explanation": {
+                                  "type": "string",
+                                  "maxLength": 4000
+                                },
+                                "left": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "id",
+                                      "text"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 600
+                                      }
+                                    }
+                                  },
+                                  "maxItems": 6
+                                },
+                                "right": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "id",
+                                      "text"
+                                    ],
+                                    "properties": {
+                                      "id": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 40
+                                      },
+                                      "text": {
+                                        "type": "string",
+                                        "maxLength": 600
+                                      }
+                                    }
+                                  },
+                                  "maxItems": 6
+                                },
+                                "pairs": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "additionalProperties": false,
+                                    "required": [
+                                      "leftId",
+                                      "rightId"
+                                    ],
+                                    "properties": {
+                                      "leftId": {
+                                        "type": "string",
+                                        "maxLength": 40
+                                      },
+                                      "rightId": {
+                                        "type": "string",
+                                        "maxLength": 40
+                                      }
+                                    }
+                                  },
+                                  "maxItems": 6
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    "maxItems": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Save entire ordered draft under set/question locks and expected hash. Shared questions use copy-on-write. At most100 questions."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets/{id}/share": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Validate and publish all questions and QuizSet revisions, then set exact owned active classes. Atomic transaction. Empty classes withdraw sharing. Hash mismatch409; invalid question422 with numbered errors.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedHash",
+                  "classroomIds"
+                ],
+                "properties": {
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  },
+                  "classroomIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    "maxItems": 100
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validate and publish all questions and QuizSet revisions, then set exact owned active classes. Atomic transaction. Empty classes withdraw sharing. Hash mismatch409; invalid question422 with numbered errors."
           },
           "400": {
             "$ref": "#/components/responses/Error"

@@ -1,0 +1,217 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "outcome": "won",
+      "correct": 3,
+      "answered": 3,
+      "xp": 21,
+      "seconds": 40,
+      "health": 2
+    },
+    {
+      "outcome": "lost",
+      "correct": 0,
+      "answered": 3,
+      "xp": 12,
+      "seconds": 22,
+      "health": 0
+    }
+  ],
+  "inputs": [
+    "keyboard",
+    "pointer"
+  ],
+  "upgrades": [
+    {
+      "type": 0,
+      "rank": 1
+    },
+    {
+      "type": 0,
+      "rank": 2
+    },
+    {
+      "type": 0,
+      "rank": 3
+    }
+  ],
+  "phases": [
+    {
+      "name": "Welcome",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 0
+    },
+    {
+      "name": "Quiz",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 0
+    },
+    {
+      "name": "Feedback",
+      "time": 0,
+      "xp": 0,
+      "correct": 1,
+      "answered": 1
+    },
+    {
+      "name": "Upgrade",
+      "time": 0,
+      "xp": 0,
+      "correct": 1,
+      "answered": 1
+    },
+    {
+      "name": "Arena",
+      "time": 0,
+      "xp": 0,
+      "correct": 1,
+      "answered": 1
+    },
+    {
+      "name": "Quiz",
+      "time": 17.13,
+      "xp": 2,
+      "correct": 1,
+      "answered": 1
+    },
+    {
+      "name": "Feedback",
+      "time": 17.13,
+      "xp": 2,
+      "correct": 2,
+      "answered": 2
+    },
+    {
+      "name": "Upgrade",
+      "time": 17.13,
+      "xp": 2,
+      "correct": 2,
+      "answered": 2
+    },
+    {
+      "name": "Arena",
+      "time": 17.13,
+      "xp": 2,
+      "correct": 2,
+      "answered": 2
+    },
+    {
+      "name": "Quiz",
+      "time": 21.67,
+      "xp": 5,
+      "correct": 2,
+      "answered": 2
+    },
+    {
+      "name": "Feedback",
+      "time": 21.67,
+      "xp": 5,
+      "correct": 3,
+      "answered": 3
+    },
+    {
+      "name": "Upgrade",
+      "time": 21.67,
+      "xp": 5,
+      "correct": 3,
+      "answered": 3
+    },
+    {
+      "name": "Arena",
+      "time": 21.67,
+      "xp": 5,
+      "correct": 3,
+      "answered": 3
+    },
+    {
+      "name": "Won",
+      "time": 40.03,
+      "xp": 21,
+      "correct": 3,
+      "answered": 3
+    },
+    {
+      "name": "Welcome",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 0
+    },
+    {
+      "name": "Quiz",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 0
+    },
+    {
+      "name": "Feedback",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 1
+    },
+    {
+      "name": "Arena",
+      "time": 0,
+      "xp": 0,
+      "correct": 0,
+      "answered": 1
+    },
+    {
+      "name": "Quiz",
+      "time": 8.77,
+      "xp": 2,
+      "correct": 0,
+      "answered": 1
+    },
+    {
+      "name": "Feedback",
+      "time": 8.77,
+      "xp": 2,
+      "correct": 0,
+      "answered": 2
+    },
+    {
+      "name": "Arena",
+      "time": 8.77,
+      "xp": 2,
+      "correct": 0,
+      "answered": 2
+    },
+    {
+      "name": "Quiz",
+      "time": 13.33,
+      "xp": 5,
+      "correct": 0,
+      "answered": 2
+    },
+    {
+      "name": "Feedback",
+      "time": 13.33,
+      "xp": 5,
+      "correct": 0,
+      "answered": 3
+    },
+    {
+      "name": "Arena",
+      "time": 13.33,
+      "xp": 5,
+      "correct": 0,
+      "answered": 3
+    },
+    {
+      "name": "Lost",
+      "time": 22.9,
+      "xp": 12,
+      "correct": 0,
+      "answered": 3
+    }
+  ],
+  "pageErrors": []
+}

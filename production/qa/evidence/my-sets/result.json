@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "unityEntry": true,
+  "threeQuestionTypes": true,
+  "oneActionPublishAndShare": true,
+  "privateDraft": true,
+  "pinnedActiveRun": true,
+  "staleSaveRejected": true,
+  "invalidPublishAtomic": true,
+  "reorder": true,
+  "withdrawSharing": true,
+  "legacyCopy": true,
+  "studentSeesSharedSet": true,
+  "studentCannotEdit": true,
+  "otherTeacherCannotRead": true,
+  "pageErrors": []
+}

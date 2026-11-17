@@ -109,7 +109,7 @@ export function classroomRouter(db: PrismaClient) {
     const classroomId = id.parse(req.params.id);
     const classroom = await managedClass(db, classroomId, res.locals.user);
     const scoped = { classroomId, status: 'COMPLETED' };
-    const [enrollments, topics, summary, distinctLearners] = await Promise.all([
+    const [enrollments, topics, summary, distinctLearners, quizSets] = await Promise.all([
       db.classEnrollment.findMany({
         where: { classroomId, isActive: true, student: { isActive: true, role: 'STUDENT' } },
         orderBy: [{ joinedAt: 'asc' }, { studentUserId: 'asc' }],
@@ -120,11 +120,17 @@ export function classroomRouter(db: PrismaClient) {
         select: { topic: { select: { id: true, title: true, status: true } } }
       }),
       db.gameSession.aggregate({ where: scoped, _count: { _all: true }, _avg: { accuracy: true } }),
-      db.gameSession.groupBy({ by: ['userId'], where: scoped })
+      db.gameSession.groupBy({ by: ['userId'], where: scoped }),
+      db.quizSet.findMany({
+        where: { status: 'PUBLISHED', topic: { status: 'PUBLISHED', classTopics: { some: { classroomId } } } },
+        orderBy: [{ title: 'asc' }, { id: 'asc' }],
+        select: { id: true, title: true, publishedRevision: { select: { _count: { select: { items: true } } } } }
+      })
     ]);
     res.json({
       classroom: { id: classroom.id, name: classroom.name, ownerUserId: classroom.ownerUserId, isActive: classroom.isActive, hasJoinCode: !!classroom.joinCodeHash },
       memberCount: enrollments.length, enrollments, topics: topics.map(link => link.topic),
+      quizSets: quizSets.map(set => ({ id: set.id, title: set.title, questionCount: set.publishedRevision?._count.items ?? 0 })),
       report: { completedAttempts: summary._count._all, learnersWithCompletedAttempts: distinctLearners.length, averageAccuracy: summary._avg.accuracy }
     });
   });

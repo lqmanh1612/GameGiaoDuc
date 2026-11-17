@@ -14,7 +14,7 @@ const qaUrl = new URL(sourceUrl);
 qaUrl.pathname = '/' + database;
 const admin = new pg.Client({ connectionString: sourceUrl.href });
 const origin = 'http://localhost:3101';
-const webRoot = path.resolve(backendRoot, '../Builds/ADR0011WebGL');
+const webRoot = config.webRoot;
 
 await admin.connect();
 await admin.query('CREATE DATABASE "' + database + '" TEMPLATE template0 ENCODING \'UTF8\' LC_COLLATE \'C\' LC_CTYPE \'C\'');

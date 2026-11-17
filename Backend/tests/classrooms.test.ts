@@ -14,6 +14,9 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
   let classroomId: string | undefined;
   let topicId: string | undefined;
   let levelId: string | undefined;
+  let practiceSetId: string | undefined;
+  let practiceDraftId: string | undefined;
+  let practiceQuestionId: string | undefined;
 
   function client() {
     let cookie = '', csrf = '';
@@ -89,6 +92,33 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
     assert.equal((await teacher.actor.request('/cms/topics/' + topicId + '/publish', {})).status, 200);
     assert.equal((await teacher.actor.request(classPath + '/topics', { topicId, enabled: true })).status, 200);
 
+    const authored = await teacher.actor.request('/cms/questions', {
+      text: 'QA: 2 + 2 bằng bao nhiêu?', explanation: 'Cộng hai số 2.',
+      options: [{ id: 'a', text: '4' }, { id: 'b', text: '3' }], correctOptionId: 'a'
+    });
+    assert.equal(authored.status, 200);
+    practiceQuestionId = authored.data.id as string;
+    const questionPath = '/cms/questions/' + practiceQuestionId;
+    assert.equal((await teacher.actor.request(questionPath + '/publish', { version: 1 })).status, 200);
+    const setBody = { topicId, title: 'Bộ luyện tập QA', questionIds: [practiceQuestionId] };
+    const draft = await teacher.actor.request('/cms/quiz-sets', setBody);
+    assert.equal(draft.status, 200);
+    practiceDraftId = draft.data.id as string;
+    const published = await teacher.actor.request('/cms/quiz-sets', setBody);
+    assert.equal(published.status, 200);
+    practiceSetId = published.data.id as string;
+    const cmsContent = await teacher.actor.request('/cms/content');
+    const savedSet = cmsContent.data.quizSets.find((set: { id: string }) => set.id === practiceSetId);
+    assert.equal((await teacher.actor.request('/cms/quiz-sets/' + practiceSetId + '/publish', {
+      expectedHash: savedSet.draftHash
+    })).status, 200);
+
+    const practice = '/practice/quiz-sets';
+    assert.equal((await anonymous.request(practice + scope)).status, 401);
+    assert.equal((await teacher.actor.request(practice + scope)).status, 403);
+    assert.equal((await student.actor.request(practice)).status, 400);
+    assert.deepEqual((await outsider.actor.request(practice + scope)).data.quizSets, []);
+
     const seed = await db.level.findUniqueOrThrow({
       where: { id: '21000000-0000-4000-8000-000000000001' }, include: { publishedRevision: true }
     });
@@ -121,6 +151,38 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
     assert.equal((await relogin.request(directTopic + scope)).status, 200);
     assert.equal((await relogin.request(directUnit + scope)).status, 200);
     assert.equal((await relogin.request('/topics' + scope)).data.topics[0].id, topicId);
+    assert.equal((await relogin.request('/topics' + scope)).data.topics[0].practiceUrl, undefined);
+    assert.deepEqual((await relogin.request(practice + scope)).data.quizSets, [{
+      id: practiceSetId, title: setBody.title, topic: { id: topicId, title: topic.data.title },
+      teacher: teacher.account.displayName, counts: { MULTIPLE_CHOICE: 1, TRUE_FALSE: 0, MATCHING: 0 }
+    }]);
+    const practiceStart = { classroomId, quizSetId: practiceSetId, mode: 'MONSTER_BRAWL' };
+    for (const [mode, count] of [['MONSTER_BRAWL', 3], ['KNOWLEDGE_DEFENSE', 9]] as const) {
+      const created = await relogin.request('/practice/runs', { ...practiceStart, mode });
+      assert.equal(created.status, 200);
+      const route = '/practice/runs/' + created.data.id;
+      const run = await relogin.request(route);
+      assert.equal(run.data.questions.length, count);
+      for (const [index, item] of run.data.questions.entries()) {
+        assert.equal(item.text, 'QA: 2 + 2 bằng bao nhiêu?');
+        assert.equal(item.answerKey, undefined);
+        const optionId = item.options.find((option: {text: string}) => option.text === '4').id;
+        const answer = { index, optionId };
+        const first = await relogin.request(route + '/answers', answer);
+        assert.equal(first.data.correct, true);
+        assert.deepEqual(await relogin.request(route + '/answers', answer), first);
+      }
+    }
+    assert.equal((await relogin.request('/practice/runs', { ...practiceStart, mode: 'CLASSIC_QUIZ' })).status, 422);
+    assert.equal((await outsider.actor.request('/practice/runs', practiceStart)).status, 404);
+    await db.question.update({ where: { id: practiceQuestionId }, data: { status: 'ARCHIVED' } });
+    assert.equal((await relogin.request('/practice/runs', practiceStart)).status, 422);
+    assert.deepEqual((await relogin.request(practice + scope)).data.quizSets[0].counts, {
+      MULTIPLE_CHOICE: 0, TRUE_FALSE: 0, MATCHING: 0
+    });
+    assert.equal((await teacher.actor.request(classPath + '/topics', { topicId, enabled: false })).status, 200);
+    assert.deepEqual((await relogin.request(practice + scope)).data.quizSets, []);
+    assert.equal((await teacher.actor.request(classPath + '/topics', { topicId, enabled: true })).status, 200);
     assert.equal((await relogin.request('/me/progress' + scope)).data.levels[0].id, levelId);
     assert.equal((await relogin.request('/game-sessions', { levelId, requestId: randomUUID() })).status, 404);
 
@@ -136,6 +198,7 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
     assert.equal((await teacher.actor.request(classPath + '/members/' + student.id + '/remove', {})).status, 200);
     assert.equal((await relogin.request('/classrooms')).data.classrooms.length, 0);
     assert.equal((await relogin.request(directTopic + scope)).status, 404);
+    assert.deepEqual((await relogin.request(practice + scope)).data.quizSets, []);
     assert.equal((await relogin.request('/game-sessions', { ...start, requestId: randomUUID() })).status, 404);
     assert.equal((await relogin.request('/classrooms/join', { code: secondCode.data.joinCode })).status, 403);
     const sessionPath = '/game-sessions/' + playing.data.id;
@@ -178,6 +241,19 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
       await db.level.update({ where: { id: levelId }, data: { publishedRevisionId: null } });
       await db.levelRevision.deleteMany({ where: { levelId } });
       await db.level.delete({ where: { id: levelId } });
+    }
+    for (const setId of [practiceSetId, practiceDraftId]) {
+      if (!setId) continue;
+      await db.quizSet.update({ where: { id: setId }, data: { publishedRevisionId: null } });
+      await db.quizSetRevisionItem.deleteMany({ where: { quizSetRevision: { quizSetId: setId } } });
+      await db.quizSetRevision.deleteMany({ where: { quizSetId: setId } });
+      await db.quizSetItem.deleteMany({ where: { quizSetId: setId } });
+      await db.quizSet.delete({ where: { id: setId } });
+    }
+    if (practiceQuestionId) {
+      await db.questionDraft.deleteMany({ where: { questionId: practiceQuestionId } });
+      await db.questionRevision.deleteMany({ where: { questionId: practiceQuestionId } });
+      await db.question.delete({ where: { id: practiceQuestionId } });
     }
     if (topicId) {
       await db.unitDraft.deleteMany({where:{unit:{ topicId }}}); await db.unit.deleteMany({ where: { topicId } });

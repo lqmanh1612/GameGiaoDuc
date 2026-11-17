@@ -14,8 +14,11 @@ export const config = {
   port: Number(process.env.PORT ?? 3100),
   production: process.env.NODE_ENV === 'production',
   origin: process.env.APP_ORIGIN ?? 'http://localhost:3100',
-  webRoot: path.resolve(backendRoot, '../Builds/ADR0011WebGL'),
+  webRoot: path.resolve(backendRoot, '../Builds/PracticeEntryWebGL'),
   cmsRoot:path.resolve(backendRoot,'../CMS/dist'),
+  practiceRoot: path.resolve(backendRoot, 'public/practice'),
+  defenseRoot: path.resolve(backendRoot, '../Builds/KnowledgeDefenseWebGL'),
+  brawlRoot: path.resolve(backendRoot, '../Builds/MonsterBrawlWebGL'),
 };
 
 export function validateConfig() {

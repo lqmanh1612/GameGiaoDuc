@@ -4,21 +4,14 @@ import { z } from 'zod';
 import { createHash } from 'node:crypto';
 import { ApiError } from './errors.js';
 import { pathDraftRouter } from './path-drafts.js';
+import { parseQuestion } from './cms-question.js';
+import { mySetsRouter } from './my-sets.js';
 import { sliceRules,rulesForMode } from './rules.js';
 import {questionProblems,supportedModes,supportedTypes,typeForMode} from './content.js';
 export const classicRules={...sliceRules,count:10};
 const id=z.string().uuid(),title=z.string().trim().min(1).max(160),order=z.number().int().min(1).max(10000),version=z.number().int().positive();
-const questionFields={type:z.enum(['MULTIPLE_CHOICE','TRUE_FALSE']).default('MULTIPLE_CHOICE'),text:z.string().max(4000),explanation:z.string().max(4000),options:z.array(z.object({id:z.string().min(1).max(40),text:z.string().max(600)}).strict()).max(4),correctOptionId:z.string().max(40)};
 const levelFields={gameMode:z.enum(supportedModes).default('CLASSIC_QUIZ'),title,description:z.string().max(2000),unitId:id,sortOrder:order,quizSetRevisionId:id.nullable()};
 const json=(v:unknown)=>v as Prisma.InputJsonValue;
-const card=z.object({id:z.string().min(1).max(40),text:z.string().max(600)}).strict();
-const boardFields={type:z.literal('MATCHING'),text:z.string().max(4000),explanation:z.string().max(4000),left:z.array(card).max(6),right:z.array(card).max(6),pairs:z.array(z.object({leftId:z.string().min(1).max(40),rightId:z.string().min(1).max(40)}).strict()).max(6)};
-function parseQuestion(input:any,withVersion=false){
- const schema=input?.type==='MATCHING'?z.object(boardFields).strict():z.object(questionFields).strict();
- const b:any=(withVersion?schema.extend({version}).strict():schema).parse(input);
- const {type,version:draftVersion,correctOptionId,pairs,...content}=b;
- return {type,version:draftVersion as number|undefined,content:json(content),answerKey:json(type==='MATCHING'?{pairs}:{optionId:correctOptionId})};
-}
 
 type Tx=Prisma.TransactionClient;
 // Actor is derived from the authenticated database user, never a request field.
@@ -48,6 +41,7 @@ async function preview(tx:Tx,key:string,user:Actor){
 }
 export function cmsRouter(db:PrismaClient){const router=Router();router.use((_req,res,next)=>{if(!['TEACHER','ADMIN'].includes(res.locals.user.role))throw new ApiError(403,'CMS_FORBIDDEN');next();});
  router.get('/content',async(_req,res)=>{const user=res.locals.user;const scope=user.role==='ADMIN'?{}:{ownerUserId:user.id};const [topics,questions,sets]=await Promise.all([db.topic.findMany({where:scope,orderBy:{sortOrder:'asc'},include:{draft:true,units:{orderBy:{sortOrder:'asc'},include:{draft:true,levels:{orderBy:{sortOrder:'asc'},include:{draft:true}}}}}}),db.question.findMany({where:scope,include:{draft:true,revisions:{orderBy:{revisionNumber:'desc'},take:1}}}),db.quizSet.findMany({where:scope,include:{items:{orderBy:{sortOrder:'asc'}},publishedRevision:{include:{items:true}}}})]);res.json({topics,questions,quizSets:sets.map(s=>({...s,draftHash:draftHash(s)}))});});
+ router.use(mySetsRouter(db));
  router.use(pathDraftRouter(db));
  router.post('/questions',async(req,res)=>{const b=parseQuestion(req.body);res.json(await db.question.create({data:{type:b.type,currentRevision:0,ownerUserId:res.locals.user.id,draft:{create:{type:b.type,content:b.content,answerKey:b.answerKey}}},include:{draft:true}}));});
  router.post('/questions/:id/open-draft',async(req,res)=>{res.json(await db.$transaction(async tx=>{const key=req.params.id as string;await lock(tx,'Question',key);const q=await question(tx,key,res.locals.user);if(q.draft)return q.draft;const r=await tx.questionRevision.findUniqueOrThrow({where:{questionId_revisionNumber:{questionId:key,revisionNumber:q.currentRevision}}});return tx.questionDraft.create({data:{questionId:key,type:q.type,content:r.content as Prisma.InputJsonValue,answerKey:r.answerKey as Prisma.InputJsonValue}});}));});

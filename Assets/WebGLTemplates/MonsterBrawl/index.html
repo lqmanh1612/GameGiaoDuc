@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Monster Brawl · GameGiaoDuc</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #161d35; }
+    body { display: grid; place-items: center; color: #fff; font: 1rem system-ui, sans-serif; }
+    #game { display: block; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); background: #f6f6fd; }
+    #status { position: absolute; max-width: min(90vw, 28rem); padding: 1rem 1.5rem; border-radius: 1rem; background: #1c2543; text-align: center; }
+    #back { position: fixed; right: 1rem; bottom: 1rem; padding: .5rem .75rem; background: #1c2543; color: white; border-radius: .5rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <canvas id="game" tabindex="0" width="1280" height="720" aria-label="Monster Brawl, màn thử sinh tồn Vườn tinh thể"></canvas>
+  <p id="status" role="status">Đang tải Monster Brawl…</p>
+  <script>
+    if (new URLSearchParams(location.search).has('run')) {
+      const link = document.createElement('a');
+      link.id = 'back';
+      link.href = '/practice/';
+      link.textContent = 'Về Chơi tự chọn';
+      document.body.appendChild(link);
+    }
+    const canvas = document.querySelector('#game');
+    const status = document.querySelector('#status');
+    const loader = document.createElement('script');
+    loader.src = 'Build/{{{ LOADER_FILENAME }}}';
+    const failed = () => { status.textContent = 'Không tải được game. Hãy thử tải lại trang.'; };
+    loader.onerror = failed;
+    loader.onload = () => createUnityInstance(canvas, {
+      dataUrl: 'Build/{{{ DATA_FILENAME }}}',
+      frameworkUrl: 'Build/{{{ FRAMEWORK_FILENAME }}}',
+      codeUrl: 'Build/{{{ CODE_FILENAME }}}',
+      companyName: {{{ JSON.stringify(COMPANY_NAME) }}},
+      productName: 'Monster Brawl',
+      productVersion: {{{ JSON.stringify(PRODUCT_VERSION) }}},
+      showBanner: (message, type) => { if (type === 'error') { status.hidden = false; failed(); } }
+    }, progress => {
+      status.textContent = 'Đang tải Monster Brawl… ' + Math.round(100 * progress) + '%';
+    }).then(() => { status.hidden = true; canvas.focus(); }, failed);
+    document.body.appendChild(loader);
+  </script>
+</body>
+</html>

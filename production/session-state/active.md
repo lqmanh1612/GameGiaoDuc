@@ -1,5 +1,76 @@
 # Session checkpoint — Learning Path + Classic
 
+## Sửa đường mở bộ từ Unity — 2026-11-18
+
+User báo TestLopHoc mở màn lộ trình rỗng. Đã đọc DB cục bộ: hai bộ cùng tên
+TestLopHoc (bản riêng), mỗi bộ PUBLISHED với 3 câu và 0 Level. Đã thêm
+practiceUrl cho topic của lớp không có bài xuất bản, Unity mở URL đó để
+chọn bộ/minigame. Trang luyện tập nhận classroomId và topicId. CMS giáo
+viên hiển thị tên và số câu của các bộ đã chia sẻ thay giao diện gắn chủ đề.
+Đã chuyển template LearningPathQA về Assets/WebGLTemplates cùng meta gốc.
+Build mới ở Builds/PracticeEntryWebGL thành công, 0 lỗi. Backend/CMS build
+đạt và 14 backend tests đạt. Browser QA --unity-entry đã bấm từ lớp trong
+Unity tới đúng trang chọn bộ/minigame và giữ phiên học sinh. API 3100 đã
+làm mới, /game/ phục vụ bản mới. [Bằng chứng](../qa/evidence/practice-entry/report.md).
+Chưa build lại Windows cho thay đổi điều hướng này.
+
+## Bộ câu hỏi của tôi — 2026-11-18
+
+Luồng My Sets mới đã có trong CMS. Giáo viên mặc định mở danh sách bộ,
+tạo bộ theo tên, thêm/sửa các loại câu trong một màn hình rồi chọn lớp
+và Lưu và chia sẻ. Bộ mới có topic riêng được tạo tự động bằng schema
+hiện có. Bộ cũ dùng chung chủ đề/lộ trình có nút tạo bản riêng.
+[ADR-0013](../../docs/architecture/adr-0013-my-sets-authoring.md).
+Backend/CMS build thành công, 14/14 backend tests và browser QA đạt.
+[Bằng chứng](../qa/evidence/my-sets/report.md). Database QA đã dọn.
+
+## Lặp câu hỏi luyện tập — 2026-11-18
+
+Người dùng chốt Monster Brawl, Knowledge Defense và trò mới về sau cho
+phép lặp ngẫu nhiên khi thiếu câu. Hai mode hiện tại chỉ cần một câu
+trắc nghiệm, máy chủ dùng vòng xáo trộn để điền đủ 3/9 lượt hỏi.
+API, danh mục và ADR-0012 đã cập nhật. Kiểm thử thuần 2/2 và tích hợp
+lớp 1/1 đạt. [Bằng chứng](../qa/evidence/practice-question-repeat/report.md).
+
+## Học sinh chọn bộ câu hỏi và minigame
+
+Người dùng xác nhận luồng giáo viên soạn bộ câu hỏi và học sinh chọn bộ,
+sau đó tự chọn minigame. [ADR-0012](../../docs/architecture/adr-0012-student-choice-practice-proposed.md)
+đã chốt phạm vi chỉ luyện tập. Trang [Chơi tự chọn](http://localhost:3100/practice/)
+đã chạy. Chromium hoàn thành cả năm trò với cùng một bộ do giáo viên xuất
+bản và kiểm tra chơi lại trong Classic, Knowledge Defense và Monster Brawl.
+Backend và CMS build thành công, OpenAPI khớp 56 đường dẫn, kiểm thử lớp
+học 1/1. Cả hai Unity WebGL build 0 lỗi. Lịch sử, điểm/sao và báo cáo lớp
+giữ tách riêng. [Bằng chứng](../qa/evidence/student-practice/report.md).
+
+## Monster Brawl WebGL — Vườn tinh thể
+
+Bản thử chơi đơn ở [localhost:3122](http://localhost:3122/) lấy cảm hứng
+từ vòng chơi Monster Brawl của Blooket. Unity build Release thành công.
+Chromium đã xác nhận điều khiển bằng phím và chuột, hai mốc câu hỏi XP,
+chọn nâng cấp Tia mạnh, thắng, thua và chơi lại. [Đặc tả](../../design/quick-specs/monster-brawl-prototype.md)
+và [báo cáo](../qa/evidence/monster-brawl-prototype/report.md).
+Phạm vi sau MVP với câu hỏi mẫu riêng về chu vi và diện tích.
+
+## Knowledge Defense WebGL — 2026-11-17
+
+Bản thử chơi đơn có một bản đồ, hai loại tháp và chín câu hỏi mẫu về phân số
+trước ba đợt quái. Unity 6000.3.12f1 build thành công. Chromium xác nhận lượt
+thắng 9/9 câu đúng, 3/3 đợt và 5/5 máu. Nút chơi lại, phản hồi sai và màn thua
+cũng đã qua kiểm thử. Chơi cục bộ tại [localhost:3121](http://localhost:3121/).
+Xem [đặc tả](../../design/quick-specs/knowledge-defense-prototype.md) và
+[bằng chứng](../qa/evidence/knowledge-defense-prototype/report.md).
+Phạm vi sau MVP. Màn thử dùng dữ liệu riêng trong bộ nhớ trình duyệt.
+
+## Nghiệm thu cục bộ sau ADR-0010 và ADR-0011 — 2026-11-16
+
+PASS. CMS hiện hành tạo và xuất bản ba bài, xem trước và gắn chủ đề vào lớp.
+Windows và WebGL hoàn thành Classic, True/False và Matching theo thứ tự, mỗi
+bài 3 sao. Sau khi đăng nhập lại, lớp và tiến độ vẫn được lưu. CMS giáo viên
+hiển thị 2 học sinh và 6 lượt hoàn thành, khớp lịch sử và tiến độ qua API.
+[Báo cáo và bằng chứng](../qa/evidence/classroom-mvp-local/report.md).
+Story008 Done cục bộ. Kiểm thử AC3 trên máy khác tạm hoãn và chưa xác minh.
+
 ## ADR-0010 đã hoàn tất CMS cục bộ
 
 Người dùng đã duyệt ADR-0010. CMS hỗ trợ đổi tên chủ đề/chương qua lưu nháp

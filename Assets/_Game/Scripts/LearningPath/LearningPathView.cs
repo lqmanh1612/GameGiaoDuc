@@ -66,7 +66,12 @@ namespace GameGiaoDuc.Learning
     s.texts[0].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal,560);
    }
    if(switchSection!=null)UiKit.Button(s.transform,switchLabel,588,0,240,48,theme,switchSection);
-   foreach(var topic in data.topics){var row=Instantiate(ui.topicCard,s.content);row.Text(0,topic.title);row.Click(0,()=>choose(topic));}
+   foreach(var topic in data.topics)
+   {
+    var row=Instantiate(ui.topicCard,s.content);row.Text(0,topic.title);row.Click(0,()=>choose(topic));
+    if (!string.IsNullOrEmpty(topic.practiceUrl))
+     row.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text="Chọn bộ và minigame  →";
+   }
    LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);
   }
   public void Classrooms(ClassroomsDto data,Action<ClassroomDto> choose,Action<string> join,Action curriculum,Action history,Action logout,string error)

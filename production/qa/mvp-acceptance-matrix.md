@@ -1,5 +1,21 @@
 # GDD v2 MVP evidence matrix — 2026-11-01
 
+## Current disposition — 2026-11-16
+
+**PASS — local MVP acceptance.** After ADR-0010 and ADR-0011, the classroom
+regression covered CMS previews and publication for three modes, joining with a
+class code, sequential play on current Windows and WebGL builds, saved progress
+and the teacher's report. Each platform completed three levels with three
+stars. The class report matched six finished sessions from two learners.
+See [classroom regression](evidence/classroom-mvp-local/report.md).
+
+Story008 is Done for local scope. AC3 verification on a separate physical
+machine stays deferred and NOT VERIFIED by user direction. Story009 is Done
+for local CMS scope, with [browser evidence](evidence/cms-path-drafts/result.json).
+The notes below preserve earlier checkpoints.
+
+## Historical checkpoints
+
 Latest scope exception2026-11-03: after user acceptance, user explicitly authorized
 temporarily skipping other-machine setup to proceed. Story008 closed for LOCAL
 MVP scope with exception; external setup stays NOT VERIFIED, not a pass. See

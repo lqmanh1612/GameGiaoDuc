@@ -88,6 +88,7 @@ public static class LearningPathBuild
     public static void WebGL(){QueueBuild(BuildTarget.WebGL,"Builds/WebGL");}
     // Synchronous entry points for Unity's official -batchmode -executeMethod CLI.
     public static void BatchWebGL(){Build(BuildTarget.WebGL,"Builds/WebGL");}
+    public static void BatchPracticeEntryWebGL(){Build(BuildTarget.WebGL,"Builds/PracticeEntryWebGL");}
     public static void BatchWindows(){Build(BuildTarget.StandaloneWindows64,"Builds/LearningPathWindows/GameGiaoDuc.exe");}
     private static bool buildQueued;
     private static void QueueBuild(BuildTarget target,string output)
@@ -123,6 +124,11 @@ public static class LearningPathBuild
                 throw new InvalidOperationException("Build not verified: "+target+" errors="+report.summary.totalErrors+" outputExists="+outputExists);
             Debug.Log("LP_BUILD "+target+" "+report.summary.result);
         }
-        finally{PlayerSettings.WebGL.compressionFormat=compression;PlayerSettings.WebGL.template=template;}
+        finally
+        {
+            PlayerSettings.WebGL.compressionFormat=compression;
+            PlayerSettings.WebGL.template=template;
+            AssetDatabase.SaveAssets();
+        }
     }
 }

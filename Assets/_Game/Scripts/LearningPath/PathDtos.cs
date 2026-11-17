@@ -3,7 +3,7 @@ using GameGiaoDuc.Slice;
 namespace GameGiaoDuc.Learning
 {
     [Serializable] public class TopicsDto { public int schemaVersion; public TopicDto[] topics; }
-    [Serializable] public class TopicDto { public string id, title; }
+    [Serializable] public class TopicDto { public string id, title, practiceUrl; }
     [Serializable] public class PathDto { public int schemaVersion, totalLevels, completedLevels; public TopicDto topic; public UnitDto[] units; }
     [Serializable] public class UnitDto { public string id, title; public int order; public PathLevelDto[] levels; }
     [Serializable] public class PathLevelDto

@@ -9,8 +9,10 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
   'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const origin = 'http://localhost:3101';
-const folder = path.resolve('../production/qa/evidence/adr-0011/platforms');
-const fixtureFile = '.runtime/adr0011-platform-fixture.json';
+const folder = path.resolve('../production/qa/evidence/classroom-mvp-local');
+const fixtureFile = '.runtime/classroom-mvp-fixture.json';
+const modes = ['CLASSIC_QUIZ', 'TRUE_FALSE', 'MATCHING_PAIRS'];
+const titles = ['Nhận biết mẫu số', 'Kiểm tra phân số', 'Ghép phân số'];
 fs.mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
 const errors = [];
@@ -53,28 +55,67 @@ async function seedPublishedLesson(page) {
     assert.equal(response.status(), 200, route);
     return response.json();
   }
-  const topic = await invoke('/topics', { title: 'Phân số trong lớp', sortOrder: 1 });
-  const unit = await invoke('/units', { topicId: topic.id, title: 'Phân số', sortOrder: 1 });
-  await invoke('/topics/' + topic.id + '/publish', {});
-  await invoke('/units/' + unit.id + '/publish', {});
-  const questionIds = [];
-  for (let i = 1; i <= 10; i++) {
-    const question = await invoke('/questions', {
-      text: i + '/12 có mẫu số là số nào?', explanation: 'Mẫu số đứng dưới gạch phân số.',
-      options: [{ id: 'a', text: '12' }, { id: 'b', text: String(i) }], correctOptionId: 'a'
-    });
-    await invoke('/questions/' + question.id + '/publish', { version: 1 });
-    questionIds.push(question.id);
+  async function save(route, action) {
+    const pending = page.waitForResponse(r => r.url().endsWith('/cms' + route) && r.request().method() === 'POST');
+    await action();
+    const response = await pending;
+    assert.ok(response.ok(), route + ' HTTP ' + response.status());
+    return response.json();
   }
-  const set = await invoke('/quiz-sets', { topicId: topic.id, title: 'Nhận biết mẫu số', questionIds });
-  const saved = (await invoke('/content')).quizSets.find(item => item.id === set.id);
-  const revision = await invoke('/quiz-sets/' + set.id + '/publish', { expectedHash: saved.draftHash });
-  const level = await invoke('/levels', {
-    unitId: unit.id, title: 'Nhận biết mẫu số', description: 'Xác định mẫu số của phân số.',
-    sortOrder: 1, quizSetRevisionId: revision.id
-  });
-  await invoke('/levels/' + level.id + '/publish', { version: 1 });
-  return { topicId: topic.id, levelId: level.id };
+  const button = name => page.getByRole('button', { name, exact: true });
+  await button('Chủ đề và bài học').click();
+  await page.getByLabel('Tên chủ đề', { exact: true }).fill('Phân số trong lớp');
+  const topic = await save('/topics', () => button('Tạo chủ đề nháp').click());
+  await page.getByLabel('Chủ đề đang soạn').selectOption(topic.id);
+  await save('/topics/' + topic.id + '/publish', () => button('Xuất bản chủ đề').click());
+  await page.getByLabel('Tên chương', { exact: true }).fill('Phân số');
+  const unit = await save('/units', () => button('Tạo chương nháp').click());
+  await save('/units/' + unit.id + '/publish', () => button('Xuất bản chương').click());
+  const matchingAnswers = [];
+  const levels = [];
+  for (const [index, mode] of modes.entries()) {
+    const questionIds = [];
+    for (let i = 1; i <= (index === 2 ? 5 : 10); i++) {
+      const text = index === 2 ? 'Ghép phân số bảng ' + i : index === 1
+        ? i + '/12 có mẫu số là 12.' : i + '/12 có mẫu số là số nào?';
+      let rules;
+      if (index === 2) {
+        const numbers = [i, i + 1, i + 2];
+        const left = numbers.map((n, j) => ({ id: 'L' + j, text: n + '/12' }));
+        const right = numbers.map((n, j) => ({ id: 'R' + j, text: 'Tử số ' + n }));
+        const pairs = left.map((card, j) => ({ leftId: card.id, rightId: right[j].id }));
+        rules = { type: 'MATCHING', left, right, pairs };
+        left.forEach((card, j) => matchingAnswers.push({ boardText: text, leftText: card.text, rightText: right[j].text }));
+      } else if (index === 1) {
+        rules = { type: 'TRUE_FALSE', options: [{ id: 'true', text: 'Đúng' }, { id: 'false', text: 'Sai' }], correctOptionId: 'true' };
+      } else {
+        rules = { options: [{ id: 'a', text: '12' }, { id: 'b', text: String(i) }], correctOptionId: 'a' };
+      }
+      const question = await invoke('/questions', { text, explanation: 'Đọc tử số và mẫu số.', ...rules });
+      await invoke('/questions/' + question.id + '/publish', { version: 1 });
+      questionIds.push(question.id);
+    }
+    const title = titles[index];
+    const set = await invoke('/quiz-sets', { topicId: topic.id, title, questionIds });
+    const saved = (await invoke('/content')).quizSets.find(item => item.id === set.id);
+    const revision = await invoke('/quiz-sets/' + set.id + '/publish', { expectedHash: saved.draftHash });
+    await page.getByRole('navigation', { name: 'Quản lý nội dung' }).getByRole('button', { name: 'Tải lại', exact: true }).click();
+    await button('Bài học mới').click();
+    await page.getByLabel('Chương của bài').selectOption(unit.id);
+    await page.getByLabel('Tên bài học').fill(title);
+    await page.getByLabel('Thứ tự bài').fill(String(index + 1));
+    await page.getByLabel('Loại minigame').selectOption(mode);
+    await page.getByLabel('Quiz Set đã xuất bản').selectOption(revision.id);
+    const level = await save('/levels', () => button('Lưu nháp bài học').click());
+    await button('Xem trước bài học').click();
+    const preview = page.getByRole('region', { name: 'Xem trước bài học' });
+    await preview.getByRole('heading', { name: title, exact: true }).waitFor();
+    await preview.getByRole('list', { name: index === 2 ? 'Thẻ bên trái' : 'Phương án' }).waitFor();
+    await preview.screenshot({ path: path.join(folder, 'cms-preview-' + mode + '.png') });
+    await save('/levels/' + level.id + '/publish', () => button('Xuất bản bài học').click());
+    levels.push({ id: level.id, mode });
+  }
+  return { topicId: topic.id, levels, matchingAnswers };
 }
 async function prepare() {
   const page = await newPage();
@@ -106,10 +147,13 @@ async function prepare() {
   fs.writeFileSync(fixtureFile, JSON.stringify({
     teacher, students, ...lesson, classroomId: created.classroom.id, classCode: created.joinCode
   }));
-  fs.writeFileSync('.runtime/adr0011-windows.json', JSON.stringify({
-    ...lesson, DEMO_USERNAME: students.windows.username, DEMO_PASSWORD: students.windows.password,
-    classCode: created.joinCode, apiRoot: origin + '/api/v1'
-  }));
+  for (const [index, level] of lesson.levels.entries()) {
+    fs.writeFileSync('.runtime/classroom-mvp-windows-' + index + '.json', JSON.stringify({
+      topicId: lesson.topicId, levelId: level.id, matchingAnswers: lesson.matchingAnswers,
+      DEMO_USERNAME: students.windows.username, DEMO_PASSWORD: students.windows.password,
+      classCode: created.joinCode, apiRoot: origin + '/api/v1'
+    }));
+  }
   assert.deepEqual(errors, []);
   console.log('ADR0011_CMS_CREATE_AND_SHARE_PASS');
 }
@@ -184,23 +228,51 @@ async function webgl(fixture) {
     const listed = await perform('/topics?classroomId=', () => click(334, 371));
     assert.equal(listed.topics[0].id, fixture.topicId);
     const resultPath = await perform('/units?classroomId=', () => click(334, 317));
-    assert.equal(resultPath.units[0].levels[0].id, fixture.levelId);
+    assert.deepEqual(resultPath.units[0].levels.map(level => level.id), fixture.levels.map(level => level.id));
+    assert.deepEqual(resultPath.units[0].levels.map(level => level.isUnlocked), [true, false, false]);
+    await page.screenshot({ path: path.join(folder, 'webgl-initial-locks.png') });
     await click(620, 260);
     await page.waitForTimeout(350);
-    const start = await cursor();
-    await click(640, 495);
-    const session = await read('/api/v1/game-sessions', start);
-    await read('/current-item', start);
-    await page.waitForTimeout(350);
-    for (let index = 0; index < session.totalItems; index++) {
-      const answer = await perform('/submissions', () => click(340, 482));
-      assert.equal(answer.correct, true);
-      if (index + 1 < session.totalItems) await perform('/current-item', () => click(640, 588));
+    const results = [];
+    for (const [index, level] of fixture.levels.entries()) {
+      const matching = level.mode === 'MATCHING_PAIRS';
+      const before = await cursor();
+      const session = await perform('/api/v1/game-sessions', () => click(640, 495));
+      assert.equal(session.gameMode, level.mode);
+      assert.equal(session.totalItems, matching ? 5 : 10);
+      let item = await read('/current-item', before);
+      for (let itemIndex = 0; itemIndex < session.totalItems; itemIndex++) {
+        if (itemIndex === 0) await page.screenshot({ path: path.join(folder, 'webgl-play-' + level.mode + '.png') });
+        const answer = await perform('/submissions', async () => {
+          if (!matching) {
+            await click(340, 482);
+            return;
+          }
+          for (const [left, card] of item.left.entries()) {
+            const expected = fixture.matchingAnswers.find(entry => entry.boardText === item.text && entry.leftText === card.text);
+            assert.ok(expected);
+            const right = item.right.findIndex(candidate => candidate.text === expected.rightText);
+            assert.ok(right >= 0);
+            await click(278, 334 + 52 * left);
+            await click(1002, 334 + 52 * right);
+          }
+          await click(1040, 661);
+        });
+        assert.equal(answer.correct, true);
+        if (itemIndex + 1 < session.totalItems) item = await perform('/current-item', () => click(640, matching ? 635 : 588));
+      }
+      const result = await perform('/finish', () => click(640, matching ? 635 : 588));
+      assert.equal(result.sessionId, session.id);
+      assert.equal(result.stars, 3);
+      assert.equal(result.totalUnits, matching ? 15 : 10);
+      assert.equal(result.correctUnits, result.totalUnits);
+      results.push({ ...result, mode: level.mode });
+      await page.screenshot({ path: path.join(folder, 'webgl-result-' + level.mode + '.png') });
+      if (index + 1 < fixture.levels.length) {
+        await click(460, 585);
+        await page.waitForTimeout(650);
+      }
     }
-    const result = await perform('/finish', () => click(640, 588));
-    assert.equal(result.stars, 3);
-    assert.equal(result.correctUnits, result.totalUnits);
-    await page.screenshot({ path: path.join(folder, '03-webgl-class-result.png') });
     const logout = await page.request.get(origin + '/api/v1/auth/csrf').then(r => r.json());
     assert.equal((await page.request.post(origin + '/api/v1/auth/logout', {
       headers: { 'X-CSRF-Token': logout.csrfToken }, data: {}
@@ -211,8 +283,15 @@ async function webgl(fixture) {
     await login();
     const persisted = await perform('/api/v1/classrooms', () => click(756, 141));
     assert.ok(persisted.classrooms.some(item => item.id === fixture.classroomId));
+    await perform('/topics?classroomId=', () => click(334, 371));
+    const completed = await perform('/units?classroomId=', () => click(334, 317));
+    assert.deepEqual(completed.units[0].levels.map(level => level.isUnlocked), [true, true, true]);
+    await page.screenshot({ path: path.join(folder, 'webgl-path-after-relogin.png') });
     assert.deepEqual(errors, []);
-    fs.writeFileSync(path.join(folder, 'webgl-result.json'), JSON.stringify({ ...result, membershipAfterRelogin: true }, null, 2));
+    fs.writeFileSync(path.join(folder, 'webgl-result.json'), JSON.stringify({
+      results, initialLocks: [true, false, false], unlockedAfterRelogin: [true, true, true],
+      membershipAfterRelogin: true
+    }, null, 2));
     console.log('ADR0011_WEBGL_CLASS_PLAY_PASS');
   } catch (error) {
     await page.screenshot({ path: path.join(folder, 'webgl-failure.png') }).catch(() => {});
@@ -226,14 +305,17 @@ async function reports(fixture) {
   await page.getByRole('button', { name: 'Lớp học', exact: true }).click();
   await page.getByRole('button', { name: 'Lớp phân số QA', exact: true }).click();
   await page.getByRole('heading', { name: 'Thành viên (2)' }).waitFor();
-  await page.waitForFunction(() => document.querySelector('[data-testid="completed-attempts"]')?.textContent === '2');
+  await page.waitForFunction(() => document.querySelector('[data-testid="completed-attempts"]')?.textContent === '6');
   const details = await page.request.get(origin + '/api/v1/classrooms/' + fixture.classroomId).then(r => r.json());
   assert.equal(details.report.learnersWithCompletedAttempts, 2);
+  assert.equal(details.report.completedAttempts, 6);
   assert.equal(details.report.averageAccuracy, 100);
   const platformResults = {};
   for (const platform of ['windows', 'webgl']) {
-    const expectedFile = platform === 'windows' ? 'windows/windows-result.json' : 'webgl-result.json';
-    const expected = JSON.parse(fs.readFileSync(path.join(folder, expectedFile), 'utf8'));
+    const readResult = file => JSON.parse(fs.readFileSync(path.join(folder, file), 'utf8'));
+    const expected = platform === 'windows'
+      ? fixture.levels.map((_, index) => readResult('windows-' + index + '/windows-result.json'))
+      : readResult('webgl-result.json').results;
     const context = await browser.newContext();
     try {
       const api = origin + '/api/v1';
@@ -243,14 +325,19 @@ async function reports(fixture) {
       });
       assert.equal(authenticated.status(), 200);
       const history = await context.request.get(api + '/history').then(r => r.json());
-      const saved = history.results.find(item => item.sessionId === expected.sessionId);
-      assert.deepEqual(saved, {
-        sessionId: expected.sessionId, levelId: fixture.levelId, score: expected.score,
-        correctUnits: 10, totalUnits: 10, accuracy: 100, stars: 3, status: 'COMPLETED'
-      });
       const progress = await context.request.get(api + '/me/progress?classroomId=' + fixture.classroomId).then(r => r.json());
-      assert.ok(progress.levels.some(item => item.id === fixture.levelId && item.completed && item.bestStars === 3));
-      platformResults[platform] = saved;
+      platformResults[platform] = fixture.levels.map((level, index) => {
+        const observed = expected[index];
+        const total = level.mode === 'MATCHING_PAIRS' ? 15 : 10;
+        const saved = history.results.find(item => item.sessionId === observed.sessionId);
+        assert.ok(observed.score > 0);
+        assert.deepEqual(saved, {
+          sessionId: observed.sessionId, levelId: level.id, score: observed.score,
+          correctUnits: total, totalUnits: total, accuracy: 100, stars: 3, status: 'COMPLETED'
+        });
+        assert.ok(progress.levels.some(item => item.id === level.id && item.completed && item.bestStars === 3 && item.isUnlocked));
+        return { ...saved, mode: level.mode };
+      });
     } finally {
       await context.close();
     }
