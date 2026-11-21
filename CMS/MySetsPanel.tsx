@@ -22,7 +22,7 @@ function payload(q: Question) {
     ...(q.type === 'MATCHING' ? { pairs: q.answerKey.pairs } : { correctOptionId: q.answerKey.optionId }) } };
 }
 
-export function MySetsPanel({ api }: { api: Api }) {
+export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createRequest?: number }) {
   const [sets, setSets] = useState<SetData[]>([]);
   const [classes, setClasses] = useState<Class[]>([]);
   const [current, setCurrent] = useState<SetData>();
@@ -84,11 +84,12 @@ export function MySetsPanel({ api }: { api: Api }) {
     updateContent({ [side]: question.content[side].map((row: any, i: number) => i === index ? { ...row, text } : row) });
   }
   useEffect(() => { void run(refresh); }, []);
+  useEffect(() => { if(createRequest>0){setCurrent(undefined);setName('');setDirty(false);setSharing(false);setTimeout(()=>document.querySelector<HTMLInputElement>('.mysets-create input')?.focus(),0);} }, [createRequest]);
   useEffect(() => {
     const unsaved = dirty || Boolean(current && name !== current.title);
     const warn = (event: BeforeUnloadEvent) => { if (unsaved) { event.preventDefault(); event.returnValue = ''; } };
     const navigate = (event: MouseEvent) => {
-      if (!unsaved || !(event.target instanceof Element) || !event.target.closest('nav button, header button')) return;
+      if (!unsaved || !(event.target instanceof Element) || !event.target.closest('nav button, header button, .teacher-create, .teacher-side-bottom button, .teacher-brand')) return;
       if (!window.confirm('Bạn có thay đổi chưa lưu. Bạn muốn bỏ thay đổi này?')) {
         event.preventDefault(); event.stopPropagation();
       }
@@ -113,7 +114,7 @@ export function MySetsPanel({ api }: { api: Api }) {
         </form>
         <label>Tìm bộ câu hỏi<input value={search} onChange={event => setSearch(event.target.value)} /></label>
         <div className="mysets-grid">{sets.filter(set => set.title.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi'))).map(set =>
-          <article className="card" key={set.id}><h3>{set.title}</h3><p>{set.questions.length} câu · {set.status === 'PUBLISHED' ? 'Đã phát hành' : 'Bản nháp'}</p>
+          <article className="card" key={set.id}><div className="teacher-set-cover" aria-hidden="true">▤<span>{set.questions.length} câu hỏi</span></div><h3>{set.title}</h3><p>{set.questions.length} câu · {set.status === 'PUBLISHED' ? 'Đã phát hành' : 'Bản nháp'}</p>
             <p>{set.sharedClassIds.length ? 'Đang chia sẻ cho ' + set.sharedClassIds.length + ' lớp' : 'Chưa chia sẻ'}</p>
             {set.dedicated
               ? <button onClick={() => void run(async () => open(await api('/cms/my-sets/' + set.id)))}>Mở bộ</button>

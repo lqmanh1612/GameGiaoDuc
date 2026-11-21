@@ -11,8 +11,10 @@ player. Để chứng minh Unity import và build từ source, cần chạy lạ
 2. Build CMS rồi mở [CMS](http://localhost:3100/cms/). Tạo tài khoản giáo
    viên và học sinh mới. Xác nhận giáo viên vào được CMS và tạo được lớp.
 3. Import project và mở scene LearningPath. Build Windows x64 vào
-   `Builds/ADR0011Windows/GameGiaoDuc.exe` và WebGL vào
-   `Builds/ADR0011WebGL`. Thư mục Builds có thể là thư mục bình thường.
+   `Builds/LearningPathWindows/GameGiaoDuc.exe` và WebGL vào
+   `Builds/PracticeEntryWebGL`. Dùng `CompletionBuild.Batch` để build đồng bộ
+   cả hai trò luyện tập ở `KnowledgeDefenseWebGL` và `MonsterBrawlWebGL`.
+   Thư mục Builds có thể là thư mục bình thường.
    WebGL tại [localhost:3100/game/](http://localhost:3100/game/) dùng đúng
    tên thư mục này.
 4. Dùng cùng một tài khoản học sinh để hoàn thành một bài Giáo trình, rồi
@@ -22,6 +24,20 @@ player. Để chứng minh Unity import và build từ source, cần chạy lạ
 5. Ghi phiên bản Windows, Node, Unity, thời gian, bước đạt/chưa đạt và
    lỗi cụ thể nếu có. Có thể gửi ảnh kết quả và dòng lỗi cần thiết sau
    khi che mật khẩu, cookie, mã lớp và dữ liệu cá nhân.
+
+6. Theo luồng mới: học sinh đăng nhập phải vào trang chính, tự chọn Giáo trình
+   hoặc Lớp của tôi. Giáo viên tạo bộ trong My Sets, thêm các loại câu và chia sẻ
+   cho lớp. Học sinh chơi đủ cả năm chế độ phù hợp, xem lại lịch sử sau logout/
+   restart; giáo viên xem History → Chơi tự chọn và đối chiếu số câu/cặp đã chấm.
+   Điểm/sao/mở khóa chính thức không được đổi vì chơi tự chọn.
+7. Đổi tên và mật khẩu giáo viên trong Settings; mật khẩu cũ thất bại, mật khẩu mới
+   đăng nhập được và phiên khác bị thu hồi. Mô phỏng mất mạng lúc tải hồ sơ, thử
+   tải lại được. Ghi nhận thư mục/phiên bản source hoặc hash gói source đã dùng.
+
+Nếu clone/extract xong không thấy Backend: chạy `Get-ChildItem` và vào thư mục
+GameGiaoDuc thực sự chứa Backend, CMS, Assets trước khi làm theo README. Nếu
+`node`/`npm.cmd` không được nhận diện, cài Node >=22 và mở lại terminal. Không
+chạy npm ci ở thư mục ngoài Backend/CMS.
 
 Kết quả thực tế trên máy thứ hai sẽ dùng để cập nhật Story008 AC3. Hồ sơ
 hiện tại ghi nhận kiểm thử cài mới tách biệt trên máy phát triển.

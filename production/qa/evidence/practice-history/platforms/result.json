@@ -1,0 +1,84 @@
+{
+  "passed": true,
+  "evidenceRun": "1795284200743",
+  "results": {
+    "windows": [
+      {
+        "sessionId": "612816fa-bc1f-40a3-8e75-b09baf44f4a0",
+        "levelId": "c3b942ae-5616-48f3-8d1f-e855ef5fdb86",
+        "status": "COMPLETED",
+        "score": 1838,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "stars": 3,
+        "accuracy": 100,
+        "mode": "CLASSIC_QUIZ"
+      },
+      {
+        "sessionId": "79db5d2b-c016-4f31-83a6-f6d49efbb2c5",
+        "levelId": "0a61cdac-60cf-4895-a1cb-4c96f600bc5f",
+        "status": "COMPLETED",
+        "score": 1840,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "stars": 3,
+        "accuracy": 100,
+        "mode": "TRUE_FALSE"
+      },
+      {
+        "sessionId": "a7e0cf7c-eb60-434c-82dd-24e6f82cccd9",
+        "levelId": "f1b4ebff-5836-4d0e-9804-1d7a11148d2a",
+        "status": "COMPLETED",
+        "score": 2535,
+        "correctUnits": 15,
+        "totalUnits": 15,
+        "stars": 3,
+        "accuracy": 100,
+        "mode": "MATCHING_PAIRS"
+      }
+    ],
+    "webgl": [
+      {
+        "sessionId": "fd41f785-1fc8-44dc-9ea2-50e9cb87ce6b",
+        "levelId": "c3b942ae-5616-48f3-8d1f-e855ef5fdb86",
+        "score": 1840,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "CLASSIC_QUIZ"
+      },
+      {
+        "sessionId": "9ef4fe17-2c45-443b-a1c8-bc91f61c3ccb",
+        "levelId": "0a61cdac-60cf-4895-a1cb-4c96f600bc5f",
+        "score": 1835,
+        "correctUnits": 10,
+        "totalUnits": 10,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "TRUE_FALSE"
+      },
+      {
+        "sessionId": "1e79d2bc-bbcf-493a-947d-cf93749de78c",
+        "levelId": "f1b4ebff-5836-4d0e-9804-1d7a11148d2a",
+        "score": 2535,
+        "correctUnits": 15,
+        "totalUnits": 15,
+        "accuracy": 100,
+        "stars": 3,
+        "status": "COMPLETED",
+        "mode": "MATCHING_PAIRS"
+      }
+    ]
+  },
+  "sameAccountAcrossPlatforms": true,
+  "members": 1,
+  "officialCompletedAttempts": 6,
+  "platforms": [
+    "windows",
+    "webgl"
+  ],
+  "source": "Fresh selected player builds; actual UnityWebRequest dev QA hook, server history/progress cross-check"
+}

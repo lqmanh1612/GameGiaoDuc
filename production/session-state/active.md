@@ -1,4 +1,60 @@
-# Session checkpoint — Learning Path + Classic
+# Session checkpoint — Production verification, 2026-11-22
+
+ADR0015 and ADR0016 APPROVED. Practice history implemented and additive migration
+202611220006 applied locally after full-copy rehearsal; all old rows preserved.
+Original backup remains private in Backend/.runtime/backups. See
+production/qa/evidence/practice-history/report.md and JSON evidence.
+
+18 backend tests pass, Backend/CMS typechecks/build pass, OpenAPI68 paths valid.
+Fresh isolated install passes on THIS machine only. Entry/account/network retry
+QA passes. Same student Windows then WebGL: all three official modes, six results,
+100%/3stars and API/history/progress cross-check PASS (platforms/result.json).
+Five-mode practice browser PASS, student and teacher histories agree47/47, official
+progress unchanged. Teacher filter and student history screenshots visually checked.
+Both Unity batches finished successfully: Development Windows/main WebGL and
+Release KD/MB; separate Release main WebGL/Windows. No engine/dependency upgrades.
+Real canvas Release WebGL three-mode login/class/join/results/relogin PASS; see
+practice-history/release-webgl/webgl-result.json and verify-release-webgl.mjs.log.
+
+API3100 restarted PID13232 with GAME_WEB_ROOT=../Builds/ReleaseWebGL; health/CMS/
+practice/game200, anonymous account401. PostgreSQL55432 remains running.
+No Internet deployment exists: user has NO server/domain. deployment/https contains
+accepted Linux/Caddy/systemd/private env/backup templates and explicit first-Admin
+bootstrap. Application proxy/cookie/CSRF tests pass, actual Linux/public TLS pending.
+
+Source and player ZIP packagers are in scripts/. Player ZIP prepared; final source
+ZIP generated with the completed report and SHA256 manifest. Includes untracked source, excludes private data/caches.
+No Git commit/push. Physical other-machine verification still needs a teammate.
+Builds junction checked -> D:/GameTTS/GameGiaoDuc/Builds. No incidental Unity settings
+diff remains; preserve any user edits. Original GDD and CCGS framework unchanged.
+
+## Historical checkpoints (later decisions above take precedence)
+
+## Teacher CMS redesign — 2026-11-18
+
+TeacherWorkspace early return in CMS/src.tsx gives teachers a purple sidebar:
+Create, My Sets, History, Settings; secondary class management link preserved.
+MySetsPanel has createRequest focus/reset and card covers; original authoring
+and sharing APIs reused. History uses existing official reports and lists each
+authored set. ADR0012 practice remains temporary; no practice reports invented.
+User explicitly approved ADR0014; Settings now supports own profile/name and
+password change. Backend account router checks current password, CSRF, input
+bounds, rate limit, CAS under User lock and revokes all sessions. Login serializes
+session creation with password rotation. 14 existing backend tests + new account
+security test pass on isolated QA DB; UI rotation and second-session revocation
+also pass. Backend3100 restarted and responds to new account route (401 anon).
+CMS build/tsc and expanded isolated browser QA passed; live3100 bundle matches.
+Evidence: production/qa/evidence/entry-access/teacher-redesign-report.md.
+
+## Trang chính học sinh — 2026-11-18
+
+Đã đổi đích sau đăng nhập STUDENT từ tự chuyển practice thành
+/cms/#student/home. StudentHome có Giáo trình → /game/ và Lớp của tôi →
+/practice/. Practice có đường quay về trang chính. next từ đăng nhập cũ
+không tự bỏ qua trang chính. CMS build/TypeScript đạt; browser QA đạt
+ENTRY_ACCESS_PASS cho đăng nhập, reload, vào lớp, quay về, logout và mobile.
+Giáo viên/Admin vẫn giữ CMS. Bằng chứng ở qa/evidence/entry-access/report.md
+và student-home*.png. Không build hay chơi lại Unity trong đợt này.
 
 ## Tích hợp giao diện đăng nhập bản mẫu — 2026-11-18
 

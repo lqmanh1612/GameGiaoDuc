@@ -1,0 +1,11 @@
+[Unit]
+Description=Private GameGiaoDuc PostgreSQL backup
+
+[Service]
+Type=oneshot
+User=gamegiaoduc
+Group=gamegiaoduc
+EnvironmentFile=/etc/gamegiaoduc/backup.env
+ExecStart=/bin/sh /srv/gamegiaoduc/current/deployment/https/backup.sh
+UMask=0077
+NoNewPrivileges=true

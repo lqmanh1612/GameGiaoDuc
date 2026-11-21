@@ -1,0 +1,35 @@
+[
+  {
+    "sessionId": "77e13197-c0c9-43e6-bef6-f8fe85d0bd81",
+    "levelId": "13b92cc5-5461-47bf-894f-f2577d84f1d1",
+    "score": 1840,
+    "correctUnits": 10,
+    "totalUnits": 10,
+    "accuracy": 100,
+    "stars": 3,
+    "status": "COMPLETED",
+    "mode": "CLASSIC_QUIZ"
+  },
+  {
+    "sessionId": "f9e66996-2e37-4a82-a957-84b1968ea87b",
+    "levelId": "5307a1c8-af61-4954-a56f-d68dd2f763b5",
+    "score": 1840,
+    "correctUnits": 10,
+    "totalUnits": 10,
+    "accuracy": 100,
+    "stars": 3,
+    "status": "COMPLETED",
+    "mode": "TRUE_FALSE"
+  },
+  {
+    "sessionId": "731070ac-fd15-4789-8640-7b06a44b8238",
+    "levelId": "b743cb1d-093e-43d9-a5b5-d0a57c35e630",
+    "score": 2535,
+    "correctUnits": 15,
+    "totalUnits": 15,
+    "accuracy": 100,
+    "stars": 3,
+    "status": "COMPLETED",
+    "mode": "MATCHING_PAIRS"
+  }
+]

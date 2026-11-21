@@ -1,5 +1,13 @@
 # Tích hợp giao diện cổng vào — 2026-11-18
 
+## Cập nhật trang chính học sinh
+
+Theo yêu cầu tiếp theo, đích sau đăng nhập học sinh đã đổi thành `/cms/#student/home`, thay cho tự chuyển vào Chơi tự chọn. Trang có Giáo trình (`/game/`) và Lớp của tôi (`/practice/`). Cả đăng nhập thường và đăng nhập được yêu cầu từ practice đều dừng tại trang chính; query `next` cũ không còn tự điều hướng học sinh. Practice có liên kết quay về trang chính. Phần mô tả hành vi tự chuyển vào practice bên dưới là lịch sử trước thay đổi này.
+
+Đã build CMS và kiểm tra TypeScript; browser QA riêng đạt `ENTRY_ACCESS_PASS`: đăng nhập, hiển thị trang chính, reload giữ trang, bấm Lớp của tôi mở danh sách lớp, quay về trang chính và đăng xuất; giáo viên/Admin vẫn vào đúng CMS. Kiểm tra link Giáo trình trỏ `/game/`; chưa chơi lại Unity trong đợt này. Viewport 390×844 không tràn ngang. Database QA được xóa sau chạy. Localhost:3100 đã phục vụ bundle mới.
+
+Ảnh: [Trang chính desktop](student-home.png), [Trang chính điện thoại](student-home-mobile.png). Đã xem ảnh và sửa màu chữ nút Đăng xuất cho dễ đọc. Cookie, schema và luật tính điểm giữ nguyên.
+
 Kết quả: PASS cho cổng web CMS và Chơi tự chọn.
 
 Áp dụng thiết kế từ `design/prototypes/entry-login`: nền trắng, xanh ngọc, minh họa cú mèo, màn chào và hai tab học sinh/giáo viên. Minh họa SVG được trích từ bản mẫu sẵn có; bản mẫu gốc được giữ nguyên.

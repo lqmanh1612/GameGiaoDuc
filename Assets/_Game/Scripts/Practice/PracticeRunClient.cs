@@ -17,7 +17,8 @@ namespace GameGiaoDuc.Practice
     [Serializable] internal sealed class PracticeRunId { public string id; }
     [Serializable] internal sealed class PracticeToken { public string csrfToken; }
     [Serializable] internal sealed class PracticeFeedback { public string correctOptionId, explanation; }
-    [Serializable] internal sealed class PracticeStart { public string classroomId, quizSetId, mode; }
+    [Serializable] internal sealed class PracticeStart { public string classroomId, quizSetId, mode, requestId; }
+    [Serializable] internal sealed class PracticeOutcome { public string outcome; }
     [Serializable] internal sealed class PracticeAnswer { public int index; public string optionId; }
 
     public sealed class PracticeRunClient
@@ -26,6 +27,7 @@ namespace GameGiaoDuc.Practice
         private readonly string mode;
         private string runId;
         private string csrf;
+        private string replayRequestId;
         public PracticeRunData Data { get; private set; }
 
 #if UNITY_WEBGL && !UNITY_EDITOR
@@ -79,16 +81,26 @@ namespace GameGiaoDuc.Practice
         {
             var previous = Data;
             PracticeRunId created = null;
+            replayRequestId ??= Guid.NewGuid().ToString();
             yield return Request<PracticeRunId>("/practice/runs", new PracticeStart
-                { classroomId = previous.classroomId, quizSetId = previous.quizSetId, mode = mode }, response => created = response);
+                { classroomId = previous.classroomId, quizSetId = previous.quizSetId, mode = mode, requestId = replayRequestId }, response => created = response);
             if (created == null || string.IsNullOrEmpty(created.id))
             {
                 done(false);
                 yield break;
             }
             runId = created.id;
+            replayRequestId = null;
             yield return Load(done);
             if (Data == null) Data = previous;
+        }
+
+        public IEnumerator Finish(bool won)
+        {
+            bool recorded = false;
+            yield return Request<PracticeRunId>("/practice/runs/" + UnityWebRequest.EscapeURL(runId) + "/finish",
+                new PracticeOutcome { outcome = won ? "WON" : "LOST" }, response => recorded = response != null);
+            if (!recorded) Debug.LogWarning("Practice game outcome not confirmed; server-graded answers remain stored.");
         }
 
         public IEnumerator Grade(int index, int option, Action<int, string> done)

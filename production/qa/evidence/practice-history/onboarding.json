@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-21T17:27:26.528Z",
+  "checks": [
+    {
+      "label": "Fresh Backend npm ci",
+      "passed": true,
+      "milliseconds": 86439
+    },
+    {
+      "label": "Prisma generate",
+      "passed": true,
+      "milliseconds": 4443
+    },
+    {
+      "label": "Prisma migrate deploy",
+      "passed": true,
+      "milliseconds": 6677
+    },
+    {
+      "label": "Development seed",
+      "passed": true,
+      "milliseconds": 2086
+    },
+    {
+      "label": "Teacher bootstrap",
+      "passed": true,
+      "milliseconds": 978
+    },
+    {
+      "label": "Backend typecheck",
+      "passed": true,
+      "milliseconds": 2489
+    },
+    {
+      "label": "Fresh CMS npm ci",
+      "passed": true,
+      "milliseconds": 5548
+    },
+    {
+      "label": "Fresh CMS build",
+      "passed": true,
+      "milliseconds": 738
+    },
+    {
+      "label": "Fresh isolated API cookie login/content/role/logout",
+      "passed": true
+    }
+  ],
+  "sourceAndLockfilesOnly": true,
+  "noOriginalRuntimeCopied": true,
+  "isolatedNewDatabase": true,
+  "isolatedPort": 3101,
+  "existingDatabaseNotModified": true,
+  "scope": "Fresh directory/dependencies/database on current machine; PostgreSQL cluster, Node and OS shared. Separate physical machine and fresh Unity import NOT tested."
+}

@@ -18,6 +18,7 @@ import {reportingRouter,type Diagnostics} from './reporting.js';
 import { registrationRouter } from './registration.js';
 import { classroomRouter, lockClass, visibleTopic } from './classrooms.js';
 import { practiceRouter } from './practice.js';
+import {accountRouter} from './account.js';
 
 declare module 'express-session' {
   interface SessionData { userId?: string; csrf?: string; createdAt?: number }
@@ -34,6 +35,7 @@ const resultDto = (s: { id: string; levelId: string; totalScore: number; correct
 
 export function createApp(db: PrismaClient) {
   const app = express();
+  if (config.production && config.trustProxyLoopback) app.set('trust proxy','loopback');
   const diagnostics:Diagnostics={startedAt:new Date().toISOString(),clientErrors:0,serverErrors:0};
   app.use((req,res,next)=>{if(req.path.startsWith('/api/'))res.once('finish',()=>{if(res.statusCode>=500)diagnostics.serverErrors++;else if(res.statusCode>=400)diagnostics.clientErrors++;});next();});
   const pool = new pg.Pool({ connectionString: config.databaseUrl });
@@ -70,6 +72,10 @@ export function createApp(db: PrismaClient) {
     req.session.csrf ||= token();
     res.json({ csrfToken: req.session.csrf });
   });
+  app.get('/api/v1/health', async (_req,res) => {
+    try { await db.$queryRaw`SELECT 1`; res.json({status:'ok'}); }
+    catch { res.status(503).json({status:'unavailable'}); }
+  });
   app.use('/api/v1/auth/register', registrationRouter(db));
   const attempts = new Map<string, { count: number; until: number }>();
   app.post('/api/v1/auth/login', async (req, res) => {
@@ -82,12 +88,20 @@ export function createApp(db: PrismaClient) {
     attempts.set(key, attempt);
     const user = await db.user.findUnique({ where: { username: body.username } });
     if (!user || !user.isActive || !await bcrypt.compare(body.password, user.passwordHash)) throw new ApiError(401, 'INVALID_CREDENTIALS');
-    await new Promise<void>((resolve, reject) => req.session.regenerate(e => e ? reject(e) : resolve()));
-    req.session.userId = user.id;
-    req.session.createdAt = now;
-    req.session.csrf = token();
-    await new Promise<void>((resolve, reject) => req.session.save(e => e ? reject(e) : resolve()));
-    res.json({ user: publicUser(user), csrfToken: req.session.csrf });
+    // Serialize session creation against password rotation/revocation on this user.
+    const current = await db.$transaction(async tx => {
+      await tx.$queryRaw`SELECT id FROM "User" WHERE id=${user.id}::uuid FOR UPDATE`;
+      const fresh = await tx.user.findUnique({where:{id:user.id}});
+      if(!fresh?.isActive || fresh.passwordHash!==user.passwordHash)
+        throw new ApiError(401,'INVALID_CREDENTIALS');
+      await new Promise<void>((resolve, reject) => req.session.regenerate(e => e ? reject(e) : resolve()));
+      req.session.userId = fresh.id;
+      req.session.createdAt = now;
+      req.session.csrf = token();
+      await new Promise<void>((resolve, reject) => req.session.save(e => e ? reject(e) : resolve()));
+      return fresh;
+    });
+    res.json({ user: publicUser(current), csrfToken: req.session.csrf });
   });
   app.use('/api/v1', async (req, res, next) => {
     if (!req.session.userId || !req.session.createdAt || Date.now() - req.session.createdAt > 8 * 3600000)
@@ -97,6 +111,7 @@ export function createApp(db: PrismaClient) {
     res.locals.user = user;
     next();
   });
+  app.use('/api/v1/account',accountRouter(db));
   app.get('/api/v1/auth/me', (_req, res) => res.json({ user: publicUser(res.locals.user) }));
   app.post('/api/v1/auth/logout', async (req, res) => {
     await new Promise<void>((resolve, reject) => req.session.destroy(e => e ? reject(e) : resolve()));

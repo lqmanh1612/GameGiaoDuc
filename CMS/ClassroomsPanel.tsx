@@ -108,7 +108,8 @@ export function ClassroomsPanel({ api, role, topics, openSets }: { api: Api; rol
             <button type="button" onClick={() => void run(() => mutate(confirmation === 'close' ? '/close' : '/members/' + confirmation + '/remove', {}))}>Xác nhận</button>
             <button type="button" onClick={() => setConfirmation('')}>Quay lại</button>
           </div>}
-          <h4>Kết quả trong lớp</h4>
+          <h4>Kết quả bài học chính thức trong lớp</h4>
+          <p>Kết quả Chơi tự chọn được xem riêng trong History → Chơi tự chọn.</p>
           <p>Lượt hoàn thành: <strong data-testid="completed-attempts">{detail.report.completedAttempts}</strong> · Học sinh có lượt hoàn thành: {detail.report.learnersWithCompletedAttempts}</p>
           <p>Tỷ lệ đúng trung bình: {detail.report.averageAccuracy === null ? 'Chưa có kết quả' : detail.report.averageAccuracy.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + '%'}</p>
           <button type="button" onClick={() => void run(() => open(detail.classroom.id))}>Tải lại lớp</button>

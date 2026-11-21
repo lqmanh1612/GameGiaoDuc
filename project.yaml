@@ -1,5 +1,5 @@
 project:
-  stage: "Systems Design"
+  stage: "Production"
 modes:
   rigor: "standard"
   automation: "guided"

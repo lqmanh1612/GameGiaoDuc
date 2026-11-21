@@ -1,0 +1,48 @@
+{
+  "results": [
+    {
+      "sessionId": "1d998859-ac4d-4d89-8ab6-604421741eb5",
+      "levelId": "9effa402-fb24-4426-b2a8-37dd0982a4b4",
+      "score": 1814,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED",
+      "mode": "CLASSIC_QUIZ"
+    },
+    {
+      "sessionId": "b3a86a4c-69aa-4da5-a088-b1f025472d61",
+      "levelId": "3a6a1df7-4b24-4bb2-9abf-327c91aaf047",
+      "score": 1813,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED",
+      "mode": "TRUE_FALSE"
+    },
+    {
+      "sessionId": "089b6848-962b-40e3-8b5c-7b4cd52ebe90",
+      "levelId": "2035d34e-a593-4d50-87ed-bf2bb3e4e495",
+      "score": 2496,
+      "correctUnits": 15,
+      "totalUnits": 15,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED",
+      "mode": "MATCHING_PAIRS"
+    }
+  ],
+  "initialLocks": [
+    true,
+    false,
+    false
+  ],
+  "unlockedAfterRelogin": [
+    true,
+    true,
+    true
+  ],
+  "membershipAfterRelogin": true
+}

@@ -67,3 +67,18 @@ plus the inline question and visual preview authoring flows.
 [ADR0012](adr-0012-student-choice-practice-proposed.md) ACCEPTED for practice
 only. Students choose published teacher Quiz Sets and compatible modes in class.
 Practice runs remain temporary and separate from official progression and reports.
+
+Update 2026-11-22: RAM-only storage above is superseded by
+[ADR0015](adr-0015-practice-history-proposed.md), explicitly ACCEPTED by the user.
+PracticeRun/PracticeItem/PracticeAnswer persist separate academic practice history;
+official results/stars/unlocks remain unchanged. Client arcade outcomes are unverified.
+
+[ADR0016](adr-0016-https-deployment-proposed.md) ACCEPTED 2026-11-22: single Linux
+host with public Caddy HTTPS and loopback-only API/PostgreSQL, restricted proxy
+trust and existing cookie/CSRF policy. No real host/domain exists yet; templates
+and simulated app tests are not proof of public deployment.
+
+[ADR0014](adr-0014-teacher-account-settings-proposed.md) ACCEPTED by user on
+2026-11-18: teacher self-service display-name and password changes. Implemented
+with current-password verification, CSRF, bounded passwords, rate limiting and
+all-session revocation. Does not approve persistent practice reporting.

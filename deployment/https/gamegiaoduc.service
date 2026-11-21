@@ -1,0 +1,22 @@
+[Unit]
+Description=GameGiaoDuc API and static WebGL/CMS
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=gamegiaoduc
+Group=gamegiaoduc
+WorkingDirectory=/srv/gamegiaoduc/current/Backend
+EnvironmentFile=/etc/gamegiaoduc/api.env
+ExecStart=/usr/bin/node --import tsx src/server.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

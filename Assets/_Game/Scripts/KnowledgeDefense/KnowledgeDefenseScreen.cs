@@ -296,6 +296,7 @@ namespace GameGiaoDuc.KnowledgeDefense
         private void ShowResults()
         {
             bool won = run.Phase == DefensePhase.Won;
+            if (practice != null) StartCoroutine(practice.Finish(won));
             Heading(won ? "Thư viện an toàn!" : "Thư viện thất thủ", won
                 ? "Bạn đã vượt qua cả ba đợt quái." : "Hãy thử đặt tháp sát các khúc cua để tháp có thêm thời gian tấn công.");
             Label(controls, $"{run.Correct}/{run.Answered} câu đúng", 26, 251, 375, 39, 28, Ink, true);

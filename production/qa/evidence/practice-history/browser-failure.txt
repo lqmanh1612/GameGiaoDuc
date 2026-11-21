@@ -1,0 +1,5 @@
+locator.selectOption: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Minigame', { exact: true })[22m
+
+    at C:\GameTTS\GameGiaoDuc\Backend\scripts\verify-student-practice.mjs:271:57

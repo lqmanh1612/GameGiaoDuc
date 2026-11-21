@@ -16,7 +16,8 @@ const errors = [];
 const core = [];
 const arcade = [];
 const unityLog = [];
-const studentPage = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+const studentPage = await browser.newPage({ viewport: { width: 1280, height: 720 },recordVideo:{dir:path.join(folder,'video'),size:{width:1280,height:720}} });
+const studentVideo=studentPage.video();
 studentPage.on('pageerror', error => errors.push(error.message));
 studentPage.on('console', message => {
   if (/^(MB_|KD_)/.test(message.text())) unityLog.push(message.text());
@@ -125,11 +126,12 @@ async function playArcade(label, slug, coordinates) {
     const answerIndex = run.questions[index].options.findIndex(option => option.text === '4');
     await waitForCanvasButton(coordinates.probe, coordinates.y);
     const feedback = studentPage.waitForResponse(r => r.url().endsWith('/answers') && r.request().method() === 'POST')
-      .then(async response => ({ status: response.status(), body: await response.json() }));
+      .then(response => ({ status: response.status() }));
     await click(coordinates.x, coordinates.y + coordinates.step * answerIndex);
     const reply = await feedback;
     assert.equal(reply.status, 200);
-    assert.equal(reply.body.correct, true);
+    const saved=await studentPage.request.get(origin+'/api/v1/practice/runs/'+id).then(response=>response.json());
+    assert.equal(saved.feedback[index].correct,true);
     await waitForCanvasButton(coordinates.probe, coordinates.start[1]);
     if (index === 0) await screenshot(slug + '-feedback');
     await primary();
@@ -219,7 +221,7 @@ async function waitForCanvasButton(x, y) {
 }
 
 try {
-  const teacherContext = await browser.newContext();
+  const teacherContext = await browser.newContext({recordVideo:{dir:path.join(folder,'video'),size:{width:1280,height:720}}});
   const teacherApi = access(teacherContext.request);
   const fixture = await prepare(teacherApi);
   const studentContext = studentPage.context();
@@ -250,12 +252,48 @@ try {
   const correct = await studentApi(answerUrl, answer);
   assert.deepEqual(await studentApi(answerUrl, answer), correct);
   assert.equal((await studentApi('/practice/runs', setup)).id === first.id, false);
-  await studentApi('/practice/runs/' + first.id, undefined, 404);
+  const prior=await studentApi('/practice/runs/' + first.id);
+  assert.equal(prior.status,'ABANDONED');
+  const practiceHistory=await studentApi('/practice/history');
+  const practiceReport=await teacherApi('/practice/reports?quizSetId='+fixture.quizSet.id);
+  assert.equal(practiceHistory.runs.filter(row=>row.status==='ANSWERED').length,5);
+  assert.equal(practiceReport.summary.completedAnswerRuns,5);
+  assert.equal(practiceReport.summary.correctUnits,47);
+  assert.equal(practiceReport.summary.totalUnits,47);
+  assert.equal(practiceReport.summary.accuracy,100);
+  assert.deepEqual(practiceHistory.runs.map(row=>row.id).sort(),practiceReport.runs.map(row=>row.id).sort());
+  await studentApi('/practice/reports',undefined,403);
+  const teacherPage=await teacherContext.newPage();
+  await teacherPage.goto(origin+'/cms/');
+  await teacherPage.getByRole('button',{name:'History',exact:true}).click();
+  await teacherPage.getByRole('heading',{name:'Báo cáo Chơi tự chọn',exact:true}).waitFor();
+  await teacherPage.getByText(/5 lượt đã trả lời đủ/).waitFor();
+  await teacherPage.getByLabel('Minigame',{exact:true}).selectOption('MATCHING_PAIRS');
+  const filtered=teacherPage.waitForResponse(r=>r.url().includes('/practice/reports?')&&r.url().includes('mode=MATCHING_PAIRS'));
+  await teacherPage.getByRole('button',{name:'Lọc kết quả',exact:true}).click();
+  assert.equal((await filtered).status(),200);
+  await teacherPage.getByText(/1 lượt đã trả lời đủ/).waitFor();
+  assert.equal(await teacherPage.getByRole('row').filter({hasText:'Bộ câu hỏi giáo viên QA'}).count(),1);
+  await teacherPage.screenshot({path:path.join(folder,'teacher-practice-history.png'),fullPage:true});
+  const teacherVideo=teacherPage.video();
+  const teacherSave=teacherVideo?.saveAs(path.join(folder,'teacher-history.webm'));
+  await teacherPage.close();
+  if(teacherSave)await teacherSave;
+  await studentPage.goto(origin+'/cms/#student/home');
+  await studentPage.getByText('Lịch sử Chơi tự chọn',{exact:true}).click();
+  await studentPage.getByRole('heading',{name:'Lịch sử luyện tập của tôi',exact:true}).waitFor();
+  await studentPage.getByRole('row').filter({hasText:'Ghép cặp'}).waitFor();
+  await studentPage.screenshot({path:path.join(folder,'student-practice-history.png'),fullPage:true});
   assert.deepEqual(errors, []);
-  writeFileSync(path.join(folder, 'browser-result.json'), JSON.stringify({ passed: true, core, arcade, historyUnchanged: true,
+  const studentSave=studentVideo?.saveAs(path.join(folder,'practice-five-games.webm'));
+  await studentPage.context().close();
+  if(studentSave)await studentSave;
+  writeFileSync(path.join(folder, 'browser-result.json'), JSON.stringify({ passed: true, core, arcade, historyUnchanged: true, durablePracticeHistory: true, practiceCompletedRuns: 5, correctUnits: 47,
     classCompletedAttempts: report.report.completedAttempts, replay: true }, null, 2));
   console.log('STUDENT_PRACTICE_BROWSER_PASS');
 } catch (error) {
+  console.error('PRACTICE_BROWSER_FAILURE '+error.message);
+  writeFileSync(path.join(folder,'browser-failure.txt'),String(error.stack));
   await screenshot('failure').catch(() => {});
   throw error;
 } finally {

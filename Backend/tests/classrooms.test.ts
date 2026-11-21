@@ -227,6 +227,9 @@ test('ADR-0011 registers immediate teachers and scopes lessons to active class m
     await new Promise<void>(resolve => server.close(() => resolve()));
     await service.close();
     const userId = { in: users };
+    await db.practiceAnswer.deleteMany({where:{item:{run:{studentUserId:userId}}}});
+    await db.practiceItem.deleteMany({where:{run:{studentUserId:userId}}});
+    await db.practiceRun.deleteMany({where:{studentUserId:userId}});
     await db.submission.deleteMany({ where: { item: { session: { userId } } } });
     await db.sessionItem.deleteMany({ where: { session: { userId } } });
     await db.gameSession.deleteMany({ where: { userId } });

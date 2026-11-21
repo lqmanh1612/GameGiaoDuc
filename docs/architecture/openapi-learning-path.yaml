@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "GameGiaoDuc Learning Path + Teacher CMS API",
-    "version": "2.4.0-classrooms",
+    "version": "2.5.0-practice-history",
     "description": "Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; ADR0011 adds Student/Teacher self-registration and class-scoped learning content."
   },
   "servers": [
@@ -16,6 +16,76 @@
     }
   ],
   "paths": {
+    "/health": {
+      "get": {
+        "description": "Public readiness: {status:ok}; DB unavailable503 {status:unavailable}; no identifiers or secrets",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Ready",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "503": {
+            "description": "Database unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "status"
+                  ],
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "unavailable"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/auth/csrf": {
       "get": {
         "description": "Establish anonymous cookie and return csrfToken",
@@ -1218,7 +1288,7 @@
     },
     "/practice/runs": {
       "post": {
-        "description": "Start a temporary student practice run from a shared set. Knowledge Defense and Monster Brawl need at least one published MCQ and draw shuffled cycles to fill 9 or 3 prompts, respectively. Other modes retain their required counts. Replaces the student’s prior practice run. No progress, result or report writes.",
+        "description": "ADR0015 durable isolated practice run, one active/student. Pin immutable revisions and randomized/repeated sequence; expire after one hour. New run abandons prior active run without deleting history. Optional requestId UUID makes creation retries idempotent. No official score, stars, progression or official reports change.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Csrf"
@@ -1254,6 +1324,10 @@
                       "KNOWLEDGE_DEFENSE",
                       "MONSTER_BRAWL"
                     ]
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "format": "uuid"
                   }
                 }
               }
@@ -1309,7 +1383,7 @@
         }
       ],
       "get": {
-        "description": "Owner-only pinned question presentation and feedback for answers already submitted.",
+        "description": "Owned persisted run with public questions, stored feedback and effective status; recheck current class and content access. Sequence and feedback survive API restart. No private answer snapshots.",
         "responses": {
           "200": {
             "description": "Owner-only pinned question presentation and feedback for answers already submitted."
@@ -1342,7 +1416,7 @@
         }
       ],
       "post": {
-        "description": "Grade the next answer without a timer. Identical replays return the same feedback. Answer keys are disclosed for this item only after submission.",
+        "description": "Persist ordered server-evaluated answer under run row lock and unique item constraint. Same canonical answer retry returns identical feedback; conflicting409. Last required answer marks ANSWERED. Inactive/expired run rejects new answers. No official scores or progression writes.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Csrf"
@@ -4423,6 +4497,370 @@
         "responses": {
           "200": {
             "description": "Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/account": {
+      "get": {
+        "description": "Teacher own profile: user{id,username,displayName,role}; no hash or credentials",
+        "responses": {
+          "200": {
+            "description": "Teacher own profile: user{id,username,displayName,role}; no hash or credentials"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/account/profile": {
+      "post": {
+        "description": "Teacher updates own displayName only; immutable username/role; ownership from cookie",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "displayName"
+                ],
+                "properties": {
+                  "displayName": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Teacher updates own displayName only; immutable username/role; ownership from cookie"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/account/password": {
+      "post": {
+        "description": "ADR0014 current password required; new password 12..72 chars and <=72 UTF8 bytes, confirmation equal; atomic bcrypt rotation and revoke ALL sessions including current; require login; wrong current password400, concurrent change409, rate limit429",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "currentPassword",
+                  "newPassword",
+                  "confirmation"
+                ],
+                "properties": {
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 72
+                  },
+                  "confirmation": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ADR0014 current password required; new password 12..72 chars and <=72 UTF8 bytes, confirmation equal; atomic bcrypt rotation and revoke ALL sessions including current; require login; wrong current password400, concurrent change409, rate limit429"
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/practice/history": {
+      "get": {
+        "description": "Student own durable practice summaries; limit1..100 default50 and offset0..4900. Status ACTIVE/ANSWERED/ABANDONED/EXPIRED; answered/total prompts and correct/total units, nullable accuracy. No private presentations/keys. Historical summary remains readable after class exit. No official score/star/unlock writes.",
+        "responses": {
+          "200": {
+            "description": "Student own durable practice summaries; limit1..100 default50 and offset0..4900. Status ACTIVE/ANSWERED/ABANDONED/EXPIRED; answered/total prompts and correct/total units, nullable accuracy. No private presentations/keys. Historical summary remains readable after class exit. No official score/star/unlock writes."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4900,
+              "default": 0
+            }
+          }
+        ]
+      }
+    },
+    "/practice/reports": {
+      "get": {
+        "description": "Teacher OWN_SETS_AND_CLASSES or Admin SYSTEM; bounded durable practice report with 30-day default, optional classroomId/quizSetId/studentUserId/mode/from/to filters; pagination limit1..100 offset0..4900. Summary over at most5000 newest matching runs; truncated flag mandatory when count exceeds cap. Only ANSWERED runs contribute completed accuracy; repeated prompts count individually. Client WON/LOST is unverified context, not academic completion.",
+        "responses": {
+          "200": {
+            "description": "Teacher OWN_SETS_AND_CLASSES or Admin SYSTEM; bounded durable practice report with 30-day default, optional classroomId/quizSetId/studentUserId/mode/from/to filters; pagination limit1..100 offset0..4900. Summary over at most5000 newest matching runs; truncated flag mandatory when count exceeds cap. Only ANSWERED runs contribute completed accuracy; repeated prompts count individually. Client WON/LOST is unverified context, not academic completion."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 4900,
+              "default": 0
+            }
+          },
+          {
+            "name": "classroomId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "quizSetId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "studentUserId",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "CLASSIC_QUIZ",
+                "TRUE_FALSE",
+                "MATCHING_PAIRS",
+                "KNOWLEDGE_DEFENSE",
+                "MONSTER_BRAWL"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ]
+      }
+    },
+    "/practice/runs/{id}/finish": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Record optional unverified game outcome; idempotent same outcome, conflicting outcome409; STOPPED can abandon active run. ANSWERED status derives exclusively from persisted answer sequence. Recheck own run and active class/content permissions.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "outcome": {
+                    "type": "string",
+                    "enum": [
+                      "WON",
+                      "LOST",
+                      "STOPPED"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Record optional unverified game outcome; idempotent same outcome, conflicting outcome409; STOPPED can abandon active run. ANSWERED status derives exclusively from persisted answer sequence. Recheck own run and active class/content permissions."
           },
           "400": {
             "$ref": "#/components/responses/Error"

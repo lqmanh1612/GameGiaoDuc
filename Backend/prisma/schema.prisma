@@ -6,6 +6,8 @@ datasource db {
   url = env("DATABASE_URL")
 }
 model User {
+  practiceRuns PracticeRun[] @relation("PracticeStudent")
+  ownedPracticeRuns PracticeRun[] @relation("PracticeOwner")
   id String @id @default(uuid()) @db.Uuid
   username String @unique
   passwordHash String
@@ -42,6 +44,7 @@ enum TopicDistribution {
 }
 
 model Classroom {
+  practiceRuns PracticeRun[]
   id String @id @default(uuid()) @db.Uuid
   ownerUserId String @db.Uuid
   owner User @relation(fields: [ownerUserId], references: [id], onDelete: Restrict, onUpdate: NoAction)
@@ -109,6 +112,7 @@ model Question {
   levels LevelQuestion[]
 }
 model QuestionRevision {
+  practiceItems PracticeItem[]
   id String @id @default(uuid()) @db.Uuid
   questionId String @db.Uuid
   question Question @relation(fields: [questionId], references: [id], onDelete: Restrict)
@@ -237,6 +241,7 @@ model UnitDraft {
   updatedAt DateTime @default(now()) @db.Timestamp(3)
 }
 model QuizSet {
+  practiceRuns PracticeRun[]
   id String @id @default(uuid()) @db.Uuid
   topicId String @db.Uuid
   topic Topic @relation(fields: [topicId], references: [id], onDelete: Restrict)
@@ -259,6 +264,7 @@ model QuizSetItem {
   @@unique([quizSetId, sortOrder])
 }
 model QuizSetRevision {
+  practiceRuns PracticeRun[]
   levelDrafts LevelDraft[]
   id String @id @default(uuid()) @db.Uuid
   quizSetId String @db.Uuid
@@ -318,4 +324,54 @@ model LevelDraft {
   rules Json
   version Int @default(1)
   updatedAt DateTime @default(now()) @db.Timestamp(3)
+}
+
+model PracticeRun {
+  id String @id @default(uuid()) @db.Uuid
+  studentUserId String @db.Uuid
+  student User @relation("PracticeStudent", fields:[studentUserId], references:[id], onDelete:Restrict)
+  contentOwnerUserId String @db.Uuid
+  contentOwner User @relation("PracticeOwner", fields:[contentOwnerUserId], references:[id], onDelete:Restrict)
+  classroomId String @db.Uuid
+  classroom Classroom @relation(fields:[classroomId], references:[id], onDelete:Restrict)
+  quizSetId String @db.Uuid
+  quizSet QuizSet @relation(fields:[quizSetId], references:[id], onDelete:Restrict)
+  quizSetRevisionId String @db.Uuid
+  quizSetRevision QuizSetRevision @relation(fields:[quizSetRevisionId], references:[id], onDelete:Restrict)
+  requestId String @db.Uuid
+  mode String
+  title String
+  status String @default("ACTIVE")
+  createdAt DateTime @default(now()) @db.Timestamp(3)
+  expiresAt DateTime @db.Timestamp(3)
+  lastActivityAt DateTime @default(now()) @db.Timestamp(3)
+  finishedAt DateTime? @db.Timestamp(3)
+  clientOutcome String?
+  items PracticeItem[]
+  @@unique([studentUserId, requestId])
+  @@index([studentUserId, createdAt])
+  @@index([contentOwnerUserId, classroomId, createdAt])
+  @@index([quizSetId, mode, status])
+}
+model PracticeItem {
+  id String @id @default(uuid()) @db.Uuid
+  runId String @db.Uuid
+  run PracticeRun @relation(fields:[runId], references:[id], onDelete:Restrict)
+  index Int
+  questionRevisionId String @db.Uuid
+  questionRevision QuestionRevision @relation(fields:[questionRevisionId], references:[id], onDelete:Restrict)
+  presentation Json
+  answerKey Json
+  explanation String
+  answer PracticeAnswer?
+  @@unique([runId,index])
+}
+model PracticeAnswer {
+  itemId String @id @db.Uuid
+  item PracticeItem @relation(fields:[itemId], references:[id], onDelete:Restrict)
+  canonicalAnswer String
+  correctUnits Int
+  totalUnits Int
+  feedback Json
+  answeredAt DateTime @default(now()) @db.Timestamp(3)
 }

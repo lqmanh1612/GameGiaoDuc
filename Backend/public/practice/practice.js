@@ -10,6 +10,7 @@ const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
 const logout = document.querySelector('#logout');
 let csrf = '';
+const pendingStarts = new Map();
 
 function element(tag, value, ...children) {
   const node = document.createElement(tag);
@@ -153,7 +154,10 @@ async function catalogue(classroomId, selectedId, topicId) {
 }
 
 async function begin(classroomId, quizSetId, mode) {
-  const { id } = await api('/practice/runs', { classroomId, quizSetId, mode });
+  const key=classroomId+':'+quizSetId+':'+mode;
+  if(!pendingStarts.has(key))pendingStarts.set(key,crypto.randomUUID());
+  const { id } = await api('/practice/runs', { classroomId, quizSetId, mode,requestId:pendingStarts.get(key) });
+  pendingStarts.delete(key);
   const arcade = games[mode][2];
   if (arcade) {
     location.assign('/practice/' + arcade + '/?run=' + encodeURIComponent(id));

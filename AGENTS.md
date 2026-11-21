@@ -49,10 +49,14 @@ The MVP is single-player and includes:
 - A complete playable flow: level selection, instructions, gameplay, answer
   feedback, results, and progression to the next eligible level.
 
-Multiplayer and Knowledge Defense are future features. Keep them in a future
-backlog; do not implement networking sessions, matchmaking, replication, defense
-gameplay, or dependencies for those features as part of the MVP. The presence of
-a multiplayer-related Unity package does not expand the product scope.
+Multiplayer remains future scope; do not implement matchmaking, replication or
+networked game rooms. The user subsequently authorized single-player Knowledge
+Defense and Monster Brawl as practice extensions, integrated through ADR-0012.
+ADR-0013 authorizes My Sets authoring, ADR-0014 account settings, ADR-0015 durable
+practice history/reporting and ADR-0016 the reviewed HTTPS deployment topology.
+Practice remains separate from official scores/stars/unlocking. Client-reported
+arcade outcomes are unverified context. Do not add a new minigame or change
+scoring, progression, authentication or persisted contracts without authorization.
 
 Do not invent settled requirements for learner age, curriculum, language,
 authentication, hosting, backend stack, CMS product, scoring constants, pass

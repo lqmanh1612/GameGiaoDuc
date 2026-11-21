@@ -1,5 +1,30 @@
 # GameGiaoDuc
 
+## Trạng thái hiện tại — 22/11/2026
+
+Luồng học sinh: Trang vào → Đăng nhập → Trang chính → Giáo trình hoặc Lớp của tôi.
+CMS giáo viên: Create / My Sets / History / Settings; có quản lý lớp, đổi tên hiển
+thị và đổi mật khẩu. Đổi mật khẩu thu hồi tất cả phiên theo ADR-0014.
+
+Chơi tự chọn có Classic, Đúng/Sai, Matching, Knowledge Defense và Monster Brawl.
+ADR-0015 bổ sung lưu lượt luyện tập và báo cáo riêng; không cộng điểm/sao hoặc
+mở khóa giáo trình. History phân biệt luyện tập với bài học chính thức. Kết quả
+thắng/thua arcade là thông tin client chưa xác minh. Lượt RAM cũ không được bịa
+lại thành lịch sử. Xem [hướng dẫn lịch sử](docs/practice-history.md).
+
+Build Windows hiện tại: Builds/LearningPathWindows/GameGiaoDuc.exe.
+WebGL: Builds/PracticeEntryWebGL, KnowledgeDefenseWebGL, MonsterBrawlWebGL.
+Để build đồng bộ trên Unity đã khóa phiên bản, dùng CompletionBuild.Batch.
+Đây là milestone Production/kiểm chứng, không tự coi là bản phát hành Internet.
+
+Đã chọn phương án HTTPS theo ADR-0016; chưa có máy chủ/tên miền. Cấu hình bàn giao
+ở [deployment/https](deployment/https/README.md); chưa chứng minh public HTTPS/Linux.
+Kiểm thử trên một máy vật lý khác vẫn cần thành viên nhóm xác nhận.
+
+Tạo gói source có cả file mới chưa Git-track bằng scripts/package-source.ps1.
+Gói không chứa database/secret, node_modules, Library, build hay GDD gốc bên ngoài.
+Chưa commit/push không có nghĩa GitHub đã chứa các thay đổi mới.
+
 ## Teacher My Sets
 
 Open `/cms/?portal=teacher` and sign in as a teacher. **Bộ câu hỏi của tôi**
@@ -50,11 +75,10 @@ Chơi tự chọn. Classroom topics that have published lessons still open their
 learning path.
 
 Student practice is available at http://localhost:3100/practice/. In CMS,
-publish a Quiz Set and share its topic with a class. Students join that class,
+create a set in My Sets and use Chia sẻ cho lớp → Lưu và chia sẻ. Students join that class,
 choose the set and select any compatible minigame. Teacher-authored levels are
 optional for this flow. Students can replay the set or switch games. Learning
-Path scores, stars and reports use the existing rules. Practice feedback lives
-only in the temporary practice run.
+Path scores, stars and reports use the existing rules. Practice answers/history now persist separately under ADR-0015.
 
 For the two Unity practice games, build `PracticeWebGlBuild.Build` in Unity
 6000.3.12f1 batch mode with `-buildTarget WebGL`. Express serves
@@ -62,7 +86,8 @@ For the two Unity practice games, build `PracticeWebGlBuild.Build` in Unity
 origin as the lesson catalogue.
 Students sign in there to access the curriculum and join classes by code.
 See docs/architecture/adr-0011-api.md.
-Latest Windows: Builds/ADR0011Windows/GameGiaoDuc.exe. In Unity, open
+Release Windows: Builds/ReleaseWindows/GameGiaoDuc.exe.
+Development Windows for automated QA: Builds/LearningPathWindows/GameGiaoDuc.exe. In Unity, open
 Assets/_Game/Scenes/LearningPath.unity and Play with the backend running.
 On this machine Builds is a junction to D:/GameTTS/GameGiaoDuc/Builds; existing
 paths and localhost/game/ remain valid and future output under Builds goes to D.
@@ -84,24 +109,23 @@ in PlayerPrefs. Production HTTPS/deployment is not configured by the local scrip
 - Backend: API, Prisma schema/migrations, persistent development setup and tests.
 - CMS: authoring, reports and Admin UI. Admin accounts/role/active changes revoke
   target sessions; no hard deletion. Teacher sees only owned content.
-- docs/architecture: ADR0001–0009, OpenAPI and data/ERD documentation.
+- docs/architecture: ADR0001–0016, OpenAPI and data/ERD documentation.
 - docs/ui-prefab-editing.md: where to edit all three minigame screens.
 - production/qa/evidence/{cms-classic-acceptance,true-false,matching,dashboard-admin}:
   actual runtime reports, test evidence and screenshots.
 
-Backend: npm.cmd run build and npm.cmd test (11groups currently passed).
+Backend: npm.cmd run build. Run node --import tsx scripts/verify-completion.mjs for the current isolated QA suite.
 CMS: npm.cmd run build; strict TypeScript validation is recorded in the QA report.
 Windows/WebGL development builds include QA hooks; production release builds and
-low-end performance/educator review are separate gates. Multiplayer/Knowledge
-Defense remain future scope.
+low-end performance/educator review are separate gates. Multiplayer remains future scope; Knowledge Defense and Monster Brawl are authorized practice extensions.
 
 Keep source/meta/ProjectSettings/Packages and backend/CMS lockfiles when sharing.
 Exclude Library,Temp,Logs,node_modules,Backend/.runtime and private backups.
 MCP9.6.1-beta.3 is now embedded in Packages/com.coplaydev.unity-mcp with its MIT
 license; keep this folder when sharing. Unity package lock resolved it as embedded.
-Post-packaging compilation/reconnect and clean-machine startup are still unverified
-because the explicit refresh action could not pass automatic approval review due
-to usage limits. See docs/third-party-mcp.md. Engine/tool versions were not upgraded.
+Post-packaging compilation/reconnect was verified in Story008 and the current
+player builds compile successfully. Fresh Unity import on another physical machine
+remains unverified. See docs/third-party-mcp.md. Engine/tool versions were not upgraded.
 
 ## Save safety
 
@@ -115,6 +139,22 @@ containing newer results. Source recovery snapshots are under production/recover
 The original GDD remains external at C:/GameTTS/GDD/GDD_QuizLearningPath_v2_0.md;
 it has not been rewritten/copied. The external CCGS framework is read-only.
 
-User scope decision2026-11-01: keep the current CMS. Topic/Unit metadata draft
-editing, unpublished sorting controls, inline question creation and visual preview
-are retained in Story009 backlog. ADR0010 is deferred; no tables were added.
+The earlier CMS deferral was superseded by explicit approval of ADR-0010.
+TopicDraft/UnitDraft migration 202611160005 is applied; title editing through
+draft/publish, unpublished sorting and previews are implemented. Published order
+remains locked. Teacher My Sets is the primary simplified authoring flow.
+
+## HTTPS handoff — 2026-11-22
+
+ADR-0016 is accepted. See deployment/https/README.md for Linux/Caddy templates,
+explicit migrations, first-Admin bootstrap, backups and real-server acceptance.
+No server/domain exists yet: Internet deployment is not verified. Main public
+WebGL must use Builds/ReleaseWebGL via GAME_WEB_ROOT; development builds retain
+QA hooks. All shipped players are created with BuildOptions.None.
+
+Create source ZIP with `powershell -File scripts/package-source.ps1` and player ZIP
+with `powershell -File scripts/package-players.ps1` on this build workstation.
+Extract BOTH archives into the same destination, preserving GameGiaoDuc/Backend,
+CMS and Builds siblings. Each includes a SHA256 manifest. Private credentials,
+local DB, node_modules and Unity caches are excluded; run clean setup on the target.
+Neither packaging nor this handoff commits or pushes Git changes.

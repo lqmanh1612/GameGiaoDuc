@@ -270,6 +270,7 @@ namespace GameGiaoDuc.MonsterBrawl
         private void ShowResult()
         {
             bool winner = run.Phase == BrawlPhase.Won;
+            if (practice != null) StartCoroutine(practice.Finish(winner));
             Head(winner ? "Vườn đã an toàn!" : "Bạn đã hết máu",
                 winner ? "Bạn đã sống sót và hoàn thành ba câu hỏi." : "Hãy nhặt tinh thể để có thêm cơ hội nâng cấp.");
             Label(sidebar, $"{run.Correct}/{run.Answered} câu đúng", 24, 228, 329, 40, 27, Ink, true);

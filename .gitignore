@@ -13,3 +13,6 @@
 /Backend/.env
 /Builds/
 *.log
+
+# Generated delivery archives; source and packager remain versioned.
+production/releases/
