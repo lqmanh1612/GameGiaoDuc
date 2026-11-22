@@ -18,6 +18,7 @@ const arcade = [];
 const unityLog = [];
 const studentPage = await browser.newPage({ viewport: { width: 1280, height: 720 },recordVideo:{dir:path.join(folder,'video'),size:{width:1280,height:720}} });
 const studentVideo=studentPage.video();
+studentPage.on('dialog',dialog=>dialog.message().startsWith('Bắt đầu lượt mới')?dialog.accept():dialog.dismiss());
 studentPage.on('pageerror', error => errors.push(error.message));
 studentPage.on('console', message => {
   if (/^(MB_|KD_)/.test(message.text())) unityLog.push(message.text());
@@ -101,7 +102,7 @@ async function playBrowser(label, count, match) {
   await button('Chơi lại bộ này').click();
   assert.equal((await replay).status(), 200);
   await studentPage.getByRole('heading', { name: 'Câu 1/10', exact: true }).waitFor();
-  await button('Về chọn minigame').click();
+  await button('Trở về bộ câu hỏi').click();
 }
 
 async function playArcade(label, slug, coordinates) {

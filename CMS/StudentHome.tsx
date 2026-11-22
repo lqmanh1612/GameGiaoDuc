@@ -1,8 +1,11 @@
-import React from 'react';
+import React,{useEffect,useState} from 'react';
 import './entry.css';
+import {TeacherSettings} from './TeacherSettings';
 import {PracticeHistory} from './PracticeHistory';
 
-export function StudentHome({name,busy,error,logout,api}:{name:string;busy:boolean;error:string;logout:()=>void;api:(route:string,body?:unknown)=>Promise<any>}) {
+export function StudentHome({name,busy,error,logout,api,updated,passwordChanged}:{updated:(user:any)=>void;passwordChanged:()=>void;name:string;busy:boolean;error:string;logout:()=>void;api:(route:string,body?:unknown)=>Promise<any>}) {
+ const [historyOpen,setHistoryOpen]=useState(location.hash==='#student/history');
+ useEffect(()=>{const sync=()=>setHistoryOpen(location.hash==='#student/history');window.addEventListener('hashchange',sync);return()=>window.removeEventListener('hashchange',sync);},[]);
  return <div className="entry-shell">
   <header className="entry-header"><a className="entry-brand" href="#student/home"><span aria-hidden="true">✦</span> tri thức<span className="entry-dot">.</span></a><nav aria-label="Tài khoản học sinh"><span>{name}</span><button className="entry-outline" disabled={busy} onClick={logout}>Đăng xuất</button></nav></header>
   <main className="student-home">
@@ -13,7 +16,8 @@ export function StudentHome({name,busy,error,logout,api}:{name:string;busy:boole
     <article><span className="student-icon" aria-hidden="true">02</span><p className="entry-eyebrow">HỌC CÙNG LỚP CỦA BẠN</p><h2>Lớp của tôi</h2><p>Tham gia bằng mã lớp, chọn bộ câu hỏi giáo viên chia sẻ rồi tự chọn minigame để luyện tập.</p><a className="entry-primary" href="/practice/">Vào lớp của tôi →</a></article>
    </section>
    <p className="entry-hint">Mã lớp do giáo viên cung cấp. Bạn chỉ cần tham gia một lần để lớp xuất hiện trong danh sách.</p>
-   <details className="card"><summary>Lịch sử Chơi tự chọn</summary><PracticeHistory api={api}/></details>
+   <details className="card"><summary>Cài đặt tài khoản</summary><TeacherSettings api={api} updated={updated} passwordChanged={passwordChanged} logout={logout}/></details>
+   <details className="card" open={historyOpen} onToggle={event=>setHistoryOpen(event.currentTarget.open)}><summary>Lịch sử Chơi tự chọn</summary><PracticeHistory api={api}/></details>
   </main>
   <footer className="entry-footer"><span>Tri thức · Mỗi ngày thêm một điều hay.</span><span>Trang chính học sinh</span></footer>
  </div>;

@@ -1,5 +1,10 @@
 # Architecture Decision Records
 
+[ADR0017](adr-0017-account-recovery-proposed.md) ACCEPTED2026-11-22: optional
+verified email, automatic single-use reset, Student account settings; no manual
+Admin verification. EmailToken + nullable User email columns; cookie/CSRF/TTL and
+official scoring unchanged. Real SMTP/domain acceptance is separate from QA capture.
+
 [ADR-0013](adr-0013-my-sets-authoring.md) Accepted for the user-authorized
 My Sets editor. Saves draft questions within a set and publishes/shares the
 complete set atomically through existing revisions and classroom permissions.

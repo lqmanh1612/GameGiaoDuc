@@ -1,4 +1,5 @@
 import {Router}from'express';import{Prisma,PrismaClient}from'@prisma/client';import{z}from'zod';import bcrypt from'bcryptjs';import{ApiError}from'./errors.js';
+import {revokeEmailTokens} from './email-recovery.js';
 const id=z.string().uuid(),role=z.enum(['STUDENT','TEACHER','ADMIN']);
 const visible={id:true,username:true,displayName:true,role:true,isActive:true}as const;
 async function lockAdmins(tx:Prisma.TransactionClient,actorId:string){
@@ -18,6 +19,7 @@ export function adminRouter(db:PrismaClient){const router=Router();router.use((_
    const target=await tx.user.findUnique({where:{id:targetId}});if(!target)throw new ApiError(404,'USER_NOT_FOUND');if(target.role!==b.expectedRole||target.isActive!==b.expectedActive)throw new ApiError(409,'USER_CHANGED');
    if(target.role==='ADMIN'&&target.isActive&&(b.role!=='ADMIN'||!b.isActive)&&await tx.user.count({where:{role:'ADMIN',isActive:true}})<=1)throw new ApiError(409,'LAST_ADMIN_REQUIRED');
    const changed=target.role!==b.role||target.isActive!==b.isActive;
+   if(changed)await revokeEmailTokens(tx,targetId);
    const user=await tx.user.update({where:{id:targetId},data:{role:b.role,isActive:b.isActive},select:visible});
    const revokedSessions=changed?await tx.$executeRaw`DELETE FROM auth_sessions WHERE sess->>'userId'=${targetId}`:0;
    return {user,revokedSessions};

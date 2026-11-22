@@ -30,6 +30,16 @@ Matching ADR then Matching → Dashboard/Admin → full MVP acceptance.
 | story-010-role-entry.md | UI/Integration | Done, scoped technical verification; three roles, CMS/Windows/WebGL |
 No central story index or control manifest found; direct GDD LP trace retained.
 
+## Student experience continuation — 2026-11-22
+
+User authorized class→set→play→results→review/resume, account recovery and UI consistency.
+See design/quick-specs/student-learning-flow.md; original GDD remains unchanged.
+
+| Story | Type | State |
+|---|---|---|
+| story-011-student-practice-flow.md | UI/Integration | Ready for Review, local browser and five-mode regression pass |
+| story-012-account-recovery.md | Integration | Ready for Review locally; actual SMTP pending, configuration-first per user |
+
 Latest2026-11-01: CMS/Classic and True/False technical gates complete. Matching
 ADR0008 explicitly accepted; Matching Windows/WebGL and shared history verified.
 User conditionally approved ADR0009; prerequisite now satisfied. Full MVP not complete.

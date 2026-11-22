@@ -18,11 +18,11 @@ function Add-SourceTree([string]$Directory){
   }
  }
 }
-foreach($directory in @('Assets','Packages','ProjectSettings','Backend','CMS','docs','deployment','scripts','production/epics')){
+foreach($directory in @('Assets','Packages','ProjectSettings','Backend','CMS','design','docs','deployment','scripts','production/epics')){
  $source=Join-Path $packageRoot $directory
  if(Test-Path -LiteralPath $source){Add-SourceTree $source}
 }
-foreach($file in @('README.md','AGENTS.md','project.yaml','.gitignore','production/stage.txt','production/qa/evidence/practice-history/report.md')){
+foreach($file in @('README.md','AGENTS.md','project.yaml','.gitignore','production/stage.txt','production/qa/evidence/practice-history/report.md','production/qa/evidence/student-flow/report.md','production/qa/evidence/account-recovery/report.md')){
  $source=Join-Path $packageRoot $file
  if(Test-Path -LiteralPath $source){$files.Add((Get-Item -LiteralPath $source))}
 }

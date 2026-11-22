@@ -1,5 +1,41 @@
 # Session checkpoint — Production verification, 2026-11-22
 
+## Student flow + email recovery — latest 2026-11-22
+
+User authorized student class→set→game→result→review/resume then recovery/UI.
+ADR0017 APPROVED for automatic VERIFIED EMAIL, after user rejected manual Admin
+verification. User has NO SMTP; explicitly selected configuration-first handoff.
+Do not add manual Admin reset, send real mail without configuration, or claim SMTP.
+
+Implemented web practice run URLs, GET-based quiz resume, read-only wrong-answer
+review including partial Matching, history result/resume links, consistent teal
+shell/back navigation, Student own Settings. Arcade battle state not persisted.
+Added optional registration email, verify24h/reset15m single-use256-bit hashed
+tokens, current-password email changes, Student/Teacher profile/password, token
+revocation on password/role/status, CSRF/Origin and all-session revocation.
+
+Migration202611220007 rehearsed against all29 old tables and applied locally;
+28 old app tables identical, new User columns null. Backup private:
+Backend/.runtime/backups/mvp-acceptance-1795337071414.json.gz.
+Nodemailer10.6.1/types8.0.2 added intentionally, no other version upgrade.
+Audit4high findings in existing Prisma CLI chain; separate dependency review
+before Internet release, no force update. SMTP templates in Backend/.env.example
+and deployment/https/api.env.example; instructions docs/account-recovery.md.
+
+Observed: backend19/19, five fresh concurrency repeats, student flow browser,
+email capture browser/mobile and all-five-game regression pass. OpenAPI72 paths,
+Backend/CMS builds pass. Source hashes and reports under qa/evidence/student-flow
+and account-recovery. One initial password race assertion not reproduced after
+diagnostics/full suite/stress; retain report note. QA mail capture private and
+removed by helper; no capture endpoint in app. Formal stories011/012 Ready for
+Review; real SMTP remains NOT VERIFIED. Engine/source/assets unchanged this slice.
+API3100 restarted with final current code PID21356, ReleaseWebGL root. Local smoke
+passed health/CMS/practice/game200, anonymous account401 and reset without CSRF403.
+New source delivery: GameGiaoDuc-source-20261122-student-flow-email.zip, reuse
+unchanged player ZIP. No Git commit/push; original GDD/CCGS framework unchanged.
+
+## Previous production checkpoint
+
 ADR0015 and ADR0016 APPROVED. Practice history implemented and additive migration
 202611220006 applied locally after full-copy rehearsal; all old rows preserved.
 Original backup remains private in Backend/.runtime/backups. See

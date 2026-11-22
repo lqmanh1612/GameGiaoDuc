@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-22T09:04:20.436Z",
+  "checks": [
+    {
+      "route": "/api/v1/health",
+      "status": 200
+    },
+    {
+      "route": "/cms/",
+      "status": 200
+    },
+    {
+      "route": "/practice/",
+      "status": 200
+    },
+    {
+      "route": "/game/",
+      "status": 200
+    },
+    {
+      "route": "/api/v1/account",
+      "status": 401
+    },
+    {
+      "route": "reset request without CSRF",
+      "status": 403
+    }
+  ],
+  "realSmtpConfigured": false
+}

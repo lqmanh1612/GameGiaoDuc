@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 
 type Role = 'STUDENT' | 'TEACHER';
-type Registration = { role: Role; username: string; displayName: string; password: string };
+type Registration = { role: Role; username: string; displayName: string; password: string;email?:string };
 
 export function RegistrationForm({ initialRole, busy, submit }: {
   initialRole: Role;
@@ -14,13 +14,14 @@ export function RegistrationForm({ initialRole, busy, submit }: {
   const [password, setPassword] = useState('');
   const [confirmation, setConfirmation] = useState('');
   const [error, setError] = useState('');
+  const [email,setEmail]=useState('');
 
   return <form id="cms-register" className="card" onSubmit={event => {
     event.preventDefault();
     setError('');
     if (password !== confirmation) { setError('Mật khẩu xác nhận chưa khớp.'); return; }
     if (new TextEncoder().encode(password).length > 72) { setError('Mật khẩu vượt 72 byte UTF-8.'); return; }
-    void submit({ role, username: username.trim(), displayName: displayName.trim(), password }).finally(() => {
+    void submit({ role, username: username.trim(), displayName: displayName.trim(), password,...(email.trim()?{email:email.trim()}: {}) }).finally(() => {
       setPassword(''); setConfirmation('');
     });
   }}>
@@ -33,6 +34,7 @@ export function RegistrationForm({ initialRole, busy, submit }: {
       </select></label>
       <label>Tên hiển thị<input required maxLength={160} autoComplete="nickname" value={displayName} onChange={event => setDisplayName(event.target.value)}/></label>
       <label>Tên đăng nhập mới<input required maxLength={80} autoComplete="username" value={username} onChange={event => setUsername(event.target.value)}/></label>
+      <label>Email khôi phục (tùy chọn)<input type="email" maxLength={254} autoComplete="email" value={email} onChange={event=>setEmail(event.target.value)}/></label><p>Chỉ email đã xác minh mới dùng để khôi phục mật khẩu. Bạn có thể bổ sung trong Settings sau.</p>
       <label>Mật khẩu mới<input required minLength={12} maxLength={72} type="password" autoComplete="new-password" value={password} onChange={event => setPassword(event.target.value)}/></label>
       <p className="form-hint">Sử dụng ít nhất 12 ký tự cho mật khẩu.</p>
       <label>Xác nhận mật khẩu<input required type="password" autoComplete="new-password" value={confirmation} onChange={event => setConfirmation(event.target.value)}/></label>

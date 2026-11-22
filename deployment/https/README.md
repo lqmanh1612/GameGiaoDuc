@@ -70,6 +70,11 @@ dịch vụ; endpoint không trả mật khẩu, cookie hoặc thông tin bảng
 
 ## Sao lưu và vận hành
 
+Email tự động theo ADR0017 cần cấu hình SMTP thật từ api.env.example. Xác minh
+email trước khi quên mật khẩu, single-use15m reset và24h verify; dữ liệu/token hash
+ở PostgreSQL. Xem docs/account-recovery.md. Không công bố chức năng gửi thư là đã
+hoạt động chỉ vì QA mailbox đạt. Không đưa mailbox QA hoặc credential vào release.
+
 backup.sh và timer/service kèm theo tạo dump riêng tư mỗi ngày lúc **02:00 UTC
 (09:00 Việt Nam)**. Tạo backup.env từ mẫu cùng pgpass 0600, thư mục backup cho
 đúng tài khoản dịch vụ; pg_dump/pg_restore phải tương thích PostgreSQL 17.

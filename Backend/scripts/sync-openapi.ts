@@ -28,11 +28,11 @@ route('post','/auth/register','Register an active STUDENT or TEACHER. Obtain ano
  username:{...text,minLength:1,maxLength:80},
  displayName:{...text,minLength:1,maxLength:160},
  password:{...text,minLength:12,maxLength:72,description:'At most 72 UTF-8 bytes.'},
- role:{...text,enum:['STUDENT','TEACHER']}
-}),true);
+ role:{...text,enum:['STUDENT','TEACHER']},email:{...text,format:'email',maxLength:254}
+},['username','displayName','password','role']),true);
 response('/auth/register','post',201,'Account created. No authenticated session is issued.',object({
- user:object({id:uuid,displayName:text,role:{...text,enum:['STUDENT','TEACHER']}})
-}));
+ user:object({id:uuid,displayName:text,role:{...text,enum:['STUDENT','TEACHER']}}),emailVerificationSent:{type:'boolean'}
+},['user']));
 paths['/auth/register'].post.responses['429']=rateLimited;
 route('get','/classrooms','Active memberships for STUDENT, owned classes for TEACHER, all classes for ADMIN.');
 response('/classrooms','get',200,'Classes visible to the actor.',object({classrooms:{type:'array',items:classroomResponse}}));
@@ -142,8 +142,8 @@ route('post','/cms/levels/{id}/draft','Save draft; same Topic; published move/re
 route('get','/cms/levels/{id}/preview','Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes');
 route('post','/cms/levels/{id}/publish','Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version',object({version}));
 
-route('get','/account','Teacher own profile: user{id,username,displayName,role}; no hash or credentials');
-route('post','/account/profile','Teacher updates own displayName only; immutable username/role; ownership from cookie',object({displayName:title}));
+route('get','/account','Student/Teacher own profile: user{id,username,displayName,role,verifiedEmail,emailVerifiedAt}; no hash/tokens');
+route('post','/account/profile','Student/Teacher updates own displayName only; immutable username/role; ownership from cookie',object({displayName:title}));
 route('post','/account/password','ADR0014 current password required; new password 12..72 chars and <=72 UTF8 bytes, confirmation equal; atomic bcrypt rotation and revoke ALL sessions including current; require login; wrong current password400, concurrent change409, rate limit429',object({currentPassword:{...text,minLength:1,maxLength:200},newPassword:{...text,minLength:12,maxLength:72},confirmation:{...text,maxLength:200}}));
 paths['/account/password'].post.responses['429']=rateLimited;
 route('get','/practice/history','Student own durable practice summaries; limit1..100 default50 and offset0..4900. Status ACTIVE/ANSWERED/ABANDONED/EXPIRED; answered/total prompts and correct/total units, nullable accuracy. No private presentations/keys. Historical summary remains readable after class exit. No official score/star/unlock writes.');
@@ -155,6 +155,11 @@ paths['/practice/runs/{id}'].get.description='Owned persisted run with public qu
 paths['/practice/runs/{id}/answers'].post.description='Persist ordered server-evaluated answer under run row lock and unique item constraint. Same canonical answer retry returns identical feedback; conflicting409. Last required answer marks ANSWERED. Inactive/expired run rejects new answers. No official scores or progression writes.';
 for(const endpoint of ['/practice/history','/practice/reports'])paths[endpoint].get.parameters=[{name:'limit',in:'query',schema:{type:'integer',minimum:1,maximum:100,default:50}},{name:'offset',in:'query',schema:{type:'integer',minimum:0,maximum:4900,default:0}}];
 for(const name of ['classroomId','quizSetId','studentUserId','mode','from','to'])paths['/practice/reports'].get.parameters.push({name,in:'query',schema:['classroomId','quizSetId','studentUserId'].includes(name)?uuid:name==='mode'?{type:'string',enum:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS','KNOWLEDGE_DEFENSE','MONSTER_BRAWL']}:{type:'string',format:'date-time'}});
+route('post','/account/email','ADR0017: current password required, send 24h verification link; keep current verified email until redeem. 429 cooldown60s/3 requests per15m; 503 delivery unavailable.',object({email:{...text,format:'email',maxLength:254},currentPassword:{...text,minLength:1,maxLength:200}}));
+route('post','/auth/password-reset/request','Public, CSRF required. Same generic response for known/unknown/unverified accounts; sends to verified email only; 3 requests/15m,60s resend cooldown.',object({identifier:{...text,minLength:1,maxLength:254}}),true);
+route('post','/auth/password-reset/complete','Public CSRF POST: one-use reset15m; revoke all sessions and tokens; no auto login.',object({token:{...text,minLength:64,maxLength:64},newPassword:{...text,minLength:12,maxLength:72},confirmation:{...text,maxLength:200}}),true);
+route('post','/auth/email/verify','Public CSRF explicit POST, one-use verify24h; unique normalized email and revoke sessions/tokens.',object({token:{...text,minLength:64,maxLength:64}}),true);
+for(const endpoint of ['/account/email','/auth/password-reset/request','/auth/password-reset/complete','/auth/email/verify'])paths[endpoint].post.responses['429']=rateLimited;
 const spec={openapi:'3.0.3',info:{title:'GameGiaoDuc Learning Path + Teacher CMS API',version:'2.5.0-practice-history',description:'Implemented Classic, True/False, Matching and minimum Teacher CMS. ADR0002 cookie/CSRF on Windows/WebGL. Teacher own-content only; Admin global CMS and account/moderation operations under accepted ADR0009. ADR0008 accepted: Matching rulesv2 and per-pair accuracy; ADR0011 adds Student/Teacher self-registration and class-scoped learning content.'},servers:[{url:'/api/v1'}],security:[{sessionCookie:[]}],paths,components:{securitySchemes:{sessionCookie:{type:'apiKey',in:'cookie',name:'gameduc.sid',description:'HttpOnly SameSite Strict; Secure production; idle30m absolute8h; POST requires CSRF'}},parameters:{Id:{name:'id',in:'path',required:true,schema:uuid},Csrf:{name:'X-CSRF-Token',in:'header',required:true,schema:{...text,pattern:'^[a-f0-9]{64}$'}}},responses:{Error:{description:'error.code; optional error.details:string[]. 401 LOGIN_REQUIRED; 403 CSRF_INVALID/ORIGIN_DENIED/CMS_FORBIDDEN/CONTENT_FORBIDDEN; 409 DRAFT_VERSION_CONFLICT/ORDER_OR_REVISION_CONFLICT; 422 CONTENT_INVALID.',content:{'application/json':{schema:{type:'object',properties:{error:{type:'object',properties:{code:text,details:array(text)}}}}}}}},schemas:{Level:{type:'object',properties:{id:uuid,topicId:uuid,unitId:uuid,levelRevisionId:uuid,title,description:text,order,gameMode:text,count:{type:'integer'},seconds:{type:'integer'},passPercent:{type:'integer'},isUnlocked:{type:'boolean'},completed:{type:'boolean'},available:{type:'boolean'},bestStars:{type:'integer'},bestScore:{type:'integer'},state:{...text,enum:['DISABLED','COMPLETED','CURRENT','LOCKED']},reason:text}},Result:{type:'object',properties:{sessionId:uuid,levelId:uuid,status:text,score:{type:'integer'},correctUnits:{type:'integer'},totalUnits:{type:'integer'},accuracy:{type:'number'},stars:{type:'integer'}}}}}};
 // Route coverage checks against the actual Express source, including CMS prefix.
 for(const [file,prefix] of [['src/app.ts',''],['src/account.ts','/api/v1/account'],['src/cms.ts','/api/v1/cms'],['src/path-drafts.ts','/api/v1/cms'],['src/admin.ts','/api/v1/admin'],['src/reporting.ts','/api/v1/reports'],['src/registration.ts','/api/v1/auth/register'],['src/classrooms.ts','/api/v1/classrooms'],['src/practice.ts','/api/v1/practice'],['src/my-sets.ts','/api/v1/cms']]){

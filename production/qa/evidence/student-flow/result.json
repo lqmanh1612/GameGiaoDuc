@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "reloadResume": true,
+  "lostResponseResumedWithoutDuplicate": true,
+  "readOnlyWrongReview": true,
+  "partialMatchingReview": true,
+  "historyResume": true,
+  "expiredReadOnly": true,
+  "missingRunRecovery": true,
+  "mobileNoOverflow": true
+}

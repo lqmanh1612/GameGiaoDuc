@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "legacyStudentEmail": true,
+  "verifyExplicitPost": true,
+  "tokenRemovedFromUrl": true,
+  "forgotReset": true,
+  "newPasswordLogin": true,
+  "mobileNoOverflow": true,
+  "privateCaptureOnly": true,
+  "realSmtpVerified": false
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "repetitions": 5,
+  "concurrentPasswordChanges": 10,
+  "allSessionRevocationsChecked": true
+}

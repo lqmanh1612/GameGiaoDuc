@@ -6,6 +6,9 @@ datasource db {
   url = env("DATABASE_URL")
 }
 model User {
+  verifiedEmail String? @unique
+  emailVerifiedAt DateTime?
+  emailTokens EmailToken[]
   practiceRuns PracticeRun[] @relation("PracticeStudent")
   ownedPracticeRuns PracticeRun[] @relation("PracticeOwner")
   id String @id @default(uuid()) @db.Uuid
@@ -22,6 +25,19 @@ model User {
   quizSets QuizSet[]
   ownedClassrooms Classroom[]
   classEnrollments ClassEnrollment[]
+}
+model EmailToken {
+  id String @id @default(uuid()) @db.Uuid
+  userId String @db.Uuid
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+  purpose String
+  tokenHash String @unique
+  targetEmail String
+  createdAt DateTime @default(now())
+  expiresAt DateTime
+  consumedAt DateTime?
+  revokedAt DateTime?
+  @@index([userId, purpose, createdAt])
 }
 model Topic {
   id String @id @default(uuid()) @db.Uuid

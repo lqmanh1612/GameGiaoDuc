@@ -81,3 +81,12 @@ Limitations: published Topic/Unit draft editing, production
 hosting and educator review of seeded fraction questions remain later work.
 The GDD's referenced SVG wireframes were not present in the supplied GDD folder;
 the implementation follows its textual layout and palette.
+
+## Later accepted extensions
+
+The older deferral above is historical: ADR0010 implemented TopicDraft/UnitDraft.
+ADR0015 added PracticeRun/PracticeItem/PracticeAnswer, separate from official scoring.
+ADR0017 adds User.verifiedEmail UNIQUE nullable/emailVerifiedAt nullable and
+EmailToken (user FK Restrict, purpose, tokenHash UNIQUE, targetEmail, created/expiry/
+consumed/revoked timestamps). Existing users retain null email until verification.
+No backfill or recalculation of published revisions/game results/progress.

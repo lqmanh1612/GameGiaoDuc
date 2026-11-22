@@ -14,7 +14,7 @@ Production là giai đoạn làm việc, không phải xác nhận đã phát h�
 | --- | --- |
 | Migration trên bản sao | migration-rehearsal.json: khôi phục 26 bảng cũ, so sánh mọi dòng trước/sau |
 | Áp dụng DB cục bộ | migration-applied-local.json: 25 bảng ứng dụng cũ không đổi, metadata migration thêm một dòng |
-| Backend | backend-tests.log: 18/18 đạt trên DB QA độc lập; tất cả DB QA được dọn sau lượt chạy |
+| Backend | backend-tests.log: hiện19/19 đạt sau ADR0017, xem thêm ../account-recovery/report.md; DB QA được dọn sau lượt chạy |
 | Hợp đồng API | Backend/scripts/sync-openapi.ts: YAML/JSON hợp lệ, đủ 68 đường dẫn Express |
 | Biên dịch | Backend npm run build; CMS npm run build và npx tsc --noEmit đạt |
 | Source/lockfile cài mới | onboarding.json: đạt trên môi trường cô lập cùng máy; chưa thay thế máy vật lý khác |

@@ -19,6 +19,7 @@ import { registrationRouter } from './registration.js';
 import { classroomRouter, lockClass, visibleTopic } from './classrooms.js';
 import { practiceRouter } from './practice.js';
 import {accountRouter} from './account.js';
+import {emailRecovery,type SendEmail} from './email-recovery.js';
 
 declare module 'express-session' {
   interface SessionData { userId?: string; csrf?: string; createdAt?: number }
@@ -33,8 +34,9 @@ const resultDto = (s: { id: string; levelId: string; totalScore: number; correct
   totalUnits: s.totalUnits, accuracy: s.accuracy, stars: s.earnedStars, status: s.status,
 });
 
-export function createApp(db: PrismaClient) {
+export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
   const app = express();
+  const recovery=emailRecovery(db,options.sendEmail);
   if (config.production && config.trustProxyLoopback) app.set('trust proxy','loopback');
   const diagnostics:Diagnostics={startedAt:new Date().toISOString(),clientErrors:0,serverErrors:0};
   app.use((req,res,next)=>{if(req.path.startsWith('/api/'))res.once('finish',()=>{if(res.statusCode>=500)diagnostics.serverErrors++;else if(res.statusCode>=400)diagnostics.clientErrors++;});next();});
@@ -76,7 +78,8 @@ export function createApp(db: PrismaClient) {
     try { await db.$queryRaw`SELECT 1`; res.json({status:'ok'}); }
     catch { res.status(503).json({status:'unavailable'}); }
   });
-  app.use('/api/v1/auth/register', registrationRouter(db));
+  app.use('/api/v1/auth/register', registrationRouter(db,recovery.registrationVerification));
+  app.use('/api/v1/auth',recovery.router);
   const attempts = new Map<string, { count: number; until: number }>();
   app.post('/api/v1/auth/login', async (req, res) => {
     const body = z.object({ username: z.string().min(1).max(80), password: z.string().min(1).max(128) }).strict().parse(req.body);
@@ -111,7 +114,7 @@ export function createApp(db: PrismaClient) {
     res.locals.user = user;
     next();
   });
-  app.use('/api/v1/account',accountRouter(db));
+  app.use('/api/v1/account',accountRouter(db,recovery.requestVerification));
   app.get('/api/v1/auth/me', (_req, res) => res.json({ user: publicUser(res.locals.user) }));
   app.post('/api/v1/auth/logout', async (req, res) => {
     await new Promise<void>((resolve, reject) => req.session.destroy(e => e ? reject(e) : resolve()));

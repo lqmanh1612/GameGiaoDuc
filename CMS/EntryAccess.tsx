@@ -41,6 +41,7 @@ export function EntryAccess({busy,error,notice,username,setUsername,login,regist
       <label>Mật khẩu<span className="entry-password"><input aria-label="Mật khẩu" required type={visible?'text':'password'} autoComplete="current-password" placeholder="Nhập mật khẩu" value={password} onChange={event=>setPassword(event.target.value)}/><button type="button" aria-label={visible?'Ẩn mật khẩu':'Hiện mật khẩu'} aria-pressed={visible} onClick={()=>setVisible(!visible)}>{visible?'Ẩn':'Hiện'}</button></span></label>
       <button className="entry-primary entry-submit" disabled={busy}>{busy?'Đang xử lý…':copy[role][2]} <span aria-hidden="true">→</span></button>
      </fieldset></form>}
+    {!registering&&role!=='admin'&&<p className="entry-hint"><a href="#forgot">Quên mật khẩu?</a></p>}
     {role!=='admin'?<p className="entry-hint">{registering?'Đã có tài khoản?':'Chưa có tài khoản?'} <a href={'#'+(registering?'login':'register')+'/'+role}>{registering?'Đăng nhập':'Tạo tài khoản'}</a></p>:<p className="entry-hint">Tài khoản Admin do đơn vị quản lý cấp.</p>}
    </section>
    <aside className="entry-art"><span className="entry-eyebrow">BƯỚC NHỎ HÔM NAY</span><img src="/cms/entry-owl.svg" alt=""/><h2>{copy[role][3]}</h2><p>Mỗi bài học là một cơ hội để thử sức<br/>và khám phá điều mới.</p><div aria-hidden="true">● &nbsp; ● &nbsp; ●</div></aside>

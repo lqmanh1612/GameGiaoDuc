@@ -146,6 +146,26 @@ remains locked. Teacher My Sets is the primary simplified authoring flow.
 
 ## HTTPS handoff — 2026-11-22
 
+## Student flow and automatic recovery — 2026-11-22
+
+Student Home → My classes → Quiz Set → Minigame → Results → read-only wrong-answer
+review / replay / back to the same set. Classic/TF/Matching resume a still-active
+run after reload through its run URL or personal History. Arcade battle state is
+not saved; its submitted answers remain readable. Official scores/stars/unlocks
+are unchanged. Design: design/quick-specs/student-learning-flow.md.
+
+ADR0017 email recovery is approved. Student Home now has account Settings; Teacher
+Settings remains. Optional email registration, current-password verified email
+updates, explicit verification and single-use reset links are implemented.
+Email must be verified BEFORE losing access. SMTP is not configured yet: see
+docs/account-recovery.md and deployment/https/api.env.example. QA mail capture
+is private and proves no real SMTP delivery. Do not share secrets in chat/source.
+New migration202611220007 was rehearsed against a full copy before local apply;
+all old application data preserved. No Unity source/engine/player rebuild in this
+web/API slice. Existing Release player archives remain usable with the new API.
+
+## HTTPS deployment package
+
 ADR-0016 is accepted. See deployment/https/README.md for Linux/Caddy templates,
 explicit migrations, first-Admin bootstrap, backups and real-server acceptance.
 No server/domain exists yet: Internet deployment is not verified. Main public

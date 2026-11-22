@@ -13,7 +13,7 @@ test('ADR0014 own profile, role restrictions, password concurrency, all-session 
   const owner=await create('TEACHER'),other=await create('TEACHER'),student=await create('STUDENT');
   const login=async(user:{username:string})=>{const c=client();await c('/auth/csrf');assert.equal((await c('/auth/login',{username:user.username,password})).status,200);return c;};
   assert.equal((await client()('/account')).status,401);
-  const s=await login(student);assert.equal((await s('/account')).status,403);
+  const s=await login(student);assert.equal((await s('/account')).status,200);
   const a=await login(owner),b=await login(owner);
   assert.equal((await a('/account/profile',{displayName:'After',role:'ADMIN'})).status,400);
   assert.equal((await a('/account/profile',{displayName:' After '})).value.user.displayName,'After');
@@ -21,7 +21,7 @@ test('ADR0014 own profile, role restrictions, password concurrency, all-session 
   const updates=['One-'+password,'Two-'+password];
   const responses=await Promise.all([a,b].map((c,i)=>c('/account/password',{currentPassword:password,newPassword:updates[i],confirmation:updates[i]})));
   assert.equal(responses.filter(r=>r.status===200).length,1);
-  assert.ok(responses.every(r=>[200,400,409,401].includes(r.status)));
+  assert.ok(responses.every(r=>[200,400,409,401].includes(r.status)),JSON.stringify(responses.map(r=>({status:r.status,code:r.value.error?.code}))));
   assert.equal((await a('/auth/me')).status,401);assert.equal((await b('/auth/me')).status,401);
   const current=await db.user.findUniqueOrThrow({where:{id:owner.id}});
   assert.equal(await bcrypt.compare(password,current.passwordHash),false);

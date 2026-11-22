@@ -54,6 +54,8 @@ networked game rooms. The user subsequently authorized single-player Knowledge
 Defense and Monster Brawl as practice extensions, integrated through ADR-0012.
 ADR-0013 authorizes My Sets authoring, ADR-0014 account settings, ADR-0015 durable
 practice history/reporting and ADR-0016 the reviewed HTTPS deployment topology.
+ADR-0017 authorizes optional verified email, automatic password reset and Student
+own-account settings. Manual Admin identity-verification recovery was rejected.
 Practice remains separate from official scores/stars/unlocking. Client-reported
 arcade outcomes are unverified context. Do not add a new minigame or change
 scoring, progression, authentication or persisted contracts without authorization.

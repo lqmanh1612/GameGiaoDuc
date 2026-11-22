@@ -2,12 +2,15 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
+import fs from 'node:fs';
 import pg from 'pg';
 import { backendRoot, config } from '../src/config.js';
 
 const sourceUrl = new URL(config.databaseUrl);
 assert.ok(!config.production && ['localhost', '127.0.0.1'].includes(sourceUrl.hostname));
 const database = 'gameduc_adr0011_ui_' + randomUUID().replaceAll('-', '');
+const emailCapture=path.resolve('.runtime/qa-email-'+database+'.json');
+const capturedEmail:unknown[]=[];
 assert.match(database, /^gameduc_adr0011_ui_[a-f0-9]{32}$/);
 assert.notEqual(sourceUrl.pathname, '/' + database);
 const qaUrl = new URL(sourceUrl);
@@ -28,6 +31,7 @@ async function cleanup() {
   cleanupStarted = true;
   await admin.query('DROP DATABASE "' + database + '"');
   await admin.end();
+  if(fs.existsSync(emailCapture))fs.unlinkSync(emailCapture);
 }
 try {
   for (const args of [
@@ -41,7 +45,7 @@ try {
   const { PrismaClient } = await import('@prisma/client');
   const { createApp } = await import('../src/app.js');
   const db = new PrismaClient({ datasourceUrl: qaUrl.href });
-  const service = createApp(db);
+  const service = createApp(db,{sendEmail:async message=>{capturedEmail.push(message);fs.writeFileSync(emailCapture,JSON.stringify(capturedEmail),{mode:0o600});}});
   const server = service.app.listen(3101, '127.0.0.1');
   const stop = async () => {
     await new Promise<void>(resolve => server.close(() => resolve()));

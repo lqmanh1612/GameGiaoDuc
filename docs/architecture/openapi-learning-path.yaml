@@ -224,6 +224,11 @@
                       "STUDENT",
                       "TEACHER"
                     ]
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
                   }
                 }
               }
@@ -266,6 +271,9 @@
                           ]
                         }
                       }
+                    },
+                    "emailVerificationSent": {
+                      "type": "boolean"
                     }
                   }
                 }
@@ -4521,10 +4529,10 @@
     },
     "/account": {
       "get": {
-        "description": "Teacher own profile: user{id,username,displayName,role}; no hash or credentials",
+        "description": "Student/Teacher own profile: user{id,username,displayName,role,verifiedEmail,emailVerifiedAt}; no hash/tokens",
         "responses": {
           "200": {
-            "description": "Teacher own profile: user{id,username,displayName,role}; no hash or credentials"
+            "description": "Student/Teacher own profile: user{id,username,displayName,role,verifiedEmail,emailVerifiedAt}; no hash/tokens"
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -4549,7 +4557,7 @@
     },
     "/account/profile": {
       "post": {
-        "description": "Teacher updates own displayName only; immutable username/role; ownership from cookie",
+        "description": "Student/Teacher updates own displayName only; immutable username/role; ownership from cookie",
         "parameters": [
           {
             "$ref": "#/components/parameters/Csrf"
@@ -4578,7 +4586,7 @@
         },
         "responses": {
           "200": {
-            "description": "Teacher updates own displayName only; immutable username/role; ownership from cookie"
+            "description": "Student/Teacher updates own displayName only; immutable username/role; ownership from cookie"
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -4878,6 +4886,254 @@
             "$ref": "#/components/responses/Error"
           },
           "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/account/email": {
+      "post": {
+        "description": "ADR0017: current password required, send 24h verification link; keep current verified email until redeem. 429 cooldown60s/3 requests per15m; 503 delivery unavailable.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "email",
+                  "currentPassword"
+                ],
+                "properties": {
+                  "email": {
+                    "type": "string",
+                    "format": "email",
+                    "maxLength": 254
+                  },
+                  "currentPassword": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ADR0017: current password required, send 24h verification link; keep current verified email until redeem. 429 cooldown60s/3 requests per15m; 503 delivery unavailable."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/password-reset/request": {
+      "post": {
+        "description": "Public, CSRF required. Same generic response for known/unknown/unverified accounts; sends to verified email only; 3 requests/15m,60s resend cooldown.",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "identifier"
+                ],
+                "properties": {
+                  "identifier": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 254
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Public, CSRF required. Same generic response for known/unknown/unverified accounts; sends to verified email only; 3 requests/15m,60s resend cooldown."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/password-reset/complete": {
+      "post": {
+        "description": "Public CSRF POST: one-use reset15m; revoke all sessions and tokens; no auto login.",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "token",
+                  "newPassword",
+                  "confirmation"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  },
+                  "newPassword": {
+                    "type": "string",
+                    "minLength": 12,
+                    "maxLength": 72
+                  },
+                  "confirmation": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Public CSRF POST: one-use reset15m; revoke all sessions and tokens; no auto login."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/auth/email/verify": {
+      "post": {
+        "description": "Public CSRF explicit POST, one-use verify24h; unique normalized email and revoke sessions/tokens.",
+        "security": [],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "token"
+                ],
+                "properties": {
+                  "token": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Public CSRF explicit POST, one-use verify24h; unique normalized email and revoke sessions/tokens."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          },
+          "429": {
             "$ref": "#/components/responses/Error"
           }
         }

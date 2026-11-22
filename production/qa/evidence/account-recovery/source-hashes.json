@@ -1,0 +1,159 @@
+{
+  "observedAt": "2026-11-22T09:03:45.7196127Z",
+  "gitHead": "25cb0d0c17555f42e6a38d47a45b84c1260ca77e",
+  "uncommittedSource": true,
+  "files": [
+    {
+      "path": "Backend/.env.example",
+      "sha256": "aafe8852378c1381477557ba0e4c0217079977a2258dea30ef7dde6cd615146e"
+    },
+    {
+      "path": "Backend/package-lock.json",
+      "sha256": "e37dd78fb5f3090303dacd1b8823122cd8fcad367f6781beba1d67de95fa77db"
+    },
+    {
+      "path": "Backend/package.json",
+      "sha256": "d786671783f2a587a86156b4bd8aeb912131c5092ecdb0b2af474f001219b140"
+    },
+    {
+      "path": "Backend/prisma/migrations/202611220007_email_recovery/migration.sql",
+      "sha256": "32d8e1cbc1c7bd066bdb5ff5fc659e458b3cad9c754308859a2bf7ea9a38b966"
+    },
+    {
+      "path": "Backend/prisma/schema.prisma",
+      "sha256": "32010f4418f4c65933eb9933f381038559e177c65ffa11dd30504117d02b6d93"
+    },
+    {
+      "path": "Backend/public/practice/index.html",
+      "sha256": "8e3e284764d5e8d47ab637138cb96bd7f97d1bfd2a56cf639114d8cd826083b4"
+    },
+    {
+      "path": "Backend/public/practice/practice.css",
+      "sha256": "ecf90e8170ddaaea1d3c2097822e92780c4f7563807ceb57e57e9c73ea61fd47"
+    },
+    {
+      "path": "Backend/public/practice/practice.js",
+      "sha256": "9c44c9a044d2d1580df9a2e13ee6fcf1230feea9eac5d0d50c369e9d0988678f"
+    },
+    {
+      "path": "Backend/scripts/migrate-email-recovery.ts",
+      "sha256": "362aa2e63aba744eacbfc84ea5137d7a2928c52266f10edebcea65af5abf5b0c"
+    },
+    {
+      "path": "Backend/scripts/run-adr0011-qa-server.ts",
+      "sha256": "05e497a03f8c20d6435d9b86663bf926ea92d3a5cf930b4b8d41b9ab698fee37"
+    },
+    {
+      "path": "Backend/scripts/sync-openapi.ts",
+      "sha256": "da51c5d6b4eddf9b890b9ebde151ceb3a7c3998b05153c48ba2515df02777840"
+    },
+    {
+      "path": "Backend/scripts/verify-account-concurrency.mjs",
+      "sha256": "2de76441a87828761303b372e51d442313f8af9d37bb8fe6a61bae955c317c9d"
+    },
+    {
+      "path": "Backend/scripts/verify-completion.mjs",
+      "sha256": "2e7ed1d89c126ac12eec94fcf6abceb1fe69d2066d7a8e7f772a760e3b9ce24f"
+    },
+    {
+      "path": "Backend/scripts/verify-email-recovery.mjs",
+      "sha256": "32b7ea46b03c17780771e55e870f20dfa10729a1daf8793248346982c9840d89"
+    },
+    {
+      "path": "Backend/scripts/verify-student-flow.mjs",
+      "sha256": "01eb2d28efea3a26ecba1bd463d61a853638b55384b6fecc90497d77fe22ceb2"
+    },
+    {
+      "path": "Backend/scripts/verify-student-practice.mjs",
+      "sha256": "2067c3e7dea00a8fab22c6dcd82898fb5d7de7db2cec81e95b30bdeeca411f4d"
+    },
+    {
+      "path": "Backend/src/account.ts",
+      "sha256": "6d94db332d4247f6d830c9c838eda15822ab520a450d9559c72d3607df10222c"
+    },
+    {
+      "path": "Backend/src/admin.ts",
+      "sha256": "0f68686b293f02b9fa1798f09d0515e8bdf1a37ac63b655706fb6cdefaad3adb"
+    },
+    {
+      "path": "Backend/src/app.ts",
+      "sha256": "a70bfda648d9dd6014f737f87135af5fd22c08b47b73be660286099f8951f197"
+    },
+    {
+      "path": "Backend/src/email-recovery.ts",
+      "sha256": "0681234b7b59d73602f779c26fa9f7c54893d6a213038adc6727a7a18675309c"
+    },
+    {
+      "path": "Backend/src/registration.ts",
+      "sha256": "0d1f8af91265dcd4cd527b03508f92e2b54ee4717e17ec29acbe18cf27e15848"
+    },
+    {
+      "path": "Backend/tests/account.test.ts",
+      "sha256": "1a4d1d9547f681b3b96868f3cadd56c8897299f1015bf6c20b7b991f547b3598"
+    },
+    {
+      "path": "Backend/tests/email-recovery.test.ts",
+      "sha256": "7150f690505a0bcb6a747776489567420ede5c713dcd2849d3a8534ac3bfefee"
+    },
+    {
+      "path": "CMS/AccountRecovery.tsx",
+      "sha256": "0ba3235f4b409879a75e733d94a70845c07e733a11ba06626ee844b60d59f20d"
+    },
+    {
+      "path": "CMS/entry.css",
+      "sha256": "9a1a96c9bfd1897991dc4ebced43728e43d5298b809fc37d3015ac898fb3cbc6"
+    },
+    {
+      "path": "CMS/EntryAccess.tsx",
+      "sha256": "85a0d71b8550027c87f39fbb1809aaf197d8419d727c53dbdeed6bcb96e5d0bd"
+    },
+    {
+      "path": "CMS/PracticeHistory.tsx",
+      "sha256": "09262e260d8a7679ca7c71c2643bf3633ece2ee58fa5ade2bfed772098a382cd"
+    },
+    {
+      "path": "CMS/RegistrationForm.tsx",
+      "sha256": "ff1f1768e6d02d5e50db3f236a38e3c0d960346e1fec4a0766c295545d6b98a4"
+    },
+    {
+      "path": "CMS/src.tsx",
+      "sha256": "1d6174ff015615d6cd40d33cbd6f019e462c43e73452c460a4324d217c6e29ab"
+    },
+    {
+      "path": "CMS/StudentHome.tsx",
+      "sha256": "07fff4955341abd64d7e285995da7dc42466495eefab9bc19fef505b54408cf6"
+    },
+    {
+      "path": "CMS/TeacherSettings.tsx",
+      "sha256": "6e06bf5487102b8922be1200bd4ed6b2bf21f9ed04ebb0c8e63b6db970f29fa1"
+    },
+    {
+      "path": "deployment/https/api.env.example",
+      "sha256": "f24e4384442d0ebba504115672203887826de59c80a5064975787bcba6d2ac16"
+    },
+    {
+      "path": "deployment/https/README.md",
+      "sha256": "1ba9ab243b626264c39991e68a48b5601294d0efe07c3608c74fb9d2c01778e0"
+    },
+    {
+      "path": "design/quick-specs/student-learning-flow.md",
+      "sha256": "844ea220462a6a54915ed3e4c330818b76e6e40b991bec99efa059f74d57a431"
+    },
+    {
+      "path": "docs/account-recovery.md",
+      "sha256": "9ac1c90cbdf2b8057ac1f99bf8cc30a062339da6063bb1f6e0b616391a4a092a"
+    },
+    {
+      "path": "docs/architecture/adr-0017-account-recovery-proposed.md",
+      "sha256": "c13b23abfe6aaa7000dd1ef8756c5bb6f855877eaf52725fed0d9c9f9cc30e18"
+    },
+    {
+      "path": "docs/architecture/adr-index.md",
+      "sha256": "ee1a1d375d8bd8d0c0a0b2a507cf6b802f9d9afb54a21e75c58b9a525016133c"
+    },
+    {
+      "path": "docs/architecture/learning-path-data.md",
+      "sha256": "955fbcd2b985d47023afdde33fac8e946a66bea67a7460e9193f7e1b5e17df8d"
+    }
+  ]
+}
