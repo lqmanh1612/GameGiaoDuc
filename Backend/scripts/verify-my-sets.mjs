@@ -9,7 +9,7 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
   'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const origin = 'http://localhost:3101';
-const folder = path.resolve('../production/qa/evidence/my-sets');
+const folder = path.resolve(process.env.MY_SETS_EVIDENCE_DIR || '../production/qa/evidence/my-sets');
 mkdirSync(folder, { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const errors = [];
@@ -97,7 +97,7 @@ try {
   assert.deepEqual(classDetails.quizSets, [{ id: set.id, title: set.title, questionCount: 3 }]);
   await button('Về các bộ').click();
   await page.getByRole('heading', { name: set.title, exact: true }).waitFor();
-  await page.getByRole('navigation').getByRole('button', { name: 'Lớp học', exact: true }).click();
+  await page.getByRole('button', { name: 'Quản lý lớp học ↗', exact: true }).click();
   await button('Lớp My Sets QA').click();
   await page.getByRole('heading', { name: 'Bộ câu hỏi đã chia sẻ', exact: true }).waitFor();
   await page.getByText('Ôn tập My Sets · 3 câu', { exact: true }).waitFor();
@@ -198,7 +198,6 @@ try {
   await learner.getByText('Chưa có bộ câu hỏi nào được chia sẻ trong lớp này.').waitFor();
   const final = await api('/cms/my-sets/' + copy.id + '/share', { expectedHash: copy.hash, classroomIds: [classroom.id] });
   await learner.reload();
-  await learner.getByRole('button', { name: 'Chọn lớp', exact: true }).click();
   await learner.getByRole('button', { name: 'Chọn bộ', exact: true }).click();
   assert.equal(await learner.getByRole('button', { name: 'Chơi Monster Brawl', exact: true }).isEnabled(), true);
   assert.equal(await learner.getByRole('button', { name: 'Chơi Knowledge Defense', exact: true }).isEnabled(), true);

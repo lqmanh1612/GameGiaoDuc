@@ -8,5 +8,6 @@ namespace GameGiaoDuc.Learning
         public RectTransform body,overlay;
         public TextMeshProUGUI status;
         public Button motion;
+        public Button home;
     }
 }

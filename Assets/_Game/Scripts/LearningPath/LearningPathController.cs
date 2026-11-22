@@ -16,7 +16,7 @@ namespace GameGiaoDuc.Learning
         private ClassroomDto classroom;
         private ClassroomsDto classrooms;
         private bool showingClassrooms;
-        private string role;
+        private string role,displayName;
         private PathDto path;
         private PathLevelDto selected;
         private PathQuestionDto question;
@@ -25,7 +25,7 @@ namespace GameGiaoDuc.Learning
         private string currentMode;
         private void Start()
         {
-            Application.runInBackground=true; view.Initialize();view.Splash();
+            Application.runInBackground=true; view.Initialize();view.SetHomeAction(OpenHome);view.Splash();
             if(Application.platform==RuntimePlatform.WebGLPlayer&&Uri.TryCreate(Application.absoluteURL,UriKind.Absolute,out var uri)) endpoint=uri.GetLeftPart(UriPartial.Authority)+"/api/v1";
             api.BaseUrl=endpoint;
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
@@ -78,9 +78,9 @@ namespace GameGiaoDuc.Learning
         private IEnumerator Boot()
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<AuthReply>("/auth/me",null,r=>role=r.user.role);
+            yield return Call<AuthReply>("/auth/me",null,r=>{role=r.user.role;displayName=r.user.displayName;});
             if(lastError=="LOGIN_REQUIRED"){lastError=null;ShowLogin();yield break;}
-            if(lastError==null)yield return LoadTopics();
+            if(lastError==null){if(role=="STUDENT")OpenHome();else yield return LoadTopics();}
         }
         private void ShowLogin(){lastError=null;classroom=null;topic=null;showingClassrooms=false;view.Login(endpoint,Login);}
         private void Login(string username,string password,string url)
@@ -88,8 +88,8 @@ namespace GameGiaoDuc.Learning
         private IEnumerator LoginFlow(string username,string password)
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;});
-            if(lastError==null)yield return LoadTopics();
+            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;displayName=r.user.displayName;});
+            if(lastError==null){if(role=="STUDENT")OpenHome();else yield return LoadTopics();}
         }
         private IEnumerator LoadTopics()
         {
@@ -109,6 +109,7 @@ namespace GameGiaoDuc.Learning
                 switchSection,classroom==null?"Giáo trình":classroom.name);
         }
         private string ClassQuery=>classroom==null?"":"?classroomId="+Uri.EscapeDataString(classroom.id);
+        private void OpenHome(){if(busy&&view.Screen!="splash"&&view.Screen!="login")return;classroom=null;topic=null;showingClassrooms=false;view.Home(displayName,OpenCurriculum,OpenClassrooms,History,Logout,()=>Application.OpenURL(new Uri(endpoint).GetLeftPart(UriPartial.Authority)+"/cms/#student/home"));}
         private void OpenCurriculum(){classroom=null;topic=null;Run(LoadTopics(),OpenCurriculum);}
         private void OpenClassrooms(){Run(LoadClassrooms(),OpenClassrooms);}
         private IEnumerator LoadClassrooms()
@@ -209,7 +210,7 @@ namespace GameGiaoDuc.Learning
         private void History(){if(view.Screen=="path")scrollPosition=view.ScrollPosition;Run(HistoryFlow(),History);}
         private IEnumerator HistoryFlow()
         {
-            yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else if(showingClassrooms)OpenClassrooms();else BackToTopics();}));
+            yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else if(showingClassrooms)OpenClassrooms();else if(view.ui.home)OpenHome();else BackToTopics();}));
         }
         private void Logout(){Run(LogoutFlow(),Logout);}
         private IEnumerator LogoutFlow(){yield return Call<AuthReply>("/auth/logout","{}",_=>{});if(lastError==null){api.Csrf=null;sessionId=null;topic=null;ShowLogin();}}
@@ -237,6 +238,7 @@ namespace GameGiaoDuc.Learning
         {
             var proof=new AuthProof{platform=Application.platform.ToString()};
             yield return LoginFlow(input.DEMO_USERNAME,input.DEMO_PASSWORD);if(lastError!=null){Debug.LogError("LP_SMOKE_ERROR "+lastError);busy=false;yield break;}proof.login=true;
+            if(view.Screen=="home")yield return LoadTopics();
             yield return Call<AuthReply>("/auth/me",null,_=>proof.authenticated=true);
             if(!string.IsNullOrEmpty(input.classCode))
             {

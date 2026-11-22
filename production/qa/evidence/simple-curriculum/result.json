@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "sharedEditor": true,
+  "duplicateAndCollapsedExplanation": true,
+  "implicitChapterAndAppendOrder": true,
+  "previewDoesNotPublishLevel": true,
+  "existingLessonEdit": true,
+  "networkRetry": true,
+  "lostCreateResponseRecoveredWithoutDuplicate": true,
+  "countGuard": true,
+  "mobileNoOverflow": true,
+  "pageErrors": []
+}

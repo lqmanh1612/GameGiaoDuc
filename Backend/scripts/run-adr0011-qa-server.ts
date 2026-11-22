@@ -42,6 +42,11 @@ try {
     if (operation.status !== 0) throw new Error('ADR-0011 QA database preparation failed');
   }
   Object.assign(config, { databaseUrl: qaUrl.href, port: 3101, origin, webRoot });
+  // Optional staged UI builds for local visual acceptance only; never production config.
+  if(process.env.QA_STUDENT_BUILD_ROOT)Object.assign(config,{
+    defenseRoot:path.resolve(backendRoot,process.env.QA_STUDENT_BUILD_ROOT,'KnowledgeDefense'),
+    brawlRoot:path.resolve(backendRoot,process.env.QA_STUDENT_BUILD_ROOT,'MonsterBrawl')
+  });
   const { PrismaClient } = await import('@prisma/client');
   const { createApp } = await import('../src/app.js');
   const db = new PrismaClient({ datasourceUrl: qaUrl.href });

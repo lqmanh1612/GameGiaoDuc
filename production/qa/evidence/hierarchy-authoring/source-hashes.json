@@ -1,0 +1,79 @@
+{
+  "files": [
+    {
+      "sha256": "63BE74F4EB923838165DA541D0221B638309F6B1F7FDCAF625BF2F3CB8409140",
+      "path": "Assets/_Game/Scenes/LearningPath.unity"
+    },
+    {
+      "sha256": "A65AFEA13C4C4E4CF6B8C12F2A71FDDD067136FCF75F56D309681D1F8A978C64",
+      "path": "Assets/_Game/Scenes/KnowledgeDefensePrototype.unity"
+    },
+    {
+      "sha256": "5333A81F41BFDEA147C2F06F2C2B5EF2148A6FA89DD8846D5DB21EDD6716C79A",
+      "path": "Assets/_Game/Scenes/MonsterBrawlPrototype.unity"
+    },
+    {
+      "sha256": "D34784812484DB988594759821623248F0CD75071CF6757A9DB9F7F47FDAACD0",
+      "path": "Assets/_Game/Scripts/LearningPath/AuthoredUiLayout.cs"
+    },
+    {
+      "sha256": "9B6F3DBEE34EFFDC2912D38EFDFF1BD3BAAED0A8A2A54EDDC17C8B7B89CCB805",
+      "path": "Assets/_Game/Scripts/LearningPath/LearningSceneScreens.cs"
+    },
+    {
+      "sha256": "70F9B2058B9D6341F41680EF778E08E66BF67FCE610F267E1CE8DFA75176FF8D",
+      "path": "Assets/_Game/Scripts/LearningPath/LearningSceneControls.cs"
+    },
+    {
+      "sha256": "D79E8ADBDA723E6B946DB91FA1EA42E099BDAE04B6478062A42E5181CD6F3574",
+      "path": "Assets/_Game/Scripts/LearningPath/LearningPathView.cs"
+    },
+    {
+      "sha256": "5092CF571EE3999B1B2450BB4DB17EF0AA57985C09C1499D70DDB429F09BE44D",
+      "path": "Assets/_Game/Scripts/LearningPath/UiKit.cs"
+    },
+    {
+      "sha256": "A1992DC975CDEA33CAD8BBD6B80BF33700681E9A44F98CB3D49706B4964ADFBC",
+      "path": "Assets/_Game/Scripts/LearningPath/UiScreen.cs"
+    },
+    {
+      "sha256": "048E340522C47DB20C41E946BCC61E6938BF3C241289BB0D4455E802D11E2998",
+      "path": "Assets/_Game/Scripts/LearningPath/MatchingBoardView.cs"
+    },
+    {
+      "sha256": "976D33526CC0EE5BD4461D231BF63118903B13C8A6EEBF40268F4C7764EF4F2D",
+      "path": "Assets/_Game/Scripts/KnowledgeDefense/KnowledgeDefenseScreen.cs"
+    },
+    {
+      "sha256": "A8C944B802488CAA06DEC237F1B9D8E1FA63BEFFACA9DBD5304EBE6C5968B3C6",
+      "path": "Assets/_Game/Scripts/MonsterBrawl/MonsterBrawlScreen.cs"
+    },
+    {
+      "sha256": "98FA3306CC3D6FCBFBA8D085D381D2372BE8D9AD92361115ED109190C7DD8A39",
+      "path": "Assets/_Game/Editor/HierarchyAuthoring.cs"
+    },
+    {
+      "sha256": "986FF2C16F5D22C7732258BC9978CC9E47AA429F6526C7C17ECEF9B4E918B6F4",
+      "path": "Assets/_Game/Editor/HierarchyAuthoringQueue.cs"
+    },
+    {
+      "sha256": "D8A4F14437757A8F082973DD5E9AFEBFDB8954AB8D100DAB88ABC11C33537D2B",
+      "path": "Assets/_Game/Editor/UiPrefabChecks.cs"
+    },
+    {
+      "sha256": "2E46A679B82A83C99FF196A959ADEE3A3770C5B199D6B09E46AA7095C719986F",
+      "path": "Assets/_Game/Prefabs/UI/Arcade/KnowledgeDefenseUI.prefab"
+    },
+    {
+      "sha256": "C4A729D6B7C190EA01D39FEA97323D247D31479334BB6369F49B8D3DEB5CDB44",
+      "path": "Assets/_Game/Prefabs/UI/Arcade/MonsterBrawlUI.prefab"
+    },
+    {
+      "sha256": "E29E1D8085D775BA296DFBC183643C61C9126338801C545244317BDF9744402F",
+      "path": "Assets/_Game/UI/Fonts/LearningSans.asset"
+    }
+  ],
+  "observedAtUtc": "2026-11-22T18:20:54.4660330Z",
+  "unity": "6000.3.12f1",
+  "head": "31dd912e8de3fafe5c6710c18deb3caf2386562b"
+}

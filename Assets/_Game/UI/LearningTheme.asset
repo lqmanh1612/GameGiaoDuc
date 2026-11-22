@@ -13,13 +13,13 @@ MonoBehaviour:
   m_Name: LearningTheme
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.LearningTheme
   font: {fileID: 11400000, guid: 69abe2615fce46e4aa314c192c5bdc25, type: 2}
-  rounded: {fileID: 21300000, guid: ef38405f4e1f79c4c88fbb7632c22100, type: 3}
+  rounded: {fileID: 21300000, guid: 414c27f9328c63941ac89b4acb1cbb2a, type: 3}
   circle: {fileID: 21300000, guid: 22fd5d57ee8f90d488bf78dff1609794, type: 3}
   star: {fileID: 21300000, guid: 4f861c410b0d66d4a8e4f95d9720009e, type: 3}
-  background: {r: 0.94509804, g: 0.9607843, b: 0.9843137, a: 1}
-  primary: {r: 0.14901961, g: 0.6117647, b: 0.40784314, a: 1}
+  background: {r: 1, g: 1, b: 1, a: 1}
+  primary: {r: 0.03137255, g: 0.49019608, b: 0.47843137, a: 1}
   gold: {r: 0.8392157, g: 0.6392157, b: 0.2627451, a: 1}
-  ink: {r: 0.14117648, g: 0.21568628, b: 0.26666668, a: 1}
-  muted: {r: 0.3764706, g: 0.4392157, b: 0.5019608, a: 1}
-  disabled: {r: 0.5921569, g: 0.6156863, b: 0.6509804, a: 1}
-  error: {r: 0.8509804, g: 0.3647059, b: 0.3882353, a: 1}
+  ink: {r: 0.14117648, g: 0.24705882, b: 0.28627452, a: 1}
+  muted: {r: 0.3882353, g: 0.4745098, b: 0.5019608, a: 1}
+  disabled: {r: 0.6784314, g: 0.74509805, b: 0.74509805, a: 1}
+  error: {r: 0.5882353, g: 0.18039216, b: 0.21960784, a: 1}

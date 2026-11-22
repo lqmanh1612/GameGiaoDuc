@@ -12,6 +12,7 @@ import {ClassroomsPanel} from './ClassroomsPanel';
 import {VisualLessonPreview} from './VisualLessonPreview';
 import {PathMetadata,PathMoveButtons} from './PathDraftControls';
 import {MySetsPanel} from './MySetsPanel';
+import {CurriculumWorkspace} from './CurriculumWorkspace';
 type Content={topics:any[];questions:any[];quizSets:any[]};
 const tfOptions=[{id:'true',text:'Đúng'},{id:'false',text:'Sai'}];
 const blankQuestion={type:'MULTIPLE_CHOICE',id:'',version:1,text:'',explanation:'',options:[{id:'a',text:''},{id:'b',text:''},{id:'c',text:''},{id:'d',text:''}],correctOptionId:'a'};
@@ -43,7 +44,7 @@ function App(){
  async function load(){const d=await api('/cms/content');setData(d);return d as Content;}
  async function run(action:()=>Promise<void>){setBusy(true);setError('');setNotice('');try{await action();}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  useEffect(()=>{void run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;try{const r=await api('/auth/me');resetEditors();setUser(r.user);if(['TEACHER','ADMIN'].includes(r.user.role))await load();}catch{/* unauthenticated: show login */}});},[]);
- useEffect(()=>{setTab(user?.role==='ADMIN'?'admin':'mysets');},[user?.id]);
+ useEffect(()=>{setTab(user?.role==='ADMIN'?'curriculum':'mysets');},[user?.id]);
  const qDirty=JSON.stringify(q)!==qSaved.current,levelDirty=JSON.stringify(level)!==levelSaved.current;
  const selectedTopic=data.topics.find(t=>t.id===topicId);const units=data.topics.flatMap(t=>t.units);const allLevels=units.flatMap(u=>u.levels);const selectedUnit=units.find(u=>u.id===level.unitId);
  async function editQuestion(item:any){setInlineSet(null);const d=await api('/cms/questions/'+item.id+'/open-draft',{});const value={id:item.id,version:d.version,type:item.type,...d.content,...(item.type==='MATCHING'?{right:d.content.left.map((l:any)=>d.content.right.find((r:any)=>r.id===d.answerKey.pairs.find((p:any)=>p.leftId===l.id)?.rightId)),pairs:d.answerKey.pairs}:{correctOptionId:d.answerKey.optionId})};qSaved.current=JSON.stringify(value);setQ(value);}
@@ -73,10 +74,11 @@ function App(){
  return <main><header><div><h1>Hành trình tri thức · CMS</h1><p>Bộ câu hỏi · Lớp học · Luyện tập</p></div>{user&&<div>{user.displayName} <button disabled={busy} onClick={()=>run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';})}>Đăng xuất</button></div>}</header>
  {error&&<div role="alert" className="error">{error}</div>}{notice&&<div role="status" className="notice">{notice}</div>}{busy&&<p role="status">Đang xử lý…</p>}
  {!['TEACHER','ADMIN'].includes(user.role)?<section className="card"><h2>Bạn đang dùng tài khoản học sinh</h2><p>Vào game để chọn bài học, luyện tập và xem lịch sử cá nhân. Soạn bài và quản trị tài khoản dành cho giáo viên/Admin. Nếu cần dùng tài khoản khác, hãy đăng xuất trước.</p><a className="action-link" href="/game/">Vào game học sinh</a></section>:<>
- {tab!=='mysets'&&<WorkspaceGuide role={user.role} go={setTab}/>}
- <nav aria-label="Quản lý nội dung">{(user.role==='TEACHER'?[['mysets','Bộ câu hỏi của tôi'],['classes','Lớp học'],['reports','Báo cáo']]:[['mysets','Bộ câu hỏi của tôi'],['questions','Ngân hàng câu hỏi'],['path','Chủ đề và bài học'],['sets','Quiz Set'],['classes','Lớp học'],['reports','Báo cáo'],['admin','Quản trị']]).map(([key,label])=><button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{setTab(key);setError('');setNotice('');}}>{label}</button>)}<button onClick={()=>run(async()=>{await load();setNotice('Đã tải lại nội dung.');})} disabled={busy}>Tải lại</button></nav>
+ {!['mysets','curriculum'].includes(tab)&&<WorkspaceGuide role={user.role} go={setTab}/>}
+ <nav aria-label="Quản lý nội dung">{[['curriculum','Giáo trình'],['reports','Báo cáo'],['admin','Quản trị']].map(([key,label])=><button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>{setTab(key);setError('');setNotice('');}}>{label}</button>)}<details className="advanced-tools"><summary>Quản lý nâng cao</summary><div>{[['mysets','Bộ câu hỏi giáo trình'],['questions','Ngân hàng câu hỏi'],['path','Chủ đề và bài học'],['sets','Quiz Set'],['classes','Lớp học']].map(([key,label])=><button key={key} disabled={busy} aria-pressed={tab===key} onClick={()=>setTab(key)}>{label}</button>)}<button onClick={()=>run(async()=>{await load();})} disabled={busy}>Tải lại</button></div></details></nav>
  <fieldset disabled={busy}>
- {tab==='mysets'&&<MySetsPanel api={api}/>}
+ {tab==='curriculum'&&<CurriculumWorkspace api={api} advanced={()=>{setTab('path');void run(async()=>{await load();});}}/>}
+ {tab==='mysets'&&<MySetsPanel api={api} curriculum={user.role==='ADMIN'}/>}
  {tab==='classes'&&<ClassroomsPanel api={api} role={user.role} topics={data.topics} openSets={()=>setTab('mysets')}/>}
  {tab==='reports'&&<ReportsPanel api={api}/>}
  {tab==='admin'&&user.role==='ADMIN'&&<AdminPanel api={api} actorId={user.id} content={data} refresh={load}/>}

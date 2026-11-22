@@ -2368,10 +2368,10 @@
     },
     "/cms/my-sets": {
       "get": {
-        "description": "Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility.",
+        "description": "Private owned editors; scope=curriculum is Admin-only and lists all CURRICULUM sets. Editors include topicId, distribution, publishedRevisionId, title, hash, status, dedicated(editable), sharedClassIds and question drafts/answer keys.",
         "responses": {
           "200": {
-            "description": "Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility."
+            "description": "Private owned editors; scope=curriculum is Admin-only and lists all CURRICULUM sets. Editors include topicId, distribution, publishedRevisionId, title, hash, status, dedicated(editable), sharedClassIds and question drafts/answer keys."
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -2391,10 +2391,23 @@
           "422": {
             "$ref": "#/components/responses/Error"
           }
-        }
+        },
+        "parameters": [
+          {
+            "name": "scope",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "curriculum"
+              ]
+            }
+          }
+        ]
       },
       "post": {
-        "description": "Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries.",
+        "description": "Create an owned set. Without topicId creates a dedicated CLASSROOM Topic. Optional topicId requires Admin and an existing non-archived CURRICULUM Topic. Client UUID permits create retries.",
         "parameters": [
           {
             "$ref": "#/components/parameters/Csrf"
@@ -2420,6 +2433,10 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 160
+                  },
+                  "topicId": {
+                    "type": "string",
+                    "format": "uuid"
                   }
                 }
               }
@@ -2428,7 +2445,7 @@
         },
         "responses": {
           "200": {
-            "description": "Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries."
+            "description": "Create an owned set. Without topicId creates a dedicated CLASSROOM Topic. Optional topicId requires Admin and an existing non-archived CURRICULUM Topic. Client UUID permits create retries."
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -2458,10 +2475,10 @@
         }
       ],
       "get": {
-        "description": "Owned set editor. Includes private answers for authoring.",
+        "description": "Owned editor or Admin CURRICULUM editor. Includes private answers for authoring.",
         "responses": {
           "200": {
-            "description": "Owned set editor. Includes private answers for authoring."
+            "description": "Owned editor or Admin CURRICULUM editor. Includes private answers for authoring."
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -2833,6 +2850,65 @@
         "responses": {
           "200": {
             "description": "Validate and publish all questions and QuizSet revisions, then set exact owned active classes. Atomic transaction. Empty classes withdraw sharing. Hash mismatch409; invalid question422 with numbered errors."
+          },
+          "400": {
+            "$ref": "#/components/responses/Error"
+          },
+          "401": {
+            "$ref": "#/components/responses/Error"
+          },
+          "403": {
+            "$ref": "#/components/responses/Error"
+          },
+          "404": {
+            "$ref": "#/components/responses/Error"
+          },
+          "409": {
+            "$ref": "#/components/responses/Error"
+          },
+          "422": {
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      }
+    },
+    "/cms/my-sets/{id}/publish-curriculum": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/Id"
+        }
+      ],
+      "post": {
+        "description": "Admin only. Require a PUBLISHED CURRICULUM Topic. Validate/publish all questions and set atomically with expectedHash. Return refreshed editor; no Topic/Unit/ClassTopic changes or automatic Level repin. Attach/publish a Level separately using existing versioned endpoints. Stale hash409; invalid content422.",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Csrf"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "expectedHash"
+                ],
+                "properties": {
+                  "expectedHash": {
+                    "type": "string",
+                    "minLength": 64,
+                    "maxLength": 64
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Admin only. Require a PUBLISHED CURRICULUM Topic. Validate/publish all questions and set atomically with expectedHash. Return refreshed editor; no Topic/Unit/ClassTopic changes or automatic Level repin. Attach/publish a Level separately using existing versioned endpoints. Stale hash409; invalid content422."
           },
           "400": {
             "$ref": "#/components/responses/Error"
@@ -4443,10 +4519,10 @@
         }
       ],
       "get": {
-        "description": "Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes",
+        "description": "Private {levelId,quizSetId(nullable source set UUID),draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes",
         "responses": {
           "200": {
-            "description": "Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes"
+            "description": "Private {levelId,quizSetId(nullable source set UUID),draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes"
           },
           "400": {
             "$ref": "#/components/responses/Error"

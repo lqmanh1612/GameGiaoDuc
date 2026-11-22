@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d33c2b206de90a24a8ad69a208788434, type: 3}
+  m_Name: LearningTheme
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.LearningTheme
+  font: {fileID: 11400000, guid: 69abe2615fce46e4aa314c192c5bdc25, type: 2}
+  rounded: {fileID: 21300000, guid: ef38405f4e1f79c4c88fbb7632c22100, type: 3}
+  circle: {fileID: 21300000, guid: 22fd5d57ee8f90d488bf78dff1609794, type: 3}
+  star: {fileID: 21300000, guid: 4f861c410b0d66d4a8e4f95d9720009e, type: 3}
+  background: {r: 0.94509804, g: 0.9607843, b: 0.9843137, a: 1}
+  primary: {r: 0.14901961, g: 0.6117647, b: 0.40784314, a: 1}
+  gold: {r: 0.8392157, g: 0.6392157, b: 0.2627451, a: 1}
+  ink: {r: 0.14117648, g: 0.21568628, b: 0.26666668, a: 1}
+  muted: {r: 0.3764706, g: 0.4392157, b: 0.5019608, a: 1}
+  disabled: {r: 0.5921569, g: 0.6156863, b: 0.6509804, a: 1}
+  error: {r: 0.8509804, g: 0.3647059, b: 0.3882353, a: 1}

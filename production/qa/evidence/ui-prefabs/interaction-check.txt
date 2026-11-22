@@ -20,7 +20,7 @@ locked start disabled
 answer payload B
 abandon callback
 feedback next
-TF two choices
+TF two choices count=2 selected=question — TrueFalseScreen matches=True
 TF labels without MCQ prefix
 TF true payload
 TF false payload

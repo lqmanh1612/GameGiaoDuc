@@ -17,7 +17,7 @@ public static class UiPrefabChecks
   var catalog=AssetDatabase.LoadAssetAtPath<LearningUiCatalog>("Assets/_Game/Prefabs/UI/Screens/LearningUiCatalog.asset");
   if(!catalog)throw new InvalidOperationException("Missing UI catalog.");
   bool hadMotion=PlayerPrefs.HasKey("reducedMotion");int previousMotion=PlayerPrefs.GetInt("reducedMotion",0);
-  var go=new GameObject("UI prefab validation");var v=go.AddComponent<LearningPathView>();
+  var v=UnityEngine.Object.FindFirstObjectByType<LearningPathView>();if(!v||!v.GetComponent<LearningSceneScreens>())throw new InvalidOperationException("Open the authored LearningPath scene first.");var go=v.gameObject;var controller=v.GetComponent<LearningPathController>();bool enabled=controller&&controller.enabled;if(controller){controller.StopAllCoroutines();controller.enabled=false;}
   v.ui=catalog;v.theme=AssetDatabase.LoadAssetAtPath<LearningTheme>("Assets/_Game/UI/LearningTheme.asset");v.answerPrefab=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/_Game/Prefabs/UI/AnswerButton.prefab").GetComponent<Button>();
   var passed=new List<string>();
   try
@@ -46,7 +46,7 @@ public static class UiPrefabChecks
    click(screen().content.GetComponentsInChildren<Button>()[1]);check("answer payload B",answer=="b");click(screen().buttons[0]);check("abandon callback",abandon==1);v.Timer(4,15);
    int next=0;v.Feedback(new PathFeedbackDto{correct=true,correctAnswer="A",explanation="Giải thích"},()=>next++);click(screen().buttons[0]);check("feedback next",next==1);
    v.Question(new PathQuestionDto{sequence=1,totalItems=10,allowedSeconds=15,text="Một phần hai bằng hai phần tư.",options=new[]{new OptionDto{id="true",text="Đúng"},new OptionDto{id="false",text="Sai"}}},id=>answer=id,()=>{},true);
-   var tfButtons=screen().content.GetComponentsInChildren<Button>();check("TF two choices",tfButtons.Length==2&&screen().name.StartsWith("TrueFalseScreen"));
+   var tfButtons=screen().content.GetComponentsInChildren<Button>();check("TF two choices count="+tfButtons.Length+" selected="+screen().name+" matches="+(screen()==go.GetComponent<LearningSceneScreens>().Get("question",catalog.trueFalse)),tfButtons.Length==2&&screen()==go.GetComponent<LearningSceneScreens>().Get("question",catalog.trueFalse));
    check("TF labels without MCQ prefix",tfButtons[0].GetComponentInChildren<TextMeshProUGUI>().text=="Đúng"&&tfButtons[1].GetComponentInChildren<TextMeshProUGUI>().text=="Sai");
    click(tfButtons[0]);check("TF true payload",answer=="true");click(tfButtons[1]);check("TF false payload",answer=="false");
    int boardSubmitted=0,boardLeave=0;MatchingPairDto[] boardPayload=null;var boardItem=new PathQuestionDto{sequence=1,totalItems=5,allowedSeconds=45,text="Ghép sáu cặp",left=Enumerable.Range(1,6).Select(i=>new MatchingCardDto{id="l"+i,text="Trái "+i}).ToArray(),right=Enumerable.Range(1,6).Select(i=>new MatchingCardDto{id="r"+i,text="Phải "+i}).ToArray()};
@@ -70,6 +70,6 @@ public static class UiPrefabChecks
    v.History(new HistoryReply{results=new ResultDto[0]},()=>{});check("empty history",screen().emptyState.activeSelf);
    Directory.CreateDirectory("production/qa/evidence/ui-prefabs");File.WriteAllText("production/qa/evidence/ui-prefabs/interaction-check.txt","PASS "+passed.Count+" checks\n"+string.Join("\n",passed)+"\nUI callbacks only: real transport/retry/idempotency requires separate fault-injection verification.");Debug.Log("UI_INTERACTION_CHECK_PASS count="+passed.Count);
   }
-  finally{if(hadMotion)PlayerPrefs.SetInt("reducedMotion",previousMotion);else PlayerPrefs.DeleteKey("reducedMotion");PlayerPrefs.Save();UnityEngine.Object.Destroy(go);}
+  finally{if(hadMotion)PlayerPrefs.SetInt("reducedMotion",previousMotion);else PlayerPrefs.DeleteKey("reducedMotion");PlayerPrefs.Save();if(controller)controller.enabled=enabled;}
  }
 }

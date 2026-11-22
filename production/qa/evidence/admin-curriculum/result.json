@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "browserCreateEditPreviewPublish": true,
+  "desktopMobile": true,
+  "adminOnly": true,
+  "staleSave": true,
+  "concurrentPublish": true,
+  "threeModes": true,
+  "taxonomyUnchanged": true,
+  "levelExplicitPublication": true,
+  "historicalAndActiveSessionsUnchanged": true,
+  "resultsProgressUnchanged": true,
+  "copyOnWrite": true,
+  "pageErrors": []
+}

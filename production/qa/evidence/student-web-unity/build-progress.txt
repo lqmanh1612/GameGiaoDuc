@@ -1,0 +1,8 @@
+START Windows/GameGiaoDuc.exe 2026-11-22T19:00:21.1159153Z
+Succeeded Windows/GameGiaoDuc.exe errors=0 bytes=132208271
+START WebGL 2026-11-22T19:02:32.1455729Z
+Succeeded WebGL errors=0 bytes=64880308
+START KnowledgeDefense 2026-11-22T19:10:35.2883954Z
+Succeeded KnowledgeDefense errors=0 bytes=64792088
+START MonsterBrawl 2026-11-22T19:12:22.4560542Z
+Succeeded MonsterBrawl errors=0 bytes=64802299

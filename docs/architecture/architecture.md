@@ -1,397 +1,398 @@
 # Kiến trúc GameGiaoDuc
 
-## Document Status
+## 1. Trạng thái tài liệu và nguồn quyết định
 
-- Phiên bản: 0.2 — DRAFT, ngày 28/10/2026.
-- Workflow: create-architecture; standard, guided, density balanced, review lean.
-- Nguồn cấu hình: project.yaml; density/review suy ra từ rigor standard.
-- Giai đoạn vẫn là Systems Design; chưa vượt gate hay sẵn sàng viết code.
-- TD-ARCHITECTURE: skipped — Lean mode. LP-FEASIBILITY: skipped — Lean mode.
-- Phương pháp: tự rà soát tài liệu, không có phê duyệt độc lập hay build/test pass.
-- Người dùng đã duyệt stack React + TypeScript, Express + TypeScript,
-  PostgreSQL, Prisma và server-side session cho MVP trong chat ngày 28/10/2026.
-- Deployment, phiên bản toolchain và chi tiết session còn mở; việc duyệt stack
-  không đồng nghĩa duyệt toàn bộ kiến trúc hoặc đã có Accepted ADR trên đĩa.
-- Quyết định người dùng trong chat: Matching giữ điểm cặp đúng đã nộp trong hạn;
-  speed bonus bằng 0 tại deadline. Chi tiết grace period còn mở.
+Phiên bản 0.3 — **mô tả hệ thống đã triển khai**, cập nhật 22/11/2026. Thay nội dung
+đề xuất v0.2 ngày 28/10 bằng hiện trạng code/schema/ADR, không tạo quyết định mới.
+[project.yaml](../../project.yaml) hiện là **Production**, Rigor Standard,
+Automation Guided; review lean suy ra từ rigor. Production là giai đoạn làm việc,
+không có nghĩa đã phát hành Internet hoặc mọi cổng nghiệm thu đã đạt.
 
-## Nguồn yêu cầu và điều kiện đầu vào
+Nguồn thiết kế chính là [GDD v2.0](../../../GDD/GDD_QuizLearningPath_v2_0.md), được
+giữ nguyên ngoài dự án. Các thay đổi người dùng đã duyệt được ghi trong
+[ADR index](adr-index.md) và bảng ADR ở cuối tài liệu.
+[AGENTS.md](../../AGENTS.md) quy định biên workspace và approval. Chi tiết dữ liệu
+theo [schema Prisma](../../Backend/prisma/schema.prisma),
+[migration SQL](../../Backend/prisma/migrations) và [ERD hiện hành](learning-path-data.md).
+[OpenAPI](openapi-learning-path.yaml) là contract các route đã triển khai,
+không sử dụng bảng route đề xuất v1 làm API hiện hành.
 
-GDD duy nhất: [GDD gốc](../../../GDD/GDD_Quiz_Minigame_Education_MVP.md),
-v1.0, 28/10/2026; SHA256:
-`5C956EDC2ED4D481545FF264AE5EBB39CFB4400621B2B336EFB1F9A13744B7AB`.
-GDD vẫn nằm tại C:/GameTTS/GDD; không sao chép, viết lại hoặc sửa tệp đó.
-Các quyết định bổ sung của người dùng được ghi riêng trong tài liệu này.
+Lần này chỉ đồng bộ tài liệu, không đổi auth/scoring/schema/code/migration.
+Đối chiếu trực tiếp source và bằng chứng đã lưu; không tuyên bố chạy lại build/test.
+Không có TR registry/control manifest chính thức; 40 ID provisional v0.2 được giữ
+để tra cứu ở §11, không tự nâng thành ID đã đăng ký hoặc tính coverage40/40.
+Các director gate cũ đã skipped ở lean; không có sign-off kiến trúc độc lập mới.
 
-Không có game-concept.md, systems-index.md, ADR, TR registry hoặc control manifest
-trong dự án. GDD có nội dung tương đương concept/index, được ánh xạ dưới đây để
-đọc nguồn trực tiếp. Đây là điều chỉnh đầu vào theo yêu cầu giữ GDD gốc, không
-phải tuyên bố các tệp prerequisite đã tồn tại. Cần duyệt ánh xạ trước khi hoàn tất
-kiến trúc; không chạy vượt prerequisite sang stories/implementation.
+## 2. Phạm vi sản phẩm hiện hành
 
-| Đầu vào logic | Nguồn GDD | Hệ thống sử dụng |
-| --- | --- | --- |
-| Concept, pillars, MVP/exclusions | §0–2 | Toàn dự án |
-| Core loop và modes | §3–4 | Session, scoring, ba minigame |
-| Nội dung và CMS | §5 | Catalog, revision, publish, admin, dashboard |
-| Trải nghiệm | §6 | Unity UI, CMS UI, lỗi và điều hướng |
-| Danh mục module và ranh giới | §7–10 | Auth, content, session, progress, analytics, shared |
-| NFR và nghiệm thu | §11–12 | Build, API, bảo mật, dữ liệu và QA |
-| Thứ tự tích hợp và bàn giao | §13, §15–18 | Vertical slice, demo, docs và rủi ro |
-| Tương lai | §14 | Chỉ ranh giới mở rộng; không triển khai realtime/defense |
+- Single-player: Learning Path chính thức gồm Classic Quiz, True/False, Matching.
+  Một Level có đúng một mode từ LevelRevision; client không tự chọn mode cho Level.
+- Giáo trình Admin và nội dung Teacher qua lớp được phân biệt bởi Topic.distribution.
+  Teacher tự đăng ký và dùng CMS ngay; học sinh nhập mã lớp một lần, giữ enrollment.
+- My Sets: giáo viên soạn bộ, thêm câu và chia sẻ lớp; Topic riêng được tạo tự động.
+  Không bắt giáo viên thiết kế Topic/Unit/Level cho luồng luyện tập tự chọn.
+- Luyện tập tách giáo trình: học sinh chọn bộ và một trong năm trò tương thích,
+  gồm Knowledge Defense/Monster Brawl được người dùng cho phép sau MVP ban đầu.
+  Practice không cấp điểm/sao/mở khóa chính thức, không có phòng realtime.
+- Kết quả, progress, lớp, nội dung và phiên được lưu trong PostgreSQL. Ba quiz
+  tiếp tục lượt còn hạn từ dữ liệu server; ôn câu sai chỉ đọc feedback đã chấm.
+  Trạng thái trận arcade như máu/xu/quái chưa có cloud-save.
+- Email xác minh/khôi phục tự động đã được duyệt theo ADR-0017. Người dùng hiện
+  tạm hoãn cấu hình SMTP; không có quy trình Admin xác minh thủ công.
+- Multiplayer, lobby/chat, thanh toán/cửa hàng, AI sinh câu và import tự động chưa
+  thuộc phần đang triển khai. Chưa chốt khối lớp/giáo trình thật hoặc mọi thiết bị đích.
 
-AGENTS.md thống nhất phạm vi lớn nhưng chưa dẫn GDD, thiếu một số yêu cầu chi tiết
-và còn thông tin skill trống đã lỗi thời. Không sửa AGENTS.md trong lần này.
-Backend/CMS chưa có source; Assets/Packages không tìm thấy mã C# do game tự viết.
-
-## Engine Context và Knowledge Gaps
-
-Unity pin: 6000.3.12f1 từ ProjectSettings/ProjectVersion.txt; C#, WebGL ưu tiên,
-Windows x64 bổ sung; desktop Chrome/Edge, UI tiếng Việt. Không nâng engine/package.
-Packages/manifest.json có uGUI 2.0.0, Input System 1.19.0, URP 17.3.0,
-Test Framework 1.6.0. Chưa kiểm chứng font, serializer/AOT, scene UI hoặc WebGL build.
-
-Không có bộ engine-reference VERSION/breaking/deprecated/modules trong dự án:
-đánh giá toàn diện engine risk = NOT ASSESSED. Kiểm tra tài liệu chính thức Unity
-6000.3 xác nhận UnityWebRequest qua Fetch chịu CORS và không được chờ mạng bằng
-vòng lặp chặn; giới hạn C# threads/AOT cần được tính đến. Chỉ thiết kế HTTP bất
-đồng bộ, không phụ thuộc native socket, runtime code generation hoặc background
-C# thread. Đây là kiểm chứng tài liệu, chưa chứng minh bản build hoạt động.
-
-Nguồn: [Web networking](https://docs.unity3d.com/6000.3/Documentation/Manual/webgl-networking.html),
-[Technical limitations](https://docs.unity3d.com/6000.3/Documentation/Manual/webgl-technical-overview.html).
-
-| Rủi ro dự án | Ảnh hưởng | Kiểm chứng bắt buộc sau khi duyệt thiết kế |
-| --- | --- | --- |
-| HTTP/auth trong browser khác Windows | Cao | Login/API thật trên cả hai build; cookie/headers/CORS |
-| AOT/JSON và Unicode | Trung bình | Deserialize DTO từng mode, font tiếng Việt, build WebGL |
-| Timer và tab nền/mất mạng | Cao | Deadline server, reconnect, tab background, duplicate POST |
-| MCP package trỏ file:D:/UnityMCP/unity-mcp-beta/MCPForUnity | Cao cho tái dựng | Chốt cách cung cấp dependency dev trên máy sạch; chưa sửa manifest |
-| Chưa có benchmark | Chưa đo | Thiết bị/network demo; không giả định đã đạt NFR-05 |
-
-## Technical Requirements Baseline
-
-Một GDD đã được xét, đủ §0–19. Có 40 nhóm yêu cầu kỹ thuật dưới đây, 0 ID đã đăng
-ký; tất cả ID là PROVISIONAL, không phải registry chính thức. Mỗi nhóm giữ liên
-kết nguồn; GDD vẫn quyết định chi tiết bên trong nhóm. Không có Accepted ADR:
-coverage theo ADR = 0/40, kể cả những yêu cầu đã có phương án trong bản nháp.
-
-| ID provisional | Yêu cầu / ràng buộc | GDD | Module đề xuất |
-| --- | --- | --- | --- |
-| TR-platform-001 | Unity WebGL HTTP(S) và Windows x64 dùng chung API | §0,2,11 | Client/Deployment |
-| TR-platform-002 | UI desktop 16:9, Vietnamese/Unicode, keyboard/pointer, feedback ngoài màu | §0,6,11 | Presentation |
-| TR-auth-001 | Register/login/logout, profile, username unique, password hash | §2,5.4,8.1,10.3 | Auth |
-| TR-auth-002 | ADMIN/PLAYER, ownership, khóa user có hiệu lực API, bảo vệ admin cuối | §0.2,5.3–4,9.1 | Auth/Admin |
-| TR-content-001 | Published topics/ordered levels, modes khả dụng và locked state | §3.3,5.1,8.1 | Catalog/Progress |
-| TR-content-002 | Admin CRUD, filter type/topic/difficulty/status, assign questions | §2,5,8.3 | Content/CMS |
-| TR-content-003 | Draft/Published/Archived, publish validation, soft deletion | §5.2–3 | Content |
-| TR-content-004 | MCQ 2–4 lựa chọn, đúng chính xác một, không trùng sau chuẩn hóa | §4.1,5.3 | Validation |
-| TR-content-005 | True/False có boolean key, không tùy tiện hai free-text options | §4.2,5.3 | Validation |
-| TR-content-006 | Matching 3–6 cặp, text trái/phải duy nhất, mapping an toàn | §4.3,5.3 | Validation/Session |
-| TR-content-007 | Revision immutable; publish mới không thay session/historical key | §5.2,5.6,9 | Content/Session |
-| TR-content-008 | Nội dung từ DB/API, đủ seed ba mode, không câu hỏi hard-code | §0,2,11–13 | Content/Deployment |
-| TR-session-001 | Một user/level/mode, chọn Published revisions không lặp, cố định order | §3.2,10.1 | Session |
-| TR-session-002 | Validate unlock, mode enabled, đủ câu hỏi khi create | §3.3,8.2 | Session/Content |
-| TR-session-003 | Server lưu activation/deadline; GET không reset timer | §4.4,8.2,10 | Session |
-| TR-session-004 | Submit một lần/item, idempotency chống cộng điểm trùng | §4,8.2,10.1 | Session |
-| TR-session-005 | Không lộ key trước submit, không tin score/timer client | §3.2,7.4,10 | Session/Auth |
-| TR-session-006 | Completed/Abandoned/Expired; bỏ lượt không unlock | §3.2,10 | Session |
-| TR-session-007 | Mất mạng khóa submit mới, sync trạng thái server, không offline play | §10.2 | Client/Session |
-| TR-gameplay-001 | MCQ một lựa chọn, khóa thao tác sau submit, timeout sai/reset | §4.1 | Session/Quiz UI |
-| TR-gameplay-002 | True/False chung timer/scoring lifecycle | §4.2 | Session/TF UI |
-| TR-gameplay-003 | Matching sửa nối trước nộp, nộp cả bảng, accuracy từng cặp | §4.3 | Session/Matching UI |
-| TR-scoring-001 | Base/speed/combo có bounds, floor, không âm, server authority | §4.4 | Scoring |
-| TR-scoring-002 | MCQ/TF streak theo câu, Matching theo bảng perfect | §4.3–4 | Scoring |
-| TR-scoring-003 | Accuracy gồm mọi đơn vị sai/bỏ trống, không dùng bonus để unlock | §4.4–5 | Scoring/Progress |
-| TR-progress-001 | Level đầu mỗi topic mở sẵn; một mode đạt ngưỡng mở level sau | §0.2,4.5 | Progress |
-| TR-progress-002 | Star thresholds tăng dần, cấu hình và snapshot cho session | §0.2,4.5,10.1 | Content/Progress |
-| TR-progress-003 | Finish+progress atomic; best max, không thu hồi unlock | §3.2,4.5,10.1 | Session/Progress |
-| TR-progress-004 | Khóa reorder Published level đã có lượt; giữ progress qua revision | §4.5 | Content/Progress |
-| TR-history-001 | History server bền qua login/build; revision refs không cascade-delete | §2,9,11 | History |
-| TR-analytics-001 | Dashboard completed sessions: counts, accuracy, pass rate, top-5 sai | §5.5,9.2 | Analytics |
-| TR-api-001 | /api/v1, DTO theo mode, OpenAPI, error envelope/requestId | §8 | HTTP/API |
-| TR-api-002 | Input validation, 401/403/409/422/429, retry GET an toàn | §7.4,8.4,10 | HTTP/API |
-| TR-storage-001 | PostgreSQL: keys/FKs/unique, rules schema, migration, seed | §9,13,17 | Persistence |
-| TR-security-001 | HTTPS, RBAC/ownership, không secrets/token/key trong log/build | §7.4,10.3 | Auth/Deployment |
-| TR-security-002 | CMS text/input an toàn, password handling, backup/dump demo | §5.4,10.3 | CMS/Operations |
-| TR-ux-001 | Các màn Unity/CMS, loading/empty/error/retry/expired/results/replay | §6 | Presentation |
-| TR-quality-001 | NFR-01..10; API catalog mục tiêu <1s ở môi trường demo | §11 | QA/Operations |
-| TR-quality-002 | ACC-01..16, critical paths, WebGL slice sớm và clean setup | §12–13 | QA |
-| TR-delivery-001 | Source, ERD, OpenAPI, Test Plan/evidence, README, video, báo cáo | §1.2,17 | Delivery |
-
-Phạm vi cố định: ba mode; không Tower/Enemy/Wave/room/lobby/chat/payment/media
-editor/classroom/import CSV trong MVP (§2.2,14). Chỉ dự kiến ranh giới mode chung,
-không xây extension framework cho tương lai. §18 learner age/curriculum/art/dataset
-còn mở; không biến thành yêu cầu đã chốt.
-
-## System Layer Map và Module Ownership
-
-Đề xuất một API ứng dụng dạng modular monolith, một PostgreSQL, một CMS riêng và
-hai build Unity. Đây là bố cục để duyệt; không cần microservices/queue/realtime MVP.
+## 3. Topology và ranh giới
 
 ```mermaid
 flowchart LR
-  U[Unity WebGL / Windows] -->|HTTPS /api/v1| H[Express + TypeScript API / Server session guards]
-  C[React + TypeScript CMS] -->|HTTPS admin routes| H
-  H --> A[Application services]
-  A --> D[Session / Scoring / Progress / Content rules]
-  A --> P[Prisma persistence adapters]
-  P --> DB[(PostgreSQL)]
+  W["Unity Windows"] -->|"Cookie + JSON /api/v1"| A["Express API và static assets"]
+  B["Browser: CMS / Practice / Unity WebGL"] -->|"Cục bộ cùng origin"| A
+  B -.->|"Internet HTTPS: cấu hình đã duyệt"| C["Caddy trên Linux: chưa triển khai"]
+  C -.->|"Loopback 127.0.0.1:3100"| A
+  A -->|"Prisma + pg/session store"| D[("PostgreSQL")]
+  A -.->|"SMTP TLS: chưa cấu hình thật"| M["Dịch vụ gửi email"]
 ```
 
-Các layer là phân loại trách nhiệm, không đồng nghĩa service triển khai riêng.
-Platform (Unity runtime/browser/OS/PostgreSQL engine) không có epic game riêng.
+API là modular monolith, không phải các microservice độc lập. API phục vụ
+/cms (CMS/dist), /practice (web menu/quiz), /game (main Unity WebGL), hai player
+/practice/knowledge-defense và /practice/monster-brawl. Client không truy cập DB,
+không chứa credential DB, không quyết định quyền/đáp án/điểm/mở khóa.
 
-| Layer | Module | Owns | Exposes / consumes |
-| --- | --- | --- | --- |
-| Foundation | Client transport, runtime config, composition | HTTP lifecycle, base URL, auth transport adapter, cleanup/cancel | DTO/errors cho client application; UnityWebRequest chỉ trong adapter |
-| Foundation | API boundary, Auth, Persistence | request parsing, identity/roles, secret config, DB access/migrations | principal, checked commands, transaction; không giao DB/key cho client |
-| Core | Session application | session lifecycle, sequence, item activation, deadline, submission orchestration | create/current/submit/finish/abandon; gọi rules và repository |
-| Core | Scoring rules | correctness/units, floor/clamp, streak và score calculation | Hàm thuần từ snapshot+server elapsed+validated answer; không I/O |
-| Core | Progress rules | pass/stars/next eligible level và best-max semantics | Progress delta do finish transaction áp dụng; không tự commit |
-| Feature | Content/catalog/publishing | topic, level rules, revisions, assignments, publish validation | catalog DTO và pinned session snapshot; không cho CMS tự ghi DB |
-| Feature | History/analytics/admin users | authorized read models, dashboard aggregation, management use cases | paginated history/dashboard/admin commands; guards và repositories |
-| Presentation | Unity screens và ba controllers | điều hướng, transient selection, timer display, feedback | SessionClient + CatalogClient; không tự quyết định score/unlock |
-| Presentation | CMS forms/dashboard | draft form state, feedback validation, admin navigation | Admin API; client validation hỗ trợ, server quyết định cuối |
+Cục bộ API nghe loopback 3100, PostgreSQL dev 55432; origin mặc định localhost3100.
+WebGL lấy API cùng origin; Windows có endpoint mặc định và cấu hình kết nối.
+GAME_WEB_ROOT chọn player: mặc định dev PracticeEntryWebGL; phục vụ release phải
+trỏ ReleaseWebGL. Không công bố main Development player có QA hooks.
 
-Domain không import UI/HTTP/ORM. Application định nghĩa các port cần thiết;
-adapter thực thi port; composition root ghép phụ thuộc. Không tạo interface cho
-mọi class. Content không gọi ngược UI; Analytics không sửa lịch sử. Session
-orchestrates Scoring/Progress; không để Progress gọi ngược Session gây vòng lặp.
-Unity có thể dùng code thuần C# cho state/presentation, nhưng công thức server
-TypeScript và client không được trở thành hai nguồn quyết định điểm.
+Topology Internet theo ADR-0016: một host Linux, Caddy public 80/443, API loopback,
+PostgreSQL nội bộ, cùng public origin. TRUST_PROXY_LOOPBACK chỉ bật cho topology
+đã duyệt; không dùng trust-proxy=true hoặc công bố cổng API/DB. Hiện chưa có
+host/domain thật; sơ đồ nét đứt không phải bằng chứng triển khai đã chạy.
 
-Đường dẫn tương lai: Assets/_Game/Scripts/{Application,Infrastructure,Presentation},
-Assets/_Game/Tests/{EditMode,PlayMode}, Backend/, CMS/, docs/architecture/,
-production/qa/evidence/, Builds/{WebGL,Desktop}. Đây là kế hoạch, chưa tạo source.
+## 4. Stack, phiên bản và mã nguồn
 
-## Data Flow và tính nhất quán
+| Thành phần | Hiện trạng xác minh từ file dự án |
+| --- | --- |
+| Unity/C# | 6000.3.12f1, ProjectVersion.txt; WebGL và Windows x64 |
+| Node | package yêu cầu≥22; node trong phiên đối chiếu là24.15.0, không coi≥22 là exact pin |
+| Backend | Express 5.3.0, TypeScript 7.0.2, tsx 4.23.15 |
+| DB/ORM | PostgreSQL 17 dev (embedded package 17.10.0-beta.17); Prisma/@prisma/client 6.19.3; pg 8.23.1 |
+| CMS | React/react-dom 19.3.1, TypeScript 7.0.2, esbuild 0.28.2 qua CMS/build.mjs; không mô tả là Vite |
+| Auth | express-session 1.19.0, connect-pg-simple 10.0.0, bcryptjs 3.0.3 |
+| Mail | nodemailer 10.6.1, TLS SMTP từ env; không phải Firebase Authentication |
 
-### Bootstrap và catalog
+Versions/lockfiles ở Backend/package*.json và CMS/package*.json là nguồn chuẩn.
+Backend npm run build là typecheck, không tự tạo bundle JavaScript production;
+service chạy source TypeScript bằng node --import tsx. CMS build tạo dist.
+Không tự nâng engine/dependency hoặc ghép node_modules Windows vào server Linux.
 
-Runtime config → HTTP adapter → auth state → topics → levels/progress → chọn mode.
-Không có session giả nếu API lỗi. UI chuyển trạng thái loading/error/empty/retry.
-Windows dùng cùng contract; backend quyết định quyền/unlock kể cả client sửa UI.
+| Module thực tế | Trách nhiệm |
+| --- | --- |
+| Assets/_Game/Scripts/SliceApi.cs, LearningPath/ | UnityWebRequest, DTO, controller/view, level routing và lỗi |
+| Assets/_Game/Scripts/Practice/, KnowledgeDefense/, MonsterBrawl/ | API adapter practice và hai gameplay arcade |
+| Assets/_Game/Prefabs/UI/, UI/, Scenes/ | UI prefab/theme, scene và tài sản; CMS không nằm trong Unity prefab |
+| Backend/src/app.ts | Composition root, middleware, official session/submit/finish/history và static routes |
+| Backend/src/rules.ts, matching.ts, content.ts | Chấm điểm, board canonicalization/receipt và validation thuần |
+| Backend/src/learning-path.ts | Catalog/unlock/best presentation từ dữ liệu đã publish |
+| Backend/src/cms.ts, path-drafts.ts, my-sets.ts | Ownership, draft/publish, preview, membership và My Sets |
+| Backend/src/registration.ts, account.ts, email-recovery.ts, admin.ts | Identity, roles, Settings, email và quản trị |
+| Backend/src/practice.ts, practice-questions.ts, reporting.ts | Practice snapshot/repeat/history/report và official metrics |
+| CMS/src.tsx, StudentHome.tsx, TeacherWorkspace.tsx | Cổng chung và giao diện theo vai trò |
+| CMS/MySetsPanel.tsx, ClassroomsPanel.tsx, ReportsPanel.tsx, AdminPanel.tsx | Soạn/chia sẻ/lớp/dashboard/quản trị |
+| Backend/public/practice/ | Danh mục trò, ba quiz browser, resume và read-only review |
+| Backend/prisma/, scripts/, production/qa/evidence/ | Schema/migration, vận hành và bằng chứng |
 
-### Publish và tạo phiên
+Phân tầng trên là trách nhiệm, không phải các lớp repository/DI đã được tạo.
+Hiện router có orchestration và Prisma trực tiếp; rules/matching/content tách khỏi
+UI/transport. Không mô tả một hệ port/adapter trừu tượng chưa tồn tại trong source.
+Unity dùng uGUI/TextMeshPro và input bất đồng bộ; code không cần MCP để chạy game.
+MCP dev package đã được embedded trong Packages/com.coplaydev.unity-mcp với license;
+gap refresh/compile cũ đã được giải quyết, xem [third-party-mcp](../third-party-mcp.md).
+Fresh import trên máy vật lý khác vẫn chưa được xác nhận.
 
-CMS draft → validate server → publish immutable revision. Session create kiểm tra
-ownership/level availability và chọn đủ revisions Published không lặp. Cố định
-order, option shuffle/mapping, scoring/timer/star/pass rules trong snapshot server.
-Chỉ trình bày item hiện tại; revision mới/archive không thay snapshot đang chơi.
-Đề xuất create-session idempotency để double-click/retry không tạo hai lượt ngoài ý
-muốn; chưa chốt contract/key. Cần chốt chính sách nhiều phiên ACTIVE/user.
+## 5. Luồng nội dung và gameplay
 
-### Chơi, chấm và Matching
+### Soạn và phát hành
 
-Input UI → lựa chọn tạm → submit command → server validate → chấm snapshot →
-persist submission/streak/score trong transaction → feedback → next item.
-Timer UI chỉ hiển thị deadline và serverTime, không là bằng chứng speed.
-Không tính điểm ở vòng Update; mọi API là bất đồng bộ. Timer không reset do GET,
-refresh hoặc reconnect. Chính sách lúc active item kế tiếp cần chốt trước code.
+My Sets lưu câu nháp trong bộ; publish/share kiểm tra toàn bộ và commit atomically,
+có hash/version chống ghi đè. Nội dung dùng chung có copy-on-write. Người học chỉ
+thấy bản published được chia sẻ. TopicDraft/UnitDraft cho phép đổi tên đã publish;
+thứ tự published khóa, nút đổi vị trí chỉ cho draft phù hợp. Preview không tạo
+GameSession/Submission hoặc ghi progress.
 
-Matching trả leftId/rightId opaque độc lập, không dùng pair_id chung ở hai cột,
-không lộ hidden mapping qua thứ tự hoặc ID. Submit phải là partial one-to-one
-mapping trong item hiện tại; ID ngoại lai/duplicate-left/duplicate-right bị từ chối.
-Mỗi cặp đúng là một đơn vị. Một item chỉ có một submission hợp lệ.
+Theo ADR-0018, Admin chọn **Bộ câu hỏi giáo trình**, tạo bộ trong Topic CURRICULUM
+hiện có và soạn trực tiếp bằng editor dùng chung. Phát hành bộ là transaction
+câu hỏi/QuizSet riêng; cùng màn hình gắn vào một Level qua draft→preview→publish.
+Không tự repin các Level khác. Bộ legacy chỉ có membership đã publish được nạp
+tường minh thành các câu nháp riêng. Teacher vẫn dùng chia sẻ lớp như trước.
 
-Quyết định người dùng: giữ điểm cặp đúng trong bài nộp hợp lệ trước/ở deadline;
-speed bonus = 0 ở deadline. Tính base+combo theo snapshot; chỉ bảng perfect tăng
-streak, còn lại reset. Request đến sau deadline không được tự coi là đã nộp trước:
-grace period/late acceptance vẫn OPEN. Nếu không có submission server đã nhận,
-server không biết mapping cục bộ; đề xuất timeout empty = 0 correct, không giả
-lập auto-submit thành công khi mất mạng. Không thêm autosave từng drag vào MVP
-khi chưa được duyệt.
+UX addendum2026-11-23: luồng mặc định **Giáo trình → Thêm bài trong chương →
+shared Teacher editor → preview → explicit publish**; các màn cũ chuyển vào
+Quản lý nâng cao. CMS/CurriculumWorkspace.tsx điều phối API hiện có. Preview
+private trả thêm quizSetId nullable để mở đúng nguồn Level đã pin, kể cả khi
+QuizSet hiện đã có revision khác. Không thêm persisted mapping: bộ chưa gắn bài
+vẫn có thể mở lại theo Topic/chọn chương, trước khi tạo LevelDraft ở bước preview.
+Mất phản hồi tạo Level không retry mù; tải lại catalogue để tìm nháp đã commit.
 
-### Finish, history và analytics
+QuestionRevision, QuizSetRevision và LevelRevision giữ bản bất biến. Con trỏ
+published nullable/unique chọn bản hiện hành; update CMS không viết lại snapshot
+đã pin trong phiên. Dùng archive thay hard-delete nội dung có lịch sử.
 
-Một transaction xác nhận mọi item đã chấm/timeout, kết thúc session, lưu totals,
-upsert best/max và mở next eligible level. Unique submission(item_id), khóa/CAS
-session và upsert/row locking cần được thiết kế theo ORM; hai finish đồng thời
-không được ghi twice hoặc hạ best score. Retry trả kết quả đã commit, không tính lại.
-Không gọi network từ trong transaction. History immutable; progress là aggregate.
-Dashboard đọc completed history, không chỉ bảng progress. Cần quy định weighting
-accuracy và đơn vị top-5 Matching để tránh thống kê sai khi board size khác nhau.
+### Giáo trình chính thức
 
-### Mất kết nối và lỗi
+Login → Topic → Unit/Level → Level detail → create game-session → GET current-item
+→ submit → feedback → mục kế → finish → kết quả/sao/unlock.
 
-GET retry có giới hạn/backoff; POST timeout là kết quả chưa biết, không phải thất
-bại chắc chắn. Query session/item rồi replay bằng cùng idempotency key nếu contract
-cho phép. Không cộng điểm lạc quan. Reconnect giữ deadline server, session hết hạn
-quay về replay. Phiên xác thực hết hạn: khóa action và giữ gameplay session ID để sync sau auth;
-không tự gia hạn gameplay. Poll/reload sau restart cần materialize timeout bằng
-server rules; không mặc định chỉ client mới có thể kết thúc item.
+Create nhận levelId, requestId và classroomId tùy scope; server lấy mode/rules/set.
+Unique(userId,createKey) và kiểm tra scope làm retry idempotent. Official chọn các
+mục đúng type theo membership revision đến đủ count; không khẳng định toàn bộ
+official question order đều ngẫu nhiên. Matching tạo opaque IDs và xáo hai vế khi
+snapshot. Timer bắt đầu lúc GET current-item lần đầu, không reset bởi GET/reload.
 
-## API Boundaries (bản nháp contract, chưa là OpenAPI)
-
-Giữ endpoint GDD §8, /api/v1. Các field và cơ chế idempotency dưới đây là đề xuất
-để rà soát, không tuyên bố contract đã chốt. Authenticated principal luôn từ server.
-
-| Boundary | Input | Output / invariant |
+| Mode | Mặc định published mới | Cách nộp |
 | --- | --- | --- |
-| Auth | register/login/logout, profile update | server session identity/role, browser cookie hoặc Windows adapter; không trả password_hash |
-| Catalog | topics, levels và me/progress | Published metadata, allowed modes, unlocked, best stars; không key câu hỏi |
-| Create session | levelId, mode; request key nếu chọn | sessionId, status, snapshot version; validate đủ data/unlock |
-| Current item | sessionId thuộc principal | itemId, type, sequence, serverTime/deadline, public presentation; không reset timer |
-| MCQ submit | itemId + selectedOptionId | accepted verdict, score breakdown, accuracy units, state; options thuộc item |
-| TF submit | itemId + selectedValue:boolean | cùng verdict lifecycle |
-| Matching submit | itemId + matches[{leftId,rightId}] | correctUnits/totalUnits, board streak result; mapping thật chỉ server |
-| Finish | sessionId + idempotency context | completed immutable result + progress; không nhận total client |
-| Abandon | sessionId | trạng thái terminal không unlock; transition hợp lệ |
-| Admin content | draft CRUD/publish/archive/assign | authoritative validation và revision identity; RBAC |
-| History/dashboard | filters + pagination | scoped history hoặc admin aggregates; denominator rõ |
+| Classic Quiz | 10 câu,15s/câu | itemId + selectedOptionId; null cho bỏ trống |
+| True/False | 10 câu,15s/câu | Cùng selectedOptionId với ID true/false, không selectedValue:boolean |
+| Matching | 5 bảng,45s/bảng,3–6 cặp | itemId + pairs; cặp chưa nối có thể bỏ trống |
 
-Session clock, UTC/date serialization, UUID format, pagination, request size,
-feedback key exposure sau submit, status-transition errors và việc submit trả next
-item hay client GET tiếp đều chưa là contract cuối. Preserve error envelope
-`error: {code,message,details,requestId}` (§8.4). Replay cùng key+payload trả lại
-kết quả đã lưu; cùng key nhưng payload khác đề xuất 409. Cần finalize response
-codes của duplicate-success thay vì vừa success vừa lỗi tùy route.
+Base 100 mỗi đơn vị đúng; speed=floor(50×remaining/allowed) clamp0..50;
+combo=min(streak_before×10,50). Sai/trống0. MCQ/TF streak theo câu đúng, Matching
+theo bảng hoàn hảo. Accuracy theo câu hoặc từng cặp Matching; pass 60%, sao 60/80/90,
+không dùng bonus để mở khóa. Chưa có editor tùy ý chỉnh scoring/threshold.
 
-### Bổ sung ERD cần thiết
+Matching grace 2000ms theo ADR-0008: nhận đủ JSON body trước khi đợi row lock.
+Đến deadline và trong grace, giữ base/combo cặp đúng, speed 0; quá grace timeout 0.
+Client không chứng minh thời điểm bằng timestamp tự khai, mapping chưa tới server
+không được giả định đã lưu. Chỉ một submission chuẩn/item, canonical replay.
 
-Giữ entities và unique/FK trong GDD §9. Session cần persist rule snapshots/version,
-mode availability và randomization; answer mapping tách khỏi public presentation.
-Progress cần xác định best_score theo mode để tránh so 10 câu với 20 cặp; best_stars
-có thể tổng hợp level. Đề xuất session/mode best riêng nhưng chưa chốt thay schema.
-Question revision giữ answer key protected; payload size/schema cụ thể phải validate.
-Không sửa ERD gốc và chưa tạo migration trong workflow kiến trúc.
+Finish kiểm tra đủ submission, khóa session và User, commit result/best/unlock
+cùng transaction. Replay không hạ best hoặc thu hồi level đã mở; mở tiếp xuyên
+Unit trong cùng Topic. GameSession hiện tạo ACTIVE, chuyển COMPLETED hoặc ABANDONED;
+timeout là xử lý từng item khi nộp. Không mô tả thêm job tự expire toàn lượt chưa có.
 
-## Công nghệ đã duyệt và cơ sở lựa chọn
+### Luyện tập và tiếp tục
 
-Các lựa chọn dưới đây đã được người dùng duyệt ngày 28/10/2026. Những phương án
-khác trong bảng chỉ giải thích trade-off; không còn là lựa chọn đang chờ duyệt.
-Chưa pin phiên bản hay cài package. Đây không phải kết quả benchmark.
+Lớp của tôi → bộ → chọn trò → /practice/runs → trả lời → kết quả → ôn câu sai/
+chơi lại/về bộ. Học sinh chỉ đọc nội dung đang được chia sẻ trong lớp còn quyền.
 
-| Thành phần | Lựa chọn đã duyệt | Phạm vi |
+Classic10/TF10/Matching5 yêu cầu đủ câu đúng loại. KD dùng≥1MCQ để tạo9 lượt hỏi;
+MB dùng≥1MCQ để tạo3 lượt hỏi. Arcade xáo hết một vòng trước khi lặp, tránh lặp sát
+ranh giới khi có nhiều câu. Không tự đổi MCQ thành TF/Matching. Practice không có
+timer chính thức hoặc công thức điểm/sao của Learning Path.
+
+ADR-0015 thay RAM-only: PracticeRun/Item/Answer lưu trong DB, pin revision/thứ tự,
+một ACTIVE/student, expire 1 giờ; lượt mới abandon lượt cũ. ANSWERED = đủ đáp án, khác
+thắng arcade. Outcome client chỉ là thông tin chưa xác minh. Reports chia Practice/
+Official. Ba quiz dùng run URL/lịch sử để tiếp tục; read-only review không POST
+chấm lại. Arcade chưa lưu trận đấu. Xem [luồng học sinh](../../design/quick-specs/student-learning-flow.md).
+Bản prototype độc lập có thể còn JSON mẫu; luồng tích hợp lấy bộ published qua API.
+
+## 6. Auth, phân quyền và email
+
+Cookie opaque signed gameduc.sid, PostgreSQL auth_sessions. Windows UnityWebRequest
+giữ cookie trong tiến trình; browser quản lý cookie same-origin. HttpOnly,
+SameSite Strict; Secure khi production. Idle 30 phút, absolute 8 giờ. Không JWT,
+Bearer Windows, remember-me hoặc lưu credential trong PlayerPrefs/localStorage.
+
+GET auth/csrf tạo token; mọi POST cần X-CSRF-Token và Origin hợp lệ nếu có header.
+Login regenerate session/CSRF; logout destroy. Request xác thực kiểm tra user active,
+role và ownership ở API, không chỉ ẩn menu. Giáo viên chỉ quản lý nội dung/lớp mình;
+Admin có scope toàn hệ thống. Role/status change revoke sessions/tokens, chặn tự
+hạ quyền/tự khóa và bảo vệ Admin cuối theo ADR-0009.
+
+Teacher/Student đổi displayName hoặc password của mình; password hiện tại bắt buộc
+khi đổi password/email, hash bcrypt cost 12 và giới hạn12 ký tự/72 byte UTF-8.
+Username/role không do Settings tự đổi. Password rotation thu hồi mọi phiên.
+
+Email tùy chọn; chỉ email đã xác minh mới khôi phục được. Token 256-bit chỉ lưu
+hash; verify 24 giờ/reset 15 phút một lần, POST xác nhận, link fragment xóa khỏi URL trên
+trang nhận. Email mới thay email cũ sau verify thành công và unique check trong
+transaction. Verify/reset thu hồi phiên; public forgot trả thông báo chung, có
+rate limits/cooldown, không đồng nghĩa thư đã tới hộp thư.
+
+SMTP transport đã có cấu hình TLS và kiểm thử mail capture riêng tư. Người dùng
+tạm hoãn SMTP thật; không gửi thư thật trong QA và không tuyên bố delivery đã đạt.
+Không dùng Admin cấp mã khôi phục hoặc Firebase thay cho policy đã chốt.
+Chi tiết ở [account recovery](../account-recovery.md) và ADR-0017.
+
+## 7. Dữ liệu, transaction và API
+
+[ERD/schema](learning-path-data.md) thể hiện đủ 29 model / 51 FK, gồm legacy và
+session store. _prisma_migrations là metadata của Prisma, không phải model ứng dụng.
+AuthSession không có FK User: userId nằm trong JSON sess; không vẽ quan hệ giả.
+Progress PK(userId,levelId) và mode-best PK(userId,levelId,mode), không tách theo lớp.
+
+Không đổi migration đã apply, dùng backup/rehearsal trước migration additive.
+Không db push/reset dữ liệu production. Seed demo idempotent không thay lịch sử.
+FK Restrict, unique item/key/revision/order và SQL partial index bảo vệ consistency;
+role/visibility/published-pointer/JSON validation còn là trách nhiệm API.
+
+| API group /api/v1 | Trách nhiệm |
+| --- | --- |
+| auth/*; account/* | CSRF/login/logout/register, email verify/reset, own Settings |
+| topics; topics/:id/units; units/:id/levels; levels; me/progress | Published path và scope/unlock từ server |
+| game-sessions/*; history | Official create/current/submission/finish/abandon, lịch sử riêng |
+| cms/* | Nội dung sở hữu, nháp/xuất bản, preview và My Sets |
+| classrooms/* | Tạo/tham gia/chia sẻ/đóng lớp, mã và thành viên |
+| practice/* | Danh mục/run/answer/finish, lịch sử và báo cáo luyện tập |
+| reports; admin/* | Thống kê đúng scope, user/role/status và moderation |
+| health | Readiness DB,200 {status:ok} hoặc503 {status:unavailable} |
+
+OpenAPI 3.0.3 hiện có 72 path; JSON serialization cũng là YAML1.2 hợp lệ. Path, method,
+body và response thực tế theo [contract](openapi-learning-path.yaml) và source.
+Không giữ đề xuất GET /me, /teacher/*, selectedValue:boolean hay create(mode) như
+contract hiện hành. API dùng GET/POST; archive là command xóa mềm, không hard DELETE.
+
+Error chính: {error:{code,details?:string[]}}; không khẳng định có message/requestId
+toàn hệ thống khi middleware chưa tạo các field đó. RequestId create là khóa
+idempotency, không phải request tracing ID. Zod/SyntaxError→400, guard→401/403,
+not-found404, conflict409, body-too-large413, content-invalid422, rate429 và
+internal500; readiness/mail có503 phù hợp. Không trả error nội bộ/hash/token.
+
+POST timeout là kết quả chưa biết: giữ cùng payload/key, đọc lại trạng thái rồi
+retry, không cộng điểm lạc quan hoặc chấm offline. CMS/practice có timeout/request
+state và phản hồi dễ hiểu; không mô tả một chính sách backoff thống nhất chưa có.
+
+## 8. Dashboard và lưu lịch sử
+
+Official reports lấy COMPLETED GameSession/Submission, không chỉ best progress.
+Có distinct learners, attempts, passed attempts, mean accuracy theo lượt và weighted
+accuracy theo tổng units; nhóm mode/Level/QuizSetRevision. Câu cần xem lại xếp tối đa
+10 câu, mỗi revision cần ≥5  mẫu; không lẫn số board và số cặp. Counter lỗi Admin có
+scope PROCESS_LIFETIME và reset khi restart, không phải hệ monitoring bền vững.
+
+Practice reports mặc định30 ngày, filter lớp/bộ/student/mode/ngày, pagination tối đa
+100 và offset4900. Aggregate tối đa 5000 lượt mới nhất, có truncated flag; chỉ ANSWERED
+góp vào completed accuracy. Lịch sử học sinh chỉ của chính mình. Official history
+hiện lấy50 kết quả hoàn tất gần nhất; không ghi là đã có full pagination mọi route.
+Chưa có benchmark tải lớn hoặc dashboard mastery/thích nghi độ khó.
+
+## 9. Triển khai, tái dựng và bằng chứng
+
+- Source/build/schema/migrations/OpenAPI/README và evidence nằm trong GameGiaoDuc.
+  Builds là junction được user cho phép tới D:/GameTTS/GameGiaoDuc/Builds; source/
+  database/GDD/framework không nằm trong ngoại lệ di chuyển đó.
+- ReleaseWindows/ReleaseWebGL là main player BuildOptions.None; KD/MB WebGL riêng.
+  Development builds chỉ dùng QA. Backend phục vụ CMS/dist và các player cùng origin.
+- Cài dependencies theo lockfile trên OS đích, generate Prisma tại đó. Không copy
+  node_modules/Library/.runtime/secret/DB riêng cho đồng đội. Setup/seed dev không
+  được chạy như production startup. First Admin production là bootstrap vận hành
+  rõ ràng, không tự tạo lúc API bật.
+- Linux/Caddy/systemd/env/backup templates ở [deployment/https](../../deployment/https/README.md).
+  Secret file ngoài source, backup riêng tư và off-host encryption theo vận hành.
+  Không có server/domain, chưa kiểm chứng certificate/renewal/TLS Linux/restore thật.
+- Bản ZIP source đã tạo trước lần sửa tài liệu này là snapshot cũ; không tự ghi đè
+  archive hay đổi SHA256 manifest để giả nó chứa tài liệu mới. Cần package lại khi
+  bàn giao tài liệu cập nhật. Không commit/push trong lần đồng bộ này.
+
+| Bằng chứng đã lưu | Ý nghĩa và giới hạn |
+| --- | --- |
+| [Backend/email report](../../production/qa/evidence/account-recovery/report.md) | Backend 19/19,5 stress repetitions, email capture/UI/mobile; SMTP thật chưa kiểm chứng |
+| [Practice report](../../production/qa/evidence/practice-history/report.md) | Năm trò, same-set return, report47/47, official progress giữ nguyên |
+| [Platform result](../../production/qa/evidence/practice-history/platforms/result.json) | Cùng tài khoản Windows/WebGL,6 kết quả ba mode, API/history/progress khớp |
+| [Release WebGL](../../production/qa/evidence/practice-history/release-webgl/webgl-result.json) | Canvas thật, login/lớp/ba mode/relogin, không dùng QA hook |
+| [Student flow](../../production/qa/evidence/student-flow/report.md) | Resume sau mất response/reload, wrong review read-only, Matching partial và expired |
+| [Isolated setup](../../production/qa/evidence/practice-history/onboarding.json) | Cài source/lockfile/DB cô lập cùng máy; không thay xác nhận máy vật lý khác |
+
+Đây là bằng chứng từ các lần chạy trước; việc cập nhật tài liệu không phải chạy
+lại test hoặc phê duyệt độc lập. Story011/012 vẫn Ready for Review theo scope cục
+bộ; tạm hoãn SMTP không biến delivery thành pass.
+
+## 10. ADR audit hiện hành
+
+18 ADR dưới đây đã Accepted trong phạm vi ghi ở từng tệp; mục Proposed còn trong
+tên file không phải status. Phần bị supersede được ghi rõ, không coi mọi đoạn
+lịch sử là policy hiện tại.
+
+| ADR | Trạng thái | Quyết định hiện hành |
 | --- | --- | --- |
-| CMS | React + TypeScript | Form quản trị, publish, dashboard qua Admin API |
-| Backend | Node.js + Express + TypeScript | REST /api/v1; modular monolith theo đề xuất |
-| Database | PostgreSQL | Content/revision, lịch sử, tiến độ và dữ liệu session |
-| ORM | Prisma | Persistence/migrations, transaction có ràng buộc DB |
-| Xác thực | Server-side session | Browser cookie bảo vệ; Windows adapter cùng backend xác thực |
+| [0001](adr-0001-stack-and-boundaries.md) | Accepted | Unity/React/Express/PostgreSQL/Prisma và ranh giới client–API–DB |
+| [0002](adr-0002-server-session-auth.md) | Accepted | Cookie server session trên Windows/WebGL; CSRF, TTL và thu hồi |
+| [0003](adr-0003-authoritative-scoring.md) | Accepted | Server chấm base/speed/combo, accuracy và sao |
+| [0004](adr-0004-data-contract-and-snapshots.md) | Accepted | Revision/snapshot, unique và transaction; liên kết nội dung mới mở rộng bởi ADR-0005 |
+| [0005](adr-0005-learning-path-v2.md) | Accepted | Topic→Unit→Level, một mode/Level, pin QuizSetRevision |
+| [0006](adr-0006-cms-drafts-proposed.md) | Accepted | QuestionDraft/LevelDraft; phần hoãn metadata được ADR-0010 thay thế |
+| [0007](adr-0007-true-false-compatible-options.md) | Accepted | True/False dùng option contract tương thích |
+| [0008](adr-0008-matching-proposed.md) | Accepted | Matching 5 bảng/45s,3–6 cặp, grace 2000ms và accuracy từng cặp |
+| [0009](adr-0009-admin-operations-proposed.md) | Accepted | Admin/RBAC/moderation/report; giới hạn đăng ký cũ được ADR-0011 mở rộng |
+| [0010](adr-0010-cms-path-drafts-proposed.md) | Accepted | TopicDraft/UnitDraft, sửa tên, draft ordering và preview |
+| [0011](adr-0011-registration-and-classrooms-proposed.md) | Accepted | Tự đăng ký Teacher/Student, giáo trình Admin và chia sẻ qua lớp |
+| [0012](adr-0012-student-choice-practice-proposed.md) | Accepted | Học sinh chọn trò; lặp câu arcade; RAM-only được0015 thay thế |
+| [0013](adr-0013-my-sets-authoring.md) | Accepted | My Sets, dedicated Topic, publish/share atomic và copy-on-write |
+| [0014](adr-0014-teacher-account-settings-proposed.md) | Accepted | Teacher đổi tên/password, xác minh password hiện tại, revoke mọi phiên |
+| [0015](adr-0015-practice-history-proposed.md) | Accepted | PracticeRun/Item/Answer bền vững, báo cáo riêng và outcome chưa xác minh |
+| [0016](adr-0016-https-deployment-proposed.md) | Accepted | Topology Linux/Caddy HTTPS, proxy loopback; chưa triển khai Internet |
+| [0017](adr-0017-account-recovery-proposed.md) | Accepted | Email xác minh/reset tự động, Settings Student; SMTP thật tạm hoãn |
+| [0018](adr-0018-admin-curriculum-editor-proposed.md) | Accepted | Editor Admin trong CURRICULUM; phát hành bộ, gắn nháp/preview/xuất bản từng Level tường minh; giữ revision/lịch sử |
 
-Authentication session khác GAME_SESSION: một phiên đăng nhập xác định identity,
-còn GAME_SESSION ghi một lượt chơi. Logout/thu hồi đăng nhập không tự xóa lịch sử
-hoặc tự hoàn tất lượt chơi. Mỗi request vẫn kiểm tra user active, role và ownership.
+Không còn trạng thái “0 ADR Accepted/chưa có backend/chưa pin engine” như v0.2.
+Bảng này không cấp approval mới hoặc cho phép implementation vượt ADR đã duyệt.
 
-### CMS và backend
+## 11. Bản đồ yêu cầu v0.2 được giữ để truy vết
 
-| Lựa chọn | Lợi ích cho MVP | Chi phí / khi nên chọn |
+Giữ nguyên 40 ID provisional cũ, không tái sử dụng/renumber và không giả có registry.
+Mô tả dưới đây đã được đối chiếu GDD v2 + các thay đổi người dùng duyệt; các mục
+chưa có bằng chứng hoặc scope cũ được chỉ ra thay vì ghi tất cả “đạt”.
+Không dùng dẫn chiếu số mục GDD v1 để thay GDD v2 hiện hành.
+
+| ID provisional được giữ | Hiện trạng / giới hạn | ADR liên quan |
 | --- | --- | --- |
-| React + TypeScript, CMS riêng | UI component hợp các form MCQ/TF/Matching, publish preview và dashboard theo GDD | Tự làm forms/permissions/error states; React không cung cấp sẵn CMS/RBAC |
-| CMS/headless sản phẩm sẵn có | CRUD/auth quản trị có thể có sẵn | Phải kiểm chứng revision/publish/session snapshots và role ownership; không tự động thay thế scoring API |
-| Express + TypeScript modular monolith | Theo stack GDD, router/middleware nhỏ, linh hoạt cho một API MVP | Nhóm tự thống nhất DI/validation/error/RBAC/module layout; cần test chống bỏ sót guard |
-| NestJS trên Node/TypeScript | Modules/providers/DI có cấu trúc rõ cho auth/content/session/progress | Thêm decorators/conventions và chi phí học; phù hợp khi đội quen Nest hoặc scope lớn hơn |
+| TR-platform-001 | Unity WebGL/Windows cùng API; bằng chứng hai platform | 0001/0002 |
+| TR-platform-002 | UI tiếng Việt, pointer/keyboard; layout QA cục bộ, chưa benchmark mọi thiết bị | 0001/0005 |
+| TR-auth-001 | Username/password, self-registration và own Settings/email; SMTP thật hoãn | 0002/0011/0014/0017 |
+| TR-auth-002 | ADMIN/TEACHER/STUDENT, ownership, khóa user, bảo vệ Admin cuối; PLAYER là legacy | 0009/0011 |
+| TR-content-001 | Topic→Unit→Level Published, locked/completed và mode từ LevelRevision | 0005 |
+| TR-content-002 | CMS CRUD/My Sets và nội dung sở hữu; không tuyên bố có bộ lọc difficulty v1 | 0006/0010/0013 |
+| TR-content-003 | Draft/Published/Archived, validation và archive giữ lịch sử | 0006/0009/0013 |
+| TR-content-004 | MCQ2–4 lựa chọn, đúng một, validation cả API và CMS | 0006 |
+| TR-content-005 | TF options true/false theo contract0007; không nhận selectedValue:boolean như bản đề xuất cũ | 0007 |
+| TR-content-006 | Matching3–6 cặp, một-một, opaque IDs và kiểm tra text | 0008 |
+| TR-content-007 | Immutable revisions và snapshot bảo vệ phiên/historical key | 0004/0005 |
+| TR-content-008 | Luồng tích hợp lấy nội dung API; prototype độc lập có JSON mẫu | 0001/0005/0012 |
+| TR-session-001 | Level quyết định mode; user/createKey unique, pin thứ tự mục; practice chọn trò riêng | 0004/0005/0012 |
+| TR-session-002 | Create kiểm tra quyền/unlock/đủ câu; practice có chính sách repeat riêng | 0005/0008/0012 |
+| TR-session-003 | GET current-item kích hoạt một lần; deadline server không reset | 0003/0008 |
+| TR-session-004 | Submission.itemId unique, row lock và replay canonical/idempotent | 0003/0004 |
+| TR-session-005 | Không key trước submit; không tin total/score/timer client | 0003/0004/0008 |
+| TR-session-006 | Official ACTIVE/COMPLETED/ABANDONED và timeout từng item; EXPIRED rõ ở practice, không giả có job expire mọi GameSession | 0003/0015 |
+| TR-session-007 | Đọc lại server sau mất mạng; retry cùng payload, không chấm offline | 0003/0004/0015 |
+| TR-gameplay-001 | MCQ chọn một, khóa submit, sai/timeout reset streak | 0003/0005 |
+| TR-gameplay-002 | TF chung lifecycle, option IDs đúng/sai cố định | 0007 |
+| TR-gameplay-003 | Matching nộp một bảng, có thể bỏ cặp ở official, accuracy từng cặp | 0008 |
+| TR-scoring-001 | Base 100, speed≤50, combo≤50, floor và server authority | 0003 |
+| TR-scoring-002 | Streak MCQ/TF theo câu, Matching theo bảng perfect | 0003/0008 |
+| TR-scoring-003 | Accuracy gồm sai/trống; unlock không dùng speed/combo | 0003/0008 |
+| TR-progress-001 | Mở tuần tự xuyên Unit trong Topic, pass 60; best không giảm | 0003/0005 |
+| TR-progress-002 | Sao60/80/90 cố định và snapshot; chưa có editor tùy chỉnh band | 0003/0005 |
+| TR-progress-003 | Finish+best+unlock cùng transaction, serialize bằng khóa User | 0004 |
+| TR-progress-004 | Khóa vị trí published; title chỉnh qua metadata draft | 0006/0010 |
+| TR-history-001 | DB giữ official/practice history; archive thay hard delete; FK Restrict | 0004/0015 |
+| TR-analytics-001 | Completed official metrics; top10 câu cần xem lại khi≥5  mẫu, không phải top5 bản v1 | 0009/0015 |
+| TR-api-001 | /api/v1, OpenAPI72paths; error.code/details, chưa có requestId/message bắt buộc toàn hệ thống | 0001/0004 |
+| TR-api-002 | Zod/ownership,400/401/403/404/409/413/422/429/500 và503 khi phù hợp; lỗi/retry UI | 0002/0006/0017 |
+| TR-storage-001 | 29 models,7migration, seed, keys/unique/FK và backup/rehearsal | 0004/0005/0006/0010/0011/0015/0017 |
+| TR-security-001 | Cookie/RBAC/key privacy đã kiểm thử; cấu hình HTTPS được duyệt, TLS thật chưa kiểm chứng | 0002/0009/0016 |
+| TR-security-002 | Password hashing, bounded input, private config/backup; audit dependency còn follow-up | 0002/0014/0017 |
+| TR-ux-001 | Entry/StudentHome/MySets/lớp, quiz result/review/resume; theme Unity và web vẫn riêng | 0005/0013/0014/0015/0017 |
+| TR-quality-001 | Chưa có benchmark tải/thiết bị yếu; không chứng nhận mọi NFR hoặc latency<1s | 0001/0016 |
+| TR-quality-002 | LP01–20 có mapping cục bộ, Windows/WebGL và isolated setup; máy vật lý khác chưa thử | 0005/0008 |
+| TR-delivery-001 | Source/build/schema/OpenAPI/ERD/evidence có; Internet/SMTP còn hoãn, closure Story011/012 còn review | 0001/0015/0016/0017 |
 
-Đã chọn React + TypeScript và Express + TypeScript như GDD,
-modular monolith với validation/auth/error middleware dùng thống nhất. Không cần
-SSR/SEO hay microservices cho CMS nội bộ. Nest là phương án có cấu trúc tốt nếu
-đội muốn DI/conventions mạnh; không có bằng chứng hiệu năng để chọn hơn Express.
-Các runtime/library major versions phải pin khi chọn toolchain, không đoán theo GDD.
+## 12. Các việc còn mở
 
-Nguồn: [React components/state](https://react.dev/learn/thinking-in-react),
-[Express security responsibilities](https://expressjs.com/en/advanced/best-practice-security/),
-[Nest modules](https://docs.nestjs.com/modules).
+| Việc | Trạng thái hiện tại |
+| --- | --- |
+| SMTP/domain email, delivery/spam | User tạm hoãn; config và mail capture có, không có gửi thư thật |
+| Máy chủ/domain HTTPS | ADR-0016 đã duyệt; deployment thực và restore/off-host vận hành chưa chạy |
+| Thiết bị/máy vật lý khác | Onboarding cô lập cùng máy đã thử; teammate machine/clean Unity import còn chờ |
+| Dependency audit | Bằng chứng gần nhất báo4 high trong chuỗi Prisma CLI; chưa force nâng major |
+| Một lần test password race cũ | Có assertion fail ban đầu chưa ghi status; không lặp ở các full pass +5 stress; diagnostic được giữ trong test/report |
+| Nội dung học thật và performance | Cần mục tiêu khối lớp/môn, giáo viên thẩm định và thiết bị/tải đo cụ thể |
+| Thống nhất theme Unity và web hoàn toàn | Slice mới đồng bộ web; không giả đã redesign toàn bộ prefab Unity |
+| Story closure / artefact phát hành | Story011/012 chờ review; public readiness và archive tài liệu mới tách khỏi doc sync |
 
-### PostgreSQL và ORM
-
-PostgreSQL khớp relational history/revision/progress, FKs/unique constraints;
-đã nằm trong kết luận phạm vi GDD. JSON rules vẫn cần schema validation; JSON
-không thay thế integrity constraints. Không đề xuất đổi DB ở bước này.
-
-| Lựa chọn | Lợi ích | Chi phí / điểm kiểm chứng |
-| --- | --- | --- |
-| Prisma | Schema/query tooling và migration workflow; có transaction API | Pin major version trước thiết kế adapter; generated API/behavior thay đổi theo phiên bản; advanced locking/query có thể cần SQL |
-| Drizzle | Hướng SQL/TypeScript, thuận kiểm soát truy vấn dashboard và transactions | Đội phải nắm SQL, transaction isolation và migration review; không tự giải quyết race |
-| SQL trực tiếp với driver | Kiểm soát câu lệnh/locking rõ | Tự quản migrations, mapping và type safety; nhiều phần phải duy trì cho CRUD MVP |
-
-Đã chọn Prisma cho CRUD/schema của MVP. Drizzle là phương án đã cân nhắc khi
-ưu tiên kiểm soát SQL. Cả hai có transactions; lựa chọn
-ORM không thay thế unique constraints, serialization/CAS hay bài test concurrent finish.
-Tài liệu Prisma hiện tại đã khác nhiều ví dụ cũ: chưa pin cú pháp/API theo trí nhớ.
-
-Nguồn: [Prisma transactions](https://www.prisma.io/docs/orm/fundamentals/transactions),
-[Drizzle transactions](https://orm.drizzle.team/docs/transactions),
-[PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html).
-
-### Xác thực: token format khác transport/storage
-
-JWT là format token; cookie là cách vận chuyển/lưu trữ. JWT cũng có thể nằm trong
-cookie, session ID cũng có thể dùng bearer transport trên desktop. Không đồng
-nhất JWT với localStorage hoặc cho rằng cookie luôn loại trừ Windows.
-
-| Phương án | Lợi ích | Chi phí và rủi ro |
-| --- | --- | --- |
-| Server-side opaque session | Thu hồi/logout/khóa user rõ bằng server session store; browser dùng HttpOnly cookie | Windows cần adapter session credentials; phải chọn cookie persistence; DB session lookup và CSRF cho cookie writes |
-| JWT access + refresh | Bearer API thuận cho Windows và mở rộng nhiều client; access verification có thể không cần session lookup | Refresh rotation/reuse detection, revocation và role changes khó hơn; logout không tự làm access JWT hết hiệu lực |
-| Browser cookie session, Windows bearer adapter chung session backend | Giữ secret browser khỏi JavaScript, desktop transport phù hợp | Hai transport cần tests/guards chung, quản lý vòng đời thống nhất; là đề xuất cần kiểm chứng trong slice |
-
-Đã chọn opaque session server-side cho MVP ưu tiên WebGL; thiết kế theo đề xuất browser
-same-origin HttpOnly/Secure/SameSite cookie và CSRF protection; Windows adapter
-cùng identity/session store. Không thêm Redis mặc định: đánh giá PostgreSQL session
-store đủ cho môi trường demo trước. JWT access+refresh không được chọn cho MVP.
-Nếu Windows dùng bearer transport thì credential là opaque session credential,
-không tự chuyển thành JWT hay thêm refresh-token protocol.
-
-Chi tiết cần hoàn thiện trước auth code: schema/session store adapter phù hợp
-Express và Prisma, hash credential lưu server, TTL idle/absolute, regenerate ID
-khi login/thay quyền, revoke/logout và hiệu lực khóa user. Browser cookie policy,
-CSRF và Windows credential transport cần được thể hiện trong contract và kiểm thử.
-Chưa tự chọn package session middleware/store hoặc tạo bảng/migration.
-
-Browser không lưu credential/token dài hạn trong localStorage/sessionStorage
-hoặc PlayerPrefs. Windows MVP có thể chỉ giữ credential phiên trong memory,
-đăng nhập lại khi mở app; nếu cần remember-me phải dùng secure storage được duyệt.
-Browser refresh persistence, cookie transport WebGL và Windows đều phải thử thật;
-không hứa tương thích chỉ từ Editor. Không mặc định admin dùng chung phiên player.
-
-Nguồn: [OWASP session management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html),
-[OWASP REST security](https://cheatsheetseries.owasp.org/cheatsheets/REST_Security_Cheat_Sheet.html).
-
-## ADR Audit và Required ADRs
-
-Không tìm thấy ADR hoặc registry: 0 Accepted, 0 Proposed trên đĩa; 40/40 nhóm
-TR chưa có Accepted ADR. Các mục dưới đây là danh sách quyết định cần viết sau,
-không phải ADR đã được tạo hoặc số ID đã dành riêng.
-
-| Ưu tiên | Quyết định cần ghi nhận | TR liên quan | Chặn phần việc |
-| --- | --- | --- | --- |
-| Foundation 1 | Stack/toolchain, layout modular monolith, HTTP adapter, deployment origins | platform, api, storage | Setup backend/CMS và tích hợp browser |
-| Foundation 2 | Auth transport/store, logout/revocation/roles, CSRF, session concurrency | auth, security | Auth và admin API |
-| Core 1 | Session activation/deadline/grace/idempotency, server scoring và Matching timeout | session, scoring, gameplay | Gameplay submit/timeout/reconnect |
-| Core 2 | Revision+rules snapshots, transaction/locking, progress best theo mode | content-007, progress, history, storage | Publish/session/history/progress |
-| Feature | Dashboard denominators, filters/timezones, top-5 unit semantics | analytics, quality | Dashboard chính xác |
-| Presentation | UI navigation/accessibility, DTO presentation, input adapter | platform-002, ux | UI production và visual QA |
-
-Phải giải quyết Foundation/Core trước code tương ứng. Workflow ADR authoring,
-acceptance, architecture-review/registry và control-manifest chưa được chuyển
-thành Codex skills; thực hiện riêng theo yêu cầu, không gọi giả các command đó.
-
-## Architecture Principles
-
-1. GDD gốc và quyết định người dùng có provenance; giả định không thành Accepted ADR.
-2. Server quyết định correctness/time/score/unlock; client chỉ điều khiển trải nghiệm.
-3. Snapshot bất biến bảo vệ lịch sử khi CMS thay đổi; atomic writes bảo vệ progress.
-4. Kiểm chứng WebGL thật sớm; Editor success không thay browser/build evidence.
-5. Ba minigame chia sẻ session contract, không kéo future multiplayer/defense vào MVP.
-
-## Open Questions và bước tiếp theo
-
-| ID | Vấn đề | Trạng thái / tác động |
-| --- | --- | --- |
-| QQ-01 | Stack và phiên bản toolchain | Đã duyệt React/TypeScript + Express/TypeScript + PostgreSQL + Prisma; còn pin versions |
-| QQ-02 | Server session details và deployment origins | Đã chọn server session; còn store adapter/schema, TTL/regeneration/revocation, cookie/CSRF và Windows transport |
-| QQ-03 | Matching cặp đúng tại deadline | Quy tắc điểm đã chốt trong chat; grace và unsent mappings còn mở |
-| QQ-04 | Item activation, auto-advance, EXPIRED/ABANDONED, nhiều phiên ACTIVE | Trước session contract |
-| QQ-05 | best_score theo mode; dashboard accuracy weighting/top-5 matching | Trước schema/analytics |
-| QQ-06 | Learner age/curriculum/art, demo seed count, performance hardware | Có thể refine sau; cần trước UX/demo acceptance |
-| QQ-07 | Tham chiếu GDD external thay concept/index files | Cần duyệt ánh xạ; không duplicate GDD |
-| QQ-08 | Endpoint publish topic, DTO limits, admin password reset | Trước OpenAPI cuối và admin stories |
-| QQ-09 | Tái dựng MCP dev dependency từ D: | Trước clean-checkout acceptance; không sửa tự động |
-
-Bước tiếp theo: hoàn thiện chi tiết session/transaction và duyệt layer/module map;
-ghi các lựa chọn stack/auth đã chốt thành ADR theo luồng riêng, cùng các quyết
-định Foundation/Core còn lại. Sau đó rà soát traceability,
-control manifest, test setup, UX và mới create-epics/create-stories/qa-plan.
-Chưa chạy gate pre-production, chưa build/test, chưa tạo game features.
+Những vấn đề đã chốt không được đưa lại thành lựa chọn mở: stack, cookie Windows,
+TTL, scoring60/80/90, Matching grace, My Sets, lớp học và email tự động.
+Nếu thay đổi các cơ chế đó cần ADR superseding/impact/migration và user approval.
+Cập nhật sau phải đồng bộ code/contract/schema/ERD/evidence theo đúng phạm vi,
+không sửa GDD ngoài dự án hoặc framework CCGS.

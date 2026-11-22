@@ -1,0 +1,393 @@
+[active] Camera
+[active] EventSystem
+[active] Monster Brawl
+[active] Monster Brawl/Monster Brawl UI
+[active] Monster Brawl/Monster Brawl UI/Arena and controls
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — MONSTER BRAWL
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — Vườn tinh thể  ·  Chu vi và diện tí
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — MÁU
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — 6/6
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — TINH THỂ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — 0
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — SINH TỒN
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — 0/40 s
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Text — VƯỜN TINH THỂ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Circle
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Attack
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_01
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_02
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_03
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_04
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_05
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_06
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_07
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_08
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_09
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_10
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_11
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_12
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_13
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_14
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_15
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_16
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_17
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_18
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_19
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_20
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_21
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_22
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_23
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_24
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_25
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_26
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_27
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_28
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_29
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_30
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_31
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_32
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_33
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_34
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_35
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_36
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_37
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_38
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_39
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_40
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_41
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_42
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_43
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_44
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_45
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_46
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_47
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Crystal_48
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_01
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_01/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_01/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_02
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_02/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_02/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_03
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_03/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_03/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_04
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_04/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_04/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_05
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_05/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_05/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_06
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_06/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_06/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_07
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_07/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_07/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_08
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_08/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_08/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_09
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_09/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_09/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_10
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_10/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_10/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_11
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_11/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_11/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_12
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_12/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_12/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_13
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_13/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_13/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_14
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_14/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_14/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_15
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_15/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_15/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_16
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_16/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_16/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_17
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_17/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_17/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_18
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_18/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_18/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_19
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_19/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_19/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_20
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_20/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_20/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_21
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_21/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_21/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_22
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_22/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_22/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_23
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_23/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_23/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_24
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_24/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_24/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_25
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_25/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_25/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_26
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_26/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_26/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_27
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_27/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_27/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_28
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_28/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_28/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_29
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_29/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_29/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_30
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_30/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_30/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_31
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_31/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_31/Panel
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_32
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_32/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Enemy_32/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Player
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Player/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Panel/Player/Panel
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Text — Di chuyển bằng WASD, phím mũi tên h
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome/Text — Sống sót trong vườn
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome/Text — Né quái, nhặt tinh thể và trả lời c
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome/Text — Sống 40 giây và trả lời đủ ba câu đ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome/Bắt đầu
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Welcome/Bắt đầu/Text — Bắt đầu
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/Text — CÂU 1/3
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/Text — Hình vuông cạnh 5 cm có chu vi là b
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/A.  A
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/A.  A/Text — A.  A
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/B.  B
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/B.  B/Text — B.  B
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/C.  C
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/C.  C/Text — C.  C
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/D.  D
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/D.  D/Text — D.  D
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/Text
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Quiz/Text — Trả lời đúng để chọn một nâng cấp.
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Text — CÂU 1/3
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Text — Hình vuông cạnh 5 cm có chu vi là b
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/A.  A  ·  Bạn chọn
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/A.  A  ·  Bạn chọn/Text — A.  A  ·  Bạn chọn
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/B.  B  ·  Đúng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/B.  B  ·  Đúng/Text — B.  B  ·  Đúng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/C.  C
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/C.  C/Text — C.  C
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/D.  D
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/D.  D/Text — D.  D
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Text — Chưa đúng. Xem giải thích nhé.
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Text — Chu vi bằng 4 lần độ dài cạnh. Ta c
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Vào đấu trường
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Feedback/Vào đấu trường/Text — Vào đấu trường
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Text — Chọn kỹ năng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Text — Chọn một nâng cấp để chuẩn bị cho đ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Tia mạnh
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Tia mạnh/Text — Tia mạnh
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Text — +10 sát thương mỗi đòn
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Bước nhanh
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Bước nhanh/Text — Bước nhanh
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Text — +50 tốc độ di chuyển
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Khiên lá
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Khiên lá/Text — Khiên lá
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Upgrade/Text — +1 máu tối đa và hồi 2 máu
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Arena
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Đang chiến đấu
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Vũ khí tự tấn công quái gần bạn. Đế
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Kỹ năng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Tia mạnh   Cấp 0
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Bước nhanh   Cấp 0
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Khiên lá   Cấp 0
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Arena/Text — Né quái để giữ máu.
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Won
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Text — Vườn đã an toàn!
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Text — Bạn đã sống sót và hoàn thành ba câ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Text — 0/0 câu đúng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Text — 0 tinh thể  ·  0 giây
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Trở về bộ câu hỏi
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Trở về bộ câu hỏi/Text — Trở về bộ câu hỏi
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Chơi lại
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Won/Chơi lại/Text — Chơi lại
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Lost
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Text — Bạn đã hết máu
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Text — Hãy nhặt tinh thể để có thêm cơ hội
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Text — 0/0 câu đúng
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Text — 0 tinh thể  ·  0 giây
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Trở về bộ câu hỏi
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Trở về bộ câu hỏi/Text — Trở về bộ câu hỏi
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Chơi lại
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Lost/Chơi lại/Text — Chơi lại
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Loading
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Loading/Text — Đang mở bộ câu hỏi
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Loading/Text — Bộ câu hỏi được lấy từ lớp của bạn.
+[inactive] Monster Brawl/Monster Brawl UI/Arena and controls/Error
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Error/Text — Chưa mở được bộ
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Error/Text — Bộ câu hỏi được lấy từ lớp của bạn.
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Error/Thử lại
+[active] Monster Brawl/Monster Brawl UI/Arena and controls/Error/Thử lại/Text — Thử lại

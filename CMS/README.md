@@ -1,5 +1,46 @@
 # Teacher CMS tối thiểu
 
+## Admin soạn giáo trình — ADR-0018
+
+Luồng mặc định mới (Story014,2026-11-23): **Giáo trình → chương → Thêm bài học →
+tên bài → Bắt đầu soạn → Xem trước và xuất bản → Xuất bản bài**. Chủ đề/chương
+được kế thừa; bài mới tự xếp cuối chương. Dùng chung MySetsPanel với Teacher,
+có nhân bản câu, lưu/thêm tiếp, giải thích thu gọn và trạng thái lưu nháp.
+Không có autosave: lưu câu trước khi chuyển câu hoặc xem trước; cảnh báo khi bỏ
+thay đổi chưa lưu. Chế độ mặc định suy ra cho bộ chỉ có TF/Matching; bộ hỗn hợp
+mặc định Classic và có thể chọn lại tại preview. Luật/count vẫn do API kiểm tra.
+
+Xem trước chuẩn bị bản bộ và lưu nháp bài; **chỉ nút Xuất bản bài** mới làm bài
+hiện cho học sinh. Sau lỗi không rõ kết quả tạo bài, về giáo trình và mở lại nháp
+đã có để tránh tạo trùng. Bộ câu hỏi được lưu server ngay; trước lần chuẩn bị
+preview đầu tiên, vị trí chương là ngữ cảnh UI. Nếu tải lại, tìm bộ dưới mục
+“Bộ câu hỏi có sẵn / bản nháp chưa gắn bài”, chọn chương để tiếp tục.
+
+Các màn cũ bên dưới nằm trong **Quản lý nâng cao**. Topic/Unit mới tạo tại đó.
+“Soạn câu hỏi” mở đúng nguồn của bài ngay cả khi bài pin một phiên bản bộ cũ.
+Tên bài cũ được giữ khi chỉ sửa câu; chủ động lưu tên bộ trong editor sẽ đổi
+tên nháp của bài đang chọn, có hiệu lực sau xuất bản. Không đổi bài khác.
+
+### Luồng nâng cao được giữ lại
+
+Đăng nhập Admin → **Bộ câu hỏi giáo trình** → chọn chủ đề giáo trình có sẵn →
+đặt tên và **Tạo bộ**. Thêm/sửa/sắp xếp câu trực tiếp giống editor của giáo viên,
+hỗ trợ Trắc nghiệm, Đúng/Sai và Ghép cặp. Không có bước chọn lớp.
+
+Chọn **Phát hành bộ và gắn giáo trình** → chọn chương, bài mới hoặc bài hiện có,
+chế độ → **Lưu/gắn nháp và xem trước** → **Xuất bản bài**. Chủ đề/chương cần được
+xuất bản trước (tạo trong **Chủ đề và bài học**). Preview báo rõ thiếu câu đúng
+loại theo luật bài hiện hành; không thay số câu, thời gian hay điểm.
+
+Phát hành bộ thành công chưa đồng nghĩa bài đã cập nhật. Chỉ bài được xuất bản
+tường minh mới dùng bản bộ đã chọn cho lượt mới; bài khác, lượt đang chơi và
+kết quả/tiến độ cũ giữ nguyên. Vị trí bài đã xuất bản bị khóa. Khi có xung đột
+hoặc chưa nhận xác nhận, tải lại và chọn lại bài nháp trước khi thao tác tiếp.
+
+Với bộ cũ chỉ có câu trong bản phát hành, dùng **Nạp câu từ bản phát hành** để
+tạo các câu nháp riêng; không sửa câu/revision nguồn. Các màn quản lý nâng cao
+vẫn còn cho nội dung cũ. Luồng Teacher vẫn là **My Sets → Chia sẻ cho lớp**.
+
 ## Lối vào theo vai trò — Story010
 
 Mở http://localhost:3100/ sau khi triển khai backend và migration ADR-0011.

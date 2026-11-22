@@ -12,10 +12,11 @@ namespace GameGiaoDuc.KnowledgeDefense
     {
         public LearningTheme theme;
         public TextAsset sample;
+        public AuthoredUiLayout authored;
 
-        private static readonly Color Ink = new Color32(28, 37, 67, 255);
-        private static readonly Color Muted = new Color32(78, 91, 117, 255);
-        private static readonly Color Indigo = new Color32(72, 66, 170, 255);
+        private static readonly Color Ink = new Color32(36, 63, 73, 255);
+        private static readonly Color Muted = new Color32(99, 121, 128, 255);
+        private static readonly Color Indigo = new Color32(8, 125, 122, 255);
         private static readonly Color Frost = new Color32(31, 108, 151, 255);
         private static readonly Color Golden = new Color32(251, 222, 140, 255);
         private static readonly Color Mint = new Color32(220, 243, 226, 255);
@@ -40,16 +41,8 @@ namespace GameGiaoDuc.KnowledgeDefense
         private void Start()
         {
             content = JsonUtility.FromJson<DefenseContent>(sample.text);
-            var gameUi = new GameObject("Knowledge Defense UI", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var canvas = gameUi.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = gameUi.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(1280, 720);
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            root = UiKit.Rect("Game", canvas.transform, 0, 0, 1280, 720);
-            root.anchorMin = root.anchorMax = root.pivot = new Vector2(.5f, .5f);
-            root.anchoredPosition = Vector2.zero;
+            if(!authored)throw new InvalidOperationException("Missing authored UI. Run Hierarchy Authoring setup in Editor.");
+            root=authored.root;authored.BeginPass();
             DrawShell();
             practice = PracticeRunClient.FromPage("KNOWLEDGE_DEFENSE");
             if (practice == null) StartOver();
@@ -140,8 +133,7 @@ namespace GameGiaoDuc.KnowledgeDefense
 
         private void Show()
         {
-            if (controls) Destroy(controls.gameObject);
-            controls = Panel("Controls", root, 819, 133, 427, 535, Color.white).rectTransform;
+            controls = authored.Show(run.Phase.ToString());
             RefreshMap();
             switch (run.Phase)
             {
@@ -171,8 +163,7 @@ namespace GameGiaoDuc.KnowledgeDefense
         private IEnumerator LoadPractice(bool replay)
         {
             waiting = true;
-            if (controls) Destroy(controls.gameObject);
-            controls = Panel("Controls", root, 819, 133, 427, 535, Color.white).rectTransform;
+            controls = authored.Show("Loading");
             Heading("Đang mở bộ câu hỏi", "Bộ câu hỏi được lấy từ lớp của bạn.");
             bool loaded = false;
             if (replay) yield return practice.Replay(success => loaded = success);
@@ -180,8 +171,7 @@ namespace GameGiaoDuc.KnowledgeDefense
             waiting = false;
             if (!loaded || practice.Data.questions.Length != 9)
             {
-                Destroy(controls.gameObject);
-                controls = Panel("Controls", root, 819, 133, 427, 535, Color.white).rectTransform;
+                controls = authored.Show("Error");
                 Heading("Chưa mở được bộ", "Hãy thử lại hoặc quay về Chơi tự chọn để mở lượt mới.");
                 Primary("Thử lại", () => { if (!waiting) StartCoroutine(LoadPractice(replay)); });
                 yield break;
@@ -247,7 +237,7 @@ namespace GameGiaoDuc.KnowledgeDefense
                 if (feedback) answer.enabled = false;
             }
 
-            if (!feedback && practice != null)
+            if (!feedback)
                 practiceStatus = Label(controls, "", 24, 413, 340, 50, 18, Ink, true);
             if (!feedback)
             {
@@ -302,8 +292,8 @@ namespace GameGiaoDuc.KnowledgeDefense
             Label(controls, $"{run.Correct}/{run.Answered} câu đúng", 26, 251, 375, 39, 28, Ink, true);
             Label(controls, $"Qua {run.WavesCleared}/{content.waves.Length} đợt · Còn {run.Health} máu",
                 26, 306, 375, 55, 23, Muted);
-            if (practice != null)
-                Action(controls, "Trở về bộ câu hỏi", 26, 402, 375, 48, Frost, practice.ReturnToSet);
+            if (practice != null || !Application.isPlaying)
+                Action(controls, "Trở về bộ câu hỏi", 26, 402, 375, 48, Frost, practice == null ? null : practice.ReturnToSet);
             Primary("Chơi lại", () =>
             {
                 if (practice == null) StartOver();
@@ -440,8 +430,7 @@ namespace GameGiaoDuc.KnowledgeDefense
         {
             var button = UiKit.Button(parent, text, x, y, w, h, theme, action, color);
             var label = button.GetComponentInChildren<TextMeshProUGUI>();
-            label.rectTransform.anchoredPosition = new Vector2(6, -6);
-            label.rectTransform.sizeDelta = new Vector2(w - 12, h - 12);
+            if(!Application.isPlaying){label.rectTransform.anchoredPosition = new Vector2(6, -6);label.rectTransform.sizeDelta = new Vector2(w - 12, h - 12);}
             return button;
         }
     }

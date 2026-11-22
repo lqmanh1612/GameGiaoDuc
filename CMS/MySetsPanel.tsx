@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from 'react';
+import { CurriculumPlacement } from './CurriculumPlacement';
 
 type Question = { id: string; type: string; content: any; answerKey: any };
-type SetData = { id: string; title: string; hash: string; status: string; dedicated: boolean;
-  sharedClassIds: string[]; questions: Question[] };
+export type SetData = { id: string; title: string; hash: string; status: string; dedicated: boolean;
+  topicId: string; distribution: string; publishedRevisionId: string | null;
+  sharedClassIds: string[]; questions: Question[]; publishedQuestions?: Omit<Question, 'id'>[] };
 type Api = (route: string, body?: unknown) => Promise<any>;
 type Class = { id: string; name: string; isActive: boolean };
 
@@ -18,11 +20,15 @@ function blank(type = 'MULTIPLE_CHOICE'): Question {
 }
 
 function payload(q: Question) {
-  return { id: q.id, value: { type: q.type, ...q.content,
+  return { id: q.id, value: { type: q.type, ...q.content, explanation: q.content.explanation ?? '',
     ...(q.type === 'MATCHING' ? { pairs: q.answerKey.pairs } : { correctOptionId: q.answerKey.optionId }) } };
 }
 
-export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createRequest?: number }) {
+export function MySetsPanel({ api, createRequest = 0, curriculum = false, lesson }: { api: Api; createRequest?: number; curriculum?: boolean;
+  lesson?: { set: SetData; location: string; back: () => void; preview: (set: SetData) => Promise<void>; renamed?: (name: string) => Promise<void> } }) {
+  const [topics, setTopics] = useState<any[]>([]);
+  const [topicId, setTopicId] = useState('');
+  const [placement, setPlacement] = useState(false);
   const [sets, setSets] = useState<SetData[]>([]);
   const [classes, setClasses] = useState<Class[]>([]);
   const [current, setCurrent] = useState<SetData>();
@@ -43,11 +49,13 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
     finally { setBusy(false); }
   }
   async function refresh() {
-    const [list, rooms] = await Promise.all([api('/cms/my-sets'), api('/classrooms')]);
-    setSets(list.sets); setClasses(rooms.classrooms.filter((room: Class) => room.isActive));
+    const [list, rooms] = await Promise.all([api('/cms/my-sets' + (curriculum ? '?scope=curriculum' : '')), api(curriculum ? '/cms/content' : '/classrooms')]);
+    setSets(list.sets);
+    if (curriculum) setTopics(rooms.topics.filter((t: any) => t.distribution === 'CURRICULUM' && t.status !== 'ARCHIVED'));
+    else setClasses(rooms.classrooms.filter((room: Class) => room.isActive));
   }
   function open(set: SetData) {
-    setCurrent(set); setQuestion(set.questions[0] ?? blank()); setDirty(false);
+    setPlacement(false); setCurrent(set); setQuestion(set.questions[0] ?? blank()); setDirty(false);
     setSelectedClasses(set.sharedClassIds.filter(id => classes.some(room => room.id === id))); setSharing(false); setName(set.title);
   }
   function leave(): boolean {
@@ -68,7 +76,7 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
     });
     setCurrent(saved);
     setQuestion(next ? blank(question.type) : saved.questions[index < 0 ? saved.questions.length - 1 : index]);
-    setDirty(false); setSharing(false);
+    setDirty(false); setSharing(false); setPlacement(false);
     setNotice('Đã lưu câu vào bộ.');
   }
   async function persistRows(questions: Question[]) {
@@ -84,6 +92,7 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
     updateContent({ [side]: question.content[side].map((row: any, i: number) => i === index ? { ...row, text } : row) });
   }
   useEffect(() => { void run(refresh); }, []);
+  useEffect(() => { if (lesson) open(lesson.set); }, [lesson?.set.id]);
   useEffect(() => { if(createRequest>0){setCurrent(undefined);setName('');setDirty(false);setSharing(false);setTimeout(()=>document.querySelector<HTMLInputElement>('.mysets-create input')?.focus(),0);} }, [createRequest]);
   useEffect(() => {
     const unsaved = dirty || Boolean(current && name !== current.title);
@@ -99,23 +108,25 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
     return () => { window.removeEventListener('beforeunload', warn); document.removeEventListener('click', navigate, true); };
   }, [dirty, name, current]);
 
-  return <section className="my-sets" aria-label="Bộ câu hỏi của tôi">
+  return <section className="my-sets" aria-label={curriculum ? 'Bộ câu hỏi giáo trình' : 'Bộ câu hỏi của tôi'}>
     {error && <div role="alert" className="error">{error}<button onClick={() => void run(reloadEditor)}>Tải lại bộ</button></div>}
     {notice && <p role="status" className="notice">{notice}</p>}
     <fieldset disabled={busy}>
       {!current ? <>
-        <div className="mysets-heading"><div><h2>Bộ câu hỏi của tôi</h2><p>Soạn bộ câu hỏi rồi chia sẻ cho lớp để học sinh tự chọn trò.</p></div></div>
+        <div className="mysets-heading"><div><h2>{curriculum ? 'Bộ câu hỏi giáo trình' : 'Bộ câu hỏi của tôi'}</h2><p>{curriculum ? 'Soạn câu hỏi, phát hành bộ rồi gắn vào bài học trong giáo trình.' : 'Soạn bộ câu hỏi rồi chia sẻ cho lớp để học sinh tự chọn trò.'}</p></div></div>
         <form className="card mysets-create" onSubmit={event => { event.preventDefault(); void run(async () => {
-          const created = await api('/cms/my-sets', { id: createId, title: name });
+          const created = await api('/cms/my-sets', { id: createId, title: name, ...(curriculum ? { topicId } : {}) });
           setCreateId(crypto.randomUUID()); setName(''); open(created);
         }); }}>
+          {curriculum && <label>Chủ đề giáo trình<select aria-label="Chủ đề giáo trình" required value={topicId} onChange={e => setTopicId(e.target.value)}><option value="">Chọn chủ đề</option>{topics.map(t => <option key={t.id} value={t.id}>{t.title}{t.status === 'PUBLISHED' ? '' : ' (chưa xuất bản)'}</option>)}</select></label>}
+          {curriculum && !topics.length && <p>Tạo chủ đề giáo trình trong mục Chủ đề và bài học trước.</p>}
           <label>Tên bộ câu hỏi<input value={name} maxLength={160} onChange={event => setName(event.target.value)} placeholder="Ví dụ: Ôn tập phân số lớp 4" required /></label>
           <button>Tạo bộ</button>
         </form>
         <label>Tìm bộ câu hỏi<input value={search} onChange={event => setSearch(event.target.value)} /></label>
         <div className="mysets-grid">{sets.filter(set => set.title.toLocaleLowerCase('vi').includes(search.toLocaleLowerCase('vi'))).map(set =>
-          <article className="card" key={set.id}><div className="teacher-set-cover" aria-hidden="true">▤<span>{set.questions.length} câu hỏi</span></div><h3>{set.title}</h3><p>{set.questions.length} câu · {set.status === 'PUBLISHED' ? 'Đã phát hành' : 'Bản nháp'}</p>
-            <p>{set.sharedClassIds.length ? 'Đang chia sẻ cho ' + set.sharedClassIds.length + ' lớp' : 'Chưa chia sẻ'}</p>
+          <article className="card" key={set.id}><div className="teacher-set-cover" aria-hidden="true">▤<span>{set.questions.length || set.publishedQuestions?.length || 0} câu hỏi</span></div><h3>{set.title}</h3><p>{set.questions.length || set.publishedQuestions?.length || 0} câu · {set.status === 'PUBLISHED' ? 'Đã phát hành' : 'Bản nháp'}</p>
+            <p>{curriculum ? (topics.find(t => t.id === set.topicId)?.title ?? 'Chủ đề giáo trình') : set.sharedClassIds.length ? 'Đang chia sẻ cho ' + set.sharedClassIds.length + ' lớp' : 'Chưa chia sẻ'}</p>
             {set.dedicated
               ? <button onClick={() => void run(async () => open(await api('/cms/my-sets/' + set.id)))}>Mở bộ</button>
               : <><p>Bộ này đang dùng cấu trúc chủ đề hoặc lộ trình cũ. Tạo bản riêng để soạn theo cách mới.</p><button onClick={() => void run(async () =>
@@ -124,17 +135,29 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
           </article>)}</div>
         {!sets.length && <p>Bạn chưa có bộ câu hỏi nào. Tạo bộ đầu tiên ở trên.</p>}
       </> : <>
-        <div className="mysets-heading"><div><button className="secondary" onClick={() => { if (leave()) void run(async () => { setCurrent(undefined); setName(''); setDirty(false); await refresh(); }); }}>Về các bộ</button><h2>{current.title}</h2>
-          <p>{current.questions.length} câu đã lưu · {current.sharedClassIds.length ? 'Đã chia sẻ cho ' + current.sharedClassIds.length + ' lớp' : 'Chưa chia sẻ'}</p></div>
-          <button disabled={dirty || name !== current.title} onClick={() => { setSharing(!sharing); setSelectedClasses(current.sharedClassIds.filter(id => classes.some(room => room.id === id))); }}>Chia sẻ cho lớp</button></div>
+        <div className="mysets-heading"><div><button className="secondary" onClick={() => { if (leave()) { if (lesson) { lesson.back(); return; } void run(async () => { setCurrent(undefined); setName(''); setDirty(false); await refresh(); }); } }}>{lesson ? 'Về giáo trình' : 'Về các bộ'}</button><h2>{current.title}</h2>
+          <p>{current.questions.length} câu đã lưu · {curriculum ? (topics.find(t => t.id === current.topicId)?.title ?? 'Giáo trình') : current.sharedClassIds.length ? 'Đã chia sẻ cho ' + current.sharedClassIds.length + ' lớp' : 'Chưa chia sẻ'}</p></div>
+          {lesson ? <button disabled={dirty || name !== current.title || !current.questions.length} onClick={() => void run(() => lesson.preview(current))}>Xem trước và xuất bản</button> : curriculum ? <button disabled={dirty || name !== current.title || !current.questions.length} onClick={() => void run(async () => {
+            const published = await api('/cms/my-sets/' + current.id + '/publish-curriculum', { expectedHash: current.hash });
+            setCurrent(published); setPlacement(true); setNotice('Đã phát hành bộ. Chọn bài và xuất bản bên dưới để cập nhật giáo trình.');
+          })}>Phát hành bộ và gắn giáo trình</button> : <button disabled={dirty || name !== current.title} onClick={() => { setSharing(!sharing); setSelectedClasses(current.sharedClassIds.filter(id => classes.some(room => room.id === id))); }}>Chia sẻ cho lớp</button>}</div>
         {dirty && <p role="status">Câu đang sửa chưa lưu.</p>}
+        {lesson && <p className="editor-save-state" role="status">{lesson.location} · {dirty || name !== current.title ? 'Có thay đổi chưa lưu' : 'Đã lưu nháp'}</p>}
+        {curriculum && !current.questions.length && Boolean(current.publishedQuestions?.length) && <section className="card">
+          <p>Bộ cũ có {current.publishedQuestions!.length} câu trong bản phát hành nhưng chưa có danh sách nháp trong editor. Nạp thành bản nháp riêng để soạn; bản phát hành và các bài cũ vẫn giữ nguyên.</p>
+          <button disabled={dirty} onClick={() => void run(async () => {
+            const rows = current.publishedQuestions!.map(q => ({ ...q, id: crypto.randomUUID() }));
+            const saved = await api('/cms/my-sets/' + current.id + '/save', { title: current.title, expectedHash: current.hash, questions: rows.map(payload) });
+            open(saved); setNotice('Đã nạp các câu đã phát hành thành nháp riêng.');
+          })}>Nạp câu từ bản phát hành</button>
+        </section>}
         <form className="mysets-title" onSubmit={event => { event.preventDefault(); void run(async () => {
           const saved = await api('/cms/my-sets/' + current.id + '/save', { expectedHash: current.hash,
             title: name, questions: current.questions.map(payload) });
-          setCurrent(saved); setNotice('Đã lưu tên bộ.');
+          setCurrent(saved); setPlacement(false); await lesson?.renamed?.(saved.title); setNotice('Đã lưu tên bộ.');
         }); }}><label>Tên bộ<input aria-label="Tên bộ" required maxLength={160} value={name} onChange={event => setName(event.target.value)} /></label>
           <button disabled={dirty || name.trim() === current.title}>Lưu tên bộ</button></form>
-        {sharing && <section className="card" aria-label="Chia sẻ bộ"><h3>Chọn lớp được học bộ này</h3>
+        {!curriculum && sharing && <section className="card" aria-label="Chia sẻ bộ"><h3>Chọn lớp được học bộ này</h3>
           <p>Các câu đã lưu sẽ được phát hành cùng nhau. Học sinh thấy bản mới khi mở lượt mới.</p>
           {classes.map(room => <label className="mysets-check" key={room.id}><input type="checkbox" checked={selectedClasses.includes(room.id)}
             onChange={event => setSelectedClasses(event.target.checked ? [...selectedClasses, room.id] : selectedClasses.filter(id => id !== room.id))} />{room.name}</label>)}
@@ -144,6 +167,7 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
             setCurrent(shared); setSharing(false); setNotice(selectedClasses.length ? 'Đã cập nhật bộ cho các lớp đã chọn.' : 'Đã gỡ bộ khỏi các lớp.');
           })}>Lưu và chia sẻ</button><button className="secondary" onClick={() => setSharing(false)}>Đóng</button>
         </section>}
+        {curriculum && placement && !dirty && name === current.title && current.publishedRevisionId && <CurriculumPlacement api={api} topicId={current.topicId} revisionId={current.publishedRevisionId} title={current.title} />}
         <div className="mysets-editor"><aside className="card"><h3>Câu trong bộ</h3>
           <button onClick={() => { if (leave()) { setQuestion(blank()); setDirty(false); } }}>Thêm câu hỏi</button>
           <ol>{current.questions.map((item, index) => <li key={item.id}>
@@ -192,7 +216,8 @@ export function MySetsPanel({ api, createRequest = 0 }: { api: Api; createReques
               <label>Đáp án {String.fromCharCode(65 + index)}<input required readOnly={question.type === 'TRUE_FALSE'} maxLength={600} value={option.text} onChange={event => optionsChange(index, event.target.value)} /></label>
             </div>)}
           </>}
-          <label>Giải thích (tùy chọn)<textarea aria-label="Giải thích (tùy chọn)" value={question.content.explanation} maxLength={4000} onChange={event => updateContent({ explanation: event.target.value })} /></label>
+          <details><summary>Giải thích (tùy chọn)</summary><label>Giải thích<textarea aria-label="Giải thích (tùy chọn)" value={question.content.explanation ?? ''} maxLength={4000} onChange={event => updateContent({ explanation: event.target.value })} /></label></details>
+          <button type="button" disabled={dirty || !current.questions.some(q => q.id === question.id)} onClick={() => { setQuestion({ ...structuredClone(question), id: crypto.randomUUID() }); setDirty(true); }}>Nhân bản câu</button>
           <div className="actions"><button>Lưu câu</button><button type="button" onClick={event => {
             const form = event.currentTarget.form; if (form?.reportValidity()) void run(() => saveQuestion(true));
           }}>Lưu và thêm tiếp</button></div>

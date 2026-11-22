@@ -1,5 +1,121 @@
 # Session checkpoint — Production verification, 2026-11-22
 
+## Web reference → Unity student UI — latest2026-11-23
+
+User authorized the current student web UI as reference. Story016 Ready for
+Review locally, Standard/Guided with lean self-review. Teal/ink/mint/cream,
+rounded buttons/cards and project owl applied to authored Unity screens/arcade
+HUD. Existing Vietnamese TMP font retained; not pixel-identical to web fonts.
+Native StudentHomeScreen is the16th scene binding; student login/bootstrap now
+opens Home→Curriculum/My classes, with official history/logout/web account page.
+Header Home hidden during active question/board/feedback. Set/minigame selection,
+practice history and Settings remain web surfaces. No API/auth/scoring/schema change.
+
+Runtime/Editor Roslyn, actual16-root/51 callback plus Home/arcade bindings pass.
+Production Windows and three WebGL builds succeeded with0 errors. Windows visible
+login inspected and startup log saved; authenticated native full gameplay not
+replayed. WebGL authenticated bootstrap/Home navigation/history, logout→UI login
+and post-login Home→curriculum passed on disposable QA DB; both arcade sample
+Welcome→Quiz starts checked. Final STUDENT_STYLE_PLAYER_PASS, QA_DATABASE_REMOVED,
+no page/selected managed exceptions. One extra Brawl assertion initially expected
+Arena instead of the actual Quiz phase; corrected only the test expectation.
+
+New builds: Builds/StudentUi20261123 through verified junction to D storage.
+WebGL promoted to existing ReleaseWebGL/KnowledgeDefenseWebGL/MonsterBrawlWebGL;
+former folders preserved at Builds/BeforeStudentUi20261123, no deletion. API
+restarted without real DB migration/seed; initial health poll timed out then200.
+All staged/live payload hashes and served entry/loader/API/CMS routes pass.
+Open http://localhost:3100/game/ (Ctrl+F5); Windows new executable under
+Builds/StudentUi20261123/Windows/GameGiaoDuc.exe. Earlier Windows folders are old.
+
+Evidence production/qa/evidence/student-web-unity/report.md, player/result.json,
+build-result/progress, promoted-build-hashes and source-hashes. Backups retained;
+all explicit Editor queues idle (no request/running marker). Guide updated for16
+roots and Apply Student Web Design; reapplying intentionally overwrites styling,
+so ordinary artist edits should use Inspector. Legacy VerticalSlice retained.
+Independent review/human acceptance/native full replay remain; source ZIP not
+repacked. Existing SMTP/hosting/other-machine gaps separate. Framework/GDD untouched.
+
+## Unity Hierarchy authoring — latest2026-11-23
+
+User authorized conversion of current Unity visual work to scene/prefab authoring.
+Story015 Ready for Review locally.15 LearningPath screen/modal roots serialized
+in scene and reused; dynamic API rows cleared separately, Matching reuse reset.
+Defense/Brawl fixed layouts and9 state/loading/error panels each authored into
+new Arcade prefabs + scene instances. UiKit binds serialized legacy slots while
+preserving RectTransforms; extra static decorations remain visible. Guide:
+docs/unity-hierarchy-authoring.md. Original dirty LearningPath scene saved with
+before backups; inactive historical layout root preserved. No existing GUID reset.
+Runtime/Editor Unity Roslyn checks pass. Actual Editor Edit/Play checks:15 roots,
+51 callback tests,265 Defense/390 Brawl UI nodes stable, Inspector layout preserved,
+start/answer/continue bindings and extra decoration pass. Three screenshots and
+hierarchy dumps in production/qa/evidence/hierarchy-authoring; final queue-result
+PASS18:18UTC, no active conversion request. Earlier stale name-based TF check
+adapted to serialized identity; final tests pass. MCP execute_code unsupported,
+transport reloaded; user reopened Editor. Explicit Editor request runner completed
+work without desktop automation. Runner idle without request; returns LearningPath.
+No backend/auth/scoring/simulation or schema changes. VerticalSlice OnGUI is a
+historical unused prototype outside the three release scenes and retained intact.
+Native Windows/WebGL player rebuild/API integration playthrough not done here;
+existing builds/ZIP are older snapshots. Independent review/formal closure remain.
+
+## Simple curriculum authoring — latest2026-11-23
+
+User approved simplified chapter-first flow and shared Teacher editor. Story014
+Ready for Review: Admin defaults to Giáo trình, chapter Add lesson, implicit
+append order, editor duplicate/collapsed explanation/saved status, preview and
+explicit publish. Old tools grouped under Quản lý nâng cao. ADR0018 UX addendum.
+Private preview adds source quizSetId; no schema/auth/scoring/Unity changes.
+Legacy Level title preserved unless explicitly renamed; lost create-response
+recovered from catalogue without duplicate Level. Questions persist before preview;
+chapter context is not persisted cross-device until LevelDraft creation.
+CMS/Backend checks pass, OpenAPI73 paths, backend19/19 and simple/advanced/Teacher
+browser suites pass. Evidence production/qa/evidence/simple-curriculum/report.md.
+API restarted, CMS/API200 and served bundle matches latest build. No real data
+migration/seed or game build; original framework/GDD untouched. Review/closure
+and prior SMTP/hosting/other-machine gaps remain separate. No source ZIP repack.
+
+## Admin curriculum editor — latest 2026-11-22
+
+User approved ADR0018. Implemented shared Admin CURRICULUM editor, explicit
+legacy revision→independent draft import and same-screen Level attach/preview/
+publish. Teacher class sharing unchanged. Set publish never repins other Levels;
+immutable sessions/history/progress retained. No schema/Unity/auth/scoring edits.
+
+Story013 Ready for Review, Standard/Guided, lean self-review. Backend/CMS typechecks,
+CMS build and OpenAPI73-path coverage pass. Admin and Teacher browser suites pass;
+full backend19/19 on a fresh isolated DB. Combined first attempt18/19 was a QA
+fixture-order conflict (existing Admin before first-Admin test), not a product
+failure; runner now puts backend tests first when combined. QA DBs removed.
+Evidence: production/qa/evidence/admin-curriculum/report.md and source-hashes.json.
+API restarted locally with ReleaseWebGL root; CMS/CSRF200, served bundle hash matches.
+No migrations/seed/user-content changes on real DB. New source ZIP not generated.
+Next: review Admin → Bộ câu hỏi giáo trình; formal Story013 closure remains separate.
+Windows/WebGL players were not replayed for this CMS/API-only task. Existing
+SMTP/Internet/other-machine gaps remain; framework and original GDD untouched.
+
+
+## Architecture documentation alignment — latest 2026-11-22
+
+User requested syncing docs/architecture/learning-path-data.md and architecture.md.
+ERD now covers all29 Prisma models,186 scalar/enum fields and51 actual FK relations,
+in4 domain diagrams. Validated against schema and generated DMMF: every field,
+relation, nullable FK, PK/unique and cardinality matches; auth_sessions has no User
+FK (sess.userId JSON only). Includes legacy LevelQuestion, class links, drafts,
+practice and EmailToken. Retains partial-index/CHECK distinctions from migrations.
+
+Architecture v0.3 describes implemented Production scope, current stack/modules,
+official versus practice flows, error envelope, fixed scoring/Matching grace,
+17Accepted ADRs and known deployment/SMTP/performance/other-machine gaps. Preserves
+all40 old provisional TR IDs without fabricating a registry or claiming40/40 pass.
+No new architecture decision, source/schema/migration/database change or approval.
+
+Validation: 46 local document links resolve;4 ERDs and1 topology diagram parsed
+and rendered with Mermaid11 in isolated browser; git diff whitespace check clean.
+No game build/test rerun for documentation-only work. Existing source ZIP/manifest
+remain unchanged snapshots and do not include these later documentation updates;
+repackage when handing over the new docs. Framework/GDD left untouched.
+
 ## Student flow + email recovery — latest 2026-11-22
 
 User authorized student class→set→game→result→review/resume then recovery/UI.

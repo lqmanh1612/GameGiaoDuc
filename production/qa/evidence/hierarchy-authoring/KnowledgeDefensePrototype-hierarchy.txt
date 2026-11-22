@@ -1,0 +1,268 @@
+[active] Camera
+[active] EventSystem
+[active] Knowledge Defense
+[active] Knowledge Defense/Knowledge Defense UI
+[active] Knowledge Defense/Knowledge Defense UI/Game
+[active] Knowledge Defense/Knowledge Defense UI/Game/Background
+[active] Knowledge Defense/Knowledge Defense UI/Game/Topbar
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — KNOWLEDGE DEFENSE
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — Bảo vệ thư viện • Ôn tập phân số
+[active] Knowledge Defense/Knowledge Defense UI/Game/ĐỢT
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — ĐỢT
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — 1/3
+[active] Knowledge Defense/Knowledge Defense UI/Game/XU
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — XU
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — 60
+[active] Knowledge Defense/Knowledge Defense UI/Game/MÁU
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — MÁU
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — 5/5
+[active] Knowledge Defense/Knowledge Defense UI/Game/Field
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — Sân phòng thủ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — Quái di chuyển từ cổng bên trái về 
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Text — CỔNG
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Text — THƯ VIỆN
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Tower range
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/+/Text — +
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_01
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_01/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_01/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_02
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_02/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_02/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_03
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_03/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_03/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_04
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_04/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_04/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_05
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_05/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_05/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_06
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_06/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_06/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_07
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_07/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_07/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_08
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_08/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_08/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_09
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_09/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_09/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_10
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_10/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_10/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_11
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_11/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_11/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_12
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_12/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Enemy_12/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Battlefield/Decoration
+[active] Knowledge Defense/Knowledge Defense UI/Game/Text — Màn thử cục bộ • Điểm và xu chỉ có 
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome/Text — Giữ vững thư viện
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome/Text — Trả lời đúng để kiếm xu, dùng xu xâ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome/Text — Mỗi đợt có 3 câu hỏi. Bạn có sẵn 60
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome/Bắt đầu chơi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Welcome/Bắt đầu chơi/Text — Bắt đầu chơi
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Quiz
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/Text — CÂU 1/9  ·  ĐỢT 1
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/Text — Mẫu số của phân số 3/8 là số nào?
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/A.  A
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/A.  A/Text — A.  A
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/B.  B
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/B.  B/Text — B.  B
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/C.  C
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/C.  C/Text — C.  C
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Quiz/D.  D
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/D.  D/Text — D.  D
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/Text
+[active] Knowledge Defense/Knowledge Defense UI/Game/Quiz/Text — Trả lời đúng được +30 xu.
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Feedback
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Text — CÂU 1/9  ·  ĐỢT 1
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Text — Mẫu số của phân số 3/8 là số nào?
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/A.  A  ·  Bạn chọn
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/A.  A  ·  Bạn chọn/Text — A.  A  ·  Bạn chọn
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/B.  B  ·  Đúng
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/B.  B  ·  Đúng/Text — B.  B  ·  Đúng
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/C.  C
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/C.  C/Text — C.  C
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/D.  D
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/D.  D/Text — D.  D
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Text — Chưa đúng. +0 xu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Text — Mẫu số nằm dưới vạch phân số, nên m
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Câu tiếp theo
+[active] Knowledge Defense/Knowledge Defense UI/Game/Feedback/Câu tiếp theo/Text — Câu tiếp theo
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Build
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text — Chuẩn bị phòng thủ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text — Chọn loại tháp rồi bấm ô + trên bản
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Tháp tia sáng · 60 xu  ·  Đang chọn
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Tháp tia sáng · 60 xu  ·  Đang chọn/Text — Tháp tia sáng · 60 xu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text — Bắn nhanh vào quái trong tầm.
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Tháp băng · 55 xu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Tháp băng · 55 xu/Text — Tháp băng · 55 xu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text — Làm chậm quái để tháp khác bắn thêm
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Bắt đầu đợt 1
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Bắt đầu đợt 1/Text — Bắt đầu đợt 1
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Text — Tháp tia sáng · Cấp 1
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Nâng cấp · 45 xu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Build/Nâng cấp · 45 xu/Text — Nâng cấp · 45 xu
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Wave
+[active] Knowledge Defense/Knowledge Defense UI/Game/Wave/Text — Đang phòng thủ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Wave/Text — Tháp tự bắn khi quái vào tầm. Mỗi q
+[active] Knowledge Defense/Knowledge Defense UI/Game/Wave/Text — Hết đợt, bạn sẽ làm nhóm câu hỏi ti
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Won
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Text — Thư viện an toàn!
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Text — Bạn đã vượt qua cả ba đợt quái.
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Text — 0/0 câu đúng
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Text — Qua 0/3 đợt · Còn 5 máu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Trở về bộ câu hỏi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Trở về bộ câu hỏi/Text — Trở về bộ câu hỏi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Chơi lại
+[active] Knowledge Defense/Knowledge Defense UI/Game/Won/Chơi lại/Text — Chơi lại
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Lost
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Text — Thư viện thất thủ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Text — Hãy thử đặt tháp sát các khúc cua đ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Text — 0/0 câu đúng
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Text — Qua 0/3 đợt · Còn 5 máu
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Trở về bộ câu hỏi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Trở về bộ câu hỏi/Text — Trở về bộ câu hỏi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Chơi lại
+[active] Knowledge Defense/Knowledge Defense UI/Game/Lost/Chơi lại/Text — Chơi lại
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Loading
+[active] Knowledge Defense/Knowledge Defense UI/Game/Loading/Text — Đang mở bộ câu hỏi
+[active] Knowledge Defense/Knowledge Defense UI/Game/Loading/Text — Bộ câu hỏi được lấy từ lớp của bạn.
+[inactive] Knowledge Defense/Knowledge Defense UI/Game/Error
+[active] Knowledge Defense/Knowledge Defense UI/Game/Error/Text — Chưa mở được bộ
+[active] Knowledge Defense/Knowledge Defense UI/Game/Error/Text — Bộ câu hỏi được lấy từ lớp của bạn.
+[active] Knowledge Defense/Knowledge Defense UI/Game/Error/Thử lại
+[active] Knowledge Defense/Knowledge Defense UI/Game/Error/Thử lại/Text — Thử lại

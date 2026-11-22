@@ -13,10 +13,11 @@ namespace GameGiaoDuc.MonsterBrawl
     {
         public LearningTheme theme;
         public TextAsset sample;
+        public AuthoredUiLayout authored;
 
-        private static readonly Color Ink = new Color32(27, 36, 58, 255);
-        private static readonly Color Muted = new Color32(70, 87, 107, 255);
-        private static readonly Color Violet = new Color32(87, 57, 166, 255);
+        private static readonly Color Ink = new Color32(36, 63, 73, 255);
+        private static readonly Color Muted = new Color32(99, 121, 128, 255);
+        private static readonly Color Violet = new Color32(8, 125, 122, 255);
         private static readonly Color Green = new Color32(22, 112, 80, 255);
         private static readonly Color Pale = new Color32(242, 246, 248, 255);
         private static readonly Color Arena = new Color32(24, 43, 53, 255);
@@ -42,16 +43,8 @@ namespace GameGiaoDuc.MonsterBrawl
         private void Start()
         {
             content = JsonUtility.FromJson<BrawlContent>(sample.text);
-            var hud = new GameObject("Monster Brawl UI", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            var canvas = hud.GetComponent<Canvas>();
-            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = hud.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
-            scaler.referenceResolution = new Vector2(1280, 720);
-            root = UiKit.Rect("Arena and controls", canvas.transform, 0, 0, 1280, 720);
-            root.anchorMin = root.anchorMax = root.pivot = new Vector2(.5f, .5f);
-            root.anchoredPosition = Vector2.zero;
+            if(!authored)throw new InvalidOperationException("Missing authored UI. Run Hierarchy Authoring setup in Editor.");
+            root=authored.root;authored.BeginPass();
             BuildShell();
             practice = PracticeRunClient.FromPage("MONSTER_BRAWL");
             if (practice == null) ResetRun();
@@ -71,7 +64,7 @@ namespace GameGiaoDuc.MonsterBrawl
             time = Label(root, "", 1156, 37, 86, 36, 21, Ink, true);
 
             field = Box(root, 32, 139, BrawlRun.Width, BrawlRun.Height, Arena).rectTransform;
-            field.gameObject.AddComponent<RectMask2D>();
+            if(!field.GetComponent<RectMask2D>())field.gameObject.AddComponent<RectMask2D>();
             DrawGarden();
             footer = Label(root, "", 34, 652, 808, 42, 20, Muted, true);
 
@@ -122,8 +115,7 @@ namespace GameGiaoDuc.MonsterBrawl
 
         private void ShowPhase()
         {
-            if (sidebar) Destroy(sidebar.gameObject);
-            sidebar = Box(root, 871, 139, 377, 497, Color.white).rectTransform;
+            sidebar = authored.Show(run.Phase.ToString());
             Debug.Log($"MB_PHASE {run.Phase} time={run.TimeAlive:F2} xp={run.Xp} correct={run.Correct} answered={run.Answered}");
             switch (run.Phase)
             {
@@ -161,8 +153,7 @@ namespace GameGiaoDuc.MonsterBrawl
         private IEnumerator LoadPractice(bool replay)
         {
             waiting = true;
-            if (sidebar) Destroy(sidebar.gameObject);
-            sidebar = Box(root, 871, 139, 377, 497, Color.white).rectTransform;
+            sidebar = authored.Show("Loading");
             Head("Đang mở bộ câu hỏi", "Bộ câu hỏi được lấy từ lớp của bạn.");
             bool loaded = false;
             if (replay) yield return practice.Replay(success => loaded = success);
@@ -170,8 +161,7 @@ namespace GameGiaoDuc.MonsterBrawl
             waiting = false;
             if (!loaded || practice.Data.questions.Length != 3)
             {
-                Destroy(sidebar.gameObject);
-                sidebar = Box(root, 871, 139, 377, 497, Color.white).rectTransform;
+                sidebar = authored.Show("Error");
                 Head("Chưa mở được bộ", "Hãy thử lại hoặc quay về Chơi tự chọn để mở lượt mới.");
                 Primary("Thử lại", () => { if (!waiting) StartCoroutine(LoadPractice(replay)); });
                 yield break;
@@ -236,7 +226,7 @@ namespace GameGiaoDuc.MonsterBrawl
                     () => ChooseAnswer(option));
                 if (feedback) choice.enabled = false;
             }
-            if (!feedback && practice != null)
+            if (!feedback)
                 practiceStatus = Label(sidebar, "", 24, 389, 340, 50, 18, Ink, true);
             if (!feedback)
             {
@@ -275,8 +265,8 @@ namespace GameGiaoDuc.MonsterBrawl
                 winner ? "Bạn đã sống sót và hoàn thành ba câu hỏi." : "Hãy nhặt tinh thể để có thêm cơ hội nâng cấp.");
             Label(sidebar, $"{run.Correct}/{run.Answered} câu đúng", 24, 228, 329, 40, 27, Ink, true);
             Label(sidebar, $"{run.Xp} tinh thể  ·  {Mathf.FloorToInt(run.TimeAlive)} giây", 24, 283, 329, 40, 22, Muted);
-            if (practice != null)
-                Button("Trở về bộ câu hỏi", 370, Green, practice.ReturnToSet);
+            if (practice != null || !Application.isPlaying)
+                Button("Trở về bộ câu hỏi", 370, Green, practice == null ? null : practice.ReturnToSet);
             Primary("Chơi lại", () =>
             {
                 if (practice == null) ResetRun();

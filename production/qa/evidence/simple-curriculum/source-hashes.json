@@ -1,0 +1,46 @@
+{
+  "files": [
+    {
+      "sha256": "3306B45D3ACA476114337A1ADFDC1B265EBE94058F46BF3877D914C866A3889F",
+      "path": "CMS/CurriculumWorkspace.tsx"
+    },
+    {
+      "sha256": "66934A242CB7B812237069C10AB0FDDAFC49B49668AB5D534EF0902CF150A383",
+      "path": "CMS/MySetsPanel.tsx"
+    },
+    {
+      "sha256": "AE3EB34B5A84B7E8805AEE1C2E001595A82C140C74C9F2459A71AE8339400689",
+      "path": "CMS/src.tsx"
+    },
+    {
+      "sha256": "639AC02383E9195B2C2637F70E9CA7DFF6680D823B603A4AFFE8FF4526CEC2D4",
+      "path": "CMS/style.css"
+    },
+    {
+      "sha256": "06CC3BD5DCB66FE7D45B7B692CC2BB271BEB501A05A053A1E85F83F6C277045B",
+      "path": "Backend/src/cms.ts"
+    },
+    {
+      "sha256": "B65C862531ABAE0E8A9DAF391EAB4C96F9E007AAA9748907566DAAC63FD6939C",
+      "path": "Backend/scripts/verify-simple-curriculum.mjs"
+    },
+    {
+      "sha256": "E8458BBA2899815E006CC76E6C5BBA8B6A4ABAC19E5AB15E0A52D2C7A8E37A6C",
+      "path": "Backend/scripts/verify-admin-curriculum.mjs"
+    },
+    {
+      "sha256": "DD17E0F22CD8806E8DA2EF90D05A14ADCB50F62E67761C17F3E470FCE32DCC0A",
+      "path": "Backend/scripts/verify-completion.mjs"
+    },
+    {
+      "sha256": "D1C6B1497ADCED111CAD0A8947028B86FABBBC596CE7506BB7FB06125D84C64F",
+      "path": "CMS/dist/app.js"
+    },
+    {
+      "sha256": "9169C62C7E8107E747C9D6E4008237AE5D5C3BDAD34CF1A23F5AF4051DD947C8",
+      "path": "CMS/dist/app.css"
+    }
+  ],
+  "observedAtUtc": "2026-11-22T17:22:50.3678701Z",
+  "head": "31dd912e8de3fafe5c6710c18deb3caf2386562b"
+}

@@ -1,0 +1,293 @@
+[active] Main Camera
+[active] Main Light
+[active] EventSystem
+[active] LearningPath
+[active] LearningPath/LearningCanvas
+[active] LearningPath/LearningCanvas/SafeArea
+[active] LearningPath/LearningCanvas/SafeArea/Background
+[active] LearningPath/LearningCanvas/SafeArea/Text
+[active] LearningPath/LearningCanvas/SafeArea/Text
+[active] LearningPath/LearningCanvas/SafeArea/Hiệu ứng: bật
+[active] LearningPath/LearningCanvas/SafeArea/Hiệu ứng: bật/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Đăng nhập
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Đăng nhập/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/LoginCard/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/StudentArea
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/StudentArea/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/StudentArea/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Vào CMS giáo viên
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Vào CMS giáo viên/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Vào CMS Admin
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Vào CMS Admin/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Cấu hình kết nối
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Cấu hình kết nối/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Cấu hình kết nối/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/WebStudentArt
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/WebStudentArt/Owl
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/WebStudentArt/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/WebStudentArt/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Đăng ký học sinh
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/AuthScreen (Edit prefab to customize)/Đăng ký học sinh/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/splash — SplashScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/splash — SplashScreen/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Lịch sử
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Lịch sử/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Đăng xuất
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Đăng xuất/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Scroll/Viewport/Content
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/EmptyState
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Lớp của tôi
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/topics — TopicSelectScreen/Lớp của tôi/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Lịch sử
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Lịch sử/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Đăng xuất
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Đăng xuất/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Scroll/Viewport/Content
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/EmptyState
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Giáo trình
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Giáo trình/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Input
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Input/Text Area
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Input/Text Area/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Tham gia lớp
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Tham gia lớp/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/classrooms — TopicSelectScreen/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Track
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Progress
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Chủ đề khác
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Chủ đề khác/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Lịch sử
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Lịch sử/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Đăng xuất
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/TopicInfo/Đăng xuất/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/Scroll/Viewport/Content
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/path — LearningPathScreen/EmptyState
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Rời bài
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Rời bài/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/TimerTrack
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Timer
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/QuestionCard
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/QuestionCard/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/QuestionCard/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/QuestionCard/Scroll/Viewport/Content
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/QuestionCard/Scroll/Viewport/Content/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — QuizGameplayScreen/Answers
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Rời bài
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Rời bài/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/TimerTrack
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Timer
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/QuestionCard
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/QuestionCard/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/QuestionCard/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/QuestionCard/Scroll/Viewport/Content
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/QuestionCard/Scroll/Viewport/Content/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/question — TrueFalseScreen/Answers
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Rời bài
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Rời bài/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/TimerTrack
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Timer
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Scroll/Viewport/Content
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Scroll/Viewport/Content/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Connections
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/LeftColumn
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/RightColumn
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Nộp bảng
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/board — MatchingScreen/Nộp bảng/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Tiếp tục  →
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — FeedbackScreen/Feedback/Tiếp tục  →/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Scroll/Viewport/Content
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Scroll/Viewport/Content/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Tiếp tục →
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/feedback — MatchingFeedbackScreen/Tiếp tục →/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Star
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Star
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Star
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Tiếp tục
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Tiếp tục/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Về lộ trình
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/result — ResultScreen/Results/Về lộ trình/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Quay lại
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Quay lại/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Scroll
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Scroll/Viewport
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/Scroll/Viewport/Content
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/history — HistoryScreen/EmptyState
+[inactive] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Owl from web
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình/Vào giáo trình →
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Giáo trình/Vào giáo trình →/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi/Vào lớp của tôi →
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lớp của tôi/Vào lớp của tôi →/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lịch sử học tập
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Lịch sử học tập/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Cài đặt tài khoản
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Cài đặt tài khoản/Text
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Đăng xuất
+[active] LearningPath/LearningCanvas/SafeArea/ScreenContainer/StudentHomeScreen/Đăng xuất/Text
+[active] LearningPath/LearningCanvas/SafeArea/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/Overlay
+[inactive] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/Shade
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Bắt đầu học
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Bắt đầu học/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Đóng
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — LevelDetailPanel/LevelDetail/Đóng/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Shade
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Tiếp tục học
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Tiếp tục học/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Rời bài
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ConfirmLeaveModal/Leave/Rời bài/Text
+[inactive] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Shade
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Thử lại
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Thử lại/Text
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Về đăng nhập
+[active] LearningPath/LearningCanvas/SafeArea/Overlay/modal — ErrorModal/Error/Về đăng nhập/Text
+[active] LearningPath/LearningCanvas/SafeArea/StudentBrandMark
+[active] LearningPath/LearningCanvas/SafeArea/StudentBrandMark/Star
+[inactive] LearningPath/LearningCanvas/Trang chính
+[active] LearningPath/LearningCanvas/Trang chính/Text
+[inactive] Prefab layout migration
+[active] Prefab layout migration/LearningCanvas
+[active] Prefab layout migration/LearningCanvas/SafeArea
+[active] Prefab layout migration/LearningCanvas/SafeArea/Background
+[active] Prefab layout migration/LearningCanvas/SafeArea/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Hiệu ứng: bật
+[active] Prefab layout migration/LearningCanvas/SafeArea/Hiệu ứng: bật/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Quay lại
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Quay lại/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Scroll
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Scroll/Viewport
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Scroll/Viewport/Content
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Scroll/Viewport/Content/HistoryRow
+[active] Prefab layout migration/LearningCanvas/SafeArea/ScreenContainer/Scroll/Viewport/Content/HistoryRow/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Shade
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Thử lại
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Thử lại/Text
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Về đăng nhập
+[active] Prefab layout migration/LearningCanvas/SafeArea/Overlay/Error/Về đăng nhập/Text
+[active] Prefab layout migration/UnitHeaderRow
+[active] Prefab layout migration/UnitHeaderRow/Card
+[active] Prefab layout migration/UnitHeaderRow/Text
+[active] Prefab layout migration/LevelNodeRow
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/CurrentPulse
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/Text
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/LockedIcon
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/LockedIcon/Loop
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/LockedIcon/Hole
+[active] Prefab layout migration/LevelNodeRow/LevelNode(Clone)/LockedIcon/Plate
+[active] Prefab layout migration/LevelNodeRow/Text
+[active] Prefab layout migration/LevelNodeRow/Text

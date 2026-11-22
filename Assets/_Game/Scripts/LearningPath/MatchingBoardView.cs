@@ -23,6 +23,9 @@ namespace GameGiaoDuc.Learning
   public int PairCount=>pairs.Count;
   public void Initialize(PathQuestionDto item,Action<MatchingPairDto[]> onSubmit)
   {
+   foreach(Transform child in leftColumn){child.gameObject.SetActive(false);Destroy(child.gameObject);}
+   foreach(Transform child in rightColumn){child.gameObject.SetActive(false);Destroy(child.gameObject);}
+   leftButtons.Clear();rightButtons.Clear();
    board=item;send=onSubmit;pairs.Clear();selected=null;locked=false;
    foreach(var card in item.left){var b=Instantiate(cardPrefab,leftColumn);b.GetComponentInChildren<TextMeshProUGUI>().text=card.text;b.onClick.RemoveAllListeners();b.onClick.AddListener(()=>SelectLeft(card.id));leftButtons.Add(card.id,b);}
    foreach(var card in item.right){var b=Instantiate(cardPrefab,rightColumn);b.GetComponentInChildren<TextMeshProUGUI>().text=card.text;b.onClick.RemoveAllListeners();b.onClick.AddListener(()=>SelectRight(card.id));rightButtons.Add(card.id,b);}

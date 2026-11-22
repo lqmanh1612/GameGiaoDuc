@@ -312,6 +312,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.MonsterBrawl.MonsterBrawlScreen
   theme: {fileID: 11400000, guid: a885ba767bccace4a870fae3e2a445bd, type: 2}
   sample: {fileID: 4900000, guid: dbe24d28ea1e3dd4796acb176520fa6f, type: 3}
+  authored: {fileID: 1232395779039168020}
 --- !u!4 &1232041872
 Transform:
   m_ObjectHideFlags: 0
@@ -324,9 +325,135 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 1232395779039168021}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &1232395779039168019
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1232041872}
+    m_Modifications:
+    - target: {fileID: 3331731404911310995, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_text
+      value: "Ch\xEDnh x\xE1c! C\xF3 n\xE2ng c\u1EA5p m\u1EDBi."
+      objectReference: {fileID: 0}
+    - target: {fileID: 4434699399844872487, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_text
+      value: A.  A
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_Pivot.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_Pivot.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_SizeDelta.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_SizeDelta.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6273462011327011508, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_Name
+      value: Monster Brawl UI
+      objectReference: {fileID: 0}
+    - target: {fileID: 8057826117154823645, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+      propertyPath: m_text
+      value: "Ch\u1ECDn n\xE2ng c\u1EA5p"
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+--- !u!114 &1232395779039168020 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8877716747730515745, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+  m_PrefabInstance: {fileID: 1232395779039168019}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71e258c13f54b8c4186f5134458c3fe5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.AuthoredUiLayout
+--- !u!224 &1232395779039168021 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 5377055867673105932, guid: a61de5e1d82eabf489696522ac799b19, type: 3}
+  m_PrefabInstance: {fileID: 1232395779039168019}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

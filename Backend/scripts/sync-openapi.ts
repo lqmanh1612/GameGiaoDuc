@@ -105,9 +105,10 @@ const card=object({id:{...text,minLength:1,maxLength:40},text:{...text,maxLength
 const board={type:{...text,enum:['MATCHING']},text:{...text,maxLength:4000},explanation:{...text,maxLength:4000},left:array(card,6),right:array(card,6),pairs:array(object({leftId:{...text,maxLength:40},rightId:{...text,maxLength:40}}),6)};
 const l={gameMode:{type:'string',enum:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS'],default:'CLASSIC_QUIZ'},title,description:{...text,maxLength:2000},unitId:uuid,sortOrder:order,quizSetRevisionId:{...uuid,nullable:true}};
 route('get','/cms/content','Private Teacher/Admin-owned topics(with units/levels/drafts), questions(drafts/latest revision), quizSets(items/publishedRevision/draftHash). Contains answer keys; NEVER use as learner DTO.');
-route('get','/cms/my-sets','Private owned set editors with title, hash, question drafts, sharing and dedicated-topic eligibility.');
-route('post','/cms/my-sets','Create a private set and dedicated CLASSROOM topic atomically. Client UUID permits create retries.',object({id:uuid,title}));
-route('get','/cms/my-sets/{id}','Owned set editor. Includes private answers for authoring.');
+route('get','/cms/my-sets','Private owned editors; scope=curriculum is Admin-only and lists all CURRICULUM sets. Editors include topicId, distribution, publishedRevisionId, title, hash, status, dedicated(editable), sharedClassIds and question drafts/answer keys.');
+paths['/cms/my-sets'].get.parameters=[{name:'scope',in:'query',required:false,schema:{type:'string',enum:['curriculum']}}];
+route('post','/cms/my-sets','Create an owned set. Without topicId creates a dedicated CLASSROOM Topic. Optional topicId requires Admin and an existing non-archived CURRICULUM Topic. Client UUID permits create retries.',object({id:uuid,title,topicId:uuid},['id','title']));
+route('get','/cms/my-sets/{id}','Owned editor or Admin CURRICULUM editor. Includes private answers for authoring.');
 route('post','/cms/my-sets/{id}/copy','Copy a legacy set into dedicated storage with private question drafts. Original stays referenced by existing levels.',object({id:uuid,expectedHash:{...text,minLength:64,maxLength:64}}));
 route('post','/cms/my-sets/{id}/save','Save entire ordered draft under set/question locks and expected hash. Shared questions use copy-on-write. At most100 questions.',object({
  title,expectedHash:{...text,minLength:64,maxLength:64},questions:array(object({id:uuid,value:{oneOf:[object(q,Object.keys(q).filter(k=>k!=='type')),object(board)]}}))
@@ -115,6 +116,7 @@ route('post','/cms/my-sets/{id}/save','Save entire ordered draft under set/quest
 route('post','/cms/my-sets/{id}/share','Validate and publish all questions and QuizSet revisions, then set exact owned active classes. Atomic transaction. Empty classes withdraw sharing. Hash mismatch409; invalid question422 with numbered errors.',object({
  expectedHash:{...text,minLength:64,maxLength:64},classroomIds:array(uuid)
 }));
+route('post','/cms/my-sets/{id}/publish-curriculum','Admin only. Require a PUBLISHED CURRICULUM Topic. Validate/publish all questions and set atomically with expectedHash. Return refreshed editor; no Topic/Unit/ClassTopic changes or automatic Level repin. Attach/publish a Level separately using existing versioned endpoints. Stale hash409; invalid content422.',object({expectedHash:{...text,minLength:64,maxLength:64}}));
 route('post','/cms/topics','Create owned DRAFT Topic and private metadata draft.',object({title,sortOrder:order}));
 route('post','/cms/units','Create DRAFT Unit in an owned Topic with a private metadata draft.',object({topicId:uuid,title,sortOrder:order}));
 for(const kind of ['topics','units']){
@@ -139,7 +141,7 @@ route('post','/cms/quiz-sets/{id}/archive','Archive under lock; new sessions blo
 route('post','/cms/levels','DRAFT Level + LevelDraft: Classic/TF rulesv1 fixed10/15s; Matching rulesv2 fixed5/45s/grace2000ms. Pass60.',object(l,Object.keys(l).filter(k=>k!=='gameMode')));
 route('post','/cms/levels/{id}/open-draft','Get owned LevelDraft or lazily copy published supported configuration');
 route('post','/cms/levels/{id}/draft','Save draft; same Topic; published move/reorder denied409',object({...l,version},[...Object.keys(l).filter(k=>k!=='gameMode'),'version']));
-route('get','/cms/levels/{id}/preview','Private {levelId,draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes');
+route('get','/cms/levels/{id}/preview','Private {levelId,quizSetId(nullable source set UUID),draft,problems[],availableCount,requiredCount,seconds,questions[]{revisionId,content,answerKey}}; first10 MCQ/TF or5 Matching boards. No scoring/progress writes');
 route('post','/cms/levels/{id}/publish','Validate parent publication/count/ownership and atomic LevelRevision/pointer/metadata + draft version',object({version}));
 
 route('get','/account','Student/Teacher own profile: user{id,username,displayName,role,verifiedEmail,emailVerifiedAt}; no hash/tokens');

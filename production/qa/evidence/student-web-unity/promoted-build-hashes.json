@@ -1,0 +1,81 @@
+{
+  "verifiedAt": "2026-11-22T19:19:02.760Z",
+  "passed": true,
+  "files": [
+    {
+      "build": "ReleaseWebGL",
+      "file": "Build\\WebGL.data",
+      "sha256": "790fa59ef5431d0bbf8c98fe5d341bcc9b8b41c850f3ac114ead4a655b9a5151"
+    },
+    {
+      "build": "ReleaseWebGL",
+      "file": "Build\\WebGL.framework.js",
+      "sha256": "e0836e254b111b31a57e0a8c3e09f28946c55f049ebb00ee2c63cd5d39456d4d"
+    },
+    {
+      "build": "ReleaseWebGL",
+      "file": "Build\\WebGL.loader.js",
+      "sha256": "8dc2fcf9593417cff07d3bb8f7c4fcaef72f0df75730a38a715df331c174a2a4"
+    },
+    {
+      "build": "ReleaseWebGL",
+      "file": "Build\\WebGL.wasm",
+      "sha256": "f1345c16f4e842838157a3264949394434fde9e8c5014219e0ef194de00011a2"
+    },
+    {
+      "build": "ReleaseWebGL",
+      "file": "index.html",
+      "sha256": "7799764aa677ac0bf2d0dcac49bef770799851d10c41c7f5f6b878ff3d066daf"
+    },
+    {
+      "build": "KnowledgeDefenseWebGL",
+      "file": "Build\\KnowledgeDefense.data",
+      "sha256": "6d6adb4fb23af7f0e9cf924f99d720758e8d8930382a7cbf3173d54ddde277c1"
+    },
+    {
+      "build": "KnowledgeDefenseWebGL",
+      "file": "Build\\KnowledgeDefense.framework.js",
+      "sha256": "e0836e254b111b31a57e0a8c3e09f28946c55f049ebb00ee2c63cd5d39456d4d"
+    },
+    {
+      "build": "KnowledgeDefenseWebGL",
+      "file": "Build\\KnowledgeDefense.loader.js",
+      "sha256": "8dc2fcf9593417cff07d3bb8f7c4fcaef72f0df75730a38a715df331c174a2a4"
+    },
+    {
+      "build": "KnowledgeDefenseWebGL",
+      "file": "Build\\KnowledgeDefense.wasm",
+      "sha256": "f1345c16f4e842838157a3264949394434fde9e8c5014219e0ef194de00011a2"
+    },
+    {
+      "build": "KnowledgeDefenseWebGL",
+      "file": "index.html",
+      "sha256": "d8dbe61c04c2d6abc643709055f7327b0c96ac83626e578295d7612cf6ff096f"
+    },
+    {
+      "build": "MonsterBrawlWebGL",
+      "file": "Build\\MonsterBrawl.data",
+      "sha256": "13425d7ee280477c7892d80cc2189fd69c1937d3a884ab2883c03cbe640d9efa"
+    },
+    {
+      "build": "MonsterBrawlWebGL",
+      "file": "Build\\MonsterBrawl.framework.js",
+      "sha256": "e0836e254b111b31a57e0a8c3e09f28946c55f049ebb00ee2c63cd5d39456d4d"
+    },
+    {
+      "build": "MonsterBrawlWebGL",
+      "file": "Build\\MonsterBrawl.loader.js",
+      "sha256": "8dc2fcf9593417cff07d3bb8f7c4fcaef72f0df75730a38a715df331c174a2a4"
+    },
+    {
+      "build": "MonsterBrawlWebGL",
+      "file": "Build\\MonsterBrawl.wasm",
+      "sha256": "f1345c16f4e842838157a3264949394434fde9e8c5014219e0ef194de00011a2"
+    },
+    {
+      "build": "MonsterBrawlWebGL",
+      "file": "index.html",
+      "sha256": "e8927648dc2c3d7dc32aeea7c4e6031df18e26cf1dc2478bc161bba2f5ade441"
+    }
+  ]
+}

@@ -133,6 +133,32 @@ of `Assets/` so Unity does not import them.
 
 ## Architecture and implementation rules
 
+### Unity visual authoring — user requirement2026-11-23
+
+The user requires Unity work to be visible and editable through Hierarchy.
+For future Unity visual work, author persistent screens, HUD, menus, modals,
+characters, environment and gameplay object templates as scene GameObjects or
+prefabs. Scene-level layout must be inspectable before Play: keep screen roots
+in the scene (inactive when appropriate), with clearly named children and
+serialized Inspector references. Prefab children must be inspectable in Prefab
+Mode; instantiate the relevant roots in scenes when scene-level preview is needed.
+Do not construct a complete persistent visual interface solely in runtime code
+or hide authored objects using HideInHierarchy. Preserve artist layout edits;
+scripts bind data/events and control visibility rather than overwrite layout.
+
+Dynamic API-driven lists, answer cards, enemies/projectiles and effects may
+instantiate authored prefabs as needed. Their templates must be editable before
+Play; live instances must appear under clearly named runtime parents in Play.
+Do not fabricate live API content or persist transient game state into a scene
+just to populate the editor Hierarchy. Provide clearly marked preview examples
+when needed, excluded from gameplay. Scripts/data/assets remain in Project and
+Inspector; CMS/backend are separate web/server components, not Unity GameObjects.
+
+This requirement establishes the authoring convention, not evidence that all
+existing scenes are converted. Inspect existing runtime-built UI before claiming
+compliance; migrate incrementally, preserving prefab GUIDs and gameplay behavior,
+and verify Edit Mode layout as well as runtime functionality.
+
 - Before changing authentication, scoring, progression rules or persisted data
   contracts, read `docs/architecture/adr-index.md` and ADR-0001 through ADR-0006.
   Do not silently replace accepted decisions. A change requires a superseding

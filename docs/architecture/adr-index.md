@@ -1,5 +1,11 @@
 # Architecture Decision Records
 
+[ADR0018](adr-0018-admin-curriculum-editor-proposed.md) ACCEPTED2026-11-22:
+Admin uses the shared inline question editor in an existing CURRICULUM Topic;
+publishes a set, then explicitly attaches/previews/publishes a Level on the same
+screen. Extends ADR0013's editor boundary without schema/auth/scoring changes.
+Set publication never automatically repins existing Levels or historical sessions.
+
 [ADR0017](adr-0017-account-recovery-proposed.md) ACCEPTED2026-11-22: optional
 verified email, automatic single-use reset, Student account settings; no manual
 Admin verification. EmailToken + nullable User email columns; cookie/CSRF/TTL and

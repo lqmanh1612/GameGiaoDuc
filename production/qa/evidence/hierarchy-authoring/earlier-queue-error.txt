@@ -1,0 +1,6 @@
+lp-play
+System.Exception: UI regression: TF two choices
+  at UiPrefabChecks+<>c__DisplayClass0_0.<Validate>b__0 (System.String name, System.Boolean value) [0x00020] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\UiPrefabChecks.cs:26 
+  at UiPrefabChecks.Validate () [0x00a96] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\UiPrefabChecks.cs:49 
+  at HierarchyAuthoring.CheckLearning () [0x006c7] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\HierarchyAuthoring.cs:184 
+  at HierarchyAuthoringQueue.Update () [0x000f4] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\HierarchyAuthoringQueue.cs:39 

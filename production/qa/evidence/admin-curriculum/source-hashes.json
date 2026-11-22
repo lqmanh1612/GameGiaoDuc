@@ -1,0 +1,51 @@
+{
+  "observedAtUtc": "2026-11-22T15:44:27.1775970Z",
+  "head": "31dd912e8de3fafe5c6710c18deb3caf2386562b",
+  "workingTree": "uncommitted scoped changes",
+  "files": [
+    {
+      "path": "Backend/src/my-sets.ts",
+      "sha256": "57047C041F0A7FF82D079A0063D881B2C1CBF31847D61EA5F8FB0787879F894F"
+    },
+    {
+      "path": "CMS/MySetsPanel.tsx",
+      "sha256": "5F86B679BD3E2943188739ADBB79146A6452B66EE0B23F6945B27E878C1B3E20"
+    },
+    {
+      "path": "CMS/CurriculumPlacement.tsx",
+      "sha256": "F3DDE569FBDBE63BDCEFBE0F71138823D008D0EC7E03BA75869995824F084A43"
+    },
+    {
+      "path": "CMS/src.tsx",
+      "sha256": "EDA782AAD657800E6A70D7D2577156A978A68540A9F1D534B8A37F033FDAE3E9"
+    },
+    {
+      "path": "CMS/style.css",
+      "sha256": "4106131273852EAB38B5AC5ECFB119F53BA7EE0E6F23D5C63082C44AE6A18FF9"
+    },
+    {
+      "path": "Backend/scripts/verify-admin-curriculum.mjs",
+      "sha256": "EDF6DD24DBF7045934A666A31783BC5CCE65AF36558F3FAC41C978CAF4203262"
+    },
+    {
+      "path": "Backend/scripts/verify-my-sets.mjs",
+      "sha256": "20704C87552E75DCBFE089F52981936159AFA1B169908CDD02BEDB9F0DA36B48"
+    },
+    {
+      "path": "Backend/scripts/verify-completion.mjs",
+      "sha256": "EC951BCF8D646357C588C55C14680F1DEBE296A15948699A7DA5357ECF33B5DA"
+    },
+    {
+      "path": "Backend/scripts/sync-openapi.ts",
+      "sha256": "A54CE4A365795C712F5B84000B99C492B333F182769AE60CA0F550E539A31CFC"
+    },
+    {
+      "path": "CMS/dist/app.js",
+      "sha256": "068BAC4CB7DC81C8323D94C34480BEE485F6807F7587A4F12F2697CDCB34F5EC"
+    },
+    {
+      "path": "CMS/dist/app.css",
+      "sha256": "F32641B6E3FA72ED200F4D1D56A01774C44734573134E2122F92A337899B4383"
+    }
+  ]
+}
