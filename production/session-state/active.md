@@ -2,6 +2,40 @@
 
 ## Web reference → Unity student UI — latest2026-11-23
 
+Original-web visual revision now Ready for Review locally: user rejected the
+first translation and explicitly confirmed the CMS owl/tri thức/two-card web
+screenshots. StudentWebFidelity retains authored references and uses web-sized
+type, compact raised actions, badges/borders, two-column login, dot art, scrolling
+and capped1280px density. Dedicated bundled StudentWebSans removes boldSpacing7;
+headings no longer truncate or wrap arrows. Source font settings retained.
+Wide background white; WebGL CSS-pixel density at125% display scaling. Native
+configuration is separated from registration. No auth/scoring/data contract change.
+
+Evidence production/qa/evidence/student-web-fidelity/report.md. Actual Editor16
+roots/51 existing checks plus Home/scroll/mask/reset/edited-URI checks pass20:19UTC.
+Invalid endpoint exception was fixed with deferred validation/current field lookup.
+Final production Windows132413789 bytes and LearningPath WebGL64905034 bytes,
+0 errors,20:33UTC. Visible Windows login inspected; native full authenticated
+gameplay not repeated. Final STUDENT_WEB_FIDELITY_PASS at deviceScaleFactor1.25:
+actual bootstrap/Home→curriculum/classes/history, logout→UI login, short-window
+scroll/click. QA DB removed. Earlier test assumed wheel jumped to bottom; fixed
+to click the observed CTA. Diagnostics retained, final player/result.json passed.
+
+Outputs Builds/StudentWebFidelity20261123. Only core ReleaseWebGL promoted to
+http://localhost:3100/game/; previous folder moved intact to
+Builds/BeforeStudentWebFidelity20261123 on verified D junction. No deletion/API
+restart/migration/seed on user DB. Delivery hashes and entry/loader/CMS/practice/
+CSRF checks pass. Ctrl+F5 to discard old cached payloads. Current native executable
+Builds/StudentWebFidelity20261123/Windows/GameGiaoDuc.exe (visible QA PID27408 when
+launched). Old Windows folders are previous UI. Arcade builds retained unchanged.
+
+Guide/spec/story updated. Helpers idle without explicit requests; StudentWebStyle
+delegates final layout to Fidelity. Original GDD/framework unchanged, no source
+ZIP repack. Human aesthetic acceptance/independent review/native full replay
+remain unclaimed; existing SMTP/hosting/other-machine gaps separate.
+
+The paragraphs below describe the first iteration, retained as historical context.
+
 User authorized the current student web UI as reference. Story016 Ready for
 Review locally, Standard/Guided with lean self-review. Teal/ink/mint/cream,
 rounded buttons/cards and project owl applied to authored Unity screens/arcade

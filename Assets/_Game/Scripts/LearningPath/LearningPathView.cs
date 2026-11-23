@@ -36,7 +36,7 @@ namespace GameGiaoDuc.Learning
   public void SetHomeAction(Action action){shell.home.onClick.RemoveAllListeners();shell.home.onClick.AddListener(()=>action());}
   public void Home(string name,Action curriculum,Action classrooms,Action history,Action logout,Action settings)
   {
-   var s=Show("home",ui.home);s.Text(0,"Xin chào, "+name);s.Click(0,curriculum);s.Click(1,classrooms);s.Click(2,history);s.Click(3,logout);s.Click(4,settings);
+   var s=Show("home",ui.home);s.Text(0,name);s.Click(0,curriculum);s.Click(1,classrooms);s.Click(2,history);s.Click(3,logout);s.Click(4,settings);
   }
   private UiScreen Show(string screen,UiScreen prefab)
   {
@@ -54,7 +54,8 @@ namespace GameGiaoDuc.Learning
    if(links)
    {
     links.Initialize(url);
-    links.accountHelp.text="Chưa có tài khoản? Chọn Đăng ký học sinh ở bên phải.";
+    links.accountHelp.text="Chưa có tài khoản?";
+    var extras=s.GetComponent<StudentLoginExtras>();if(extras)extras.Initialize(url);
     foreach(var text in s.GetComponentsInChildren<TextMeshProUGUI>(true))
     {
      if(text.text=="Dùng tài khoản học sinh do Admin cấp.")text.text="Đăng nhập để học theo giáo trình hoặc vào lớp.";

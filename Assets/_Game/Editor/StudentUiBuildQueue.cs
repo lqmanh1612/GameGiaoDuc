@@ -7,7 +7,7 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class StudentUiBuildQueue
 {
- const string Evidence=StudentWebStyle.Evidence;
+ const string Evidence=StudentWebFidelity.Evidence;
  static bool running;
  static StudentUiBuildQueue(){EditorApplication.update+=Tick;}
  static void Tick()
@@ -19,9 +19,7 @@ public static class StudentUiBuildQueue
    if(!File.Exists(Evidence+"result.txt"))throw new Exception("UI checks not complete.");
    Build(BuildTarget.StandaloneWindows64,"LearningPath","Windows/GameGiaoDuc.exe",null);
    Build(BuildTarget.WebGL,"LearningPath","WebGL","PROJECT:LearningPathQA");
-   Build(BuildTarget.WebGL,"KnowledgeDefensePrototype","KnowledgeDefense","PROJECT:KnowledgeDefense");
-   Build(BuildTarget.WebGL,"MonsterBrawlPrototype","MonsterBrawl","PROJECT:MonsterBrawl");
-   File.WriteAllText(Evidence+"build-result.txt","PASS Windows + three WebGL clients\n"+DateTime.UtcNow.ToString("o"));
+   File.WriteAllText(Evidence+"build-result.txt","PASS Windows + LearningPath WebGL; unchanged arcade builds retained\n"+DateTime.UtcNow.ToString("o"));
    File.Move(Evidence+"build.running",Evidence+"build.completed-"+DateTime.UtcNow.Ticks);
   }
   catch(Exception error){File.WriteAllText(Evidence+"build-error.txt",error.ToString());File.Move(Evidence+"build.running",Evidence+"build.failed-"+DateTime.UtcNow.Ticks);Debug.LogException(error);}
@@ -34,7 +32,7 @@ public static class StudentUiBuildQueue
   try
   {
    if(template!=null)PlayerSettings.WebGL.template=template;PlayerSettings.WebGL.compressionFormat=WebGLCompressionFormat.Disabled;
-   string output="Builds/StudentUi20261123/"+folder;Directory.CreateDirectory(Path.GetDirectoryName(output));
+   string output=StudentWebFidelity.BuildRoot+folder;Directory.CreateDirectory(Path.GetDirectoryName(output));
    File.AppendAllText(Evidence+"build-progress.txt","START "+folder+" "+DateTime.UtcNow.ToString("o")+"\n");
    var report=BuildPipeline.BuildPlayer(new BuildPlayerOptions{scenes=new[]{"Assets/_Game/Scenes/"+scene+".unity"},target=target,locationPathName=output,options=BuildOptions.None});
    File.AppendAllText(Evidence+"build-progress.txt",report.summary.result+" "+folder+" errors="+report.summary.totalErrors+" bytes="+report.summary.totalSize+"\n");

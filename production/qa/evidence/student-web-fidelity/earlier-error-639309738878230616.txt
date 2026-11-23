@@ -1,0 +1,11 @@
+checks
+System.Exception: lp-play
+System.UriFormatException: Invalid URI: The format of the URI could not be determined.
+  at System.Uri.CreateThis (System.String uri, System.Boolean dontEscape, System.UriKind uriKind) [0x0007b] in <21669058eef547deb03cf22e8499ee91>:0 
+  at System.Uri..ctor (System.String uriString) [0x00014] in <21669058eef547deb03cf22e8499ee91>:0 
+  at GameGiaoDuc.Learning.StudentLoginExtras.Initialize (System.String endpoint, System.Action`1[T] navigate) [0x00024] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Scripts\LearningPath\StudentLoginExtras.cs:18 
+  at GameGiaoDuc.Learning.LearningPathView.Login (System.String url, System.Action`3[T1,T2,T3] submit) [0x000ad] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Scripts\LearningPath\LearningPathView.cs:58 
+  at UiPrefabChecks.Validate () [0x00234] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\UiPrefabChecks.cs:33 
+  at HierarchyAuthoring.CheckLearning () [0x006dd] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\HierarchyAuthoring.cs:193 
+  at HierarchyAuthoringQueue.Update () [0x0015c] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\HierarchyAuthoringQueue.cs:41 
+  at StudentWebStyleQueue.Update () [0x00237] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\StudentWebStyleQueue.cs:39 

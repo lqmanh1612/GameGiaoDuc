@@ -1,0 +1,477 @@
+{
+  "files": [
+    {
+      "path": "Assets\\_Game\\Editor\\StudentUiBuildQueue.cs",
+      "sha256": "1209A63532026267F2D0CDC3D9FC5D4DEB305848C253389D2DDEF63D3303123C"
+    },
+    {
+      "path": "Assets\\_Game\\Editor\\StudentWebFidelity.cs",
+      "sha256": "480F10A45C5AA3315486A379E90AA4C1FA66FC2DAFC9D1D96F8CDCB7F1EE3501"
+    },
+    {
+      "path": "Assets\\_Game\\Editor\\StudentWebStyle.cs",
+      "sha256": "F848B16530EA8C04FA251A6879061D646214E820253A841307C35F8694C38CE6"
+    },
+    {
+      "path": "Assets\\_Game\\Editor\\StudentWebStyleQueue.cs",
+      "sha256": "6739B2513CEA7EEC61CE71F1701BD74AD1749DDBB1A029DDFC07E230431262E4"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\AuthScreen.prefab",
+      "sha256": "0364BB1655BFEB28E9622032AA00D3DA153601A0805A7BF83A7777BDF1F1791A"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\AuthScreen.prefab.meta",
+      "sha256": "E27AA36C0D936EBCEED2070B6FCF745677C5CEC057DE700A807BC1B0B99A869F"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ConfirmLeaveModal.prefab",
+      "sha256": "892502621743D1CA11C6F5D646EE1EDDA521A0C66ABE78DA71522C3382D6DCEA"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ConfirmLeaveModal.prefab.meta",
+      "sha256": "516D302F567D4C26B212AEADE782FE4C110B413847466F68F8065F84C3959BC8"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ErrorModal.prefab",
+      "sha256": "9F82F8A892AFD8E4FF543BCE7CBE8AE1266331F07C1544B55C398F361FC13243"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ErrorModal.prefab.meta",
+      "sha256": "B39A08A12A1ED26192C4E02756B52499287317E761A52116117C67E5AF659437"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\FeedbackScreen.prefab",
+      "sha256": "EB513BB87865669CB41F109D81F98BDD9E8D30EAA86AA06C0130E3063E30427F"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\FeedbackScreen.prefab.meta",
+      "sha256": "754FCBDB83A736D3218DB98F916E755DF145C4F15EE0A444ECE91B226E85F15B"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\HistoryRow.prefab",
+      "sha256": "58BF11B7A4EB180483AD5DD6289116361CD2E9FA7F93EE136E0A60704C84FBE4"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\HistoryRow.prefab.meta",
+      "sha256": "E4DE965626B23791C8C533A617409900F29D75A46C99C0228DC6E008EA47E1A9"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\HistoryScreen.prefab",
+      "sha256": "218E56F2B9EA3A16A59B631A276D6742E17CE57BD7D04E73A46E7474651D87B9"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\HistoryScreen.prefab.meta",
+      "sha256": "BBB416B281BD165D8E62BF5442C5D1A2C11D3C65919B640AEF34E7FFAC782B19"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningCanvas.prefab",
+      "sha256": "75DF5D44FF39D13A0AC5C3AC9897D35DCE711A0088486AF1ABE750096518D513"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningCanvas.prefab.meta",
+      "sha256": "CDEBD5BED5FCD9554FB1C2DD67550A0B5AE83D600EF9E17EE5BC0340892BF345"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningPathScreen.prefab",
+      "sha256": "664894483FC3E73E0646A5E9491F4907CF9B118A29495040549627BCD600A5B2"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningPathScreen.prefab.meta",
+      "sha256": "7C41ADABDE9163BC96D2CA0D988522277B757F5C1CA5F73F898F40BE77365165"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningUiCatalog.asset",
+      "sha256": "F97C1995330CD7546D03453415DA0D275BC23BC5749758B7A3F361246CAD4A65"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LearningUiCatalog.asset.meta",
+      "sha256": "6F6ABFC509986417D36A5847C3B2BC7DC1EAB2D29BE607065B519E1F943928B6"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LevelDetailPanel.prefab",
+      "sha256": "1E948E5BFEFC8880C8AFB6BFE2538594BF6F8F069B5BCF75C0E46FACB2FB49A3"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LevelDetailPanel.prefab.meta",
+      "sha256": "45886529577753FC7B77B26B7F85B216E77C0293C38500274E6E332DED2A9877"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LevelNodeRow.prefab",
+      "sha256": "B8DB29C3DD460AA46253E81E41F42187FC0559209B894CFB090387687D8BC688"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\LevelNodeRow.prefab.meta",
+      "sha256": "AB9F90F9C41A8D33508625E1FC085A1B6471088C36C99CBF97540C8FC4C48393"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingCard.prefab",
+      "sha256": "F629FF6330054DB0BC4646D7D5FBC8997F189A643060C8A0450020D717FF691B"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingCard.prefab.meta",
+      "sha256": "53CE7D79124EDA5D335ED7F28EDBD656676BA896ED4F27BD4EB0B3A956456187"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingFeedbackScreen.prefab",
+      "sha256": "411EFC08234A90719594F1EF8A49F62836E85039971F1D844EEB1EB1B2FCEAF8"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingFeedbackScreen.prefab.meta",
+      "sha256": "76F75268DD4ECC2E3CCB3FB31D3FCF651768F38852DD3B50AF2F3AD39F2D4A04"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingScreen.prefab",
+      "sha256": "C68C0949EE9C95CC9668FC3272831BCAB7F46A0A01E82AD0660544D1B2105AB7"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\MatchingScreen.prefab.meta",
+      "sha256": "D2D1D939D15A15188A41F8B095230BC1071B6E9A6EDA84402BDAC5449CD237C7"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\QuizGameplayScreen.prefab",
+      "sha256": "62529DF78622D7D022CF39A7F470F13C39344633288768560BB59029C9BD255F"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\QuizGameplayScreen.prefab.meta",
+      "sha256": "D03F6BEBBF0CAF44AFAEA4C7D7CA0D8693E1667FD67CB5B41A6C84925BC55DAC"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ResultScreen.prefab",
+      "sha256": "E2FE29F0CC1511A9314916808EF4A355D59EAE7FA779C719262FA601A5C5B2E4"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\ResultScreen.prefab.meta",
+      "sha256": "96866C6AE5337E1648A4E2FA976CEB09858E5CE79782ACBB9FE8130CCD03C5D3"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\SplashScreen.prefab",
+      "sha256": "70E8BB2BDD3946DBB848408A1A84242B28443B4E825B829C489DBEFC562A73F0"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\SplashScreen.prefab.meta",
+      "sha256": "99FB67505A9EC6C99BC46ECF09B370F143F7B10CC6F66094F5CED895E34CBCF3"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\StudentHomeScreen.prefab",
+      "sha256": "A499368524CF91799B2A69AD699A7307A7798A49ECFB3A786D3DD8BFB359538B"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\StudentHomeScreen.prefab.meta",
+      "sha256": "740D2A492D408564BBFDB678D331476F125283AF0052859A66BACEB08819F760"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TopicCard.prefab",
+      "sha256": "5DBFF564A906521B9DD2943A6336FF57AEC83A57A5ED497984DC4DAE182AB81A"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TopicCard.prefab.meta",
+      "sha256": "EE29938A04A224215111BF55F443A4BF8A107006FBE7726DDBFD94257B7923F1"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TopicSelectScreen.prefab",
+      "sha256": "4B066F1D63A9CB0DFE21152CDD2D118A033EEA447F4BC7066917C19C8A5DC0AF"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TopicSelectScreen.prefab.meta",
+      "sha256": "2C1948042ACDA3332EF8CED4732F9E8561ABAF307249EBB115DFB442B5072EE3"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TrueFalseScreen.prefab",
+      "sha256": "F9A888CEB772184CF03B295C696C1BF07DC222C120CB5E56637EC7987375359D"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\TrueFalseScreen.prefab.meta",
+      "sha256": "0A874E9B597A3953A90477B0E17948AA300FAD8E5A2804AE0829D20D78492B06"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\UnitHeaderRow.prefab",
+      "sha256": "14A78EB5F8FAB2CDBECDEAEC0A75E8B66B4C719215FE8A01AFCE71BE5C6095F1"
+    },
+    {
+      "path": "Assets\\_Game\\Prefabs\\UI\\Screens\\UnitHeaderRow.prefab.meta",
+      "sha256": "9FE1F69003F67FDA3DB0C677B542D763CC63BE600CD57AAA878F436BA45754CE"
+    },
+    {
+      "path": "Assets\\_Game\\Scenes\\LearningPath.unity",
+      "sha256": "CF72E88D9073A768CB3AED5099910BD18AD87B48A128EB96E06B5A892256D7DD"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\AuthoredUiLayout.cs",
+      "sha256": "D34784812484DB988594759821623248F0CD75071CF6757A9DB9F7F47FDAACD0"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\AuthoredUiLayout.cs.meta",
+      "sha256": "9714F468E97FFFAE39FAB2C24E25D5B87DD548B29750ECE9A2D840A5EBB6BF8A"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathController.cs",
+      "sha256": "C89BD7D42FCFECEF593648C5B629FF9D87C125FDF2D385CD6DF4EBC5ED14246E"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathController.cs.meta",
+      "sha256": "37BC54551E04A4CBA005695785BA0030E39C6F7081937961F6D9FC3E49C9508D"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathLayoutQa.cs",
+      "sha256": "413655819DB51D615BCAC0AAC0A1AF025A8B2389D63512F2A2F64A04B0135F33"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathLayoutQa.cs.meta",
+      "sha256": "C905F6B3D4EC371B610A19D3EE2D222A9920BEF469E945161DD0F81DF32F5901"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathView.cs",
+      "sha256": "3E52F3335F5BE14C5B9B63B006E4C34BFE836187D69B1A813D1B2E1EA6F5DAA8"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningPathView.cs.meta",
+      "sha256": "DC5BB3408EA88AE429CC24F8865093CF8200DC303C758F83D0826AC2DA9D4E57"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningSceneControls.cs",
+      "sha256": "70F9B2058B9D6341F41680EF778E08E66BF67FCE610F267E1CE8DFA75176FF8D"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningSceneControls.cs.meta",
+      "sha256": "E4A781C07D36D3D5640B43E944455AD6DE3BB3F76773A37D083C9CBF0567AC97"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningSceneScreens.cs",
+      "sha256": "9B6F3DBEE34EFFDC2912D38EFDFF1BD3BAAED0A8A2A54EDDC17C8B7B89CCB805"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningSceneScreens.cs.meta",
+      "sha256": "479288762B5E4A980A59D3122BDF5D78061153B12382111B959F41597BE0315D"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningTheme.cs",
+      "sha256": "1C36A6DE4E71C0EF936CDB18694FA09C95BC3E2640E4C83F0E4BBD8798D34A5F"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningTheme.cs.meta",
+      "sha256": "E00CF848BE3DA80621AEFC9DF4024CC5F0E7145C071A82C9E472EE90291C5152"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningUiCatalog.cs",
+      "sha256": "D9FFCCF64F9BEBE511FD7A35D42E9B1DE117C9BB47E2D579BCF26367A080B84A"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LearningUiCatalog.cs.meta",
+      "sha256": "DA468D2EA92EB0816F88BF62248F5F420D7A3298DA32AD3E69718C3AC84889F9"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LoginPortalLinks.cs",
+      "sha256": "8B58717E284476BC2EB9CD394C4C0D88F6A15CD1C203B85DA74262CEF882FCB0"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\LoginPortalLinks.cs.meta",
+      "sha256": "7FBAF7649467AD2F494A3A545E48FFCBA6E28E278E0502434BD8D05D64147C4F"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\MatchingBoardView.cs",
+      "sha256": "048E340522C47DB20C41E946BCC61E6938BF3C241289BB0D4455E802D11E2998"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\MatchingBoardView.cs.meta",
+      "sha256": "F38FE057FD37702C07D5735B5A0763580CF1532C7FE716E0F2BCF01401FB584E"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\MatchingLines.cs",
+      "sha256": "B65A27530B382CB039806A22169B2444FD258285211461C93402C969E0A30209"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\MatchingLines.cs.meta",
+      "sha256": "CC967CEAEF2044D84D79AB979E5608DB5899C5DE857A905C5DB9FBDEFCB57A85"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\PathDtos.cs",
+      "sha256": "7C2D135EE8D6895837F5B60834B0B269F474C2420EEC4480CCB34FEAFC36DAEE"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\PathDtos.cs.meta",
+      "sha256": "430E1F899D0D0E2F6842E30C0D433A511E894DB03A4B2ABBA9078BED79165F7C"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\StudentLoginExtras.cs",
+      "sha256": "D4EE31D78AC531D85E1BAB9A0BE0692180FBFEFEE63473C721759768C21C969E"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\StudentLoginExtras.cs.meta",
+      "sha256": "5F01A14B4A27378A5FC4C079CBAF5D7CEF73E9722298C7D7E31AA3CBCE9BB1FC"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\StudentViewportScale.cs",
+      "sha256": "3796B13D483024EAE6A031FBA212D7D0ABD9FB2C42C2BF5432D87EF2793E3483"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\StudentViewportScale.cs.meta",
+      "sha256": "891C51E1FFB680CE73094749814CB6509EBB3E1C0235C6802FCDE15E23F3AAF5"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiKit.cs",
+      "sha256": "5092CF571EE3999B1B2450BB4DB17EF0AA57985C09C1499D70DDB429F09BE44D"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiKit.cs.meta",
+      "sha256": "893B63D0C9D2756327CA73C5E3B22AA63985AB9C68206B4BFDEF72517B30FF64"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiPress.cs",
+      "sha256": "8760A74409593FE9DA51339137243B9321D9278E4E4FBEBD3CF2C0BFF4D101E2"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiPress.cs.meta",
+      "sha256": "47283E70CD66B54E8E8242AF70512740F88CD0E9DFF0FFF9B81B5BFFBB8C4CBD"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiPulse.cs",
+      "sha256": "B0182AAF7FADD7FFBF73A8649C7C8987BAAC6CBBCB4012812D993443DA8F2437"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiPulse.cs.meta",
+      "sha256": "B9B0ED4C66A5FD9125AC071970CB515FE30609EB7D857D81AB23C94398580CCE"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiScreen.cs",
+      "sha256": "A1992DC975CDEA33CAD8BBD6B80BF33700681E9A44F98CB3D49706B4964ADFBC"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiScreen.cs.meta",
+      "sha256": "F0A3E31ED883826D6E007C384782180076DF34FCEE72FC3FDC32ED4FBF58EB62"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiShell.cs",
+      "sha256": "4E97C0EBDB58DF6ACAF54E0F323CAB5C7FC3BCDD6A8DEB653FDB69B5C6F36AF0"
+    },
+    {
+      "path": "Assets\\_Game\\Scripts\\LearningPath\\UiShell.cs.meta",
+      "sha256": "D9C022C8DCBAA6BE142EC341F4F2707EB9004480CD2B46D6F57359BC913F6A2A"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Circle.png",
+      "sha256": "15CE3CEDC814641149D6C1FF426FC95562897B1EF5EFB5D25881D65B16C041A1"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Circle.png.meta",
+      "sha256": "939F21BE878E53D800770C32EC9F77C3F497288667A36F87EF44551C680315E3"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Fonts.meta",
+      "sha256": "F3AE320537D1FDB4AD0DA55CF0B82B1F03ED9FF0F93A6016A2C1BD9C28741521"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Fonts\\LearningSans.asset",
+      "sha256": "DFEF0F06352510B7CBC9ABDDE5BCE920BB4ECEF8DB0D60039F28FB5C0C9FEE74"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Fonts\\LearningSans.asset.meta",
+      "sha256": "3E052E1431A1B0AA8356EC6622A6570C1DBA80D42B0A6C38A9947B3C413FDAC6"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Fonts\\StudentWebSans.asset",
+      "sha256": "D33E65EC2F847D2CFD3F2A056A1242FE80EDF3BD8105B852952AFC8B207EBA2F"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Fonts\\StudentWebSans.asset.meta",
+      "sha256": "C2E9D928AF83F5E0A65F1577C7875D3B6EC2B4AB9547195A29CFEE4FD5FC399F"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\LearningTheme.asset",
+      "sha256": "266F94527BE6ACECD31EB193EAE2532CED6FDE130764FD4341F8A8C4216E4316"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\LearningTheme.asset.meta",
+      "sha256": "4B4DBA73EFB9EC0FEDE0C915BAA57CCB07BD8B5F1A4E1020254497DADDC4F8CC"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Rounded.png",
+      "sha256": "862485125A9DCF2D51B1CD98E7D3183D5FC42816D68EA95120D7C976F8D8D1FF"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Rounded.png.meta",
+      "sha256": "9B14A78FEC4B2CDC3AD46D4D928C7D987DA91FB84E13FE9583AC4F70E45C73EF"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Star.png",
+      "sha256": "A06FC1F6012CAED9B44B941D02D6510F9EBC4131D5825DB22440E2B93BB588BE"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\Star.png.meta",
+      "sha256": "583F9C32738D4EEF0FC2C641B84AA946EDDFF0E11233A8AAC2270804E48A3BD9"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentCardRounded.png",
+      "sha256": "0A5C467F8C052E73AA492830705B73ED652246794609788E198CD8A65C70C1EA"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentCardRounded.png.meta",
+      "sha256": "494D9CF336111987E267961C8F7D7BAE10518D9425EA51C492827A5C45556AC3"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentDots.png",
+      "sha256": "D145B32C60D8C1185F5D48B95BA3E4887C3A4439495C47F7A7AFD5075575969E"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentDots.png.meta",
+      "sha256": "14CF952A250260A3F07D6614AC3D8EE238DC69483D3EE1B18CE0FD76118C663A"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentOwl.png",
+      "sha256": "7D1BC832493331E0C77C04D0CC33E24BDB448CC3B4618599D88ACF5D5548ECB5"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentOwl.png.meta",
+      "sha256": "1C0401BFFB99D5430591B3445231D50C9F058E5D198A367F3E20FFA67459F9BD"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentRounded.png",
+      "sha256": "99BC2A12582747AA9202534019C5D78A9F753CC02744197D00782BFF57618399"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentRounded.png.meta",
+      "sha256": "CC00AD9F74A010F2F5B02A1C2A766B63C6DEB9F5608A8084D42614C27972CF47"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentSpark.png",
+      "sha256": "1C0BDD16A2121AA88B8CDF10F2FAE7AB3914A4D7AD7507F6EA44FD76A23DF420"
+    },
+    {
+      "path": "Assets\\_Game\\UI\\StudentSpark.png.meta",
+      "sha256": "088603557010058C9878CDF5FC0EE39DB9A2918728C17E4E5C8098157A309B83"
+    },
+    {
+      "path": "Assets\\WebGLTemplates\\LearningPathQA\\index.html",
+      "sha256": "ADCDBBD93967D26BCB2AF982D8BEC5FD1F238F0B59C3954A1900498F9A8757CB"
+    },
+    {
+      "path": "Assets\\WebGLTemplates\\LearningPathQA\\index.html.meta",
+      "sha256": "93C564CAD141B9AA3954E69A0715FF190A62608A10A0C14E3223E220FA91B565"
+    },
+    {
+      "path": "Backend\\scripts\\verify-completion.mjs",
+      "sha256": "E32B82BFFF621CD5A224D431103B1076957A6476DC86E5E8E9BBA0CDAE5F913A"
+    },
+    {
+      "path": "Backend\\scripts\\verify-student-web-fidelity.mjs",
+      "sha256": "86E0010D900E560A6C73070B589A8A733392FEEF94900F5E09D4D2F634ABD2C1"
+    },
+    {
+      "path": "design\\student-ui-web-unity.md",
+      "sha256": "2D3A75616FDCEE880C773A26420713EA34D793FD55ED885D20FAF37B92A10CCD"
+    },
+    {
+      "path": "docs\\unity-hierarchy-authoring.md",
+      "sha256": "0C36B144AF5CF1F024B8A95F32C717C84B1937411331A8FC6FF4C9A3A8EEFE74"
+    },
+    {
+      "path": "production\\epics\\learning-path-v2\\story-016-student-web-unity.md",
+      "sha256": "997BCA7EE94073334460A237289EDF8973CB2C288B1DA47267DE85239465B7FC"
+    },
+    {
+      "path": "production\\qa\\evidence\\student-web-fidelity\\report.md",
+      "sha256": "2BD642B83520ECAF97D1CC34427615EBEA05CD6BB6D702C9B43134364B8A3356"
+    }
+  ],
+  "recordedAtUtc": "2026-11-22T20:40:59.1947927Z"
+}

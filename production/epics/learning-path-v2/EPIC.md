@@ -42,7 +42,7 @@ See design/quick-specs/student-learning-flow.md; original GDD remains unchanged.
 | story-013-admin-curriculum-editor.md | UI/Integration | Ready for Review; ADR0018, Admin editor/Level publication and teacher regression observed |
 | story-014-simple-curriculum.md | UI/Integration | Ready for Review; chapter-first shared editor, publication/recovery and regressions observed |
 | story-015-hierarchy-authoring.md | UI/Integration | Ready for Review locally; three active scenes/prefabs; follow-up player rebuild and scoped verification recorded in Story016 |
-| story-016-student-web-unity.md | UI/Integration | Ready for Review locally; web visual reference/native Home, Windows startup and production WebGL navigation; served builds updated |
+| story-016-student-web-unity.md | UI/Integration | Ready for Review locally; revised to original web Home/login layout after user feedback; Windows startup and WebGL125% navigation/scroll verified, live/game updated |
 
 Latest2026-11-01: CMS/Classic and True/False technical gates complete. Matching
 ADR0008 explicitly accepted; Matching Windows/WebGL and shared history verified.

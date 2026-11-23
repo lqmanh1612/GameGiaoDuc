@@ -1,0 +1,4 @@
+START Windows/GameGiaoDuc.exe 2026-11-22T20:03:41.0760119Z
+Succeeded Windows/GameGiaoDuc.exe errors=0 bytes=132413789
+START WebGL 2026-11-22T20:06:19.7955226Z
+Succeeded WebGL errors=0 bytes=64905004

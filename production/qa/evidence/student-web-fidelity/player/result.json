@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "bootstrapHome": true,
+  "curriculumClassHistoryLogout": true,
+  "uiRelogin": true,
+  "shortViewportScrollAction": true,
+  "browserDeviceScaleFactor": 1.25,
+  "errors": []
+}

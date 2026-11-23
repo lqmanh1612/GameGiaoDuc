@@ -1,6 +1,6 @@
 # Story016 — Đồng bộ UI học sinh web và Unity
 
-Status: Ready for Review locally. User authorized2026-11-23. Standard/Guided, lean self-review.
+Status: Ready for Review locally — original web layout revision2026-11-23. Standard/Guided, lean self-review.
 Source: CMS/StudentHome.tsx, entry.css and practice.css; user selected current
 web student design as reference. Depends on Story015 observed authoring checks;
 formal independent review not implied. Existing ADR auth/scoring/data unchanged.
@@ -14,6 +14,28 @@ AC3: Modern student login, notification/modal/list/result styles; arcade HUD
 uses common branding/controls while preserving readable gameplay arena/actors.
 AC4: Editor compile/callbacks/visual checks, actual screenshots and current
 build limitations recorded. Preserve scene/prefab IDs and user work via backups.
+
+Revision acceptance: user rejected the first Unity visual translation and
+explicitly selected the original owl/tri thức web screenshots. Match their
+spacing, typography scale, compact raised actions, badges, bordered cards and
+two-column login. Use authored scrolling at shorter viewport heights rather
+than compressing the whole page into16:9. New evidence student-web-fidelity;
+the evidence below describes the first iteration, not approval of its aesthetics.
+
+Revision observed: dedicated bundled font with boldSpacing0, web-sized type,
+compact raised buttons/badges/borders, two-column login and authored scrolling;
+capped viewport density, white wide background and CSS-pixel WebGL layout.
+Actual Editor16 roots/51 existing callbacks plus Home/password/edited-URI checks
+pass. Final production Windows and LearningPath WebGL builds succeeded with0
+errors. Visible Windows login inspected; WebGL125% bootstrap/navigation/history,
+UI logout/relogin and short-window scroll action pass on disposable QA DB.
+New evidence production/qa/evidence/student-web-fidelity/report.md and delivery.json.
+Live/game updated; previous build preserved at Builds/BeforeStudentWebFidelity20261123.
+Windows: Builds/StudentWebFidelity20261123/Windows/GameGiaoDuc.exe. Other gameplay/
+arcade templates retained in this revision. Native full gameplay/independent
+review/human aesthetic acceptance not implied. No auth/scoring/data changes.
+
+## First iteration — retained evidence
 
 AC1 observed: common teal/ink/surface, rounded cards/buttons and Vietnamese TMP
 hierarchy; shared owl art, retained editable scenes/prefabs and artist overrides.

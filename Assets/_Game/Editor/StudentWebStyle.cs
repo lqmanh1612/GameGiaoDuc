@@ -117,7 +117,7 @@ public static class StudentWebStyle
    }
    foreach(var root in EditorSceneManager.GetActiveScene().GetRootGameObjects())Record(root);EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
   }
-  AssetDatabase.SaveAssets();EditorSceneManager.OpenScene("Assets/_Game/Scenes/LearningPath.unity");File.WriteAllText(Evidence+"applied.txt","PASS Student web design applied\n"+DateTime.UtcNow.ToString("o"));
+  AssetDatabase.SaveAssets();StudentWebFidelity.Apply();File.WriteAllText(Evidence+"applied.txt","PASS Student web design applied; original web layout revision follows\n"+DateTime.UtcNow.ToString("o"));
  }
  static Button Card(Transform parent,float x,float y,Color color,string number,string title,string body,string action)
  {

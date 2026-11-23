@@ -1,0 +1,2 @@
+PASS original web layout,16 roots, Home callbacks/scroll, password mask/link checks and shared51 interaction checks; unchanged arcade checks not repeated; screenshots captured
+2026-11-22T20:19:46.9376011Z

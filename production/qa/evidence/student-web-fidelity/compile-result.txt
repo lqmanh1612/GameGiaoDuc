@@ -1,0 +1,1 @@
+PASS runtime and Editor Roslyn exit0 using pinned installed Unity compiler/project references. Actual Editor16-root/51-callback plus mask/link/scroll checks and final production Windows/WebGL builds passed; see result.txt and build-result.txt.

@@ -13,6 +13,16 @@ LearningSceneScreens trên LearningPath giữ tham chiếu tới16 màn/popup.
 Trang chính học sinh dùng StudentHomeScreen.prefab. Mẫu màu/font/thẻ/nút theo
 design/student-ui-web-unity.md; Settings và chọn bộ/minigame vẫn mở phần web.
 
+Bản sửa bám sát web ngày2026-11-23: home/login dùng WebPage → Viewport → Content.
+Thẻ nằm trong Curriculum card/Classroom card; form đăng nhập trong Web form và
+hình minh họa trong Web illustration. Đây là phần cần chỉnh. Một số object bố
+cục cũ được giữ inactive để bảo toàn tham chiếu, không còn là giao diện đang dùng.
+Trang dài cuộn trong viewport; không thu nhỏ cả trang để vừa một khung16:9.
+Canvas/SafeArea co giãn theo chiều cao. Nút, input và binding hiện có được giữ.
+StudentWebSans dùng font đã có trong dự án, bỏ giãn chữ đậm của mẫu cũ. Có thể
+chỉnh font qua TMP trong Inspector. Menu Match Original Student Web Layout áp
+lại bố cục bản web đã chọn; không dùng menu này cho những sửa nhỏ hằng ngày.
+
 Bật một màn bằng checkbox Active trong Inspector và tắt các màn khác để xem.
 Để sửa popup, bật cả Overlay và popup cần chỉnh. Khi Play, controller tự chọn
 màn cần hiển thị; không xóa và tạo lại root màn hình nữa.

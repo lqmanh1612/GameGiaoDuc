@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "verifiedAt": "2026-11-22T20:37:29.923Z",
+  "files": [
+    {
+      "file": "Build\\WebGL.data",
+      "sha256": "4557efa6a8779a078cf2feab288b097fbe7100d016a86871d74360fa1727f4a5"
+    },
+    {
+      "file": "Build\\WebGL.framework.js",
+      "sha256": "e0836e254b111b31a57e0a8c3e09f28946c55f049ebb00ee2c63cd5d39456d4d"
+    },
+    {
+      "file": "Build\\WebGL.loader.js",
+      "sha256": "5b2056d21bd8a791c157b1024b8d207f098a7cd44950fd68411049a04eb17120"
+    },
+    {
+      "file": "Build\\WebGL.wasm",
+      "sha256": "00fae762396b9fe9a5a800c81f704f5d7ac1c1b6d7d4c38e772be0f13d49b81f"
+    },
+    {
+      "file": "index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    }
+  ]
+}
