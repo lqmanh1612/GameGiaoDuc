@@ -9,5 +9,6 @@ namespace GameGiaoDuc.Learning
         public TextMeshProUGUI status;
         public Button motion;
         public Button home;
+        public Button account;
     }
 }

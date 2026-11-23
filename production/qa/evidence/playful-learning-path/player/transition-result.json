@@ -1,0 +1,31 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T08:52:17.065Z",
+  "origin": "http://localhost:3100",
+  "topicId": "5b39f746-9b1b-4e92-a288-918f3612da73",
+  "initialLocks": [
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "afterLv1": [
+    true,
+    true,
+    false,
+    false,
+    false
+  ],
+  "lv1Result": {
+    "sessionId": "fd322b7b-ba88-4def-88ed-2912025f2ea5",
+    "stars": 3,
+    "accuracy": 100,
+    "score": 1775
+  },
+  "continueShowsNextDetails": true,
+  "lv2Started": true,
+  "shortViewportPathAndDetail": true,
+  "reservedAccountFixture": "Backend/.runtime/mvp-acceptance.json",
+  "errors": []
+}

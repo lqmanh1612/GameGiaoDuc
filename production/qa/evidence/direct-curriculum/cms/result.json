@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T09:47:45.192Z",
+  "origin": "http://localhost:3100",
+  "studentUiLoginRedirectsToGame": true,
+  "accountLogoutReloginRedirectsToGame": true,
+  "legacyStudentHomeRedirectsToGame": true,
+  "settingsAndHistoryRemainDirectPages": true,
+  "teacherAdminCmsRetained": true,
+  "errors": []
+}

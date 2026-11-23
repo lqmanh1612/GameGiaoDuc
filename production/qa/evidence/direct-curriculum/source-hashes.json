@@ -1,0 +1,54 @@
+[
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/LearningPathController.cs",
+    "sha256": "043963C1E22CADB3B06B9D25F7C487D63E86CAED325D028402470686773219FB"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/LearningPathView.cs",
+    "sha256": "A52324600DC4620A06A76AE737D8F67ED465073C58EA5285379C0B008870A468"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/UiShell.cs",
+    "sha256": "D2B32CA50DA16B8B7C26785DED265FE130B3917761D476317C62D0EEA973C6E6"
+  },
+  {
+    "path": "Assets/_Game/Editor/DirectCurriculumAuthoring.cs",
+    "sha256": "84F06081A8CB3F2379A5D1E6640231D390C45BC6173F03BA15A3890CEC84B6A3"
+  },
+  {
+    "path": "Assets/_Game/Editor/DirectCurriculumBuild.cs",
+    "sha256": "5BEB880BF064614E7C696332F78909BCEC19D13C8A1CD36C7C392C86193B212B"
+  },
+  {
+    "path": "Assets/_Game/Scenes/LearningPath.unity",
+    "sha256": "536FD64FAEE93943041D04D4E08924CCDF68D672922FB75D94D3A07FC88FAC9C"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/LearningCanvas.prefab",
+    "sha256": "A703D7A3F8324D1666CF1661FC457FF41ABD111C21647B0FAF8CFAB7D2F35FD4"
+  },
+  {
+    "path": "CMS/src.tsx",
+    "sha256": "928435D43BD2D1B90637C9C3D6151905FB76136EEE8213886472F1F2CDA07B38"
+  },
+  {
+    "path": "CMS/StudentHome.tsx",
+    "sha256": "AC25082F57381D7E6E83EC8DF9FC5E2AC355E99D3DB8842B6745A54910EEE2FE"
+  },
+  {
+    "path": "Backend/scripts/verify-direct-curriculum.mjs",
+    "sha256": "29C80A9376AE9E3C9DB595A10CA6CE3D54FA56FF712B1D38B5199DFFE7E29172"
+  },
+  {
+    "path": "Backend/scripts/verify-direct-curriculum-play.mjs",
+    "sha256": "EA62A748ACD2C3EB6B6CEEEAE5EFCED1645C103ABDB2C50B389E4844EC5C9B8A"
+  },
+  {
+    "path": "Backend/scripts/verify-direct-cms-entry.mjs",
+    "sha256": "61903698C02108EE48FD34CEC8BBF23EC7B1384D861AEE0AF2C0A533540B5E76"
+  },
+  {
+    "path": "Backend/scripts/verify-direct-delivery.mjs",
+    "sha256": "DA260DEF0514B8A6C89788CDBC402D9A745FA61933A20382B7E51186108C8D7E"
+  }
+]

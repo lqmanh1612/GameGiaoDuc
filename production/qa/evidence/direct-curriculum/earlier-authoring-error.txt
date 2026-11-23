@@ -1,0 +1,5 @@
+
+System.NullReferenceException: Object reference not set to an instance of an object
+  at DirectCurriculumAuthoring.Header (GameGiaoDuc.Learning.UiShell shell, GameGiaoDuc.Learning.LearningTheme theme) [0x00000] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\DirectCurriculumAuthoring.cs:18 
+  at DirectCurriculumAuthoring.Apply () [0x0005d] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\DirectCurriculumAuthoring.cs:40 
+  at DirectCurriculumChecks.Tick () [0x00081] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\DirectCurriculumAuthoring.cs:69 

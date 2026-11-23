@@ -6,11 +6,35 @@ Mở từng scene để chỉnh, không cần Play để thấy cấu trúc giao
 
 ## Learning Path
 
+Điều hướng mới ngày2026-11-23: sau đăng nhập hoặc khôi phục phiên, học sinh vào
+thẳng danh sách Giáo trình (TopicSelectScreen), không qua màn hai thẻ Home nữa.
+Nút header Giáo trình trở về danh sách; Lớp của tôi/Lịch sử giữ trên danh sách,
+Student account trên SafeArea mở `/cms/#student/settings`. Trong lộ trình, mục
+Tài khoản trên sidebar mở cùng trang đó. Web login cũng chuyển sang `/game/`;
+Settings và `/cms/#student/history` là hai trang phụ riêng, không còn hai thẻ.
+StudentHomeScreen.prefab/màn home cũ vẫn giữ inactive để bảo toàn tài sản/tham
+chiếu, không phải màn cần chỉnh cho luồng hiện tại. Menu Skip Intermediate
+Student Home cập nhật binding header này; chỉ chạy khi muốn áp lại thiết lập.
+
+Bản lộ trình vui nhộn đã được người dùng duyệt ngày2026-11-23: các phần chỉnh
+là LearningPathScreen → Learning navigation / Progress card / Learning companion;
+UnitHeaderRow → Chapter banner; LevelNodeRow → Raised base / Next lesson hint /
+Achievement stars; ResultScreen → Lesson celebration; LevelDetailPanel → Lesson
+introduction. Đây là object/prefab thật, không phải ảnh chụp nguyên màn hình.
+JoyfulPathScreen giữ các vị trí tương đối của nhóm5 bài, chiều cao nhóm và mẫu
+đường nối. Các bài API dài hơn5 tự xuống nhóm tiếp theo và cuộn trong viewport.
+JoyfulLevelNode chỉ gắn màu, biểu tượng và trạng thái theo dữ liệu API.
+StudentPathCompanion là sprite linh vật mới; StudentOwl cũ vẫn giữ cho Home/login.
+Menu Apply Approved Playful Learning Path chủ động áp lại thiết kế này, có
+backup; không dùng để lưu những chỉnh sửa Inspector nhỏ vì sẽ đặt lại bố cục.
+Menu Check Approved Playful Learning Path chạy fixture tạm trong Play Mode;
+không ghi nội dung mẫu hay tiến độ vào database. Runner chỉ chạy khi có yêu cầu.
+
 Mở LearningPath → LearningPath → Canvas (UiShell) → Body.
 Các màn home, login, topics, classrooms, path, question, True/False, Matching,
 feedback, result, history, splash có sẵn dưới Body. Các popup nằm dưới Overlay.
 LearningSceneScreens trên LearningPath giữ tham chiếu tới16 màn/popup.
-Trang chính học sinh dùng StudentHomeScreen.prefab. Mẫu màu/font/thẻ/nút theo
+Màn Home lịch sử dùng StudentHomeScreen.prefab. Mẫu màu/font/thẻ/nút theo
 design/student-ui-web-unity.md; Settings và chọn bộ/minigame vẫn mở phần web.
 
 Bản sửa bám sát web ngày2026-11-23: home/login dùng WebPage → Viewport → Content.

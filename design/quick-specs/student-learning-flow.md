@@ -1,17 +1,25 @@
-# Luồng học sinh — thiết kế hiện hành, 22/11/2026
+# Luồng học sinh — thiết kế hiện hành, cập nhật 23/11/2026
 
 Status: Authorized by the user. Addendum to the external GDD v2.0; preserve the original.
 Governing decisions: ADR0002/0003/0004/0011/0012/0013/0015. No schema/scoring changes.
 
 ## Luồng chính
 
-Trang vào → Đăng nhập → Trang chính học sinh → Lớp của tôi → Chọn lớp →
-Bộ câu hỏi → Chọn trò → Chơi → Kết quả → Ôn lại câu sai / Chơi lại / Về bộ.
-Giáo trình của Admin tiếp tục có lối vào riêng và luật điểm/sao/mở khóa riêng.
+Trang vào → Đăng nhập → Giáo trình. Theo yêu cầu mới của người dùng, bỏ màn
+trung gian hai thẻ Giáo trình/Lớp của tôi trên cả web và Unity.
+
+Từ danh sách Giáo trình: chọn giáo trình → lộ trình → bài học → kết quả → bài
+tiếp theo/về lộ trình; giữ luật điểm/sao/mở khóa chính thức.
+
+Hoặc chọn Lớp của tôi → Chọn lớp → Bộ câu hỏi → Chọn trò → Chơi → Kết quả →
+Ôn lại câu sai / Chơi lại / Về bộ. Luyện tập vẫn tách khỏi điểm/sao/mở khóa.
+Tài khoản mở riêng `/cms/#student/settings`; lịch sử luyện tập ở
+`/cms/#student/history`, không quay lại màn hai thẻ. Giữ trang vào/đăng ký/
+đăng nhập/khôi phục khi chưa có phiên; phiên sẵn có vào thẳng Giáo trình.
 
 | Màn | Thông tin và hành động chính |
 | --- | --- |
-| Lớp của tôi | Tên lớp, nhập mã một lần, chọn lớp, về trang chính |
+| Lớp của tôi | Tên lớp, nhập mã một lần, chọn lớp, về Giáo trình |
 | Bộ câu hỏi | Tên bộ, giáo viên, chọn bộ; danh sách rỗng có hướng dẫn |
 | Chọn trò | Mô tả, số câu/loại tương thích, nút chơi; lý do trò bị khóa |
 | Chơi quiz | Tên bộ, vị trí câu, phản hồi/giải thích, trạng thái đã lưu; về bộ |

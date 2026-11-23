@@ -1,0 +1,98 @@
+[
+  {
+    "path": "Assets/_Game/Editor/PlayfulLearningPathAuthoring.cs",
+    "sha256": "D23BCBCF55C57559030B20D0604CB6B3D8C5BFF25A1A12F65348EF44503773F3"
+  },
+  {
+    "path": "Assets/_Game/Editor/PlayfulLearningPathBuild.cs",
+    "sha256": "25B07768591253C135143BFFCF193270DC375FA9E1960524752ECB50AFEB2B28"
+  },
+  {
+    "path": "Assets/_Game/Editor/PlayfulLearningPathChecks.cs",
+    "sha256": "D7782B687F1AE83F9668C52B66C8A8E0F43E71DFE26133BCEE5363DA929CDBED"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/LearningPathConnector.prefab",
+    "sha256": "F456AA7176600485B4098AE93D2A8611E143E61E28E7783E1127B4BD99F8BCBF"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/LearningPathScreen.prefab",
+    "sha256": "690E2772E2D43DDF783650A176F18BF40EAEE2F25078EA1024611718761084C1"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/LevelDetailPanel.prefab",
+    "sha256": "64727F806CABDE4956D416497BB9510F59B55BF5AA438708F50F73B92E44017E"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/LevelNodeRow.prefab",
+    "sha256": "5622AE6FF9EC1AC4CC371FE8D015C94D8819C63D523AD08E83C23505D49ABF9B"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/ResultScreen.prefab",
+    "sha256": "6AD2E94018869472707BAED601C79A071E0A831E5394A0493AF1F41E83C81979"
+  },
+  {
+    "path": "Assets/_Game/Prefabs/UI/Screens/UnitHeaderRow.prefab",
+    "sha256": "FF43346FB4AB1BBB492B69DEC656AEAFC7949F5BC18E662772B1105A495AD9CA"
+  },
+  {
+    "path": "Assets/_Game/Scenes/LearningPath.unity",
+    "sha256": "943A4D4C1D76714456BD69656B1E8653B9D010494E54EE8CFBEA5EFFB7A1D3D6"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/JoyfulLevelNode.cs",
+    "sha256": "2B71096C813B5E131C8CAB7C972C520814AA8B5D30CB9EE5EBE7B8E0799E7838"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/JoyfulPathScreen.cs",
+    "sha256": "FA741E15B182A501DC8D6F8E96B34FAF8CCA1ABF9A652B5976F521A01B51F3C3"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/LearningPathController.cs",
+    "sha256": "C3DC5FA51D2A45A33DEEF833877B4ED8A42DF62FDD3980C6AEF142FA9A7D065D"
+  },
+  {
+    "path": "Assets/_Game/Scripts/LearningPath/LearningPathView.cs",
+    "sha256": "35B20E7F79F6CFA21A50B7E9FF96A1511ED2D068949B74CADF74D2E37A9CF89D"
+  },
+  {
+    "path": "Assets/_Game/UI/PathCompletedCheck.png",
+    "sha256": "56C40A643976154518E4EFBD36758858FDD7203CAF53201DFE3EFE778E6DB7D6"
+  },
+  {
+    "path": "Assets/_Game/UI/PathDashes.png",
+    "sha256": "AC639F2542ACBF99113642BB271B7F68992095030AC1EFEE9F3FBD868CE023A3"
+  },
+  {
+    "path": "Assets/_Game/UI/PathLocked.png",
+    "sha256": "6EBDEC47C8FA41CBA5E15A2DD11DF3A0A8FF2CA58BA91A1C6B8E7FDA68CD8715"
+  },
+  {
+    "path": "Assets/_Game/UI/PathNavAccount.png",
+    "sha256": "34F951FF95B6931F7099D5AE642C39F71212CC88E4914BA870FA8D0700CFB5FE"
+  },
+  {
+    "path": "Assets/_Game/UI/PathNavBook.png",
+    "sha256": "70B6A5E388DB3007CFB99B04222E9D34890F94464CB15C6EDED6086E75631976"
+  },
+  {
+    "path": "Assets/_Game/UI/PathNavClass.png",
+    "sha256": "1FB89A27020DBFD2B567D38C715F89D1FB063E8BAABC43CC85AC8B70FCB6B066"
+  },
+  {
+    "path": "Assets/_Game/UI/PathNavHistory.png",
+    "sha256": "EBBE27509A017D34B401C0C8D5264B865835D03BE6DBEC6868271981278D7E1F"
+  },
+  {
+    "path": "Assets/_Game/UI/StudentPathCompanion.png",
+    "sha256": "E05BB6614FDCA4AD30C98EA71A51E92AF6BEA1CCDF5B0B256913735E69291C3E"
+  },
+  {
+    "path": "Backend/scripts/verify-playful-delivery.mjs",
+    "sha256": "3E4A86FDBDF79442EA93327B05472B0B7B5A467FAF9F15E7089C7DD9BCDA5DDB"
+  },
+  {
+    "path": "Backend/scripts/verify-playful-learning-path.mjs",
+    "sha256": "AFFD2AE5C861106B98D0A58CAF99B2ADB900FA59DB562D6E8BAD3C7C561EAAF5"
+  }
+]

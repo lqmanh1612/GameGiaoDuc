@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T07:19:04.026Z",
+  "topicId": "5b39f746-9b1b-4e92-a288-918f3612da73",
+  "unitId": "92ce592f-7688-4326-83f5-cfb194365a08",
+  "title": "Toán cơ bản – Hành trình 5 bài",
+  "levels": [
+    {
+      "id": "555c0eaa-b7b5-4cb6-a525-09ecc5a237a1",
+      "title": "LV1 · Cộng trừ trong phạm vi 20",
+      "quizSetId": "62c39c71-b55d-4e25-91f2-d5def92756bf",
+      "questions": 10
+    },
+    {
+      "id": "fccccc03-3ad3-4c77-85b5-b1f5ac88be2a",
+      "title": "LV2 · Nhân chia cơ bản",
+      "quizSetId": "608b5c49-1e6d-4e69-bbb5-6d35a785b7b0",
+      "questions": 10
+    },
+    {
+      "id": "f482aacc-1c49-44f3-a7f7-d99a1371c198",
+      "title": "LV3 · Làm quen với phân số",
+      "quizSetId": "796e4fd8-611b-4735-bab4-0e165d8ee189",
+      "questions": 10
+    },
+    {
+      "id": "365ef184-136c-46e2-9591-39e663f767ef",
+      "title": "LV4 · Hình học và đo lường",
+      "quizSetId": "7f4c8816-0b35-41bf-a1e7-41768a12e7e6",
+      "questions": 10
+    },
+    {
+      "id": "de821099-d52f-4e70-a8a5-13fad789127f",
+      "title": "LV5 · Thử thách tổng hợp",
+      "quizSetId": "bbe36e95-55e0-4c1a-b362-2fb6677eccd0",
+      "questions": 10
+    }
+  ],
+  "preexistingContentPreserved": {
+    "topics": true,
+    "questions": true,
+    "quizSets": true
+  },
+  "playDataBefore": [
+    {
+      "table": "GameSession",
+      "count": 36,
+      "sha256": "21e3325f187090cdd95f8649ea932e957deda774a5ad1976f1cd6c0ae2e776aa"
+    },
+    {
+      "table": "UserLevelProgress",
+      "count": 14,
+      "sha256": "bbd6904a03a5a3c2ad3da0698bc33196ab204c1fa6689775e878ba06b3b1bd14"
+    },
+    {
+      "table": "PracticeRun",
+      "count": 2,
+      "sha256": "4685f3ad8ac62100f0091cf882b7fff08ab056ec45894ccea806d0f220a5d61b"
+    }
+  ],
+  "playDataAfter": [
+    {
+      "table": "GameSession",
+      "count": 36,
+      "sha256": "21e3325f187090cdd95f8649ea932e957deda774a5ad1976f1cd6c0ae2e776aa"
+    },
+    {
+      "table": "UserLevelProgress",
+      "count": 14,
+      "sha256": "bbd6904a03a5a3c2ad3da0698bc33196ab204c1fa6689775e878ba06b3b1bd14"
+    },
+    {
+      "table": "PracticeRun",
+      "count": 2,
+      "sha256": "4685f3ad8ac62100f0091cf882b7fff08ab056ec45894ccea806d0f220a5d61b"
+    }
+  ]
+}

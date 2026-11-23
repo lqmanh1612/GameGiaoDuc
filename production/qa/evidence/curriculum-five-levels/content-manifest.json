@@ -1,0 +1,98 @@
+{
+  "title": "Toán cơ bản – Hành trình 5 bài",
+  "sets": [
+    {
+      "id": "62c39c71-b55d-4e25-91f2-d5def92756bf",
+      "title": "LV1 · Cộng trừ trong phạm vi 20",
+      "questionIds": [
+        "af51032a-de8b-4b70-a65f-3e8e19c78b84",
+        "c82dad46-9bd3-487e-ab1f-372624fb1be0",
+        "6a76a074-927a-40ba-8a6f-46ff2d0d6f2e",
+        "0ac0ca3b-99a0-4294-bfb4-2feaf3f3c02e",
+        "0e07df20-a697-40fe-9488-830709769e31",
+        "090ac135-72a2-4070-b775-1f60b2b4ac6d",
+        "97a976de-1b26-4566-a54c-eb766197ceb5",
+        "8353ed06-4c8d-4fd3-a080-43f3ce29ebef",
+        "a2906e01-9e38-4033-a168-6af4fa4d41db",
+        "796720c5-a0f5-4edd-951a-206e9092f6f4"
+      ],
+      "quizSetRevisionId": "ef688419-3362-490b-8310-de1ba4205393",
+      "levelId": "555c0eaa-b7b5-4cb6-a525-09ecc5a237a1"
+    },
+    {
+      "id": "608b5c49-1e6d-4e69-bbb5-6d35a785b7b0",
+      "title": "LV2 · Nhân chia cơ bản",
+      "questionIds": [
+        "6a3e821d-e063-435a-95d4-326aa2b177dc",
+        "03d4752f-373d-4d3f-835c-e6a183835444",
+        "a9b10e7a-7f42-4600-82a9-83df288cc3b0",
+        "1c00b1bf-fde0-40e7-83a8-12bfff2e28b7",
+        "356d3bdb-02ea-4cc6-9b2b-b2cb3e6fe382",
+        "8b0b62b7-bd2e-4c94-8f16-e0c04e9be8d2",
+        "86cb27de-6e12-4de0-a84c-3da204d745d5",
+        "cddb3fa9-cae1-457c-8632-6639d991468e",
+        "7bb4a244-da55-4b12-81ec-8f83d371b034",
+        "1ebebdaa-98ed-4931-a01b-a6a85d530144"
+      ],
+      "quizSetRevisionId": "2f437678-22c9-4002-b9de-5ba8a004db91",
+      "levelId": "fccccc03-3ad3-4c77-85b5-b1f5ac88be2a"
+    },
+    {
+      "id": "796e4fd8-611b-4735-bab4-0e165d8ee189",
+      "title": "LV3 · Làm quen với phân số",
+      "questionIds": [
+        "5cc76e44-4b8e-46f9-86cd-29cac73008cc",
+        "204e7abf-30b3-49b0-804e-e6fb014d93fe",
+        "51463fc8-dfff-4b9d-956a-99b4b0865ce2",
+        "05d5bb8d-0b04-4828-bb95-5fbe7439c460",
+        "78d5ee3b-7a00-4aed-9b82-4b9ca1b3256c",
+        "25c37957-dc58-4484-b050-35a27c66cec5",
+        "63baaf12-aa8a-4409-8a15-40af2d62643e",
+        "374ced11-2283-4d70-aa96-708d61c748f4",
+        "96acce1c-6778-4147-93b9-a30383f36f78",
+        "365415ed-8a57-4f26-8f11-6d2348dd0b8f"
+      ],
+      "quizSetRevisionId": "cee4de73-60e7-41ad-9403-62f3a904e8b7",
+      "levelId": "f482aacc-1c49-44f3-a7f7-d99a1371c198"
+    },
+    {
+      "id": "7f4c8816-0b35-41bf-a1e7-41768a12e7e6",
+      "title": "LV4 · Hình học và đo lường",
+      "questionIds": [
+        "25def66e-0579-4c52-bbe1-ec356f809a17",
+        "d12f3746-115a-4e79-8c94-9b3fef851fe3",
+        "1a43c1d5-4d10-4786-bf55-f872c6f2f409",
+        "e9f555d6-3adb-4d70-9b82-e597689296ae",
+        "dfdb1fdc-bfd4-4bfb-b18f-9a0350a4f7c2",
+        "6ff6c59b-4e6c-4f14-b22c-b5867f8c7737",
+        "c868ef3b-84e5-4a26-b656-66760f02cb32",
+        "3fc51bbf-5c72-4d73-b239-39dad521226f",
+        "547fedc1-fbee-4d0b-aed1-e8b2946099da",
+        "3104834f-2ec2-4506-9545-ab99d91f00f5"
+      ],
+      "quizSetRevisionId": "19914468-2934-4ae6-a6f0-22a8b6cedf6d",
+      "levelId": "365ef184-136c-46e2-9591-39e663f767ef"
+    },
+    {
+      "id": "bbe36e95-55e0-4c1a-b362-2fb6677eccd0",
+      "title": "LV5 · Thử thách tổng hợp",
+      "questionIds": [
+        "ccdd80e2-cdfa-46cd-8171-57c2920697f0",
+        "0d3d5afa-7ab5-41ae-b6d2-f6c3c42672f4",
+        "d04a670a-b3de-4684-aabc-ad885368da7d",
+        "36fd2967-6150-4087-93eb-d72e46d27710",
+        "0e6feaba-f3c3-47e6-b1d2-ef62e12dfb23",
+        "601de3ab-f3db-47fc-8ec9-aee078a91526",
+        "33925997-3381-413b-bb8f-452b9b83eef2",
+        "7921e02f-5424-4aad-ab6c-75a3a383d302",
+        "fc9b05c2-1d32-4e3d-92e7-e6c14302cbbb",
+        "1993808e-a412-4937-ae39-a821764f227b"
+      ],
+      "quizSetRevisionId": "dd6b61a8-f883-4e14-b0d2-b543757668d6",
+      "levelId": "de821099-d52f-4e70-a8a5-13fad789127f"
+    }
+  ],
+  "ownerId": "36239907-74e2-49b4-9a79-5c0ba4541ea5",
+  "topicId": "5b39f746-9b1b-4e92-a288-918f3612da73",
+  "unitId": "92ce592f-7688-4326-83f5-cfb194365a08"
+}

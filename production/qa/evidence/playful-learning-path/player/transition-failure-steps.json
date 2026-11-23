@@ -1,0 +1,20 @@
+[
+  {
+    "sequence": 1,
+    "itemId": "e6d6605b-10dd-4798-a3cf-60269f84bdcc",
+    "text": "7 + 5 bằng bao nhiêu?",
+    "optionIndex": 0
+  },
+  {
+    "sequence": 2,
+    "itemId": "a33f8eaa-aa6d-47dc-b979-045deb1f2a6f",
+    "text": "15 − 6 bằng bao nhiêu?",
+    "optionIndex": 1
+  },
+  {
+    "sequence": 3,
+    "itemId": "309fbe97-d4aa-442f-8585-5ef5143e42dd",
+    "text": "8 + 4 bằng bao nhiêu?",
+    "optionIndex": 2
+  }
+]

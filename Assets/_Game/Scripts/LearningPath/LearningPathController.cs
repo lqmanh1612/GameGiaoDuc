@@ -80,16 +80,16 @@ namespace GameGiaoDuc.Learning
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
             yield return Call<AuthReply>("/auth/me",null,r=>{role=r.user.role;displayName=r.user.displayName;});
             if(lastError=="LOGIN_REQUIRED"){lastError=null;ShowLogin();yield break;}
-            if(lastError==null){if(role=="STUDENT")OpenHome();else yield return LoadTopics();}
+            if(lastError==null){view.SetAccountAction(role=="STUDENT"?OpenAccount:null);yield return LoadTopics();}
         }
-        private void ShowLogin(){lastError=null;classroom=null;topic=null;showingClassrooms=false;view.Login(endpoint,Login);}
+        private void ShowLogin(){lastError=null;classroom=null;topic=null;showingClassrooms=false;view.SetAccountAction(null);view.Login(endpoint,Login);}
         private void Login(string username,string password,string url)
         {endpoint=url;api.BaseUrl=url;Run(LoginFlow(username,password),ShowLogin);}
         private IEnumerator LoginFlow(string username,string password)
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
             yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;displayName=r.user.displayName;});
-            if(lastError==null){if(role=="STUDENT")OpenHome();else yield return LoadTopics();}
+            if(lastError==null){view.SetAccountAction(role=="STUDENT"?OpenAccount:null);yield return LoadTopics();}
         }
         private IEnumerator LoadTopics()
         {
@@ -109,7 +109,9 @@ namespace GameGiaoDuc.Learning
                 switchSection,classroom==null?"Giáo trình":classroom.name);
         }
         private string ClassQuery=>classroom==null?"":"?classroomId="+Uri.EscapeDataString(classroom.id);
-        private void OpenHome(){if(busy&&view.Screen!="splash"&&view.Screen!="login")return;classroom=null;topic=null;showingClassrooms=false;view.Home(displayName,OpenCurriculum,OpenClassrooms,History,Logout,()=>Application.OpenURL(new Uri(endpoint).GetLeftPart(UriPartial.Authority)+"/cms/#student/home"));}
+        // The former two-card Home is bypassed. Navigation returns to curriculum.
+        private void OpenHome(){if(busy)return;OpenCurriculum();}
+        private void OpenAccount(){Application.OpenURL(new Uri(endpoint).GetLeftPart(UriPartial.Authority)+"/cms/#student/settings");}
         private void OpenCurriculum(){classroom=null;topic=null;Run(LoadTopics(),OpenCurriculum);}
         private void OpenClassrooms(){Run(LoadClassrooms(),OpenClassrooms);}
         private IEnumerator LoadClassrooms()
@@ -139,7 +141,7 @@ namespace GameGiaoDuc.Learning
             yield return Call<PathDto>("/topics/"+topic.id+"/units"+ClassQuery,null,r=>path=r);if(lastError!=null)yield break;
             if(render)RenderPath();
         }
-        private void RenderPath(){view.Path(path,scrollPosition,Detail,BackToTopics,History,Logout);}
+        private void RenderPath(){view.Path(path,scrollPosition,Detail,BackToTopics,History,Logout,OpenClassrooms,OpenAccount);}
         private void Detail(PathLevelDto level){selected=level;scrollPosition=view.ScrollPosition;view.Detail(level,StartLevel);}
         private void StartLevel()
         {
@@ -205,7 +207,7 @@ namespace GameGiaoDuc.Learning
             if(lastError!=null)yield break;
             var nodes=path.units.SelectMany(u=>u.levels).ToArray();int index=Array.FindIndex(nodes,l=>l.id==result.levelId);
             var best=index>=0?nodes[index]:selected;var next=index>=0&&index+1<nodes.Length?nodes[index+1]:null;
-            view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null)Detail(next);},currentMode=="MATCHING_PAIRS");
+            view.Results(result,best,next,StartLevel,RefreshPath,()=>{RenderPath();if(next!=null&&next.isUnlocked&&next.available)Detail(next);},currentMode=="MATCHING_PAIRS");
         }
         private void History(){if(view.Screen=="path")scrollPosition=view.ScrollPosition;Run(HistoryFlow(),History);}
         private IEnumerator HistoryFlow()

@@ -1,0 +1,2 @@
+PASS existing51 callback checks,16 stable roots; five-node states, sidebar callbacks, Inspector layout preserved, real stars/next label,12-node scroll, locked/unsupported detail; actual screenshots captured
+2026-11-23T08:25:07.7521236Z

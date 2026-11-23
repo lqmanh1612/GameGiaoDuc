@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T10:02:48.803Z",
+  "origin": "http://localhost:3100",
+  "authenticatedBootstrapDirectCurriculum": true,
+  "uiLoginDirectCurriculum": true,
+  "headerReturnsCurriculum": true,
+  "classesHistoryAccountReachable": true,
+  "shortViewport": true,
+  "errors": []
+}

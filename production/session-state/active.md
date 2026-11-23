@@ -1,5 +1,121 @@
 # Session checkpoint — Production verification, 2026-11-22
 
+## Direct curriculum entry — latest2026-11-23
+
+User requested skipping the redundant two-card student Home. Applies to both
+Unity and the matching CMS student landing so they do not funnel into each other.
+Runtime Boot/LoginFlow now yield LoadTopics directly; header Home routes to
+curriculum. New serialized UiShell.account, displayed only on navigation screens,
+opens existing own-account UI at /cms/#student/settings. Path sidebar uses same
+OpenAccount method. No auth/session/scoring/data contract or database changes.
+Legacy Unity Home screen/prefab retained inactive. Header account authored into
+Canvas prefab and scene with before backups, GUIDs retained. Legacy template
+Home null reference handled; created historical header root retained inactive.
+
+CMS student default/#student/home now redirects to /game/; #student/settings and
+#student/history render focused settings/practice history, no old welcome/cards.
+Pre-auth entry/register/recovery and Teacher/Admin CMS retained. Explicit logout
+updates hash state so re-login does not accidentally return to stale Settings.
+CMS bundle build and strict TypeScript pass; expanded CMS logout/relogin,
+settings/history and Teacher/Admin retention suite passed09:47:45UTC. Evidence
+production/qa/evidence/direct-curriculum/cms. Earlier authoring error archived.
+
+Final Editor checks09:39:32UTC: existing51 callbacks/16 roots and new header
+account visibility/callback/legacy Home inactive pass. Subsequent runtime change
+only points account links to dedicated settings page; explicitly refreshed before
+build. New outputs Builds/DirectCurriculum20261123 through verified D junction.
+Windows succeeded0 errors/138870941 bytes; WebGL0 errors/66220668 bytes, final
+09:51:20UTC. Build runner DirectCurriculumBuild, requests/running markers cleared.
+Staging3101 navigation passed09:59:23UTC and replayLV1→LV2 passed09:59:44UTC.
+Main /game/ now DirectCurriculum build; previous Playful live preserved intact at
+Builds/BeforeDirectCurriculum20261123. Main CMS/dist rebuilt separately to remove
+web landing; no API3100 restart/config/migration. Core and CMS HTTP payload hashes
+match builds, API/Practice/CMS200. Live3100 actual WebGL bootstrap/UI login,
+header/classes/history/account popup and1280×720 passed10:02:48UTC, images inspected.
+
+Temporary staging API PID20604 at localhost3101 stopped after verified live pass;
+used existing DB/config without seed/migration. Tests: verify-direct-curriculum.mjs for bootstrap,
+UI login, header/classes/history/account; verify-direct-curriculum-play.mjs for
+replayLV1→LV2 (private reserved QA fixture, no progress reset); CMS focused test
+verify-direct-cms-entry.mjs. Report/source hashes/delivery in scoped evidence.
+Windows executable Builds/DirectCurriculum20261123/Windows/GameGiaoDuc.exe; full
+native authenticated gameplay not repeated. GDD/framework unchanged, no commit/
+push/ZIP repack. User can Ctrl+F5 existing game URL; next step UI review, prior
+independent/native/full-MVP gaps remain separate. Old Home never used by normal flow.
+
+## Playful learning path UI — latest2026-11-23
+
+User approved generated mockup and authorized implementation. Story017 Ready for
+Review locally, Standard/Guided, lean sequential self-review. Authored compact
+connected five-node groups (long paths scroll), icon sidebar, chapter banner,
+completed check/stars, ready hint, centered locks, result card/next-order action
+and lesson intro. JoyfulPathScreen/JoyfulLevelNode bind API state only; existing
+Home/login/CMS/arcade preserved. No backend/schema/auth/scoring/unlock policy change.
+Scene/prefab GUIDs and source preserved; before backups in scoped evidence.
+
+Reference design/references/playful-learning-path-approved.png. New transparent
+StudentPathCompanion sprite generated with built-in imagegen from approved owl;
+asset copied into Assets/_Game/UI, prompt saved under design/references. Original
+StudentOwl kept for Home/login. Guide docs/unity-hierarchy-authoring.md names
+actual objects/prefabs and explicit authoring/check menus. Runtime does not rebuild
+static layouts; dynamic nodes/connector templates inspectable in Prefab Mode.
+
+Final actual Editor checks08:25:07UTC: existing51 callbacks/16 stable roots plus
+five-node states/face layering/sidebar/Inspector position, real stars/next label,
+12-node scroll and locked/unsupported card pass. Earlier colors/layering/capture
+timing fixed and rechecked after explicit compile (old in-memory code was stale).
+Build request claim race fixed to retry instead of permanently setting busy.
+Final Windows138863549 bytes/WebGL66219115 bytes,0 build errors,08:44:41UTC.
+Builds/PlayfulLearningPath20261123 through verified D junction. Native production
+login visually inspected, startup log checked; full authenticated native gameplay
+not repeated. New Windows QA window PID19956 left open. Editor PID23244 remains.
+
+Production WebGL staging3101 passed08:49:14UTC, then only core ReleaseWebGL promoted.
+Old live preserved at Builds/BeforePlayfulLearningPath20261123. Delivery hashes of
+HTML/loader/framework/data/Wasm match stage/live/HTTP; CMS/Practice/API200. Live
+localhost3100 actual canvas replayLV1(10/10,3stars,1775)→results→Học bài2→intro→LV2
+session/start passed08:52:17UTC; 1280×1000 and1280×720, DPR1.25 images inspected.
+First browser attempt hit CDP body-buffer read failure; fixed test response timing,
+no production workaround or duplicate POST. Final transition-result passed;
+failure artifacts are earlier diagnostics. Reserved QA progress retained, only QA
+play history added and incomplete sessions abandoned. No real learner reset.
+
+Evidence production/qa/evidence/playful-learning-path/report.md, preview.html,
+checks/build/player/delivery/source-hashes. Live http://localhost:3100/game/ needs
+Ctrl+F5 if an old payload is cached. API3100 not restarted/configured/migrated;
+temporary staging API PID36500 stopped after verified live pass. No active request
+or running markers. Multi-unit/empty-path visual cases, full native auth gameplay,
+independent review and human aesthetic acceptance unclaimed. Source ZIP not repacked.
+GDD/framework unchanged, no commit/push. Prior unrelated deployment/SMTP/MVP gaps
+remain separate; next relevant step is user review of this actual UI.
+
+## Admin curriculum samples — latest2026-11-23
+
+User requested additional Admin curriculum sets to inspect LV1→LV2 UI. Published
+new CURRICULUM topic “Toán cơ bản – Hành trình 5 bài”, one unit, five Classic
+sets/levels and50 authored questions using existing Admin CMS REST APIs. No
+schema/auth/scoring/progression or Unity layout changes. Source authoring data
+design/content/curriculum-five-lessons.mjs; stable IDs/revisions in
+production/qa/evidence/curriculum-five-levels/content-manifest.json. Topic ID
+5b39f746-9b1b-4e92-a288-918f3612da73. Samples are not educator-approved grade content.
+
+Addition-result passed: original content record hashes preserved; existing
+GameSession36/UserLevelProgress14/PracticeRun2 counts+hashes identical across
+content publication. Subsequent reserved QA student WebGL play creates separate
+QA history/progress: actual canvas10/10 answers, LV1 finished3stars/1780, LV2
+unlocked only, Continue→LV2 intro→Start creates correct LV2 session. Final
+transition-result passed07:28UTC, screenshots01–08 inspected. Incomplete QA
+sessions abandoned, completed QA LV1 retained; no real learner reset. Earlier
+failure screenshots are test-harness diagnostics, not final status. Do not rerun
+the initial-lock test against the now-completed QA learner without adapting it.
+
+Evidence/report and preview.html in production/qa/evidence/curriculum-five-levels.
+Current result-star indicators appear as yellow rounded squares despite correct
+3/3 text; documented visual limitation, not fixed in this content-only task.
+Windows and completeLV2–LV5 gameplay not repeated. No build needed: reopen
+curriculum list on existing live game to fetch new API content. GDD/framework
+untouched. Prior Story016 review and deployment/SMTP/other-machine gaps remain.
+
 ## Web reference → Unity student UI — latest2026-11-23
 
 Original-web visual revision now Ready for Review locally: user rejected the

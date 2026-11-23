@@ -15,6 +15,7 @@ namespace GameGiaoDuc.Learning
   private LearningSceneScreens sceneScreens;
   private UiScreen current,modal;
   private CanvasGroup group;
+  private Action accountAction;
   public string Screen{get;private set;}
   public float ScrollPosition=>current&&current.scrolls.Length>0?current.scrolls[0].verticalNormalizedPosition:1;
   public void Initialize()
@@ -34,6 +35,13 @@ namespace GameGiaoDuc.Learning
   private void RefreshMotionLabel(){shell.motion.GetComponentInChildren<TextMeshProUGUI>().text="Hiệu ứng: "+(PlayerPrefs.GetInt("reducedMotion",0)==0?"bật":"tắt");}
   public void Busy(bool value){group.interactable=!value;if(modal){foreach(var b in modal.buttons)b.interactable=!value;}shell.status.text=value?"Đang tải…":"";}
   public void SetHomeAction(Action action){shell.home.onClick.RemoveAllListeners();shell.home.onClick.AddListener(()=>action());}
+  public void SetAccountAction(Action action)
+  {
+   accountAction=action;
+   if(!shell.account)return;
+   shell.account.onClick.RemoveAllListeners();if(action!=null)shell.account.onClick.AddListener(()=>action());
+   shell.account.gameObject.SetActive(action!=null&&(Screen=="topics"||Screen=="classrooms"||Screen=="history"));
+  }
   public void Home(string name,Action curriculum,Action classrooms,Action history,Action logout,Action settings)
   {
    var s=Show("home",ui.home);s.Text(0,name);s.Click(0,curriculum);s.Click(1,classrooms);s.Click(2,history);s.Click(3,logout);s.Click(4,settings);
@@ -42,6 +50,7 @@ namespace GameGiaoDuc.Learning
   {
    CloseModal();if(current)current.gameObject.SetActive(false);Screen=screen;
    if(shell.home)shell.home.gameObject.SetActive(screen!="login"&&screen!="home"&&screen!="splash"&&screen!="question"&&screen!="board"&&screen!="feedback");
+   if(shell.account)shell.account.gameObject.SetActive(accountAction!=null&&(screen=="topics"||screen=="classrooms"||screen=="history"));
    current=sceneScreens.Get(screen,prefab);current.ClearRuntime();current.gameObject.SetActive(true);return current;
   }
   private UiScreen Modal(UiScreen prefab){CloseModal();shell.overlay.gameObject.SetActive(true);modal=sceneScreens.Get("modal",prefab);modal.ClearRuntime();modal.gameObject.SetActive(true);return modal;}
@@ -103,24 +112,31 @@ namespace GameGiaoDuc.Learning
    }
    LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);
   }
-  public void Path(PathDto data,float position,Action<PathLevelDto> select,Action back,Action history,Action logout)
+  public void Path(PathDto data,float position,Action<PathLevelDto> select,Action back,Action history,Action logout,Action classrooms=null,Action settings=null)
   {
    var s=Show("path",ui.path);s.Text(1,data.topic.title);s.Text(2,data.completedLevels+" / "+data.totalLevels+" bài đã hoàn thành");
    s.progress.fillAmount=data.totalLevels==0?0:(float)data.completedLevels/data.totalLevels;
    s.Click(0,back);s.Click(1,history);s.Click(2,logout);s.emptyState.SetActive(data.units.Length==0);
+   var playful=s.GetComponent<JoyfulPathScreen>();if(playful)playful.Bind(classrooms,settings);
    float y=0;
    foreach(var unit in data.units)
    {
     var header=Spawn(ui.unitHeader,s.content,s);Place(header,0,y);header.Text(0,"CHƯƠNG "+unit.order+"   /   "+unit.title);y+=Height(header);
     if(unit.levels.Length==0){var empty=Spawn(s.emptyState,s.content,s);empty.SetActive(true);var r=(RectTransform)empty.transform;r.anchoredPosition=new Vector2(24,-y);y+=r.rect.height;}
+    if(playful)y+=playful.afterHeader;
+    float nodeTop=y;Vector2? previous=null;
     for(int i=0;i<unit.levels.Length;i++)
     {
-     var level=unit.levels[i];var row=Spawn(ui.levelNode,s.content,s);Place(row,i%2==0?ui.nodeLeft:ui.nodeRight,y);y+=Height(row);
+     var level=unit.levels[i];var row=Spawn(ui.levelNode,s.content,s);
+     if(playful){var point=playful.Position(i,nodeTop);Place(row,point.x,point.y);var center=point+new Vector2(80,58);if(previous.HasValue)playful.Connect(s,previous.Value,center);previous=center;}
+     else{Place(row,i%2==0?ui.nodeLeft:ui.nodeRight,y);y+=Height(row);}
      row.buttons[0].image.color=!level.available?theme.disabled:level.completed?theme.gold:level.isUnlocked?theme.primary:theme.disabled;
      row.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text=level.isUnlocked?(i+1).ToString():"";
      row.Text(0,level.title);row.Text(1,!level.available?"Chưa hỗ trợ":level.completed?level.bestStars+" / 3 sao":level.isUnlocked?"Sẵn sàng học":"Hoàn thành bài trước");
      row.emptyState.SetActive(!level.isUnlocked);row.progress.gameObject.SetActive(level.available&&level.isUnlocked&&!level.completed);row.Click(0,()=>select(level));
+     var decoration=row.GetComponent<JoyfulLevelNode>();if(decoration)decoration.Bind(level,theme);
     }
+    if(playful)y=nodeTop+Mathf.CeilToInt((float)unit.levels.Length/playful.nodeOffsets.Length)*playful.groupHeight;
    }
    s.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,Mathf.Max(y+20,s.scrolls[0].viewport.rect.height));Canvas.ForceUpdateCanvases();s.scrolls[0].verticalNormalizedPosition=position;
   }
@@ -165,7 +181,8 @@ namespace GameGiaoDuc.Learning
    var s=Show("result",ui.result);s.Text(0,r.stars>0?"Hoàn thành bài học!":"Chưa đạt — thử lại nhé");for(int i=0;i<3;i++)s.stars[i].color=i<r.stars?theme.gold:new Color32(218,225,231,255);
    s.Text(1,r.score+" điểm");s.Text(2,r.correctUnits+" / "+r.totalUnits+(matching?" cặp đúng   ·   ":" đúng   ·   ")+r.accuracy.ToString("0.#")+"%");
    s.Text(3,"Tốt nhất: "+Math.Max(best?.bestScore??0,r.score)+" điểm  ·  "+Math.Max(best?.bestStars??0,r.stars)+"/3 sao\n"+(!canReplay?"Kết quả đã lưu. Quyền vào bài của lớp đã thay đổi.":next!=null&&next.isUnlocked?"Bài tiếp theo đã mở":"Kết quả đã lưu. Bạn có thể quay lại luyện tập."));
-   s.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text=!canReplay?"Về lớp của tôi":r.stars>0?"Tiếp tục":"Chơi lại";s.Click(0,!canReplay?back:r.stars>0?continueNext:replay);s.Click(1,back);
+   bool hasNext=next!=null&&next.isUnlocked&&next.available;
+   s.buttons[0].GetComponentInChildren<TextMeshProUGUI>().text=!canReplay?"Về lớp của tôi":r.stars<=0?"Chơi lại":hasNext?"Học bài "+next.order:"Về lộ trình";s.Click(0,!canReplay?back:r.stars>0?continueNext:replay);s.Click(1,back);
   }
   public void History(HistoryReply history,Action back){var s=Show("history",ui.history);s.Click(0,back);s.emptyState.SetActive(history.results.Length==0);foreach(var r in history.results){var row=Spawn(ui.historyRow,s.content,s);row.Text(0,r.score+" điểm     "+r.correctUnits+"/"+r.totalUnits+" đúng     "+r.accuracy.ToString("0.#")+"%     "+r.stars+"/3 sao");}LayoutRebuilder.ForceRebuildLayoutImmediate(s.content);}
   public void ConfirmLeave(Action leave){var s=Modal(ui.leave);s.Click(0,CloseModal);s.Click(1,()=>{CloseModal();leave();});}

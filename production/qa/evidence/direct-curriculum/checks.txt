@@ -1,0 +1,2 @@
+PASS existing51 UI callbacks/16 roots plus authored header account visibility/callback and former Home inactive; real bootstrap/login redirect requires player API test
+2026-11-23T09:39:32.4115674Z

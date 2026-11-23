@@ -1,0 +1,7 @@
+Built-in imagegen, transparent_background=true, 2026-11-23.
+Reference: playful-learning-path-approved.png (original approved UI concept).
+Selected output: Assets/_Game/UI/StudentPathCompanion.png.
+Existing StudentOwl.png is preserved for Home/login.
+
+Final prompt:
+Use case: background-extraction / game mascot asset. Reference image is an approved original educational UI mockup. Extract and faithfully redraw ONLY the original cute cream-and-teal owl with the brown crossbody satchel standing near lesson2 in the BOTTOM LEFT part of the main UI panel. One single full-body owl asset, isolated on a genuinely transparent background. Keep exactly that character's recognizable proportions: chubby cream belly and face, teal/turquoise wings and head tips, warm orange tiny beak and feet, large joyful closed smiling eyes, rosy peach cheeks, brown cross-body school satchel. Friendly cheerful encouraging pose, one wing slightly lifted to wave, front three-quarter view. Clean polished 2D vector-like illustration with smooth curves, subtle tasteful soft shading and dark teal crisp outlines, matching the approved illustration. Crop tightly to the entire owl silhouette with a little transparent padding; fill about85% canvas. NO background, NO UI, NO text, NO logo, NO confetti, NO ground oval, NO extra objects, NO additional characters, NO border. This will be imported as a transparent sprite in Unity and must remain readable at160px.

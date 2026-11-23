@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T08:51:44.482Z",
+  "origin": "http://localhost:3100",
+  "files": [
+    {
+      "file": "index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Build/WebGL.data",
+      "sha256": "04caa114bd93b2fdcb8bd2af130710648be2dcdb07487f998f24c0181ddfff00"
+    },
+    {
+      "file": "Build/WebGL.framework.js",
+      "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af"
+    },
+    {
+      "file": "Build/WebGL.loader.js",
+      "sha256": "11b24d03686bce58266703d7722be8f264043343afddfc2d224d9619eb15442a"
+    },
+    {
+      "file": "Build/WebGL.wasm",
+      "sha256": "d2a2aace8b74e7288d66fba413f743dd2a9c9efa9371dffc1f78cac36f86b0f3"
+    }
+  ],
+  "cmsPracticeApiReachable": true
+}

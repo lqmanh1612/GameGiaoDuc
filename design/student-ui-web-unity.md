@@ -1,5 +1,14 @@
 # Student UI — web reference and Unity alignment
 
+Latest user-approved navigation revision2026-11-23: skip the former two-card
+student Home. Web login/default student route opens /game/; Unity authenticated
+bootstrap/login opens curriculum directly. Header and path sidebar retain class,
+history and own-account access; /cms/#student/settings and #student/history are
+focused pages. The native Home prefab is retained inactive. Learning Path/result/
+detail use the approved playful mockup (Story017), not the original web two-card
+composition. Home/two-card references below describe the historical alignment;
+login styling remains current. Evidence: production/qa/evidence/direct-curriculum.
+
 User-approved reference2026-11-23: CMS/StudentHome.tsx, CMS/entry.css and the
 current student practice CSS. Teacher/Admin dashboard layout remains separate.
 
