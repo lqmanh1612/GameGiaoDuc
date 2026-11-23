@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T17:44:27.113Z",
+  "sameAccountAsWindows": true,
+  "windowsScoresVisible": true,
+  "results": [
+    {
+      "id": "e3189056-431b-44bc-b541-93ea18fa8710",
+      "mode": "CLASSIC_QUIZ",
+      "score": 1596,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "07df2708-8689-489e-b8ac-a69ed78734ba",
+      "mode": "TRUE_FALSE",
+      "score": 1789,
+      "accuracy": 100,
+      "stars": 3
+    },
+    {
+      "id": "e0f423ff-e949-49dc-b54d-2fc972562ed6",
+      "mode": "MATCHING_PAIRS",
+      "score": 2424,
+      "accuracy": 100,
+      "stars": 3
+    }
+  ],
+  "faults": [
+    "submission response lost after server commit",
+    "finish response lost after server commit",
+    "history read interrupted then retried"
+  ],
+  "expiredSessionReloginPreservesProgress": true,
+  "errors": []
+}

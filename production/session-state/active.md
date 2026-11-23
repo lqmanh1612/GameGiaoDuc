@@ -1,5 +1,78 @@
 # Session checkpoint — Production verification, 2026-11-22
 
+## Final build acceptance — COMPLETE for tested local scope2026-11-24
+
+User requested final Windows/WebGL regression; completed after inactivity resume.
+Exact binaries: Builds/DirectCurriculum20261123/Windows and Builds/ReleaseWebGL;
+hashes captured/rechecked unchanged, no rebuild. QA API3101/database
+gameduc_adr0011_ui_8e7af352af464b0bb81268a414d7de95 and fault proxy3102 stopped;
+temporary database removed and verified. Background stdin had closed, so cleanup
+verified process IDs/commands/ports, stopped QA only and dropped guarded QA UUID.
+Existing3100 healthy/application database untouched. Private credentials and
+fixture only in Backend/.runtime/final-builds-20261124.json, never share it.
+Evidence folder production/qa/evidence/final-builds-20261124. CMS UI published3
+fresh Levels after builds. Windows completed Classic100%/3stars/1610, TF100%/
+3stars/1598, Matching80%/2stars/1264 (partial/deadline cases). Windows screenshot
+history and best stars show later WebGL results. WebGL actual canvas3 modes,
+lost committed submission/finish response, GET failure/retry and expiry/relogin
+all passed; webgl-result.json. Windows expiry, GET failure/retry, lost committed
+submission/reconcile passed. Native lower replay completed1/10/130/0stars;
+best1610/3stars and all unlocks preserved. Both-platform logout observed, native
+window closed. Final DB/report proof:7 completions,60 submissions,67/80 units,
+6 passed,1 learner; dashboard screenshot matches. final-proof.json and cleanup.json
+passed; report.md records tested scope/limitations and minor duplicate result CTA.
+No runtime feature/auth/scoring/schema changes, ZIP, commit or push. Remaining
+handoff work: reproducible demo/docs/package evidence and previously audited
+dependency/other-machine/Internet gaps; this does not close those separate gates.
+
+## Practice login return fix — 2026-11-23
+
+User requested restoring the set/run destination after login. CMS now applies
+studentLoginDestination to the existing practice next query, limited to exact
+internal /practice/ with query preserved; rejects external/non-practice/traversal
+and control/backslash destinations. Ordinary student login still /game/; explicit
+Settings/History and Teacher/Admin CMS unchanged. No auth policy/schema/scoring
+changes. CMS rebuilt, strict TypeScript and JS syntax checks passed.
+New browser regression + --practice-login-return runner flag: reproduced old
+redirect to /game/, then final6 groups pass on disposable3101 DB (cleaned up).
+Includes actual session revocation at question2, re-login/resume, unchanged1 run/
+1 saved answer, results URL, invalid destinations, settings/logout and roles.
+Live3100 CMS bundle hash matches; UI re-login returns /practice/. Its QA account
+has no shared set, so set/run cases are verified on isolated DB only. Existing
+application content/progress untouched. Evidence/report/source hashes/screenshots
+under production/qa/evidence/practice-login-return. No API restart, Unity rebuild,
+ZIP, commit or push. Other pre-packaging findings remain separate work.
+
+## WebGL handoff configuration — 2026-11-23
+
+User authorized aligning WebGL handoff startup. Backend default GAME_WEB_ROOT is
+now ../Builds/ReleaseWebGL relative to Backend, matching both env examples and
+the players archive. Explicit development overrides remain supported; no fallback
+to PracticeEntryWebGL. start-local.ps1 checks for index.html before database work,
+then compares the served /game/ HTML hash with the selected source, rejecting an
+older API serving another player. Uses -UseBasicParsing for Windows PowerShell.
+README, other-machine instructions and architecture default updated accordingly;
+source rebuild instructions use ProductionBuild.Batch plus PracticeWebGlBuild.Build.
+Backend typecheck, PowerShell parsing, default/override/env agreement and missing
+player preflight passed. Fresh Express on ephemeral loopback served all5 release
+HTML/data/framework/loader/Wasm payloads with matching SHA256; live3100 HTML hash
+also matches. Evidence: production/qa/evidence/webgl-handoff-config/http-result.json.
+No API restart, migration, seed, player rebuild or ZIP created in this task.
+Full setup on another physical machine and full native gameplay remain separate.
+
+## Windows package source correction — 2026-11-23
+
+User requested fixing Windows build selection only. scripts/package-players.ps1
+now defaults to Builds/DirectCurriculum20261123/Windows while preserving the
+archive destination Builds/ReleaseWindows. Optional -WindowsBuild selects an
+explicit build relative to Builds; paths outside Builds are rejected. The manifest
+records source/destination mappings. -ValidateOnly checks inputs and hashes without
+creating a ZIP or manifest. Actual validation passed for206 files; packaged Windows
+Assembly-CSharp hash matches DirectCurriculum, with no old ReleaseWindows files.
+PowerShell parsing, path guards and git diff --check passed. No players promoted,
+rebuilt or packaged; full native authenticated gameplay remains unverified for the
+latest build. Other pre-packaging audit findings remain separate work.
+
 ## Direct curriculum entry — latest2026-11-23
 
 User requested skipping the redundant two-card student Home. Applies to both

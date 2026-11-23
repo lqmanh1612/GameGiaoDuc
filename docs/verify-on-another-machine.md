@@ -3,17 +3,20 @@
 Chạy trên một máy khác với bản source bàn giao và PostgreSQL riêng.
 Không sao chép thư mục `Backend/.runtime`, dữ liệu PostgreSQL, `Library` hoặc
 `node_modules` từ máy phát triển. Có thể dùng hai build đã bàn giao để thử
-player. Để chứng minh Unity import và build từ source, cần chạy lại hai build.
+player. Giải nén cả source và players ZIP vào cùng đích, giữ Backend, CMS và
+Builds cùng cấp. Backend mặc định phục vụ Builds/ReleaseWebGL tại /game/;
+không cần Unity Editor khi chỉ chạy bản build bàn giao. Với source-only,
+thực hiện bước build3 trước khi gọi start-local.ps1 ở bước1.
 
 1. Làm theo README. Dùng Unity 6000.3.12f1 với WebGL Build Support và
    Node 22 trở lên. Cài package từ lockfile. Chạy `npm.cmd run generate`
    và `scripts/start-local.ps1` trong Backend để tạo database cục bộ.
 2. Build CMS rồi mở [CMS](http://localhost:3100/cms/). Tạo tài khoản giáo
    viên và học sinh mới. Xác nhận giáo viên vào được CMS và tạo được lớp.
-3. Import project và mở scene LearningPath. Build Windows x64 vào
-   `Builds/LearningPathWindows/GameGiaoDuc.exe` và WebGL vào
-   `Builds/PracticeEntryWebGL`. Dùng `CompletionBuild.Batch` để build đồng bộ
-   cả hai trò luyện tập ở `KnowledgeDefenseWebGL` và `MonsterBrawlWebGL`.
+3. Nếu kiểm chứng build từ source: import project và dùng `ProductionBuild.Batch`
+   để build Windows x64 vào `Builds/ReleaseWindows/GameGiaoDuc.exe` và WebGL vào
+   `Builds/ReleaseWebGL`. Dùng `PracticeWebGlBuild.Build` cho hai trò luyện tập
+   ở `KnowledgeDefenseWebGL` và `MonsterBrawlWebGL`.
    Thư mục Builds có thể là thư mục bình thường.
    WebGL tại [localhost:3100/game/](http://localhost:3100/game/) dùng đúng
    tên thư mục này.
@@ -25,8 +28,8 @@ player. Để chứng minh Unity import và build từ source, cần chạy lạ
    lỗi cụ thể nếu có. Có thể gửi ảnh kết quả và dòng lỗi cần thiết sau
    khi che mật khẩu, cookie, mã lớp và dữ liệu cá nhân.
 
-6. Theo luồng mới: học sinh đăng nhập phải vào trang chính, tự chọn Giáo trình
-   hoặc Lớp của tôi. Giáo viên tạo bộ trong My Sets, thêm các loại câu và chia sẻ
+6. Theo luồng mới: học sinh đăng nhập vào Giáo trình, mở Lớp của tôi từ điều hướng.
+   Giáo viên tạo bộ trong My Sets, thêm các loại câu và chia sẻ
    cho lớp. Học sinh chơi đủ cả năm chế độ phù hợp, xem lại lịch sử sau logout/
    restart; giáo viên xem History → Chơi tự chọn và đối chiếu số câu/cặp đã chấm.
    Điểm/sao/mở khóa chính thức không được đổi vì chơi tự chọn.

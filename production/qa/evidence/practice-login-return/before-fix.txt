@@ -1,0 +1,5 @@
+TimeoutError: page.waitForURL: Timeout 10000ms exceeded.
+=========================== logs ===========================
+waiting for navigation to "http://localhost:3101/practice/?classroomId=941e1a25-0fcf-4f94-9f66-f94cd1a590ba&quizSetId=da6e6599-991c-4c18-ba8e-2e30c2790601" until "load"
+  navigated to "http://localhost:3101/game/"
+============================================================

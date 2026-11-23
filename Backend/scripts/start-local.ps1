@@ -7,6 +7,12 @@ if (-not (Test-Path (Join-Path $backendDirectory 'node_modules/tsx'))) {
 Set-Location -LiteralPath $backendDirectory
 & $nodeExecutable --import tsx scripts/dev-setup.ts
 if ($LASTEXITCODE -ne 0) { throw 'Development configuration failed.' }
+$webRoot = & $nodeExecutable --import tsx --input-type=module -e "import {config} from './src/config.ts'; console.log(config.webRoot);"
+if ($LASTEXITCODE -ne 0) { throw 'Cannot resolve GAME_WEB_ROOT.' }
+$webIndex = Join-Path $webRoot 'index.html'
+if (-not (Test-Path -LiteralPath $webIndex -PathType Leaf)) {
+    throw "Missing WebGL player: $webIndex. Extract the players archive beside Backend/CMS, or build ProductionBuild.Batch in Unity. GAME_WEB_ROOT overrides must point to an existing player."
+}
 
 function Test-LocalPort([int] $Port) {
     $client = [Net.Sockets.TcpClient]::new()
@@ -35,6 +41,14 @@ if ($LASTEXITCODE -ne 0) { throw 'Database migration failed.' }
 & $nodeExecutable --import tsx prisma/seed-learning-path.ts
 if ($LASTEXITCODE -ne 0) { throw 'Database seed failed.' }
 Start-LocalService 'src/server.ts' 'api' 3100
-$response = Invoke-WebRequest -Uri 'http://localhost:3100/api/v1/auth/csrf' -TimeoutSec 10
+$response = Invoke-WebRequest -Uri 'http://localhost:3100/api/v1/auth/csrf' -UseBasicParsing -TimeoutSec 10
 if ($response.StatusCode -ne 200) { throw 'API health check failed.' }
-Write-Output 'API ready. Open Builds/LearningPathWindows/GameGiaoDuc.exe; credentials are in Backend/.runtime/config.json.'
+$gameResponse = Invoke-WebRequest -Uri 'http://localhost:3100/game/' -UseBasicParsing -TimeoutSec 10
+if ($gameResponse.StatusCode -ne 200) { throw 'WebGL player is not available at /game/.' }
+$gameResponse.RawContentStream.Position = 0
+$servedHash = (Get-FileHash -InputStream $gameResponse.RawContentStream -Algorithm SHA256).Hash
+if ($servedHash -ne (Get-FileHash -LiteralPath $webIndex -Algorithm SHA256).Hash) {
+    throw 'The API on port 3100 serves a different WebGL player. Stop that API process and rerun this script with the intended GAME_WEB_ROOT.'
+}
+Write-Output "WebGL ready: http://localhost:3100/game/ (source: $webRoot)."
+Write-Output 'Windows handoff: Builds/ReleaseWindows/GameGiaoDuc.exe; credentials are in Backend/.runtime/config.json.'

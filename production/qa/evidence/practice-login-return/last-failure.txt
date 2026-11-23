@@ -1,0 +1,6 @@
+Error: locator.click: Error: strict mode violation: getByRole('button', { name: 'Đăng xuất', exact: true }) resolved to 2 elements:
+    1) <button class="entry-outline">Đăng xuất</button> aka getByLabel('Tài khoản học sinh').getByRole('button', { name: 'Đăng xuất' })
+    2) <button>Đăng xuất</button> aka getByRole('main').getByRole('button', { name: 'Đăng xuất' })
+
+Call log:
+[2m  - waiting for getByRole('button', { name: 'Đăng xuất', exact: true })[22m

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T18:16:01.819Z",
+  "qaDatabaseRemoved": true,
+  "qaProxyStopped": true,
+  "qaApiStopped": true,
+  "existingApi3100Healthy": true,
+  "applicationDatabaseNotDropped": true,
+  "note": "Background stdin closed after inactivity; verified QA process/port identities, stopped only those processes and explicitly dropped the isolated database."
+}

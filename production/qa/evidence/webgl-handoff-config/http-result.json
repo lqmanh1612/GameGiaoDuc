@@ -1,0 +1,36 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T14:26:16.552Z",
+  "defaultWebRoot": "Builds/ReleaseWebGL",
+  "server": "Fresh createApp instance, ephemeral loopback port",
+  "files": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Build/WebGL.data",
+      "status": 200,
+      "sha256": "42d99aaa1f66cf97fd1a89d5612a62589322939bfe986dad30c91696de1ad0e1"
+    },
+    {
+      "file": "Build/WebGL.framework.js",
+      "status": 200,
+      "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af"
+    },
+    {
+      "file": "Build/WebGL.loader.js",
+      "status": 200,
+      "sha256": "1f40f01c5f5ada35a3dd459fcb909e9b9938054307145dbca91cbeb0e3ec024e"
+    },
+    {
+      "file": "Build/WebGL.wasm",
+      "status": 200,
+      "sha256": "4d7f0a000370555683be898e61d78fd36623815c3608bdef2025555086963233"
+    }
+  ],
+  "noDatabaseQueriesOrMigrations": true,
+  "noExistingServiceRestarted": true,
+  "scope": "Static HTTP delivery and configuration; gameplay not repeated."
+}

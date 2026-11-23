@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T14:34:52.107Z",
+  "origin": "http://localhost:3100",
+  "returnedTo": "practice classrooms",
+  "cmsBundleSha256": "20f200512946e70406bfacd18f09f3f2502ccb5c15475587fcebf3f9f247a1b1",
+  "noContentOrProgressWrites": true,
+  "sourceHashes": [
+    {
+      "file": "../CMS/src.tsx",
+      "sha256": "e08bcd601077735585fd0c1488c085ad16d53ee3abfb70bb1df5ce32ea7f9cdb"
+    },
+    {
+      "file": "../CMS/studentLoginDestination.ts",
+      "sha256": "373f77b37468af70836d4d4ee3ef791e71309678600b2238aed078d44148380f"
+    },
+    {
+      "file": "scripts/verify-practice-login-return.mjs",
+      "sha256": "cbb444f5e76c4292be34430d4124c97d909572f6427da1ccb157fe184674165e"
+    }
+  ]
+}

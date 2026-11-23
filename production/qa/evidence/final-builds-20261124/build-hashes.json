@@ -1,0 +1,42 @@
+[
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc.exe",
+    "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43",
+    "lastWriteTime": "2026-11-23T09:44:31.689Z"
+  },
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+    "sha256": "ed7c4ae906ddf79baff887b70e976494a4ff2e17e5e6dc5087b62db62f4a6707",
+    "lastWriteTime": "2026-11-23T09:44:34.731Z"
+  },
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc_Data/globalgamemanagers",
+    "sha256": "c1f36b91b2be19599cfbfb04c4bb350680bacf7555df9f048724ce227471ea66",
+    "lastWriteTime": "2026-11-23T09:44:31.742Z"
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/index.html",
+    "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5",
+    "lastWriteTime": "2026-11-23T09:50:36.463Z"
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.data",
+    "sha256": "42d99aaa1f66cf97fd1a89d5612a62589322939bfe986dad30c91696de1ad0e1",
+    "lastWriteTime": "2026-11-23T09:50:34.803Z"
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.framework.js",
+    "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af",
+    "lastWriteTime": "2026-11-23T09:50:36.375Z"
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.loader.js",
+    "sha256": "1f40f01c5f5ada35a3dd459fcb909e9b9938054307145dbca91cbeb0e3ec024e",
+    "lastWriteTime": "2026-11-23T09:50:36.376Z"
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.wasm",
+    "sha256": "4d7f0a000370555683be898e61d78fd36623815c3608bdef2025555086963233",
+    "lastWriteTime": "2026-11-23T09:50:34.847Z"
+  }
+]

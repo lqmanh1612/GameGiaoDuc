@@ -15,7 +15,7 @@ export const config = {
   production: process.env.NODE_ENV === 'production',
   origin: process.env.APP_ORIGIN ?? 'http://localhost:3100',
   trustProxyLoopback: process.env.TRUST_PROXY_LOOPBACK === 'true',
-  webRoot: path.resolve(backendRoot, process.env.GAME_WEB_ROOT ?? '../Builds/PracticeEntryWebGL'),
+  webRoot: path.resolve(backendRoot, process.env.GAME_WEB_ROOT ?? '../Builds/ReleaseWebGL'),
   cmsRoot:path.resolve(backendRoot,'../CMS/dist'),
   practiceRoot: path.resolve(backendRoot, 'public/practice'),
   defenseRoot: path.resolve(backendRoot, '../Builds/KnowledgeDefenseWebGL'),

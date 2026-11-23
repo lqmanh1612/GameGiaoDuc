@@ -61,8 +61,9 @@ không chứa credential DB, không quyết định quyền/đáp án/điểm/m�
 
 Cục bộ API nghe loopback 3100, PostgreSQL dev 55432; origin mặc định localhost3100.
 WebGL lấy API cùng origin; Windows có endpoint mặc định và cấu hình kết nối.
-GAME_WEB_ROOT chọn player: mặc định dev PracticeEntryWebGL; phục vụ release phải
-trỏ ReleaseWebGL. Không công bố main Development player có QA hooks.
+GAME_WEB_ROOT chọn player: mặc định `../Builds/ReleaseWebGL`, tính từ Backend,
+thống nhất với gói players và cấu hình HTTPS. Bản phát triển PracticeEntryWebGL
+chỉ dùng khi đặt override tường minh. Không công bố Development player có QA hooks.
 
 Topology Internet theo ADR-0016: một host Linux, Caddy public 80/443, API loopback,
 PostgreSQL nội bộ, cùng public origin. TRUST_PROXY_LOOPBACK chỉ bật cho topology

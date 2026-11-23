@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T18:14:16.932Z",
+  "sameAccountTwoPlatforms": true,
+  "actualCmsPublication": true,
+  "completedSessions": 7,
+  "storedSubmissions": 60,
+  "correctUnits": 67,
+  "totalUnits": 80,
+  "passedAttempts": 6,
+  "lowerReplayPreservesBest": true,
+  "windowsReconcileOneSubmission": true,
+  "matchingDeadlineKeepsPairsWithZeroSpeed": true,
+  "webglLogout": true,
+  "frozenBuildHashesUnchanged": 8,
+  "summary": {
+    "completedAttempts": 7,
+    "distinctLearners": 1,
+    "passedAttempts": 6,
+    "meanAccuracy": 82.85714285714286,
+    "weightedAccuracy": 83.75,
+    "correctUnits": 67,
+    "totalUnits": 80
+  },
+  "byMode": [
+    {
+      "mode": "MATCHING_PAIRS",
+      "completedAttempts": 2,
+      "distinctLearners": 1,
+      "passedAttempts": 2,
+      "meanAccuracy": 90,
+      "weightedAccuracy": 90,
+      "correctUnits": 27,
+      "totalUnits": 30
+    },
+    {
+      "mode": "TRUE_FALSE",
+      "completedAttempts": 2,
+      "distinctLearners": 1,
+      "passedAttempts": 2,
+      "meanAccuracy": 100,
+      "weightedAccuracy": 100,
+      "correctUnits": 20,
+      "totalUnits": 20
+    },
+    {
+      "mode": "CLASSIC_QUIZ",
+      "completedAttempts": 3,
+      "distinctLearners": 1,
+      "passedAttempts": 2,
+      "meanAccuracy": 66.66666666666667,
+      "weightedAccuracy": 66.66666666666667,
+      "correctUnits": 20,
+      "totalUnits": 30
+    }
+  ]
+}

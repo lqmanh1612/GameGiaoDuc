@@ -1,0 +1,2 @@
+{"observedAt":"2026-11-23T17:45:10.900Z","fault":"drop-before","method":"GET","path":"/api/v1/history"}
+{"observedAt":"2026-11-23T17:46:07.277Z","fault":"drop-after","method":"POST","path":"/api/v1/game-sessions/5afe89ad-d96b-4c27-9813-ad515ce9f473/submissions"}

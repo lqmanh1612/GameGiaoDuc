@@ -13,6 +13,7 @@ import {VisualLessonPreview} from './VisualLessonPreview';
 import {PathMetadata,PathMoveButtons} from './PathDraftControls';
 import {MySetsPanel} from './MySetsPanel';
 import {CurriculumWorkspace} from './CurriculumWorkspace';
+import {studentLoginDestination} from './studentLoginDestination';
 type Content={topics:any[];questions:any[];quizSets:any[]};
 const tfOptions=[{id:'true',text:'Đúng'},{id:'false',text:'Sai'}];
 const blankQuestion={type:'MULTIPLE_CHOICE',id:'',version:1,text:'',explanation:'',options:[{id:'a',text:''},{id:'b',text:''},{id:'c',text:''},{id:'d',text:''}],correctOptionId:'a'};
@@ -66,11 +67,11 @@ function App(){
 
  const studentPage=accessRoute==='#student/settings'||accessRoute==='#student/history';
  useEffect(()=>{if(user?.role==='STUDENT'&&!emailLink&&accessRoute!=='#forgot'){
-  if(!studentPage){location.replace('/game/');return;}
+  if(!studentPage){location.replace(studentLoginDestination(location.search));return;}
   document.title=accessRoute==='#student/history'?'Tri thức · Lịch sử luyện tập':'Tri thức · Tài khoản học sinh';
  }},[user?.id,accessRoute,emailLink,studentPage]);
  if(emailLink||accessRoute==='#forgot')return <AccountRecovery key={emailLink?.token||accessRoute} api={api} link={emailLink} completed={()=>{setUser(null);csrf.current='';resetEditors();}}/>;
- if(user?.role==='STUDENT')return studentPage?<StudentHome updated={setUser} passwordChanged={()=>{setUser(null);csrf.current='';setNotice('Đã đổi mật khẩu. Hãy đăng nhập lại.');location.hash='login/student';}} api={api} name={user.displayName} busy={busy} error={error} logout={()=>void run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';history.replaceState(null,'','/cms/#login/student');setAccessRoute('#login/student');})}/>:<p role="status">Đang mở giáo trình…</p>;
+ if(user?.role==='STUDENT')return studentPage?<StudentHome updated={setUser} passwordChanged={()=>{setUser(null);csrf.current='';setNotice('Đã đổi mật khẩu. Hãy đăng nhập lại.');location.hash='login/student';}} api={api} name={user.displayName} busy={busy} error={error} logout={()=>void run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';history.replaceState(null,'','/cms/#login/student');setAccessRoute('#login/student');})}/>:<p role="status">Đang mở trang học…</p>;
  if(!user)return <EntryAccess busy={busy} error={error} notice={notice} username={username} setUsername={setUsername}
   login={password=>run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;const r=await api('/auth/login',{username:username.trim(),password});csrf.current=r.csrfToken;resetEditors();setUser(r.user);if(['TEACHER','ADMIN'].includes(r.user.role))await load();})}
   register={async body=>{let success=false;await run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;const created=await api('/auth/register',body);setUsername(body.username);setNotice('Đã tạo tài khoản. Đăng nhập để bắt đầu.'+(created.emailVerificationSent===true?' Hãy kiểm tra thư để xác minh email.':created.emailVerificationSent===false?' Chưa gửi được thư xác minh; bổ sung email trong Settings sau.':''));success=true;});return success;}}/>;

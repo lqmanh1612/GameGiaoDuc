@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-23T14:34:50.331Z",
+  "origin": "http://localhost:3101",
+  "isolatedDatabase": true,
+  "checks": [
+    "Unauthenticated set -> failed login -> successful login returns to same set",
+    "Expired session returns to same run/question with no duplicate run/answer",
+    "Existing session preserves results/review URL",
+    "Settings stays explicit; logout clears return destination; ordinary login opens curriculum",
+    "External, non-practice, traversal and control-character destinations fall back to curriculum",
+    "Teacher and Admin remain in CMS"
+  ],
+  "errors": []
+}

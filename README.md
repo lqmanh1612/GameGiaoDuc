@@ -1,8 +1,8 @@
 # GameGiaoDuc
 
-## Trạng thái hiện tại — 22/11/2026
+## Trạng thái hiện tại — 23/11/2026
 
-Luồng học sinh: Trang vào → Đăng nhập → Trang chính → Giáo trình hoặc Lớp của tôi.
+Luồng học sinh: Trang vào → Đăng nhập → Giáo trình; mở Lớp của tôi từ điều hướng.
 CMS giáo viên: Create / My Sets / History / Settings; có quản lý lớp, đổi tên hiển
 thị và đổi mật khẩu. Đổi mật khẩu thu hồi tất cả phiên theo ADR-0014.
 
@@ -12,9 +12,11 @@ mở khóa giáo trình. History phân biệt luyện tập với bài học ch�
 thắng/thua arcade là thông tin client chưa xác minh. Lượt RAM cũ không được bịa
 lại thành lịch sử. Xem [hướng dẫn lịch sử](docs/practice-history.md).
 
-Build Windows hiện tại: Builds/LearningPathWindows/GameGiaoDuc.exe.
-WebGL: Builds/PracticeEntryWebGL, KnowledgeDefenseWebGL, MonsterBrawlWebGL.
-Để build đồng bộ trên Unity đã khóa phiên bản, dùng CompletionBuild.Batch.
+Build Windows mới nhất: Builds/DirectCurriculum20261123/Windows/GameGiaoDuc.exe;
+script đóng gói đưa bản này vào Builds/ReleaseWindows trong ZIP.
+WebGL bàn giao: Builds/ReleaseWebGL, KnowledgeDefenseWebGL, MonsterBrawlWebGL.
+Build release từ source bằng ProductionBuild.Batch và PracticeWebGlBuild.Build
+trên Unity đã khóa phiên bản. CompletionBuild.Batch dành cho bản phát triển/QA.
 Đây là milestone Production/kiểm chứng, không tự coi là bản phát hành Internet.
 
 Đã chọn phương án HTTPS theo ADR-0016; chưa có máy chủ/tên miền. Cấu hình bàn giao
@@ -50,26 +52,42 @@ and mvp-demo.html (three original video clips in a playable playlist).
 
 ## Run locally
 
+Final build regression24/11/2026: current Windows and ReleaseWebGL passed
+CMS publication → three official modes → saved results, two-way same-account
+history/progress, session recovery, network faults and lower replay. Database
+and dashboard matched7 completed attempts/60 submissions. See
+[final build evidence](production/qa/evidence/final-builds-20261124/report.md)
+for exact binaries, results and scope limits. QA database/services were removed.
+
 Tested: Unity6000.3.12f1, Node24.15 (Node>=22), PostgreSQL17 via the development
-embedded-postgres dependency, Prisma6.19.3. Keep lockfiles. From this project:
+embedded-postgres dependency, Prisma6.19.3. Keep lockfiles. Extract source and
+players archives into the same destination first, preserving GameGiaoDuc/Backend,
+CMS and Builds siblings. If using source only, build ProductionBuild.Batch and
+PracticeWebGlBuild.Build in Unity before starting the complete local system.
+From the project root:
 
 ```powershell
 Set-Location Backend
 npm.cmd ci
 npm.cmd run dev:setup
 npm.cmd run generate
+Set-Location ../CMS
+npm.cmd ci
+npm.cmd run build
+Set-Location ../Backend
 powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1
 node --import tsx scripts/seed-teacher.ts
 # Explicit optional local Admin bootstrap, never automatic or for production:
 node --import tsx scripts/seed-admin.ts
-Set-Location ../CMS
-npm.cmd ci
-npm.cmd run build
 ```
 
 API binds localhost:3100; persistent development PostgreSQL uses55432.
 Open http://localhost:3100/cms/ to register as a student or teacher and to manage
-content and classrooms. http://localhost:3100/game/ serves Builds/PracticeEntryWebGL.
+content and classrooms. http://localhost:3100/game/ serves Builds/ReleaseWebGL
+by default, matching the players archive. No Unity Editor is needed to run the
+provided builds. Do not open the WebGL index.html directly from the filesystem.
+The startup script checks that index.html exists and matches the served page;
+if an older API is already running with another build, stop it and rerun setup.
 Classroom sets opened from Unity lead to the matching set catalogue in
 Chơi tự chọn. Classroom topics that have published lessons still open their
 learning path.
@@ -80,13 +98,19 @@ choose the set and select any compatible minigame. Teacher-authored levels are
 optional for this flow. Students can replay the set or switch games. Learning
 Path scores, stars and reports use the existing rules. Practice answers/history now persist separately under ADR-0015.
 
+If practice requires login again, the student returns to the same set, active run
+or results URL after signing in. Only internal `/practice/` return destinations
+are accepted. Ordinary student login still opens the curriculum; Teacher/Admin
+continue to their CMS. Regression: from Backend, run
+`node --import tsx scripts/verify-completion.mjs --practice-login-return` (temporary QA DB).
+
 For the two Unity practice games, build `PracticeWebGlBuild.Build` in Unity
 6000.3.12f1 batch mode with `-buildTarget WebGL`. Express serves
 `Builds/KnowledgeDefenseWebGL` and `Builds/MonsterBrawlWebGL` on the same
 origin as the lesson catalogue.
 Students sign in there to access the curriculum and join classes by code.
 See docs/architecture/adr-0011-api.md.
-Release Windows: Builds/ReleaseWindows/GameGiaoDuc.exe.
+Windows in the extracted players archive: Builds/ReleaseWindows/GameGiaoDuc.exe.
 Development Windows for automated QA: Builds/LearningPathWindows/GameGiaoDuc.exe. In Unity, open
 Assets/_Game/Scenes/LearningPath.unity and Play with the backend running.
 On this machine Builds is a junction to D:/GameTTS/GameGiaoDuc/Builds; existing
@@ -102,6 +126,13 @@ on a separate machine.
 Backend/.env.example documents process variables; the server does not auto-load
 .env. Both clients use server cookie sessions and CSRF. No Bearer/JWT or credentials
 in PlayerPrefs. Production HTTPS/deployment is not configured by the local scripts.
+
+GAME_WEB_ROOT is optional and resolves relative to Backend, independent of the
+shell directory. Its default and both environment examples use
+`../Builds/ReleaseWebGL`. For explicit development/QA only, set
+`$env:GAME_WEB_ROOT='../Builds/PracticeEntryWebGL'` before starting the API; remove
+that override with `Remove-Item Env:GAME_WEB_ROOT -ErrorAction SilentlyContinue`
+to return to the delivery build. No automatic fallback to a Development player.
 
 ## Source and verification
 
@@ -174,6 +205,9 @@ QA hooks. All shipped players are created with BuildOptions.None.
 
 Create source ZIP with `powershell -File scripts/package-source.ps1` and player ZIP
 with `powershell -File scripts/package-players.ps1` on this build workstation.
+After verifying a new `ProductionBuild.Batch` output, select it explicitly with
+`-WindowsBuild ReleaseWindows`; the current script default pins the verified
+DirectCurriculum20261123/Windows output. Use `-ValidateOnly` to inspect inputs.
 Extract BOTH archives into the same destination, preserving GameGiaoDuc/Backend,
 CMS and Builds siblings. Each includes a SHA256 manifest. Private credentials,
 local DB, node_modules and Unity caches are excluded; run clean setup on the target.

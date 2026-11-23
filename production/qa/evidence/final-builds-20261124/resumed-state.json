@@ -1,0 +1,132 @@
+{
+  "observedAt": "2026-11-23T18:10:03.540Z",
+  "sessions": [
+    {
+      "id": "c610875c-eac6-4df9-930c-90e4b9195c13",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "score": 1610,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "36b3f823-7c88-4da2-92c4-3f661af41c09",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "mode": "TRUE_FALSE",
+      "status": "COMPLETED",
+      "score": 1598,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "e699dd75-438d-4382-b24f-57942288bf88",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "mode": "MATCHING_PAIRS",
+      "status": "COMPLETED",
+      "score": 1264,
+      "accuracy": 80,
+      "stars": 2,
+      "correctUnits": 12,
+      "totalUnits": 15,
+      "submissions": 5
+    },
+    {
+      "id": "e3189056-431b-44bc-b541-93ea18fa8710",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "score": 1596,
+      "accuracy": 90,
+      "stars": 3,
+      "correctUnits": 9,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "07df2708-8689-489e-b8ac-a69ed78734ba",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "mode": "TRUE_FALSE",
+      "status": "COMPLETED",
+      "score": 1789,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "e0f423ff-e949-49dc-b54d-2fc972562ed6",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "mode": "MATCHING_PAIRS",
+      "status": "COMPLETED",
+      "score": 2424,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 15,
+      "totalUnits": 15,
+      "submissions": 5
+    },
+    {
+      "id": "5afe89ad-d96b-4c27-9813-ad515ce9f473",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ACTIVE",
+      "score": 130,
+      "accuracy": 0,
+      "stars": 0,
+      "correctUnits": 1,
+      "totalUnits": 10,
+      "submissions": 7
+    }
+  ],
+  "progress": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:43:01.039Z"
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:43:52.125Z"
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:42:16.228Z"
+    }
+  ],
+  "best": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "mode": "TRUE_FALSE",
+      "bestScore": 1789
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "mode": "MATCHING_PAIRS",
+      "bestScore": 2424
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "bestScore": 1610
+    }
+  ]
+}

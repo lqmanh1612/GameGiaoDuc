@@ -1,0 +1,41 @@
+{
+  "observedAt": "2026-11-23T17:27:37.673Z",
+  "sessions": [
+    {
+      "id": "c610875c-eac6-4df9-930c-90e4b9195c13",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "score": 1610,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    }
+  ],
+  "progress": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "bestStars": 0,
+      "isUnlocked": true,
+      "lastCompletedAt": null
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:27:17.817Z"
+    }
+  ],
+  "best": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "bestScore": 1610
+    }
+  ]
+}

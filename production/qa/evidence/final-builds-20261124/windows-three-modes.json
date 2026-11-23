@@ -1,0 +1,84 @@
+{
+  "observedAt": "2026-11-23T17:37:01.082Z",
+  "sessions": [
+    {
+      "id": "c610875c-eac6-4df9-930c-90e4b9195c13",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "status": "COMPLETED",
+      "score": 1610,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "36b3f823-7c88-4da2-92c4-3f661af41c09",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "mode": "TRUE_FALSE",
+      "status": "COMPLETED",
+      "score": 1598,
+      "accuracy": 100,
+      "stars": 3,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "submissions": 10
+    },
+    {
+      "id": "e699dd75-438d-4382-b24f-57942288bf88",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "mode": "MATCHING_PAIRS",
+      "status": "COMPLETED",
+      "score": 1264,
+      "accuracy": 80,
+      "stars": 2,
+      "correctUnits": 12,
+      "totalUnits": 15,
+      "submissions": 5
+    }
+  ],
+  "progress": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:30:37.993Z"
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "bestStars": 2,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:36:22.367Z"
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T17:27:17.817Z"
+    }
+  ],
+  "best": [
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d1fe1077-363e-4a3b-a892-f18d5faa4278",
+      "mode": "TRUE_FALSE",
+      "bestScore": 1598
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "d3e418c0-bfb8-4774-a350-407a0c737657",
+      "mode": "MATCHING_PAIRS",
+      "bestScore": 1264
+    },
+    {
+      "userId": "0a8da94a-dd08-4f5e-9c84-4b2f29376fbb",
+      "levelId": "fe736535-2181-49a2-be4b-1efb0eba335e",
+      "mode": "CLASSIC_QUIZ",
+      "bestScore": 1610
+    }
+  ]
+}
