@@ -1,0 +1,270 @@
+{
+  "verifiedAt": "2026-11-25T11:11:42.918Z",
+  "sources": [
+    {
+      "file": "Assets/WebGLTemplates/KnowledgeDefense/index.html",
+      "sha256": "75c54afb53e89179b170613e6fff4f8dd794b3557a5046fda68507f8b0f29581"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2.meta",
+      "sha256": "9f9dcae1ea01e9a99f0ae01e7dbb338503e66e13520451aa10fe9b401b33f606"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Crystal.png",
+      "sha256": "aaafb0fc0e8c29e0ca724e761aaea0464117bba32d59971ac5e65d9c507faf12"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Crystal.png.meta",
+      "sha256": "a66cbdb9bf34c567931cf0d23209107a13a5626f28f93d4d7b9c14945dbf9aee"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Desert.png",
+      "sha256": "1d04d08f51f9f558d622b12dea259405a29b090a31c7d5d979a65877ac5505e1"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Desert.png.meta",
+      "sha256": "0f45ca3c2bb31239a022b26d6e6af3ef37029e25a6962ca7dad72704b89a026c"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Meadow.png",
+      "sha256": "26b7eddcabc447b0d35409ab719e3ea0ba53cf175a4b8cd55bae72d78c412c41"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Meadow.png.meta",
+      "sha256": "8d0b738d9cd88be771f82e8b0cfaabbb582d74ab813e52ea4cc8e2bcbcacf9d9"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain.png",
+      "sha256": "930ecedd00c76259ba007eed494733a31c96da00b36480865e7e04b88e00ae0b"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain.png.meta",
+      "sha256": "4b43b352978a4be0fe665a75da69f8eb53f47eeddbf315e4d487145a0077df7f"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_0.asset",
+      "sha256": "c3a92ae4bfc5583267703755bdcf81ac140e881ff348c65a7bf8a9ad94fa9912"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_0.asset.meta",
+      "sha256": "7781a090e504eb08b36b379faff5dce97cf9b93109e6c8058ce24dd0dd2562e4"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_1.asset",
+      "sha256": "f6c29262fd7b4f60649a4f62de56d670dba023bdac55cdc3b1757a65a3a643d5"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_1.asset.meta",
+      "sha256": "0a2f3a738e67ba163e001f902cd62faf36f12d7c09adca2fcb4fbc4ca7e1b1b2"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_2.asset",
+      "sha256": "4d71108eeecc96b628b2f2c24a3ba6eb0ea4e655380730129c9f398ce544aa31"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_2.asset.meta",
+      "sha256": "285224bc2198dde8478b0cc5dc21c2a7a33ec8733903f2c76b633e182275ac8b"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_3.asset",
+      "sha256": "6effe51e40ba01cdd57dbd57618b7abaff3be50c17bce833327985501ea43136"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_3.asset.meta",
+      "sha256": "5895908c0c549c355511a5402dcab5f4f6c563fbbcdc59e572d5a9c70ff0b4b2"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_4.asset",
+      "sha256": "f00fa6f0fb308feb569bcb657ad2c1b99654571300fb8391d168b0c913fd5727"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_4.asset.meta",
+      "sha256": "aa39dd1633909cca42b76ffa31d8d5dc07f5fa13dfcfff7a79c7c6c155e1c937"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_5.asset",
+      "sha256": "36b5ae9ca6fdee3d3ce06699718625df119133c947ff1dc8c0eb25b508e6fd11"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain_5.asset.meta",
+      "sha256": "734e8bd22501a0bb77e8d57b3b27bd13af78779557b15946d48bd6265527d7bd"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_0.asset",
+      "sha256": "86d215dfa1cfca270b365e664db4eda2049ab54db7d79a08d25ef5cea5c31399"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_0.asset.meta",
+      "sha256": "30827ec494e252a9cde723dc72ba2e29a1f3bb7e1a4e7ab6ec59367c99974443"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_1.asset",
+      "sha256": "76247aa7abdbced0afa80bbf26a1c1e0686db065f276fd1e36cbc7694f20893b"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_1.asset.meta",
+      "sha256": "649037dc03814ddbdd575eb6d87cedf2f33afeacf14d76c3c39c26bffdfc16cc"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_2.asset",
+      "sha256": "7f14f3f74b49f08f3e2c5c8bfc1ed02a3713746482694374e8a1094bb11ace03"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_2.asset.meta",
+      "sha256": "f2431bba74103718511d5f52e47e1e33ceac8e8547ca34c4d8407a4e409c3bbd"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_3.asset",
+      "sha256": "d179f59bf3f143cc4448f066ecc8cacfb05496defdc409c87053e4a2ad931986"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_3.asset.meta",
+      "sha256": "b42ae49fc186e425930c3eab114ab423898b536c758077668765217efa8e9bb9"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_4.asset",
+      "sha256": "4a82b76e0797ce71b2bc9b9771eaf3beed802bd59d86bc22e20f9da5b5699597"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_4.asset.meta",
+      "sha256": "e726aee9b38cbee06bf446d2c149217650d7ec321cafc50686d96982e6ab54c4"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_5.asset",
+      "sha256": "31cb1355050ee68a11d58322dffcaefbe95e96aa12b474ad4959c8435405e14e"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Tower_5.asset.meta",
+      "sha256": "625c7910c1bc8662409ec7c06186dfb9b2b441641942a60f9a19111938ab027d"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Towers.png",
+      "sha256": "31ea9b3d0a61751c827f4fd43ac7f421b702452de178add32627dea2b116ea5c"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Towers.png.meta",
+      "sha256": "414b201d8e8dda0e3baf6cd252c0cb6e58e7857b9f555eaee5ae2c5d01960452"
+    },
+    {
+      "file": "Assets/_Game/Editor/DefenseUpgradeBatch.cs",
+      "sha256": "280b6fd0a1ca2dee4dd0a2424689cf191faa8f87cd59fbb0eac8f1454cfad8c8"
+    },
+    {
+      "file": "Assets/_Game/Editor/HierarchyAuthoring.cs",
+      "sha256": "96f07f9cba76261c7ec4f3ff7dcc6557a23d92e23977281162dc5af472a77080"
+    },
+    {
+      "file": "Assets/_Game/Plugins/WebGL/PracticeNavigation.jslib",
+      "sha256": "6342ef782dbbe5baf82ec550cc1846e55ea1ecf6d485bae39789b520f4def88d"
+    },
+    {
+      "file": "Assets/_Game/Prefabs/UI/Arcade/KnowledgeDefenseUI.prefab",
+      "sha256": "bfae0a45218d12dcd26d7072a6ca33bef08f1ce391eabc448b1522705459e1b0"
+    },
+    {
+      "file": "Assets/_Game/Prefabs/UI/Arcade/KnowledgeDefenseUI.prefab.meta",
+      "sha256": "726c1110cd9d1c4dff357b46d0746bed4cabd8d73a6a6a67c7109e23b53f3fec"
+    },
+    {
+      "file": "Assets/_Game/Resources/KnowledgeDefenseV2.json",
+      "sha256": "3936c9335ec54dbe2790f30f2de0e1ed00a16add3c8013452092c894e3f1ec94"
+    },
+    {
+      "file": "Assets/_Game/Resources/KnowledgeDefenseV2.json.meta",
+      "sha256": "c2b46f25d89d05f736b297cf399e24889b6f04056999a229cb88e0e803af3dee"
+    },
+    {
+      "file": "Assets/_Game/Scenes/KnowledgeDefensePrototype.unity",
+      "sha256": "c207c0bcd42f73c248a07d8cff0ef159c44b7c4b5e1389e5f557c5169441ea92"
+    },
+    {
+      "file": "Assets/_Game/Scenes/KnowledgeDefensePrototype.unity.meta",
+      "sha256": "8d8b2a3722ed698a7f9e689d238152672d98a34236e6ab3f033e8a4b6fa1b4d3"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseRun.cs",
+      "sha256": "e993e05d1cc72fc7e95918893893ad5e70de77824d247854d253e5ac5bd4d10a"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseVfxGraphic.cs",
+      "sha256": "1a818e2e053621c1a27c2c1ec067c7e9759ec81d334c8a9e3d2a76d60e55a8c4"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseVfxGraphic.cs.meta",
+      "sha256": "86b0efbb28439af406e5045019bff916334ab08339b632c56314a1f5e53b85aa"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/KnowledgeDefenseScreen.cs",
+      "sha256": "8d9b44942aded1300d4a2a24c20d64c7dd1cece8262c308bb6fefddfb8828a10"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/AuthoredUiLayout.cs",
+      "sha256": "d34784812484db988594759821623248f0cd75071cf6757a9db9f7f47fdaacd0"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/UiKit.cs",
+      "sha256": "5092cf571ee3999b1b2450bb4db17ef0aa57985c09c1499d70ddb429f09be44d"
+    },
+    {
+      "file": "Assets/_Game/Scripts/Practice/PracticeRunClient.cs",
+      "sha256": "6fdedab92478e382a1a6982386482093fbaab8f5fbab1f2ff07d09ee1aca94a9"
+    },
+    {
+      "file": "Assets/_Game/UI/Fonts/LearningSans.asset",
+      "sha256": "e26ea12726ae311ff4419df28d4e63031c13e41e21ed0dd829d4e6331c5e1d73"
+    },
+    {
+      "file": "Assets/_Game/UI/LearningTheme.asset",
+      "sha256": "266f94527be6acecd31eb193eae2532ced6fde130764fd4341f8a8c4216e4316"
+    },
+    {
+      "file": "Packages/manifest.json",
+      "sha256": "78b8f354ee0f91e08fa394d7273acdf768cb2fc3b0d96b6c7e01dd9138d6fca5"
+    },
+    {
+      "file": "Packages/packages-lock.json",
+      "sha256": "6ba7046ace0e20eec03f3c2ea0dc91db521b04b22f1028d8736952267521d10f"
+    },
+    {
+      "file": "ProjectSettings/ProjectSettings.asset",
+      "sha256": "b9ff2faf5fc637bc21e49299ed9df5633cd0f974d22e10495478a2ab707a8b63"
+    },
+    {
+      "file": "ProjectSettings/ProjectVersion.txt",
+      "sha256": "76b9472c75cfe6e8b4824be2840d7a762cc52402b8f65ca0b01d6faebef347f2"
+    }
+  ],
+  "players": [
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.data",
+      "sha256": "2585c3a96875224465b09e96abc11b63159711e49786bf2947a66a1a8f109ec4"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.framework.js",
+      "sha256": "20634e6b5ee91ca16a62bb54f81d1ac7b3b3c97f90336ca335a2588cc61b6d87"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.loader.js",
+      "sha256": "71e1df6a82e5ba6830f727b16a05d8e57cd25c4e7fa2806dbb59c6bb4c59e0c4"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.wasm",
+      "sha256": "6d7a69a2e15e73c34e8ef7bb64adf186d2d27b090721435688de1e6dcd922862"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/index.html",
+      "sha256": "8b87480a3382b63d1c3df0fece071e3c82ce7b1798cfb92d1113d71d5af55460"
+    }
+  ],
+  "test": "webgl-result.json",
+  "targetedTest": "storm-result.json",
+  "renderedFamilies": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "compileInputs": "build-inputs.json"
+}

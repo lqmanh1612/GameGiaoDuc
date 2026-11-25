@@ -19,6 +19,7 @@ function route(params = {}) {
 }
 
 function stage(label) {
+  document.querySelector('main').classList.remove('choosing-mode');
   document.querySelector('#stage').textContent = label;
   document.title = label + ' · Tri thức';
 }
@@ -137,9 +138,21 @@ async function load() {
   await classrooms();
 }
 
+function journey(classroomId, quizSetId, title, active, showTitle = true) {
+  const nav = document.querySelector('.journey');
+  nav.replaceChildren(button('Lớp của tôi', classrooms, true));
+  if(quizSetId) {
+    nav.append(element('span', ' → '), button('Bộ câu hỏi', () => catalogue(classroomId), true));
+    if (showTitle) nav.append(element('span', ' → '), button(title, () => catalogue(classroomId, quizSetId), true));
+  }
+  const current = element('span', active);current.id='stage';current.setAttribute('aria-current', 'step');current.setAttribute('aria-live','polite');
+  nav.append(element('span',' → '),current);
+}
+
 async function classrooms() {
   const { classrooms: rooms } = await api('/classrooms');
   route();
+  document.querySelector('.journey').replaceChildren(Object.assign(element('span', 'Lớp của tôi'), {id:'stage'}));
   stage('Lớp của tôi');
   const [codeLabel, code] = input('Mã lớp');
   code.maxLength = 10;
@@ -159,28 +172,72 @@ async function catalogue(classroomId, selectedId, topicId) {
   const selectSet = set => {
     route({ classroomId, quizSetId: set.id });
     stage('Chọn trò');
-    app.replaceChildren(button('Quay lại danh sách bộ', () => catalogue(classroomId), true),
-      element('h2', set.title), element('p', 'Chọn minigame'),
-      grid(Object.entries(games).map(([id, [label, description]]) => {
-        const { type, count, repeat } = modes[id];
-        const available = set.counts[type];
-        const unit = { MULTIPLE_CHOICE: 'câu trắc nghiệm', TRUE_FALSE: 'câu đúng/sai', MATCHING: 'bảng ghép cặp' }[type];
-        const action = button('Chơi ' + label, () => begin(classroomId, set.id, id));
-        action.disabled = available < (repeat ? 1 : count);
-        return card(label, element('p', description),
-          element('p', repeat ? (available ? 'Dùng ' + available + ' ' + unit + ', xáo trộn và lặp lại khi cần.' :
-            'Bộ cần ít nhất một ' + unit + '.') :
-            available < count ? 'Có ' + available + '/' + count + ' ' + unit + ' cần thiết.' : count + ' ' + unit),
-          action);
-      })));
+    document.querySelector('main').classList.add('choosing-mode');
+    journey(classroomId, set.id, set.title, 'Chọn trò', false);
+    const groups = [
+      {id:'classic',name:'Classic',art:'classic',tag:'HỌC QUA CÂU HỎI',description:'Trắc nghiệm, Đúng / Sai và Ghép cặp trong cùng một góc luyện tập.',modes:['CLASSIC_QUIZ','TRUE_FALSE','MATCHING_PAIRS']},
+      {id:'defense',name:'Knowledge Defense',art:'defense',tag:'XÂY DỰNG & BẢO VỆ',description:'Trả lời câu hỏi để kiếm xu, dựng tháp và bảo vệ thư viện tri thức.',modes:['KNOWLEDGE_DEFENSE']},
+      {id:'brawl',name:'Monster Brawl',art:'brawl',tag:'KHÁM PHÁ & NÂNG CẤP',description:'Né quái, thu thập tinh thể và dùng kiến thức để nâng cấp sức mạnh.',modes:['MONSTER_BRAWL']}
+    ];
+    const art = group => {
+      const image = element('img');image.src='/practice/art/'+group.art+'-cover.png';image.alt='';image.width=768;image.height=512;image.decoding='async';return image;
+    };
+    const modeInfo = id => {
+      const rule=modes[id], available=set.counts[rule.type]||0, required=rule.repeat?1:rule.count;
+      const unit={MULTIPLE_CHOICE:'câu trắc nghiệm',TRUE_FALSE:'câu đúng/sai',MATCHING:'bảng ghép cặp'}[rule.type];
+      return {available,required,ready:available>=required,text:rule.repeat?(available?'Dùng '+available+' '+unit+'; xáo trộn và lặp lại khi cần.':'Cần ít nhất 1 '+unit+'.'):available<required?'Có '+available+'/'+required+' '+unit+' cần thiết.':rule.count+' '+unit};
+    };
+    const tiles=element('div');tiles.className='mode-tiles';tiles.setAttribute('role','group');tiles.setAttribute('aria-label','Chọn minigame');
+    const detail=element('section');detail.className='mode-detail';detail.setAttribute('aria-label','Chi tiết minigame');
+    const choices=[], preferredModes=new Map();
+    function select(group){
+      for(const choice of choices)choice.node.setAttribute('aria-pressed',String(choice.group.id===group.id));
+      const preferred=preferredModes.get(group.id);
+      let chosen=preferred&&modeInfo(preferred).ready?preferred:group.modes.find(id=>modeInfo(id).ready)||group.modes[0];
+      const heading=element('h3',group.name);heading.id='selected-game-name';
+      const caption=element('p',group.tag);caption.className='mode-eyebrow';
+      const action=button('Chơi '+games[chosen][0],()=>begin(classroomId,set.id,chosen));action.className='mode-play';
+      const availability=element('p');availability.className='mode-availability';availability.setAttribute('aria-live','polite');
+      const sync=()=>{const info=modeInfo(chosen);action.textContent='Chơi '+games[chosen][0];action.disabled=!info.ready;availability.textContent=info.text;};
+      const options=element('fieldset');options.className='classic-options';
+      if(group.id==='classic'){
+        options.append(element('legend','Chọn dạng câu hỏi'));
+        for(const id of group.modes){
+          const info=modeInfo(id),radio=element('input');radio.type='radio';radio.name='classic-mode';radio.value=id;radio.checked=id===chosen;radio.disabled=!info.ready;
+          radio.addEventListener('change',()=>{chosen=id;preferredModes.set(group.id,id);sync();});
+          const label=element('label',null,radio,element('span',games[id][0]),element('small',info.text));options.append(label);
+        }
+      }
+      sync();
+      const intro=element('div',null,caption,heading,...(group.id==='classic'?[]:[element('p',group.description)]));intro.className='mode-intro';
+      const launch=element('div',null,availability,action);launch.className='mode-launch';
+      detail.classList.toggle('has-classic-options',group.id==='classic');
+      detail.replaceChildren(intro,...(group.id==='classic'?[options]:[]),launch);
+      detail.setAttribute('aria-labelledby',heading.id);
+    }
+    for(const group of groups){
+      const node=button(group.name,()=>select(group));node.className='mode-tile mode-'+group.id;node.setAttribute('aria-label',group.name);node.setAttribute('aria-pressed','false');
+      const label=element('strong',group.name),caption=element('span',group.id==='classic'?'3 dạng câu hỏi':'Phiêu lưu cùng kiến thức');
+      node.replaceChildren(art(group),label,caption);tiles.append(node);choices.push({group,node});
+    }
+    const workspace=element('div',null,tiles,detail);workspace.className='mode-workspace';
+    const heading=element('h2','Bạn muốn chơi theo cách nào?');heading.className='mode-heading';
+    const context=element('p','Bộ câu hỏi: '+set.title);context.className='mode-context';
+    const lead=element('div',null,heading,context);lead.className='mode-lead';
+    app.replaceChildren(lead,workspace);select(groups[0]);
   };
   if (selectedId) {
     const found = quizSets.find(set => set.id === selectedId);
     if (found) return selectSet(found);
   }
+  // Unity already selected this topic. A dedicated My Set has a single set;
+  // asking for it again repeats the student's selection. Resolve using the
+  // currently authorized catalogue, never by trusting an ID from the URL.
+  if (!selectedId && topicId && quizSets.length === 1) return selectSet(quizSets[0]);
   route({ classroomId });
   stage('Bộ câu hỏi');
-  app.replaceChildren(button('Về Lớp của tôi', classrooms, true), element('h2', 'Bộ câu hỏi đã chia sẻ'),
+  journey(classroomId, '', '', 'Bộ câu hỏi');
+  app.replaceChildren(element('h2', 'Bộ câu hỏi đã chia sẻ'),
     quizSets.length ? grid(quizSets.map(set => card(set.title, element('p', set.teacher + ' · ' + set.topic.title),
       button('Chọn bộ', () => selectSet(set))))) : element('p', 'Chưa có bộ câu hỏi nào được chia sẻ trong lớp này.'));
 }
@@ -254,14 +311,22 @@ function results(id, run) {
     details.replaceChildren(element('h2', 'Ôn lại câu sai'), element('p', 'Chỉ xem lại đáp án đã chấm. Không cộng điểm hoặc thay đổi lịch sử.'),
       ...wrong.map(({ feedback, index }) => card((run.mode === 'MATCHING_PAIRS' ? 'Bảng ' : 'Câu ') + (index + 1),
         element('p', run.questions[index].text), feedbackContent(run.questions[index], feedback))));
+    details.focus({preventScroll:true});
     details.scrollIntoView({ behavior: 'auto', block: 'start' });
   });
   review.disabled = wrong.length === 0;
+  review.classList.add('review-primary');
+  review.setAttribute('aria-controls', 'review');
+  details.setAttribute('tabindex', '-1');
   const state = { ACTIVE: 'Đang trả lời', ANSWERED: 'Đã trả lời đủ', ABANDONED: 'Dừng giữa chừng', EXPIRED: 'Đã hết hạn' }[run.status] || run.status;
   const actions = [review, button('Chơi lại bộ này', () => begin(run.classroomId, run.quizSetId, run.mode)),
     button('Trở về bộ câu hỏi', () => catalogue(run.classroomId, run.quizSetId), true)];
   if (quizModes.has(run.mode) && run.status === 'ACTIVE') actions.unshift(button('Tiếp tục trả lời', () => openRun(id)));
-  app.replaceChildren(element('h2', run.title), card(run.status === 'ANSWERED' ? 'Hoàn thành lượt luyện tập' : 'Kết quả đã lưu',
+  journey(run.classroomId, run.quizSetId, run.title, 'Kết quả');
+  const guidance = element('p', wrong.length ? 'Bạn có '+wrong.length+' '+(run.mode==='MATCHING_PAIRS'?'bảng còn cặp sai':'câu cần ôn')+'. Ôn lại lời giải rồi chơi lại để thử sức.' : totals.total ? 'Bạn đã trả lời đúng tất cả phần đã nộp.'+(run.status==='ACTIVE'?' Tiếp tục để hoàn thành lượt.':' Hãy thử trò khác hoặc chọn bộ tiếp theo!') : 'Bạn chưa nộp đáp án. '+(run.status==='ACTIVE'?'Tiếp tục lượt để bắt đầu học.':'Chọn chơi lại để bắt đầu lượt mới.'));
+  guidance.className='result-guidance';
+  app.replaceChildren(element('h2', run.title), guidance, card(run.status === 'ANSWERED' ? 'Hoàn thành lượt luyện tập' : 'Kết quả đã lưu',
+    element('p', totals.total ? Math.round(100*totals.correct/totals.total)+'% đúng trên phần đã nộp' : 'Chưa có đáp án để tính độ chính xác'),
     element('p', totals.correct + '/' + totals.total + (run.mode === 'MATCHING_PAIRS' ? ' cặp đúng' : ' câu đúng')),
     element('p', state + ' · ' + run.feedback.length + '/' + run.questions.length + ' lượt câu đã trả lời.'),
     element('p', 'Kết quả luyện tập được giữ riêng với điểm, sao và mở khóa giáo trình.'),
@@ -315,7 +380,8 @@ async function question(id, run, index, correct, total) {
       await submit({ pairs });
     }));
   }
-  app.replaceChildren(button('Trở về bộ câu hỏi', back, true), title, quiz);
+  journey(run.classroomId, run.quizSetId, run.title, 'Đang luyện tập');
+  app.replaceChildren(button('Trở về bộ câu hỏi', back, true), title, quiz, element('p', 'Đáp án đã nộp được lưu. Bạn có thể tiếp tục lượt còn hạn trong Lịch sử.'));
 }
 
 logout.addEventListener('click', async () => {

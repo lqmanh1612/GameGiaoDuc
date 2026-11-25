@@ -1,2 +1,2 @@
-PASS all phases, stable UI node count=265, Inspector position preserved
-2026-11-22T18:58:25.4591685Z
+PASS all phases, stable UI node count=925, Inspector position preserved
+2026-11-25T10:51:48.5987379Z

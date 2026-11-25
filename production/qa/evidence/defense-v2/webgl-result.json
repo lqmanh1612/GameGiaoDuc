@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "testedAt": "2026-11-25T10:01:19.399Z",
+  "players": [
+    {
+      "file": "Builds/DefenseV2_20261125/Build/DefenseV2_20261125.data",
+      "sha256": "884b5db369fb60dd119cad5ee6703a4f418c4242f8e25ecf010ec1fedf03caf5"
+    },
+    {
+      "file": "Builds/DefenseV2_20261125/Build/DefenseV2_20261125.framework.js",
+      "sha256": "1acc281151bb787401cda4b598da9cd1071d7604e22f3e78e3e49c6c46f5e34a"
+    },
+    {
+      "file": "Builds/DefenseV2_20261125/Build/DefenseV2_20261125.loader.js",
+      "sha256": "a9d94b382f7e0acfdf8530e02c7c72cfdf758ceb9e8803d221dd734527d9aeb4"
+    },
+    {
+      "file": "Builds/DefenseV2_20261125/Build/DefenseV2_20261125.wasm",
+      "sha256": "9c25d144f1df8caae658aab00d50e06920c3929a97764af71feb2ce13194318d"
+    },
+    {
+      "file": "Builds/DefenseV2_20261125/index.html",
+      "sha256": "66730cd7dd56d213f1b7ffd5c8aa295e2597347af214a595ea75d4e075f7bfcb"
+    }
+  ],
+  "startedFromSetChooser": true,
+  "canvasControls": true,
+  "pauseFreezesBattlefield": true,
+  "threeMapsThreeDifficulties": true,
+  "smartCrystalStandardWin": true,
+  "emptyMeadowChallengeLossWithCorrectAnswers": true,
+  "replayCreatesNewRun": true,
+  "returnToSameSet": true,
+  "serverAnswers": 12,
+  "officialProgressUntouched": true,
+  "phases": [
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "meadow",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "meadow",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "desert",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 120,
+      "health": 8,
+      "map": "crystal",
+      "difficulty": "relaxed"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 110,
+      "health": 5,
+      "map": "crystal",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 130,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 130,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 160,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 160,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 190,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 190,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 190,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 105,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 105,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 2,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 2,
+      "coins": 45,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 2,
+      "coins": 45,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 2,
+      "coins": 75,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 2,
+      "coins": 75,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 2,
+      "coins": 105,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 2,
+      "coins": 105,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 2,
+      "coins": 105,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 2,
+      "coins": 25,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 2,
+      "coins": 25,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 3,
+      "coins": 25,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 3,
+      "coins": 55,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 3,
+      "coins": 55,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 3,
+      "coins": 85,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 3,
+      "coins": 85,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 3,
+      "coins": 115,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 3,
+      "coins": 115,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 3,
+      "coins": 115,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 3,
+      "coins": 65,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 3,
+      "coins": 65,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Build",
+      "wave": 3,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Wave",
+      "wave": 3,
+      "coins": 15,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Won",
+      "wave": 3,
+      "coins": 15,
+      "health": 3,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "meadow",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 110,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 110,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 135,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 135,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 160,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Quiz",
+      "wave": 1,
+      "coins": 160,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Feedback",
+      "wave": 1,
+      "coins": 185,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Build",
+      "wave": 1,
+      "coins": 185,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 185,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Wave",
+      "wave": 1,
+      "coins": 185,
+      "health": 5,
+      "map": "meadow",
+      "difficulty": "challenge"
+    },
+    {
+      "phase": "Lost",
+      "wave": 1,
+      "coins": 185,
+      "health": 0,
+      "map": "meadow",
+      "difficulty": "challenge"
+    }
+  ]
+}

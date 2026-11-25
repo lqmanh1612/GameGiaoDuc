@@ -1,0 +1,14 @@
+[
+  {
+    "file": "Builds/OwlLesson20261124/Windows/GameGiaoDuc.exe",
+    "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+  },
+  {
+    "file": "Builds/OwlLesson20261124/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+    "sha256": "85f7c5f71b11cb73100e5374b19342cad830b80bd7bc0016a7d25cde1a9619a0"
+  },
+  {
+    "file": "Builds/ReleaseWebGL/index.html",
+    "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+  }
+]

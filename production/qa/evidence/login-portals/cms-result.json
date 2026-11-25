@@ -1,0 +1,78 @@
+{
+  "passed": true,
+  "matrix": [
+    {
+      "portal": "STUDENT",
+      "role": "STUDENT",
+      "status": 200,
+      "expected": "allowed"
+    },
+    {
+      "portal": "STUDENT",
+      "role": "TEACHER",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "STUDENT",
+      "role": "ADMIN",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "TEACHER",
+      "role": "STUDENT",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "TEACHER",
+      "role": "TEACHER",
+      "status": 200,
+      "expected": "allowed"
+    },
+    {
+      "portal": "TEACHER",
+      "role": "ADMIN",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "ADMIN",
+      "role": "STUDENT",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "ADMIN",
+      "role": "TEACHER",
+      "status": 403,
+      "expected": "blocked"
+    },
+    {
+      "portal": "ADMIN",
+      "role": "ADMIN",
+      "status": 200,
+      "expected": "allowed"
+    },
+    {
+      "existingRole": "STUDENT",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    },
+    {
+      "existingRole": "TEACHER",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    },
+    {
+      "existingRole": "ADMIN",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    }
+  ],
+  "errors": []
+}

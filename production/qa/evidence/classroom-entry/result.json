@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "actualUnityApiLink": true,
+  "singleSetSkipsRepeatChoice": true,
+  "reloadKeepsChosenSet": true,
+  "backDoesNotLoop": true,
+  "multipleSetsStillSelectable": true,
+  "emptyTopicNoAutoChoice": true,
+  "mobileNoOverflow": true
+}

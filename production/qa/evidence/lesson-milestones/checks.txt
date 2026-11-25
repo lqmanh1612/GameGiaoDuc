@@ -1,0 +1,1 @@
+PASS deterministic milestone boundaries, controller feedback hooks, authored UI, callbacks, reduced motion, existing UI regression.

@@ -1,5 +1,14 @@
 # Architecture Decision Records
 
+[ADR0020](adr-0020-defense-local-combat.md) ACCEPTED scope2026-11-25: user-authorized
+Knowledge Defense map/difficulty/tower upgrade. Local combat tuning only; existing
+nine server prompts, academic scoring/auth/schema/history stay unchanged.
+
+
+[ADR0019](adr-0019-login-portals.md) ACCEPTED2026-11-25: các form đăng nhập
+chỉ nhận đúng vai trò của khu đã chọn; API chặn trước tạo phiên, CMS/Unity không
+tự đi vào khu khác từ phiên cũ. Cookie/CSRF/TTL và RBAC giữ nguyên; không migration.
+
 [ADR0018](adr-0018-admin-curriculum-editor-proposed.md) ACCEPTED2026-11-22:
 Admin uses the shared inline question editor in an existing CURRICULUM Topic;
 publishes a set, then explicitly attaches/previews/publishes a Level on the same

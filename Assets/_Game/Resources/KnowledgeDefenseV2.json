@@ -1,0 +1,807 @@
+{
+  "version": 2,
+  "startCoins": 100,
+  "startHealth": 6,
+  "answerReward": 30,
+  "upgradeCost": 40,
+  "towers": [
+    {
+      "id": "arrow",
+      "label": "Cú xạ thủ",
+      "role": "Bắn nhanh",
+      "description": "Đánh một mục tiêu, nhịp bắn nhanh.",
+      "cost": 50,
+      "upgradeCost": 40,
+      "range": 155,
+      "damage": 15,
+      "interval": 0.52,
+      "slowFactor": 1
+    },
+    {
+      "id": "frost",
+      "label": "Cú băng",
+      "role": "Làm chậm",
+      "description": "Giảm tốc 48%; phối hợp trụ sát thương.",
+      "cost": 50,
+      "upgradeCost": 35,
+      "range": 150,
+      "damage": 5,
+      "interval": 0.65,
+      "slowFactor": 0.52
+    },
+    {
+      "id": "bomb",
+      "label": "Cú bom",
+      "role": "Nổ lan",
+      "description": "Nổ bán kính 75, mạnh khi quái đi sát nhau.",
+      "cost": 80,
+      "upgradeCost": 50,
+      "range": 150,
+      "damage": 29,
+      "interval": 1.25,
+      "slowFactor": 1,
+      "radius": 75
+    },
+    {
+      "id": "storm",
+      "label": "Cú sấm",
+      "role": "Điện nối",
+      "description": "Nối 3 mục tiêu gần nhau; mỗi nhảy còn 72% lực.",
+      "cost": 90,
+      "upgradeCost": 55,
+      "range": 160,
+      "damage": 22,
+      "interval": 0.9,
+      "slowFactor": 1,
+      "maxTargets": 3,
+      "chainRange": 100,
+      "falloff": 0.72
+    },
+    {
+      "id": "sentinel",
+      "label": "Cú viễn vọng",
+      "role": "Tầm xa",
+      "description": "Đánh xa, đòn mạnh nhưng nạp chậm.",
+      "cost": 85,
+      "upgradeCost": 50,
+      "range": 235,
+      "damage": 48,
+      "interval": 1.65,
+      "slowFactor": 1
+    },
+    {
+      "id": "ember",
+      "label": "Cú lửa",
+      "role": "Đốt cháy",
+      "description": "Lửa lan 45, đốt thêm 6 máu/giây trong 2 giây.",
+      "cost": 75,
+      "upgradeCost": 45,
+      "range": 125,
+      "damage": 7,
+      "interval": 0.6,
+      "slowFactor": 1,
+      "radius": 45,
+      "burnDamage": 6,
+      "burnDuration": 2
+    }
+  ],
+  "maps": [
+    {
+      "id": "meadow",
+      "label": "Vườn thư viện",
+      "description": "Vòng vườn, hồ nước và các khúc cua giao tầm bắn.",
+      "healthFactor": 1,
+      "route": [
+        {
+          "x": 25,
+          "y": 110
+        },
+        {
+          "x": 185,
+          "y": 110
+        },
+        {
+          "x": 185,
+          "y": 285
+        },
+        {
+          "x": 360,
+          "y": 285
+        },
+        {
+          "x": 360,
+          "y": 80
+        },
+        {
+          "x": 565,
+          "y": 80
+        },
+        {
+          "x": 565,
+          "y": 240
+        },
+        {
+          "x": 785,
+          "y": 240
+        },
+        {
+          "x": 785,
+          "y": 95
+        },
+        {
+          "x": 1035,
+          "y": 95
+        },
+        {
+          "x": 1035,
+          "y": 425
+        },
+        {
+          "x": 815,
+          "y": 425
+        },
+        {
+          "x": 815,
+          "y": 520
+        },
+        {
+          "x": 590,
+          "y": 520
+        },
+        {
+          "x": 590,
+          "y": 380
+        },
+        {
+          "x": 360,
+          "y": 380
+        },
+        {
+          "x": 360,
+          "y": 510
+        },
+        {
+          "x": 95,
+          "y": 510
+        },
+        {
+          "x": 95,
+          "y": 410
+        },
+        {
+          "x": 25,
+          "y": 410
+        }
+      ],
+      "pads": [
+        {
+          "x": 110,
+          "y": 210
+        },
+        {
+          "x": 270,
+          "y": 180
+        },
+        {
+          "x": 280,
+          "y": 335
+        },
+        {
+          "x": 460,
+          "y": 175
+        },
+        {
+          "x": 470,
+          "y": 315
+        },
+        {
+          "x": 670,
+          "y": 155
+        },
+        {
+          "x": 680,
+          "y": 320
+        },
+        {
+          "x": 900,
+          "y": 180
+        },
+        {
+          "x": 950,
+          "y": 320
+        },
+        {
+          "x": 920,
+          "y": 480
+        },
+        {
+          "x": 700,
+          "y": 465
+        },
+        {
+          "x": 690,
+          "y": 375
+        },
+        {
+          "x": 470,
+          "y": 455
+        },
+        {
+          "x": 260,
+          "y": 445
+        },
+        {
+          "x": 160,
+          "y": 440
+        },
+        {
+          "x": 280,
+          "y": 75
+        },
+        {
+          "x": 665,
+          "y": 75
+        },
+        {
+          "x": 900,
+          "y": 535
+        }
+      ],
+      "vantagePads": [
+        3,
+        8,
+        12
+      ],
+      "terrain": [
+        {
+          "kind": "water",
+          "x": 30,
+          "y": 305,
+          "width": 170,
+          "height": 70
+        },
+        {
+          "kind": "grove",
+          "x": 390,
+          "y": 210,
+          "width": 95,
+          "height": 35
+        },
+        {
+          "kind": "rock",
+          "x": 840,
+          "y": 260,
+          "width": 70,
+          "height": 85
+        }
+      ]
+    },
+    {
+      "id": "desert",
+      "label": "Di tích cát vàng",
+      "description": "Ốc đảo, phế tích và các tuyến quay đầu qua hẻm đá.",
+      "healthFactor": 1.03,
+      "route": [
+        {
+          "x": 25,
+          "y": 65
+        },
+        {
+          "x": 300,
+          "y": 65
+        },
+        {
+          "x": 300,
+          "y": 210
+        },
+        {
+          "x": 100,
+          "y": 210
+        },
+        {
+          "x": 100,
+          "y": 415
+        },
+        {
+          "x": 300,
+          "y": 415
+        },
+        {
+          "x": 300,
+          "y": 535
+        },
+        {
+          "x": 520,
+          "y": 535
+        },
+        {
+          "x": 520,
+          "y": 335
+        },
+        {
+          "x": 395,
+          "y": 335
+        },
+        {
+          "x": 395,
+          "y": 110
+        },
+        {
+          "x": 680,
+          "y": 110
+        },
+        {
+          "x": 680,
+          "y": 280
+        },
+        {
+          "x": 865,
+          "y": 280
+        },
+        {
+          "x": 865,
+          "y": 70
+        },
+        {
+          "x": 1045,
+          "y": 70
+        },
+        {
+          "x": 1045,
+          "y": 470
+        },
+        {
+          "x": 760,
+          "y": 470
+        },
+        {
+          "x": 760,
+          "y": 535
+        },
+        {
+          "x": 1060,
+          "y": 535
+        }
+      ],
+      "pads": [
+        {
+          "x": 185,
+          "y": 135
+        },
+        {
+          "x": 210,
+          "y": 320
+        },
+        {
+          "x": 205,
+          "y": 475
+        },
+        {
+          "x": 410,
+          "y": 455
+        },
+        {
+          "x": 445,
+          "y": 245
+        },
+        {
+          "x": 540,
+          "y": 170
+        },
+        {
+          "x": 590,
+          "y": 420
+        },
+        {
+          "x": 600,
+          "y": 320
+        },
+        {
+          "x": 775,
+          "y": 190
+        },
+        {
+          "x": 950,
+          "y": 155
+        },
+        {
+          "x": 950,
+          "y": 340
+        },
+        {
+          "x": 880,
+          "y": 415
+        },
+        {
+          "x": 990,
+          "y": 410
+        },
+        {
+          "x": 700,
+          "y": 535
+        },
+        {
+          "x": 370,
+          "y": 55
+        },
+        {
+          "x": 680,
+          "y": 355
+        },
+        {
+          "x": 960,
+          "y": 265
+        },
+        {
+          "x": 500,
+          "y": 55
+        }
+      ],
+      "vantagePads": [
+        1,
+        8,
+        10
+      ],
+      "terrain": [
+        {
+          "kind": "water",
+          "x": 115,
+          "y": 250,
+          "width": 65,
+          "height": 100
+        },
+        {
+          "kind": "ruin",
+          "x": 450,
+          "y": 375,
+          "width": 40,
+          "height": 50
+        },
+        {
+          "kind": "rock",
+          "x": 750,
+          "y": 330,
+          "width": 80,
+          "height": 60
+        }
+      ]
+    },
+    {
+      "id": "crystal",
+      "label": "Thung lũng pha lê",
+      "description": "Thung lũng nhiều tầng, đường vòng và điểm cao.",
+      "healthFactor": 1.08,
+      "route": [
+        {
+          "x": 25,
+          "y": 285
+        },
+        {
+          "x": 190,
+          "y": 285
+        },
+        {
+          "x": 190,
+          "y": 80
+        },
+        {
+          "x": 405,
+          "y": 80
+        },
+        {
+          "x": 405,
+          "y": 240
+        },
+        {
+          "x": 580,
+          "y": 240
+        },
+        {
+          "x": 580,
+          "y": 65
+        },
+        {
+          "x": 820,
+          "y": 65
+        },
+        {
+          "x": 820,
+          "y": 210
+        },
+        {
+          "x": 1040,
+          "y": 210
+        },
+        {
+          "x": 1040,
+          "y": 410
+        },
+        {
+          "x": 850,
+          "y": 410
+        },
+        {
+          "x": 850,
+          "y": 520
+        },
+        {
+          "x": 650,
+          "y": 520
+        },
+        {
+          "x": 650,
+          "y": 365
+        },
+        {
+          "x": 455,
+          "y": 365
+        },
+        {
+          "x": 455,
+          "y": 515
+        },
+        {
+          "x": 180,
+          "y": 515
+        },
+        {
+          "x": 180,
+          "y": 410
+        },
+        {
+          "x": 30,
+          "y": 410
+        }
+      ],
+      "pads": [
+        {
+          "x": 110,
+          "y": 180
+        },
+        {
+          "x": 290,
+          "y": 170
+        },
+        {
+          "x": 290,
+          "y": 335
+        },
+        {
+          "x": 495,
+          "y": 135
+        },
+        {
+          "x": 495,
+          "y": 300
+        },
+        {
+          "x": 700,
+          "y": 145
+        },
+        {
+          "x": 720,
+          "y": 300
+        },
+        {
+          "x": 915,
+          "y": 130
+        },
+        {
+          "x": 940,
+          "y": 305
+        },
+        {
+          "x": 935,
+          "y": 465
+        },
+        {
+          "x": 750,
+          "y": 460
+        },
+        {
+          "x": 560,
+          "y": 445
+        },
+        {
+          "x": 355,
+          "y": 435
+        },
+        {
+          "x": 270,
+          "y": 465
+        },
+        {
+          "x": 100,
+          "y": 470
+        },
+        {
+          "x": 95,
+          "y": 65
+        },
+        {
+          "x": 710,
+          "y": 210
+        },
+        {
+          "x": 1040,
+          "y": 525
+        }
+      ],
+      "vantagePads": [
+        1,
+        6,
+        12
+      ],
+      "terrain": [
+        {
+          "kind": "water",
+          "x": 25,
+          "y": 320,
+          "width": 110,
+          "height": 55
+        },
+        {
+          "kind": "rock",
+          "x": 470,
+          "y": 60,
+          "width": 60,
+          "height": 35
+        },
+        {
+          "kind": "ruin",
+          "x": 880,
+          "y": 280,
+          "width": 25,
+          "height": 60
+        }
+      ]
+    }
+  ],
+  "difficulties": [
+    {
+      "id": "relaxed",
+      "label": "Thư thả",
+      "startCoins": 120,
+      "answerReward": 40,
+      "health": 8,
+      "enemyHealth": 0.8
+    },
+    {
+      "id": "standard",
+      "label": "Tiêu chuẩn",
+      "startCoins": 100,
+      "answerReward": 30,
+      "health": 6,
+      "enemyHealth": 1
+    },
+    {
+      "id": "challenge",
+      "label": "Thử thách",
+      "startCoins": 110,
+      "answerReward": 25,
+      "health": 5,
+      "enemyHealth": 1.08
+    }
+  ],
+  "waves": [
+    {
+      "count": 8,
+      "health": 48,
+      "speed": 100,
+      "spawnInterval": 0.68
+    },
+    {
+      "count": 11,
+      "health": 80,
+      "speed": 110,
+      "spawnInterval": 0.58
+    },
+    {
+      "count": 14,
+      "health": 124,
+      "speed": 118,
+      "spawnInterval": 0.5
+    }
+  ],
+  "questions": [
+    {
+      "id": "denominator",
+      "text": "Mẫu số của phân số 3/8 là số nào?",
+      "choices": [
+        "3",
+        "8",
+        "11"
+      ],
+      "answer": 1,
+      "explanation": "Mẫu số nằm dưới vạch phân số, nên mẫu số là 8."
+    },
+    {
+      "id": "numerator",
+      "text": "Tử số của phân số 2/7 là số nào?",
+      "choices": [
+        "2",
+        "7",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "Tử số nằm trên vạch phân số, nên tử số là 2."
+    },
+    {
+      "id": "quarters",
+      "text": "Chia một chiếc bánh thành 4 phần bằng nhau, lấy 3 phần. Đó là bao nhiêu chiếc bánh?",
+      "choices": [
+        "1/4",
+        "4/3",
+        "3/4"
+      ],
+      "answer": 2,
+      "explanation": "Có 4 phần bằng nhau và lấy 3 phần, nên được 3/4 chiếc bánh."
+    },
+    {
+      "id": "same-base",
+      "text": "Phân số nào lớn hơn 2/9?",
+      "choices": [
+        "1/9",
+        "5/9",
+        "2/9"
+      ],
+      "answer": 1,
+      "explanation": "Cùng mẫu số 9, phân số 5/9 lớn hơn vì 5 lớn hơn 2."
+    },
+    {
+      "id": "half",
+      "text": "Phân số nào bằng 1/2?",
+      "choices": [
+        "2/4",
+        "2/3",
+        "1/4"
+      ],
+      "answer": 0,
+      "explanation": "Nhân cả tử và mẫu của 1/2 với 2, ta được 2/4."
+    },
+    {
+      "id": "whole",
+      "text": "Phân số nào bằng 1?",
+      "choices": [
+        "3/4",
+        "1/5",
+        "5/5"
+      ],
+      "answer": 2,
+      "explanation": "Lấy 5 trong 5 phần bằng nhau là lấy cả một đơn vị."
+    },
+    {
+      "id": "sum",
+      "text": "Kết quả của 1/7 + 3/7 là gì?",
+      "choices": [
+        "4/14",
+        "4/7",
+        "3/7"
+      ],
+      "answer": 1,
+      "explanation": "Hai phân số cùng mẫu số: cộng hai tử số và giữ mẫu số 7."
+    },
+    {
+      "id": "remaining",
+      "text": "Ăn 2/6 chiếc bánh. Còn lại bao nhiêu phần chiếc bánh?",
+      "choices": [
+        "4/6",
+        "2/6",
+        "2/4"
+      ],
+      "answer": 0,
+      "explanation": "Cả chiếc bánh là 6/6. Bớt 2/6 thì còn 4/6."
+    },
+    {
+      "id": "reduce",
+      "text": "Rút gọn 3/9 được phân số nào?",
+      "choices": [
+        "3/3",
+        "3/1",
+        "1/3"
+      ],
+      "answer": 2,
+      "explanation": "Chia cả tử và mẫu cho 3, ta được 1/3."
+    }
+  ]
+}

@@ -5,161 +5,110 @@ using GameGiaoDuc.Practice;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-
 namespace GameGiaoDuc.KnowledgeDefense
 {
-    public sealed class KnowledgeDefenseScreen : MonoBehaviour
-    {
-        public LearningTheme theme;
-        public TextAsset sample;
-        public AuthoredUiLayout authored;
-
-        private static readonly Color Ink = new Color32(36, 63, 73, 255);
-        private static readonly Color Muted = new Color32(99, 121, 128, 255);
-        private static readonly Color Indigo = new Color32(8, 125, 122, 255);
-        private static readonly Color Frost = new Color32(31, 108, 151, 255);
-        private static readonly Color Golden = new Color32(251, 222, 140, 255);
-        private static readonly Color Mint = new Color32(220, 243, 226, 255);
-
-        private DefenseContent content;
-        private DefenseRun run;
-        private RectTransform root, map, controls;
-        private TextMeshProUGUI waveCounter, coinCounter, healthCounter, mapCaption;
-        private Image[] enemies, beams;
-        private Image range;
-        private Button[] pads;
-        private int selectedType, selectedPad = -1;
-        private float accumulator;
-        private string buildNotice;
-
-        private PracticeRunClient practice;
-        private bool waiting;
-        private int? retryOption;
-        private TextMeshProUGUI practiceStatus;
-        private TextMeshProUGUI subtitle;
-
-        private void Start()
-        {
-            content = JsonUtility.FromJson<DefenseContent>(sample.text);
-            if(!authored)throw new InvalidOperationException("Missing authored UI. Run Hierarchy Authoring setup in Editor.");
-            root=authored.root;authored.BeginPass();
-            DrawShell();
-            practice = PracticeRunClient.FromPage("KNOWLEDGE_DEFENSE");
-            if (practice == null) StartOver();
-            else StartCoroutine(LoadPractice(false));
-        }
-
-        private void DrawShell()
-        {
-            Panel("Background", root, 0, 0, 1280, 720, new Color32(246, 246, 253, 255));
-            Panel("Topbar", root, 0, 0, 1280, 112, Ink);
-            Label(root, "KNOWLEDGE DEFENSE", 36, 22, 550, 38, 35, Color.white, true);
-            subtitle = Label(root, "Bảo vệ thư viện • Ôn tập phân số", 38, 69, 550, 24, 20, new Color32(215, 216, 244, 255));
-            waveCounter = Counter("ĐỢT", 731, new Color32(223, 217, 255, 255));
-            coinCounter = Counter("XU", 902, Golden);
-            healthCounter = Counter("MÁU", 1073, new Color32(255, 221, 224, 255));
-
-            Panel("Field", root, 34, 133, 764, 535, Color.white);
-            Label(root, "Sân phòng thủ", 56, 149, 300, 34, 26, Ink, true);
-            mapCaption = Label(root, "", 57, 596, 709, 49, 19, Muted);
-            map = Panel("Battlefield", root, 43, 194, 746, 391, Mint).rectTransform;
-            for (int row = 0; row < 7; row++)
-                for (int col = 0; col < 13; col++)
-                    Block(map, col * 56 + 4, row * 54 + 4, 54, 52,
-                        (row + col) % 2 == 0 ? new Color32(207, 236, 215, 255) : Mint);
-            Color pathBorder = new Color32(184, 151, 104, 255);
-            Color pathFill = new Color32(241, 212, 154, 255);
-            for (int i = 1; i < DefenseRun.Route.Length; i++)
-                DrawRoad(DefenseRun.Route[i - 1], DefenseRun.Route[i], 48, pathBorder);
-            for (int i = 1; i < DefenseRun.Route.Length; i++)
-                DrawRoad(DefenseRun.Route[i - 1], DefenseRun.Route[i], 36, pathFill);
-            Label(map, "CỔNG", 14, 50, 117, 24, 16, Ink, true);
-            Label(map, "THƯ VIỆN", 635, 102, 105, 23, 15, Ink, true);
-            Block(map, 709, 122, 29, 56, Ink);
-            Block(map, 717, 132, 14, 35, Golden);
-
-            range = UiKit.Panel("Tower range", map, 0, 0, 1, 1, new Color32(89, 78, 178, 36), theme.circle);
-            range.type = Image.Type.Simple;
-            range.raycastTarget = false;
-            pads = new Button[DefenseRun.Pads.Length];
-            for (int i = 0; i < pads.Length; i++)
-            {
-                int index = i;
-                Vector2 p = DefenseRun.Pads[i];
-                pads[i] = Action(map, "+", p.x - 24, p.y - 24, 48, 48,
-                    new Color32(64, 110, 87, 255), () => OnPad(index));
-                pads[i].image.sprite = theme.circle;
-                pads[i].image.type = Image.Type.Simple;
-            }
-
-            enemies = new Image[Mathf.Max(content.waves[0].count, content.waves[1].count, content.waves[2].count)];
-            for (int i = 0; i < enemies.Length; i++)
-            {
-                var dot = UiKit.Panel("Enemy", map, 0, 0, 23, 23, Indigo, theme.circle);
-                dot.type = Image.Type.Simple;
-                dot.raycastTarget = false;
-                Block(dot.transform, 5, 7, 4, 5, Color.white);
-                Block(dot.transform, 14, 7, 4, 5, Color.white);
-                enemies[i] = dot;
-            }
-
-            beams = new Image[pads.Length];
-            for (int i = 0; i < beams.Length; i++) beams[i] = Block(map, 0, 0, 1, 3, Color.white);
-            Label(root, "Màn thử cục bộ • Điểm và xu chỉ có hiệu lực trong lượt này", 36, 685, 860, 24, 17, Muted);
-        }
-
-        private void DrawRoad(Vector2 a, Vector2 b, float width, Color color)
-        {
-            Block(map, Mathf.Min(a.x, b.x) - width / 2, Mathf.Min(a.y, b.y) - width / 2,
-                Mathf.Abs(b.x - a.x) + width, Mathf.Abs(b.y - a.y) + width, color);
-        }
-
-        private TextMeshProUGUI Counter(string title, int x, Color background)
-        {
-            Panel(title, root, x, 26, 161, 58, background);
-            Label(root, title, x + 13, 46, 65, 20, 17, Ink, true);
-            return Label(root, "", x + 74, 41, 83, 32, 24, Ink, true);
-        }
-
-        private void StartOver()
-        {
-            run = new DefenseRun(content);
-            selectedType = 0;
-            selectedPad = -1;
-            accumulator = 0;
-            buildNotice = "";
-            Show();
-        }
-
-        private void Show()
-        {
-            controls = authored.Show(run.Phase.ToString());
-            RefreshMap();
-            switch (run.Phase)
-            {
-                case DefensePhase.Welcome:
-                    Heading("Giữ vững thư viện", "Trả lời đúng để kiếm xu, dùng xu xây tháp và bảo vệ thư viện qua ba đợt quái.");
-                    Label(controls, "Mỗi đợt có 3 câu hỏi. Bạn có sẵn 60 xu để dựng tháp đầu tiên.", 26, 240, 375, 120, 22, Muted);
-                    Primary("Bắt đầu chơi", () => { run.Begin(); Show(); });
-                    break;
-                case DefensePhase.Quiz:
-                case DefensePhase.Feedback:
-                    ShowQuestion();
-                    break;
-                case DefensePhase.Build:
-                    ShowBuild();
-                    break;
-                case DefensePhase.Wave:
-                    Heading("Đang phòng thủ", "Tháp tự bắn khi quái vào tầm. Mỗi quái lọt vào thư viện làm mất 1 máu.");
-                    Label(controls, "Hết đợt, bạn sẽ làm nhóm câu hỏi tiếp theo hoặc xem kết quả.", 26, 255, 375, 110, 21, Muted);
-                    break;
-                case DefensePhase.Won:
-                case DefensePhase.Lost:
-                    ShowResults();
-                    break;
-            }
-        }
-
+ public sealed class KnowledgeDefenseScreen : MonoBehaviour
+ {
+  public LearningTheme theme; public TextAsset sample; public AuthoredUiLayout authored;
+  public Sprite[] mapArt, towerArt, terrainArt;
+  static readonly Color Ink=new Color32(36,63,73,255), Muted=new Color32(99,121,128,255), Indigo=new Color32(8,125,122,255), Frost=new Color32(31,108,151,255), Golden=new Color32(251,222,140,255);
+  DefenseContent content;DefenseRun run;
+  RectTransform root,map,controls;
+  RectTransform[] terrains;Button[][] mapPads;Image[][] padIcons,padBadges;TextMeshProUGUI[][] padRanks;
+  TextMeshProUGUI waveCounter,coinCounter,healthCounter,mapCaption,subtitle,practiceStatus;
+  Image[] enemies,healthBars;Image range; DefenseVfxGraphic[] effects,statusEffects;
+  bool[] seenFx=new bool[6]; int selectedMap,selectedDifficulty=1,selectedType,selectedPad=-1;float accumulator;int speed=1;bool paused;
+  string buildNotice="";PracticeRunClient practice;bool waiting;int? retryOption;
+  static readonly Color[] TowerColors={new Color32(8,125,122,255),new Color32(40,135,200,255),new Color32(180,92,38,255),new Color32(139,82,194,255),new Color32(66,113,78,255),new Color32(209,87,48,255)};
+  void Start()
+  {
+   content=JsonUtility.FromJson<DefenseContent>(sample.text);run=new DefenseRun(content,selectedMap,selectedDifficulty);
+   if(!authored)throw new InvalidOperationException("Missing authored defense UI");root=authored.root;authored.BeginPass();DrawShell();
+   practice=PracticeRunClient.FromPage("KNOWLEDGE_DEFENSE");if(practice==null)StartOver();else StartCoroutine(LoadPractice(false));
+  }
+  Sprite TowerSprite(int type)=>towerArt!=null&&type<towerArt.Length?towerArt[type]:theme.circle;
+  Sprite MapSprite(int index)=>mapArt!=null&&index<mapArt.Length?mapArt[index]:null;
+  Color TowerColor(int type)=>TowerColors[Mathf.Clamp(type,0,TowerColors.Length-1)];
+  Image Visual(Transform parent,Sprite sprite,float x,float y,float w,float h)
+  {var i=UiKit.Panel("Artwork",parent,x,y,w,h,Color.white,sprite);i.sprite=sprite;i.type=Image.Type.Simple;i.raycastTarget=false;return i;}
+  void DrawShell()
+  {
+   Panel("Background",root,0,0,1600,900,new Color32(239,247,244,255));Panel("Topbar",root,0,0,1600,112,Ink);
+   Label(root,"KNOWLEDGE DEFENSE",36,22,610,38,33,Color.white,true);
+   subtitle=Label(root,"Bảo vệ thư viện tri thức",38,69,630,24,19,new Color32(211,235,229,255));
+   waveCounter=Counter("ĐỢT",1048,new Color32(221,237,231,255));coinCounter=Counter("XU",1219,Golden);healthCounter=Counter("MÁU",1390,new Color32(255,221,224,255));
+   Panel("Field",root,24,133,1110,700,Color.white);Label(root,"Thư viện và tuyến phòng thủ",56,149,700,34,25,Ink,true);
+   mapCaption=Label(root,"",57,780,1050,49,18,Muted);
+   map=Panel("Battlefield",root,34,194,1090,570,new Color32(207,236,215,255)).rectTransform;
+   terrains=new RectTransform[content.maps.Length];mapPads=new Button[terrains.Length][];padIcons=new Image[terrains.Length][];padBadges=new Image[terrains.Length][];padRanks=new TextMeshProUGUI[terrains.Length][];
+   for(int m=0;m<terrains.Length;m++){
+    var data=content.maps[m];var terrain=Panel("Map — "+data.label,map,0,0,1090,570,Color.white).rectTransform;terrains[m]=terrain;
+    Visual(terrain,MapSprite(m),0,0,1090,570);
+    DrawTerrain(terrain,data,m);
+    foreach(float width in new[]{43f,31f}){Color pathColor=width>40?new Color32(150,122,87,255):new Color32(239,216,161,255);for(int j=1;j<data.route.Length;j++)Road(terrain,data.route[j-1],data.route[j],width,pathColor);foreach(var joint in data.route){var cap=Visual(terrain,theme.circle,joint.x-width/2,joint.y-width/2,width,width);cap.color=pathColor;}}
+    var first=data.route[0];Label(terrain,"CỔNG",first.x-12,first.y-47,100,20,14,Ink,true);var last=data.route[data.route.Length-1];
+    Block(terrain,last.x-14,last.y-23,28,46,Ink);Block(terrain,last.x-7,last.y-13,14,27,Golden);Label(terrain,"ĐÍCH",Mathf.Max(0,last.x-37),last.y+26,70,20,14,Ink,true);
+    mapPads[m]=new Button[data.pads.Length];padIcons[m]=new Image[data.pads.Length];padBadges[m]=new Image[data.pads.Length];padRanks[m]=new TextMeshProUGUI[data.pads.Length];
+    for(int j=0;j<data.pads.Length;j++){int index=j;var p=data.pads[j];var b=Action(terrain,"+",p.x-27,p.y-27,54,54,new Color32(231,245,233,255),()=>OnPad(index));b.name="Build pad "+(j+1);b.image.sprite=theme.circle;b.image.type=Image.Type.Simple;b.GetComponentInChildren<TextMeshProUGUI>(true).color=Ink;mapPads[m][j]=b; if(Array.IndexOf(data.vantagePads??Array.Empty<int>(),j)>=0)Label(b.transform,"CAO",2,-19,50,19,14,Golden,true).alignment=TextAlignmentOptions.Center;
+     padIcons[m][j]=Visual(b.transform,TowerSprite(0),3,3,48,48);
+     var badge=Panel("Tower rank badge",b.transform,5,35,44,20,Ink);badge.raycastTarget=false;padBadges[m][j]=badge;
+     padRanks[m][j]=Label(badge.transform,"",0,0,44,20,14,Color.white,true);padRanks[m][j].alignment=TextAlignmentOptions.Center;
+    }
+   }
+   range=UiKit.Panel("Range indicator",map,0,0,1,1,new Color32(8,125,122,40),theme.circle);range.raycastTarget=false;range.type=Image.Type.Simple;
+   int pool=0;foreach(var wave in content.waves)pool=Mathf.Max(pool,wave.count);enemies=new Image[pool];healthBars=new Image[pool];statusEffects=new DefenseVfxGraphic[pool];
+   for(int i=0;i<pool;i++){
+    var enemy=UiKit.Panel("Enemy "+(i+1),map,0,0,26,26,new Color32(125,72,139,255),theme.circle);enemy.type=Image.Type.Simple;enemy.raycastTarget=false;
+    Block(enemy.transform,5,7,5,6,Color.white);Block(enemy.transform,16,7,5,6,Color.white);enemies[i]=enemy;
+    healthBars[i]=Block(enemy.transform,0,-5,26,3,new Color32(73,185,109,255));statusEffects[i]=Effect(enemy.transform,26,26);
+   }
+   effects=new DefenseVfxGraphic[96];for(int i=0;i<effects.Length;i++)effects[i]=Effect(map,1090,570);
+   Label(root,"Đúng đáp án giúp có xu. Chiến thắng còn cần vị trí và phối hợp trụ.",36,865,1450,24,17,Muted);
+  }
+  void Road(Transform parent,Vector2 a,Vector2 b,float width,Color color)
+  {
+   // Mono and WebAssembly may round the preview scaling by one float ULP.
+   // Integral slot IDs match on both; actual authored geometry keeps precision.
+   float slotX=Mathf.RoundToInt(a.x),slotY=Mathf.RoundToInt(a.y);
+   var rt=Block(parent,slotX,slotY,Vector2.Distance(a,b),width,color).rectTransform;
+   // Road layout is authored in the prefab; preserve Inspector edits during Play.
+   if(authored.authoring){rt.pivot=new Vector2(0,.5f);rt.anchoredPosition=new Vector2(a.x,-a.y);rt.localRotation=Quaternion.Euler(0,0,-Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg);}
+  }
+  TextMeshProUGUI Counter(string title,int x,Color color){Panel(title,root,x,26,161,58,color);Label(root,title,x+13,46,65,20,17,Ink,true);return Label(root,"",x+74,41,83,32,24,Ink,true);}
+  void StartOver(){Array.Clear(seenFx,0,seenFx.Length);run=new DefenseRun(content,selectedMap,selectedDifficulty);selectedType=0;selectedPad=-1;accumulator=0;speed=1;paused=false;buildNotice="";Show();}
+  void Show()
+  {
+   Debug.Log($"KD_PHASE {run.Phase} wave={run.WaveNumber} coins={run.Coins} health={run.Health} map={run.Map.id} difficulty={run.Difficulty.id}");
+   controls=authored.Show(run.Phase.ToString());RefreshMap();
+   switch(run.Phase){
+    case DefensePhase.Welcome:ShowWelcome();break;
+    case DefensePhase.Quiz:case DefensePhase.Feedback:ShowQuestion();break;
+    case DefensePhase.Build:ShowBuild();break;
+    case DefensePhase.Wave:
+     Heading("Đang phòng thủ",run.Map.label+" · "+run.Difficulty.label+"\nMáu quái: "+Mathf.RoundToInt(run.WaveHealth));
+     Label(controls,"Quái vào thư viện làm mất 1 máu. Hãy xem cách trụ phối hợp để điều chỉnh ở đợt tiếp theo.",26,236,375,100,20,Muted);
+     Action(controls,paused?"Tiếp tục trận":"Tạm dừng",26,530,180,48,Indigo,()=>{paused=!paused;Show();});Action(controls,"Tốc độ "+speed+"x",221,530,180,48,Frost,()=>{speed=speed==1?2:1;Show();});break;
+    case DefensePhase.Won:case DefensePhase.Lost:ShowResults();break;
+   }
+  }
+  void ShowWelcome()
+  {
+   Label(controls,"CHỌN MAP & ĐỘ KHÓ",26,8,1100,34,30,Ink,true);
+   for(int i=0;i<content.maps.Length;i++){
+    int index=i;float x=26+495*i;var data=content.maps[i];var b=Action(controls,"",x,54,465,350,selectedMap==i?Indigo:new Color32(221,235,228,255),()=>{selectedMap=index;StartOver();});b.name="Map choice — "+data.id;
+    Visual(b.transform,MapSprite(i),5,5,455,244);for(int j=1;j<data.route.Length;j++){var a=data.route[j-1];var z=data.route[j];Road(b.transform,new Vector2(5+a.x*455/1090,5+a.y*244/570),new Vector2(5+z.x*455/1090,5+z.y*244/570),5,new Color32(191,147,80,255));}
+    var title=Label(b.transform,data.label+(selectedMap==i?" · Đã chọn":""),12,257,441,27,22,Ink,true);
+    var description=Label(b.transform,data.description,12,299,441,44,16,Ink);
+    title.color=description.color=selectedMap==i?Color.white:Ink;
+   }
+   Label(controls,"Độ khó",26,420,200,25,20,Ink,true);
+   for(int i=0;i<content.difficulties.Length;i++){
+    int index=i;var d=content.difficulties[i];var b=Action(controls,d.label+(selectedDifficulty==i?" · Đã chọn":""),26+i*242,455,228,48,selectedDifficulty==i?Indigo:Frost,()=>{selectedDifficulty=index;StartOver();});b.name="Difficulty — "+d.id;
+   }
+   Label(controls,$"Khởi đầu {run.Coins} xu · Đúng +{run.Reward} xu · Máu quái x{run.Map.healthFactor*run.Difficulty.enemyHealth:0.00}",26,519,1100,30,21,Ink,true);
+   Label(controls,"3 đợt · 9 lượt hỏi. Xây và nâng trụ giữa các đợt. Trả lời đúng không tự bảo đảm chiến thắng.",26,564,1100,64,18,Muted);
+   Action(controls,"Vào trận →",1152,578,330,58,Indigo,()=>{run.Begin();Show();});
+  }
         private IEnumerator LoadPractice(bool replay)
         {
             waiting = true;
@@ -225,14 +174,14 @@ namespace GameGiaoDuc.KnowledgeDefense
         {
             bool feedback = run.Phase == DefensePhase.Feedback;
             Label(controls, $"CÂU {run.QuestionNumber + 1}/{content.questions.Length}  ·  ĐỢT {run.WaveNumber}", 26, 23, 375, 25, 17, Indigo, true);
-            Label(controls, run.Question.text, 26, 60, 375, 101, 29, Ink, true);
+            Label(controls, run.Question.text, 26, 60, 375, 85, 27, Ink, true);
             for (int i = 0; i < run.Question.choices.Length; i++)
             {
                 int option = i;
                 string marker = feedback && i == run.Question.answer ? "  ·  Đúng" :
                     feedback && i == run.ChosenAnswer ? "  ·  Bạn chọn" : "";
                 var answer = Action(controls, $"{(char)('A' + i)}.  {run.Question.choices[i]}{marker}",
-                    26, 170 + 58 * i, 375, 47, feedback && i == run.Question.answer ? new Color32(29, 116, 73, 255) : Indigo,
+                    26, 158 + 46 * i, 375, 40, feedback && i == run.Question.answer ? new Color32(29, 116, 73, 255) : Indigo,
                     () => ChooseAnswer(option));
                 if (feedback) answer.enabled = false;
             }
@@ -241,197 +190,96 @@ namespace GameGiaoDuc.KnowledgeDefense
                 practiceStatus = Label(controls, "", 24, 413, 340, 50, 18, Ink, true);
             if (!feedback)
             {
-                Label(controls, $"Trả lời đúng được +{content.answerReward} xu.", 26, 373, 375, 44, 20, Muted);
+                Label(controls, $"Trả lời đúng được +{run.Reward} xu.", 26, 373, 375, 44, 20, Muted);
                 return;
             }
 
-            string outcome = run.ChosenAnswer == run.Question.answer ? $"Chính xác! +{content.answerReward} xu" : "Chưa đúng. +0 xu";
+            string outcome = run.ChosenAnswer == run.Question.answer ? $"Chính xác! +{run.Reward} xu" : "Chưa đúng. +0 xu";
             Label(controls, outcome, 26, 346, 375, 29, 22, Ink, true);
-            Label(controls, run.Question.explanation, 26, 385, 375, 73, 20, Muted);
+            Label(controls, run.Question.explanation, 26, 385, 375, 200, 20, Muted);
             Primary(run.Answered % DefenseRun.QuestionsPerWave == 0 ? "Sang phần xây tháp" : "Câu tiếp theo",
                 () => { run.Continue(); buildNotice = ""; Show(); });
         }
 
-        private void ShowBuild()
-        {
-            Label(controls, "Chuẩn bị phòng thủ", 26, 25, 375, 45, 29, Ink, true);
-            Label(controls, "Chọn loại tháp rồi bấm ô + trên bản đồ.", 26, 78, 375, 48, 20, Muted);
-            for (int i = 0; i < content.towers.Length; i++)
-            {
-                int type = i;
-                var rule = content.towers[i];
-                string indicator = selectedPad < 0 && selectedType == i ? "  ·  Đang chọn" : "";
-                Action(controls, $"{rule.label} · {rule.cost} xu{indicator}", 26, 139 + i * 79, 375, 45,
-                    TowerColor(type), () => { selectedType = type; selectedPad = -1; buildNotice = ""; Show(); });
-                Label(controls, rule.description, 29, 187 + i * 79, 369, 25, 16, Muted);
-            }
 
-            var selected = selectedPad >= 0 ? run.AtPad(selectedPad) : null;
-            if (selected != null)
-            {
-                string title = content.towers[selected.Type].label;
-                Label(controls, $"{title} · Cấp {selected.Rank}", 26, 306, 375, 29, 21, Ink, true);
-                if (selected.Rank == 1)
-                    Action(controls, $"Nâng cấp · {content.upgradeCost} xu", 26, 343, 375, 42, TowerColor(selected.Type), () =>
-                    {
-                        buildNotice = run.Upgrade(selectedPad) ? "Đã nâng cấp tháp." : "Bạn chưa đủ xu nâng cấp.";
-                        Show();
-                    });
-            }
-
-            Label(controls, buildNotice, 26, 402, 375, 32, 19, Ink, true);
-            Primary($"Bắt đầu đợt {run.WaveNumber}", () => { run.BeginWave(); accumulator = 0; Show(); });
-        }
-
-        private void ShowResults()
-        {
-            bool won = run.Phase == DefensePhase.Won;
-            if (practice != null) StartCoroutine(practice.Finish(won));
-            Heading(won ? "Thư viện an toàn!" : "Thư viện thất thủ", won
-                ? "Bạn đã vượt qua cả ba đợt quái." : "Hãy thử đặt tháp sát các khúc cua để tháp có thêm thời gian tấn công.");
-            Label(controls, $"{run.Correct}/{run.Answered} câu đúng", 26, 251, 375, 39, 28, Ink, true);
-            Label(controls, $"Qua {run.WavesCleared}/{content.waves.Length} đợt · Còn {run.Health} máu",
-                26, 306, 375, 55, 23, Muted);
-            if (practice != null || !Application.isPlaying)
-                Action(controls, "Trở về bộ câu hỏi", 26, 402, 375, 48, Frost, practice == null ? null : practice.ReturnToSet);
-            Primary("Chơi lại", () =>
-            {
-                if (practice == null) StartOver();
-                else if (!waiting) StartCoroutine(LoadPractice(true));
-            });
-            Debug.Log($"KD_RESULT {(won ? "won" : "lost")} correct={run.Correct} answered={run.Answered} waves={run.WavesCleared} health={run.Health}");
-        }
-
-        private void OnPad(int index)
-        {
-            if (run.Phase != DefensePhase.Build) return;
-            selectedPad = index;
-            var tower = run.AtPad(index);
-            if (tower == null)
-            {
-                if (!run.Place(index, selectedType))
-                {
-                    selectedPad = -1;
-                    buildNotice = "Bạn chưa đủ xu xây tháp này.";
-                }
-                else
-                {
-                    buildNotice = "Đã xây tháp.";
-                }
-            }
-            else
-            {
-                buildNotice = "";
-            }
-            Show();
-        }
-
-        private void RefreshMap()
-        {
-            waveCounter.text = $"{run.WaveNumber}/{content.waves.Length}";
-            coinCounter.text = run.Coins.ToString();
-            healthCounter.text = $"{run.Health}/{content.startHealth}";
-            bool building = run.Phase == DefensePhase.Build;
-            var inspected = building && selectedPad >= 0 ? run.AtPad(selectedPad) : null;
-            range.gameObject.SetActive(inspected != null);
-            if (inspected != null)
-            {
-                float radius = run.Range(inspected);
-                Vector2 p = DefenseRun.Pads[selectedPad];
-                range.rectTransform.anchoredPosition = new Vector2(p.x - radius, radius - p.y);
-                range.rectTransform.sizeDelta = Vector2.one * radius * 2;
-            }
-
-            for (int i = 0; i < pads.Length; i++)
-            {
-                var tower = run.AtPad(i);
-                pads[i].enabled = building;
-                pads[i].image.color = tower == null ? new Color32(64, 110, 87, 255) : TowerColor(tower.Type);
-                pads[i].GetComponentInChildren<TextMeshProUGUI>().text =
-                    tower == null ? "+" : (tower.Type == 0 ? "T" : "B") + tower.Rank;
-            }
-            mapCaption.text = building ? "Bấm một tháp đã xây để xem tầm đánh và nâng cấp." :
-                "Quái di chuyển từ cổng bên trái về phía thư viện.";
-            RefreshEnemies();
-        }
-
-        private void Update()
-        {
-            if (run == null || run.Phase != DefensePhase.Wave) return;
-            accumulator += Mathf.Min(Time.unscaledDeltaTime, 0.2f);
-            while (accumulator >= DefenseRun.Step && run.Phase == DefensePhase.Wave)
-            {
-                run.Tick();
-                accumulator -= DefenseRun.Step;
-            }
-            if (run.Phase != DefensePhase.Wave)
-            {
-                selectedPad = -1;
-                Show();
-                return;
-            }
-            healthCounter.text = $"{run.Health}/{content.startHealth}";
-            mapCaption.text = $"Đợt {run.WaveNumber} · Quái đã xử lý {run.ResolvedEnemies}/{content.waves[run.WaveNumber - 1].count}";
-            RefreshEnemies();
-        }
-
-        private void RefreshEnemies()
-        {
-            bool active = run.Phase == DefensePhase.Wave;
-            for (int i = 0; i < enemies.Length; i++)
-            {
-                bool visible = active && i < run.Enemies.Count;
-                enemies[i].gameObject.SetActive(visible);
-                if (!visible) continue;
-                Vector2 p = run.Position(run.Enemies[i].Distance);
-                enemies[i].rectTransform.anchoredPosition = new Vector2(p.x - 11, -p.y + 11);
-                enemies[i].color = run.Enemies[i].SlowFactor < 1 ? Frost : Indigo;
-            }
-
-            for (int i = 0; i < beams.Length; i++)
-            {
-                bool visible = active && i < run.Towers.Count && run.Towers[i].Target != null &&
-                    run.Towers[i].Cooldown > content.towers[run.Towers[i].Type].interval - 0.09f;
-                beams[i].gameObject.SetActive(visible);
-                if (!visible) continue;
-                var tower = run.Towers[i];
-                Vector2 a = DefenseRun.Pads[tower.Pad], b = run.Position(tower.Target.Distance);
-                Vector2 offset = b - a;
-                var rt = beams[i].rectTransform;
-                rt.anchoredPosition = new Vector2(a.x, -a.y);
-                rt.sizeDelta = new Vector2(offset.magnitude, 3);
-                rt.localRotation = Quaternion.Euler(0, 0, -Mathf.Atan2(offset.y, offset.x) * Mathf.Rad2Deg);
-                beams[i].color = tower.Type == 0 ? new Color32(175, 118, 48, 255) : Frost;
-            }
-        }
-
-        private void Heading(string title, string subtitle)
-        {
-            Label(controls, title, 26, 42, 375, 58, 34, Ink, true);
-            Label(controls, subtitle, 26, 122, 375, 108, 23, Muted);
-        }
-
-        private void Primary(string title, System.Action action) => Action(controls, title, 26, 468, 375, 48, Indigo, action);
-        private Color TowerColor(int type) => type == 0 ? Indigo : Frost;
-        private Image Panel(string name, Transform parent, float x, float y, float w, float h, Color color)
-            => UiKit.Panel(name, parent, x, y, w, h, color, theme.rounded);
-
-        private static Image Block(Transform parent, float x, float y, float w, float h, Color color)
-        {
-            var image = UiKit.Panel("Decoration", parent, x, y, w, h, color);
-            image.raycastTarget = false;
-            return image;
-        }
-
-        private TextMeshProUGUI Label(Transform parent, string text, float x, float y, float w, float h, int size, Color color, bool bold = false)
-            => UiKit.Text(parent, text, x, y, w, h, theme, size, color, bold);
-
-        private Button Action(Transform parent, string text, float x, float y, float w, float h, Color color, System.Action action)
-        {
-            var button = UiKit.Button(parent, text, x, y, w, h, theme, action, color);
-            var label = button.GetComponentInChildren<TextMeshProUGUI>();
-            if(!Application.isPlaying){label.rectTransform.anchoredPosition = new Vector2(6, -6);label.rectTransform.sizeDelta = new Vector2(w - 12, h - 12);}
-            return button;
-        }
-    }
+  void ShowBuild()
+  {
+   Label(controls,"Xây tuyến phòng thủ",26,20,375,38,28,Ink,true);Label(controls,"Chọn trụ → bấm ô +. Bấm trụ đã xây để nâng cấp.",26,62,375,34,18,Muted);
+   for(int i=0;i<content.towers.Length;i++){
+    int type=i;var r=content.towers[i];float x=26+(i%2)*194,y=108+(i/2)*65;
+    var b=Action(controls,"",x,y,181,57,TowerColor(type),()=>{selectedType=type;selectedPad=-1;buildNotice="";Show();});b.name="Tower choice — "+r.id;
+    Visual(b.transform,TowerSprite(type),3,3,49,49);Label(b.transform,r.label,56,4,120,22,18,Color.white,true);Label(b.transform,r.cost+" xu · "+r.role,56,28,120,23,14,Color.white);
+   }
+   var tower=selectedPad>=0?run.AtPad(selectedPad):null;var rule=content.towers[tower?.Type??selectedType];
+   Label(controls,rule.label+(tower!=null?" · Cấp "+tower.Rank:" · Đang chọn"),26,311,375,27,21,Ink,true);
+   Label(controls,tower==null?rule.description:$"Đánh {run.Damage(tower):0} · Tầm {run.Range(tower):0} · Nhịp {rule.interval:0.00}s{(run.HighGround(tower.Pad)?" · Điểm cao +20 tầm":"")}",26,344,375,150,17,Muted);
+   if(tower!=null){
+    var up=Action(controls,tower.Rank<3?"Nâng · "+run.UpgradePrice(tower)+" xu":"Đã tối đa",26,559,181,36,Indigo,()=>{buildNotice=run.Upgrade(selectedPad)?"Đã nâng cấp.":"Chưa đủ xu nâng cấp.";Show();});up.interactable=tower.Rank<3&&run.Coins>=run.UpgradePrice(tower);
+    Action(controls,"Bán · "+run.SellPrice(tower)+" xu",220,559,181,36,Frost,()=>{run.Sell(selectedPad);selectedPad=-1;buildNotice="Đã bán, hoàn 65% vốn.";Show();});
+    string[] priorities={"Đầu hàng","Máu cao","Gần trụ"};Action(controls,"Ưu tiên: "+priorities[(int)tower.Priority],26,600,220,28,Ink,()=>{run.CyclePriority(selectedPad);Show();});
+   }
+   Label(controls,buildNotice,250,599,150,29,15,Ink,true);Primary("Bắt đầu đợt "+run.WaveNumber,()=>{run.BeginWave();accumulator=0;paused=false;Show();});
+  }
+  void ShowResults()
+  {
+   bool won=run.Phase==DefensePhase.Won;if(practice!=null)StartCoroutine(practice.Finish(won));
+   Heading(won?"Thư viện an toàn!":"Thử một chiến thuật mới",run.Map.label+" · "+run.Difficulty.label+"\n"+(won?"Bạn đã bảo vệ qua cả ba đợt!":"Đáp án đúng vẫn được lưu. Thử bom/điện kết hợp băng ở khúc cua."));
+   Label(controls,$"{run.Correct}/{run.Answered} câu đúng",26,251,375,39,28,Ink,true);Label(controls,$"Qua {run.WavesCleared}/3 đợt · Còn {run.Health} máu",26,306,375,55,22,Muted);
+   if(practice!=null||!Application.isPlaying)Action(controls,"Trở về bộ câu hỏi",26,567,375,48,Frost,practice==null?null:practice.ReturnToSet);
+   Primary("Chơi lại / đổi map",()=>{if(practice==null)StartOver();else if(!waiting)StartCoroutine(LoadPractice(true));});
+   Debug.Log($"KD_RESULT {(won?"won":"lost")} correct={run.Correct} answered={run.Answered} waves={run.WavesCleared} health={run.Health} map={run.Map.id} difficulty={run.Difficulty.id}");
+  }
+  void OnPad(int index)
+  {
+   if(run.Phase!=DefensePhase.Build)return;selectedPad=index;if(run.AtPad(index)==null){if(!run.Place(index,selectedType)){selectedPad=-1;buildNotice="Chưa đủ xu cho trụ này.";}else buildNotice="Đã xây trụ.";}else buildNotice="";Show();
+  }
+  void RefreshMap()
+  {
+   waveCounter.text=$"{run.WaveNumber}/3";coinCounter.text=run.Coins.ToString();healthCounter.text=$"{run.Health}/{run.Difficulty.health}";
+   for(int i=0;i<terrains.Length;i++)terrains[i].gameObject.SetActive(i==selectedMap);
+   bool building=run.Phase==DefensePhase.Build;var inspected=building&&selectedPad>=0?run.AtPad(selectedPad):null;range.gameObject.SetActive(inspected!=null);
+   if(inspected!=null){float radius=run.Range(inspected);var p=run.PadPoints[selectedPad];range.rectTransform.anchoredPosition=new Vector2(p.x-radius,radius-p.y);range.rectTransform.sizeDelta=Vector2.one*radius*2;}
+   for(int i=0;i<mapPads[selectedMap].Length;i++){
+    var t=run.AtPad(i);var b=mapPads[selectedMap][i];b.interactable=building;b.image.color=t==null?new Color32(223,242,224,255):TowerColor(t.Type);
+    padIcons[selectedMap][i].gameObject.SetActive(t!=null);if(t!=null)padIcons[selectedMap][i].sprite=TowerSprite(t.Type);
+    b.GetComponentInChildren<TextMeshProUGUI>(true).text=t==null?"+":"";
+    padBadges[selectedMap][i].gameObject.SetActive(t!=null);padRanks[selectedMap][i].text=t==null?"":"Lv"+t.Rank;
+   }
+   mapCaption.text=run.Map.label+" · "+run.Difficulty.label+" · "+(building?"Điểm CAO +20 tầm. Chọn khúc cua để đánh nhiều lượt; băng hỗ trợ bom/điện.":"Quái đi từ CỔNG tới ĐÍCH.");RefreshEnemies();
+  }
+  void Update()
+  {
+   if(run==null)return;
+   if(run.Phase==DefensePhase.Wave&&!paused)foreach(var fx in effects)if(fx.gameObject.activeSelf)fx.Advance(Mathf.Min(Time.unscaledDeltaTime,.2f)*speed);
+   if(run.Phase!=DefensePhase.Wave||paused)return;accumulator+=Mathf.Min(Time.unscaledDeltaTime,.2f)*speed;
+   while(accumulator>=DefenseRun.Step&&run.Phase==DefensePhase.Wave){run.Tick();accumulator-=DefenseRun.Step;foreach(var hit in run.Hits)DrawHit(hit);}
+   if(run.Phase!=DefensePhase.Wave){selectedPad=-1;Show();return;}
+   healthCounter.text=$"{run.Health}/{run.Difficulty.health}";mapCaption.text=$"{run.Map.label} · Đợt {run.WaveNumber} · Đã xử lý {run.ResolvedEnemies}/{content.waves[run.WaveNumber-1].count}";RefreshEnemies();
+  }
+  DefenseVfxGraphic Effect(Transform parent,float width,float height)
+  {var rect=UiKit.Rect("Projectile / impact template",parent,0,0,width,height);var fx=rect.GetComponent<DefenseVfxGraphic>();if(!fx&&authored.authoring)fx=rect.gameObject.AddComponent<DefenseVfxGraphic>();if(!fx)throw new InvalidOperationException("Missing authored projectile graphic");fx.raycastTarget=false;fx.gameObject.SetActive(false);return fx;}
+  void DrawHit(DefenseRun.Hit hit)
+  {foreach(var fx in effects)if(!fx.gameObject.activeSelf){fx.Begin(hit);if(!seenFx[hit.Type]){seenFx[hit.Type]=true;Debug.Log("KD_VFX_FAMILY "+hit.Type);}return;}}
+  void DrawTerrain(Transform parent,DefenseMap data,int mapIndex)
+  {
+   if(data.terrain==null)return;
+   foreach(var t in data.terrain){int index=t.kind=="water"?(mapIndex==1?5:0):t.kind=="grove"?1:t.kind=="ruin"?3:mapIndex==2?4:2;
+    var image=Visual(parent,terrainArt[index],t.x,t.y,t.width,t.height);image.name="Terrain — "+t.kind;
+   }
+  }
+  void RefreshEnemies()
+  {
+   bool active=run.Phase==DefensePhase.Wave;foreach(var fx in effects)if(!active)fx.gameObject.SetActive(false);
+   for(int i=0;i<enemies.Length;i++){bool visible=active&&i<run.Enemies.Count;enemies[i].gameObject.SetActive(visible);if(!visible)continue;var e=run.Enemies[i];var p=run.Position(e.Distance);enemies[i].rectTransform.anchoredPosition=new Vector2(p.x-13,-p.y+13);enemies[i].color=new Color32(125,72,139,255);healthBars[i].rectTransform.sizeDelta=new Vector2(26*Mathf.Clamp01(e.Health/e.MaxHealth),3);statusEffects[i].Status(e.BurnUntil>run.Time,e.SlowUntil>run.Time);}
+  }
+  void Heading(string title,string text){Label(controls,title,26,32,375,65,30,Ink,true);Label(controls,text,26,115,375,114,21,Muted);}
+  void Primary(string title,Action action)=>Action(controls,title,26,633,375,48,Indigo,action);
+  Image Panel(string name,Transform parent,float x,float y,float w,float h,Color color)=>UiKit.Panel(name,parent,x,y,w,h,color,theme.rounded);
+  static Image Block(Transform parent,float x,float y,float w,float h,Color color){var i=UiKit.Panel("Decoration",parent,x,y,w,h,color);i.raycastTarget=false;return i;}
+  TextMeshProUGUI Label(Transform parent,string text,float x,float y,float w,float h,int size,Color color,bool bold=false)=>UiKit.Text(parent,text,x,y,w,h,theme,size,color,bold);
+  Button Action(Transform parent,string text,float x,float y,float w,float h,Color color,Action action)
+  {
+   var b=UiKit.Button(parent,text,x,y,w,h,theme,action,color);if(!Application.isPlaying){var t=b.GetComponentInChildren<TextMeshProUGUI>();t.rectTransform.anchoredPosition=new Vector2(6,-6);t.rectTransform.sizeDelta=new Vector2(w-12,h-12);}return b;
+  }
+ }
 }

@@ -1,0 +1,1 @@
+PASS reward idempotence, pad guards, upgrades/refund, splash/chain/burn distinct hits, status expiry, chain count/range, wave purchase guard; all9 scenarios smart win/empty lose

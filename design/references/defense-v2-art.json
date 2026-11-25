@@ -1,0 +1,39 @@
+{
+  "date": "2026-11-25",
+  "generator": "Built-in image_gen via imagegen skill",
+  "purpose": "Original Knowledge Defense backgrounds and six tower portraits",
+  "referenceUse": "User supplied Blooket screenshots informed map chooser and role clarity. No Blooket artwork, logo or character copied.",
+  "assets": [
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Meadow.png",
+      "sha256": "26b7eddcabc447b0d35409ab719e3ea0ba53cf175a4b8cd55bae72d78c412c41",
+      "generationId": "26429178-2031-44ec-9ea6-b3ea34801de5",
+      "layout": "Clear center, decorative edge; actual gameplay route drawn separately"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Desert.png",
+      "sha256": "1d04d08f51f9f558d622b12dea259405a29b090a31c7d5d979a65877ac5505e1",
+      "generationId": "292c7e6a-f53c-4bfb-a1c1-c047d01153e6",
+      "layout": "Clear center, decorative edge; actual gameplay route drawn separately"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Crystal.png",
+      "sha256": "aaafb0fc0e8c29e0ca724e761aaea0464117bba32d59971ac5e65d9c507faf12",
+      "generationId": "020eb921-f1ca-4915-869b-4f2faf1e033e",
+      "layout": "Clear center, decorative edge; actual gameplay route drawn separately"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Towers.png",
+      "sha256": "31ea9b3d0a61751c827f4fd43ac7f421b702452de178add32627dea2b116ea5c",
+      "generationId": "12b1b6a1-38dc-4362-8aca-0f1cc6a583f1",
+      "layout": "1536x1024, three columns/two rows: owl archer, frost, bomb; storm, far-sight, ember. Same sprite rects/GUIDs. Transparent alpha checked at corners/gutters.",
+      "previousGenerationId": "d81ebf56-ebd3-4671-9eee-7c18e5c00ad2",
+      "previousAtlas": "design/references/defense-v2-columns-before-owls.png",
+      "reference": "Assets/_Game/UI/OwlQuestion.png: project mascot style/character reference",
+      "userRequest": "Replace architectural towers with six owl character variants that visually express each role; no combat stat change.",
+      "promptSummary": "ONE production game sprite atlas, 3x2 equal cells: six full-body friendly teal/cream owl variants matching OwlQuestion mascot. Top: teal/gold archer with bow/light arrow; ice-blue snowflake owl; orange/brown aviator bomb owl. Bottom: purple/gold lightning owl; green ranger with telescope; coral flame owl. Big round faces/eyes, distinct silhouettes/props, readable at48px, same scale, 3/4 front view, transparent alpha, centered separated cells, no buildings/pedestals/UI/text/logos. Generated via built-in image_gen with local mascot reference.",
+      "exactPrompt": "design/references/defense-v2-owl-atlas-prompt.txt"
+    }
+  ],
+  "originalGenerationFilesPreserved": true
+}

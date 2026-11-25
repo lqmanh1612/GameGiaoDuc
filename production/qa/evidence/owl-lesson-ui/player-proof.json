@@ -1,0 +1,180 @@
+{
+  "passed": true,
+  "completedSessions": 6,
+  "completedSubmissions": 50,
+  "windows": [
+    {
+      "id": "a068d9fb-646b-4a65-96b8-b791ef8a786a",
+      "mode": "CLASSIC_QUIZ",
+      "score": 1494,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "22ced490-4056-41ca-9293-ebd96e6febf7",
+      "mode": "TRUE_FALSE",
+      "score": 1495,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "b650cd2b-11f3-4145-ad25-e09b73f3e96b",
+      "mode": "MATCHING_PAIRS",
+      "score": 1501,
+      "accuracy": 86.66666666666667,
+      "stars": 2
+    }
+  ],
+  "webgl": [
+    {
+      "id": "ae6afa85-ab3a-40d0-b2b6-321acef8bd86",
+      "mode": "CLASSIC_QUIZ",
+      "score": 1614,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "f5307621-1dbf-4e76-a6d2-91ffaf01ab97",
+      "mode": "TRUE_FALSE",
+      "score": 1617,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "5c0cd0c4-1c65-40f6-a759-c034eca4ba9b",
+      "mode": "MATCHING_PAIRS",
+      "score": 2466,
+      "accuracy": 100,
+      "stars": 3
+    }
+  ],
+  "matchingTimeouts": [
+    {
+      "streak": 0,
+      "correct": false,
+      "timedOut": true,
+      "comboBonus": 0,
+      "speedBonus": 0,
+      "totalPairs": 3,
+      "totalScore": 100,
+      "explanation": "Hai phần tư bằng một phần hai. Khi chia cả tử số và mẫu số cho 2, ta được 1/2.",
+      "awardedScore": 100,
+      "correctPairs": 1,
+      "correctAnswer": "1 / 3 cặp đúng",
+      "correctMappings": [
+        {
+          "leftId": "6f75ca56-3882-49ca-8309-21351bfc4626",
+          "rightId": "5cecb23f-5fd8-49c2-a3b1-8ba671219888"
+        },
+        {
+          "leftId": "a8ef6369-cdee-4328-a145-4ae4ab8cae0d",
+          "rightId": "6db22f6d-565c-4dce-aac6-459e92f4569d"
+        },
+        {
+          "leftId": "c2a6800c-2cc6-4733-b6b2-70d79aa720e5",
+          "rightId": "93abc7f2-8e12-4347-8edd-4b08b54800c5"
+        }
+      ],
+      "acceptedWithinGrace": true
+    },
+    {
+      "streak": 3,
+      "correct": true,
+      "timedOut": true,
+      "comboBonus": 20,
+      "speedBonus": 0,
+      "totalPairs": 3,
+      "totalScore": 1102,
+      "explanation": "Hai phần tư bằng một phần hai. Khi chia cả tử số và mẫu số cho 2, ta được 1/2.",
+      "awardedScore": 360,
+      "correctPairs": 3,
+      "correctAnswer": "3 / 3 cặp đúng",
+      "correctMappings": [
+        {
+          "leftId": "478eaed6-8ef9-4a88-ba27-ae71d84f0442",
+          "rightId": "237abb0b-2aae-4bcb-bc64-9b37fc728f2b"
+        },
+        {
+          "leftId": "45a833d1-2d7b-4ee8-9fb1-c20f4cba2441",
+          "rightId": "b4c0e0d0-8a2e-4a0a-a33e-0d1bd4d59fc5"
+        },
+        {
+          "leftId": "823b0e31-6eb0-4214-be10-a0d28f016e8b",
+          "rightId": "42dd06ff-3a22-4325-8cb5-21cb3dae38b2"
+        }
+      ],
+      "acceptedWithinGrace": true
+    }
+  ],
+  "sharedBestPreserved": true,
+  "progress": [
+    {
+      "userId": "ac359188-98e4-4bda-ae6c-9ad53e875adf",
+      "levelId": "1579a7f6-8fe1-4e79-88e8-5157211fdeb0",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-24T04:32:56.485Z"
+    },
+    {
+      "userId": "ac359188-98e4-4bda-ae6c-9ad53e875adf",
+      "levelId": "26b6c1c9-b630-4c21-aa20-4eb35a28faff",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T20:31:27.894Z"
+    },
+    {
+      "userId": "ac359188-98e4-4bda-ae6c-9ad53e875adf",
+      "levelId": "60257831-1bb0-4cae-8fb3-6de4a04c9c11",
+      "bestStars": 3,
+      "isUnlocked": true,
+      "lastCompletedAt": "2026-11-23T20:28:22.117Z"
+    }
+  ],
+  "otherRuns": [
+    {
+      "id": "6d946434-0ad9-47f1-a037-b0b06e54c9c7",
+      "status": "ACTIVE",
+      "score": 100
+    },
+    {
+      "id": "3789d26a-ae49-4c81-b706-679725334886",
+      "status": "ABANDONED",
+      "score": 0
+    }
+  ],
+  "buildHashes": [
+    {
+      "file": "Builds/OwlLesson20261124/Windows/GameGiaoDuc.exe",
+      "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "85f7c5f71b11cb73100e5374b19342cad830b80bd7bc0016a7d25cde1a9619a0"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/Windows/GameGiaoDuc_Data/globalgamemanagers",
+      "sha256": "b5370144cc51ce066790533683756708bd81e5045c968a854abb2e66172739fd"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/WebGL/index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/WebGL/Build/WebGL.data",
+      "sha256": "fb4754f6b37187adb198ea5de6822db104dcae2f7391dfb6cef2de5289ac6ecc"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/WebGL/Build/WebGL.framework.js",
+      "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/WebGL/Build/WebGL.loader.js",
+      "sha256": "9be3e55e3b3dcef43a1370c197d8437bb0372cd023458b0764e11e91a89c4a48"
+    },
+    {
+      "file": "Builds/OwlLesson20261124/WebGL/Build/WebGL.wasm",
+      "sha256": "9635fae449dfa03848eaf05312672de18394728e68b885c0a48c8e59f81c940a"
+    }
+  ],
+  "nativeEvidence": "Observed manually with Sky; windows-*.png screenshots. Database assertions automated here."
+}

@@ -9,6 +9,7 @@ namespace GameGiaoDuc.Learning
         public UiScreen trueFalse;
         public UiScreen home;
         public UiScreen matching,matchingFeedback;
+        public UiScreen milestone;
         public float nodeLeft=190,nodeRight=430;
     }
 }

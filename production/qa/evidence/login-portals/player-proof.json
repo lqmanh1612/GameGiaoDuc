@@ -1,0 +1,37 @@
+{
+  "passed": true,
+  "buildHashes": [
+    {
+      "file": "Builds/RolePortals20261125/Windows/GameGiaoDuc.exe",
+      "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+    },
+    {
+      "file": "Builds/RolePortals20261125/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "1c3d70e89c1a6c9dd56b36e270d5dd481a4a395d52a6a22f63b8e14dbd0e2a4f"
+    },
+    {
+      "file": "Builds/RolePortals20261125/Windows/GameGiaoDuc_Data/globalgamemanagers",
+      "sha256": "2a82943f45582bdbc5aab7409a4ac8ad2d083dae81d534c20ab3df6990942379"
+    },
+    {
+      "file": "Builds/RolePortals20261125/WebGL/index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Builds/RolePortals20261125/WebGL/Build/WebGL.data",
+      "sha256": "9ffa81648397f9e67d164fa353e2322991335db853e66899b86aae1d32816eeb"
+    },
+    {
+      "file": "Builds/RolePortals20261125/WebGL/Build/WebGL.framework.js",
+      "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af"
+    },
+    {
+      "file": "Builds/RolePortals20261125/WebGL/Build/WebGL.loader.js",
+      "sha256": "52c9d671bc1fc2b5365120b2820f41fce958158629c52609b10329daabaf1be2"
+    },
+    {
+      "file": "Builds/RolePortals20261125/WebGL/Build/WebGL.wasm",
+      "sha256": "81c0406c0059622d9da6646da5cb2800c0107cb899650abe6afb42d895a02e5a"
+    }
+  ]
+}

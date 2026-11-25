@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "testedAt": "2026-11-25T11:10:01.536Z",
+  "players": [
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.data",
+      "sha256": "2585c3a96875224465b09e96abc11b63159711e49786bf2947a66a1a8f109ec4"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.framework.js",
+      "sha256": "20634e6b5ee91ca16a62bb54f81d1ac7b3b3c97f90336ca335a2588cc61b6d87"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.loader.js",
+      "sha256": "71e1df6a82e5ba6830f727b16a05d8e57cd25c4e7fa2806dbb59c6bb4c59e0c4"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/Build/DefenseTerrainVfx_20261125.wasm",
+      "sha256": "6d7a69a2e15e73c34e8ef7bb64adf186d2d27b090721435688de1e6dcd922862"
+    },
+    {
+      "file": "Builds/DefenseTerrainVfx_20261125/index.html",
+      "sha256": "8b87480a3382b63d1c3df0fece071e3c82ce7b1798cfb92d1113d71d5af55460"
+    }
+  ],
+  "renderedProjectileFamilies": [
+    3
+  ],
+  "serverAnswers": 3,
+  "canvasStormPlacement": true,
+  "returnToSet": true
+}

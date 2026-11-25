@@ -1,0 +1,66 @@
+[
+  {
+    "id": "7b3b95e6-5a9d-4b83-a49a-1ac15e6776c0",
+    "platform": "windows",
+    "mode": "CLASSIC_QUIZ",
+    "status": "ACTIVE",
+    "score": 410,
+    "accuracy": 0,
+    "stars": 0,
+    "items": [
+      {
+        "sequence": 1,
+        "started": true,
+        "submitted": true,
+        "correct": true
+      },
+      {
+        "sequence": 2,
+        "started": true,
+        "submitted": true,
+        "correct": true
+      },
+      {
+        "sequence": 3,
+        "started": true,
+        "submitted": true,
+        "correct": true
+      },
+      {
+        "sequence": 4,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 5,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 6,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 7,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 8,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 9,
+        "started": false,
+        "submitted": false
+      },
+      {
+        "sequence": 10,
+        "started": false,
+        "submitted": false
+      }
+    ]
+  }
+]

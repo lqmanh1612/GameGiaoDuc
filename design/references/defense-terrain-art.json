@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-25",
+  "generator": "Built-in image_gen",
+  "file": "Assets/_Game/Art/DefenseV2/Terrain.png",
+  "generationId": "3bf8e003-227a-4c13-892a-57fbcd0b67df",
+  "exactPrompt": "design/references/defense-terrain-atlas-prompt.txt",
+  "reference": "production/qa/evidence/defense-terrain-vfx/04-build-wave-1.png",
+  "layout": "3x2: pond/grove/rocks, ruins/crystals/oasis",
+  "transparentAlphaChecked": true,
+  "sourcePreserved": true,
+  "referenceAtGeneration": "production/qa/evidence/defense-terrain-vfx/04-build-wave-1.png",
+  "archivedReference": "design/references/defense-terrain-style-input.png",
+  "referenceSha256": "975d7fade36d373c6945b0a73af0be9683945c1ed67c127f022d4a5808c0114c",
+  "sha256": "930ecedd00c76259ba007eed494733a31c96da00b36480865e7e04b88e00ae0b"
+}

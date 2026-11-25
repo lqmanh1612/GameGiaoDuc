@@ -117,7 +117,7 @@
     },
     "/auth/login": {
       "post": {
-        "description": "Return user{id,displayName,role}, csrfToken; regenerate session",
+        "description": "Return user{id,displayName,role}, csrfToken; regenerate session. Official login forms send portal (ADR0019). A valid account with a different role returns 403 LOGIN_PORTAL_MISMATCH before creating/replacing authentication. Omitted portal preserves the legacy general API.",
         "security": [],
         "parameters": [
           {
@@ -145,6 +145,15 @@
                     "type": "string",
                     "minLength": 1,
                     "maxLength": 128
+                  },
+                  "portal": {
+                    "type": "string",
+                    "enum": [
+                      "STUDENT",
+                      "TEACHER",
+                      "ADMIN"
+                    ],
+                    "description": "Required by official login forms; must equal the database role. Optional only for legacy general API compatibility."
                   }
                 }
               }
@@ -4805,7 +4814,7 @@
     },
     "/practice/reports": {
       "get": {
-        "description": "Teacher OWN_SETS_AND_CLASSES or Admin SYSTEM; bounded durable practice report with 30-day default, optional classroomId/quizSetId/studentUserId/mode/from/to filters; pagination limit1..100 offset0..4900. Summary over at most5000 newest matching runs; truncated flag mandatory when count exceeds cap. Only ANSWERED runs contribute completed accuracy; repeated prompts count individually. Client WON/LOST is unverified context, not academic completion.",
+        "description": "Teacher OWN_SETS_AND_CLASSES or Admin SYSTEM; bounded durable practice report with 30-day default, optional classroomId/quizSetId/studentUserId/mode/from/to filters; pagination limit1..100 offset0..4900. Summary over at most5000 newest matching runs; truncated flag mandatory when count exceeds cap. Only ANSWERED runs contribute completed accuracy; repeated prompts count individually. Client WON/LOST is unverified context, not academic completion. UX pilot: additive insights contains learnerIds (students with at least one stored answer), bySet (completed-answer weighted accuracy; learners with any answer), and difficultQuestions (at least 5 answers per revision in completed runs, repeated prompts count separately). All insights use the same authorized/date-filtered latest-5000 rows; truncated applies to insights too. No answer keys or private feedback returned.",
         "responses": {
           "200": {
             "description": "Teacher OWN_SETS_AND_CLASSES or Admin SYSTEM; bounded durable practice report with 30-day default, optional classroomId/quizSetId/studentUserId/mode/from/to filters; pagination limit1..100 offset0..4900. Summary over at most5000 newest matching runs; truncated flag mandatory when count exceeds cap. Only ANSWERED runs contribute completed accuracy; repeated prompts count individually. Client WON/LOST is unverified context, not academic completion."

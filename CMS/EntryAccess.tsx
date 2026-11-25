@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react';
 import {RegistrationForm} from './RegistrationForm';
 import './entry.css';
+import type {LoginPortal} from './loginPortal';
 
 type Role = 'student' | 'teacher' | 'admin';
 const copy = {
@@ -11,13 +12,13 @@ const copy = {
 function readRoute() {
  const query = new URLSearchParams(location.search);
  const [page, option] = location.hash.slice(1).split('/');
- const role = (['student','teacher','admin'].includes(option) ? option : query.get('portal') ?? query.get('register') ?? 'student') as Role;
+ const role = (page==='student'?'student':['student','teacher','admin'].includes(option) ? option : query.get('portal') ?? query.get('register') ?? 'student') as Role;
  return {role: Object.hasOwn(copy,role) ? role : 'student' as Role,
   page: page === 'home' ? 'home' : page?.startsWith('register') || page === 'cms-register' || query.has('register') && !page ? 'register' : 'login'};
 }
 export function EntryAccess({busy,error,notice,username,setUsername,login,register}:{
  busy:boolean;error:string;notice:string;username:string;setUsername:(name:string)=>void;
- login:(password:string)=>Promise<void>;
+ login:(password:string,portal:LoginPortal)=>Promise<void>;
  register:(body:{role:'STUDENT'|'TEACHER';username:string;displayName:string;password:string})=>Promise<boolean>;
 }) {
  const [route,setRoute] = useState(readRoute);
@@ -34,9 +35,10 @@ export function EntryAccess({busy,error,notice,username,setUsername,login,regist
    <section className="entry-form-section"><a className="entry-back" href="#home">← Về trang đầu</a>
     {role!=='admin'&&<nav className="entry-tabs" aria-label="Chọn lối vào">{(['student','teacher'] as const).map(r=><a key={r} href={'#'+(registering?'register':'login')+'/'+r} aria-current={r===role?'page':undefined}>{r==='student'?'Học sinh':'Giáo viên'}</a>)}</nav>}
     <p className="entry-eyebrow">{registering?'ĐĂNG KÝ':'ĐĂNG NHẬP'} {label.toLocaleUpperCase('vi')}</p><h1>{registering?'Bắt đầu hành trình mới':copy[role][0]}</h1><p className="entry-intro">{registering?'Tạo tài khoản để bắt đầu. Giáo viên có thể dùng CMS ngay sau khi đăng nhập.':copy[role][1]}</p>
+    {role==='student'&&!registering&&<p className="entry-hint">Bạn đang đăng nhập trong trình duyệt. Nếu vừa mở từ Unity Windows hoặc Editor, hãy dùng cùng tài khoản học sinh; phiên đăng nhập được giữ riêng, kết quả đã lưu vẫn đồng bộ khi cùng máy chủ.</p>}
     {error&&<p role="alert" className="entry-error">{error}</p>}{notice&&<p role="status" className="entry-notice">{notice}</p>}
     {registering?<RegistrationForm key={role} initialRole={role==='teacher'?'TEACHER':'STUDENT'} busy={busy} submit={async body=>{if(await register(body)) location.hash='login/'+(body.role==='TEACHER'?'teacher':'student');}}/>:
-     <form id="cms-login" onSubmit={event=>{event.preventDefault();void login(password).finally(()=>setPassword(''));}}><fieldset disabled={busy}>
+     <form id="cms-login" onSubmit={event=>{event.preventDefault();void login(password,role.toUpperCase() as LoginPortal).finally(()=>setPassword(''));}}><fieldset disabled={busy}>
       <label>Tên đăng nhập<input required maxLength={80} autoComplete="username" autoCapitalize="none" spellCheck={false} placeholder="Nhập tên đăng nhập" value={username} onChange={event=>setUsername(event.target.value)}/></label>
       <label>Mật khẩu<span className="entry-password"><input aria-label="Mật khẩu" required type={visible?'text':'password'} autoComplete="current-password" placeholder="Nhập mật khẩu" value={password} onChange={event=>setPassword(event.target.value)}/><button type="button" aria-label={visible?'Ẩn mật khẩu':'Hiện mật khẩu'} aria-pressed={visible} onClick={()=>setVisible(!visible)}>{visible?'Ẩn':'Hiện'}</button></span></label>
       <button className="entry-primary entry-submit" disabled={busy}>{busy?'Đang xử lý…':copy[role][2]} <span aria-hidden="true">→</span></button>

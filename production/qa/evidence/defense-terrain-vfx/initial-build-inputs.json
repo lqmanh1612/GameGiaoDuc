@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-11-25T10:31:56.828Z",
+  "sources": [
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseRun.cs",
+      "sha256": "e84d85b22a9fe38de58e48326f0cfa8564a9a9a722b10e3330e4339fed84725e"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/KnowledgeDefenseScreen.cs",
+      "sha256": "9964f02f904e75683bad072909f7229684fecb3b41ed1f965e67b78ceeaf06c5"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseVfxGraphic.cs",
+      "sha256": "d4878e6ea9a80f9f5ffd7581a29fdfc264e32e846077c23b506a0c3b06df7866"
+    },
+    {
+      "file": "Assets/_Game/Resources/KnowledgeDefenseV2.json",
+      "sha256": "3936c9335ec54dbe2790f30f2de0e1ed00a16add3c8013452092c894e3f1ec94"
+    },
+    {
+      "file": "Assets/_Game/Editor/DefenseUpgradeBatch.cs",
+      "sha256": "448f348711244065f6fb6085ac6b7b4d867658f4e5df67baf11e2c5ea43f8fa0"
+    },
+    {
+      "file": "Assets/_Game/Editor/HierarchyAuthoring.cs",
+      "sha256": "96f07f9cba76261c7ec4f3ff7dcc6557a23d92e23977281162dc5af472a77080"
+    }
+  ]
+}

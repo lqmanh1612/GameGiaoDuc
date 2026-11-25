@@ -127,6 +127,7 @@ try {
     await click(334, 317);
     const practice = await popup;
     await practice.getByRole('button', { name: 'Chọn bộ', exact: true }).click();
+    await practice.getByRole('button', { name: 'Monster Brawl', exact: true }).click();
     await practice.getByRole('button', { name: 'Chơi Monster Brawl', exact: true }).waitFor();
     assert.equal(await practice.getByRole('button', { name: 'Chơi Monster Brawl', exact: true }).isEnabled(), true);
     await practice.screenshot({ path: path.join(folder, '07-unity-to-practice.png'), fullPage: true });
@@ -199,7 +200,9 @@ try {
   const final = await api('/cms/my-sets/' + copy.id + '/share', { expectedHash: copy.hash, classroomIds: [classroom.id] });
   await learner.reload();
   await learner.getByRole('button', { name: 'Chọn bộ', exact: true }).click();
+  await learner.getByRole('button', { name: 'Monster Brawl', exact: true }).click();
   assert.equal(await learner.getByRole('button', { name: 'Chơi Monster Brawl', exact: true }).isEnabled(), true);
+  await learner.getByRole('button', { name: 'Knowledge Defense', exact: true }).click();
   assert.equal(await learner.getByRole('button', { name: 'Chơi Knowledge Defense', exact: true }).isEnabled(), true);
   await learner.screenshot({ path: path.join(folder, '03-student.png'), fullPage: true });
   await button('Về các bộ').click();

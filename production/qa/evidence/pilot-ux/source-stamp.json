@@ -1,0 +1,38 @@
+[
+  {
+    "file": "CMS/MySetsPanel.tsx",
+    "sha256": "daaba335cb447f17f9982e52094818e0c86ef05b8905fd6b42c43ceaf657b059"
+  },
+  {
+    "file": "CMS/PracticeHistory.tsx",
+    "sha256": "6b2429e1a6a98236a09643ce03cc23ed49fafb6707d8d78417e65e4e50f3401c"
+  },
+  {
+    "file": "CMS/EntryAccess.tsx",
+    "sha256": "243a7c33b99b7ec953b302aad185ad78c9878b7937dde07d062c503ad96b07f0"
+  },
+  {
+    "file": "CMS/setReadiness.ts",
+    "sha256": "55dbfd3599fcf3e475f49ac34211d8c6d3b0942a1afb9e24fcfcf6bafb3e7b4e"
+  },
+  {
+    "file": "CMS/teacher.css",
+    "sha256": "ffd6311a250fa9541fc9d1ecbf9433bc5c1e7dca27bbf2b12c05e1b3080ca875"
+  },
+  {
+    "file": "Backend/src/practice.ts",
+    "sha256": "d2bf187e1998506ce0d17c0f83f66b262ab67b5933c51c9ea39f3c3f5d04bcf4"
+  },
+  {
+    "file": "Backend/src/practice-insights.ts",
+    "sha256": "c923aad79870aea716e0ce951aca8afbf3bb4a26aec949be97e43503c8838d49"
+  },
+  {
+    "file": "Backend/public/practice/practice.js",
+    "sha256": "5581c11b3710559b2be6357f349c99a0aa22bc1c09c61562125fa7c4eb261daa"
+  },
+  {
+    "file": "Backend/public/practice/practice.css",
+    "sha256": "c5573ed03592714e8bdde6392ae4f334b1b7f4cb000d141d0430150b9f0c68be"
+  }
+]

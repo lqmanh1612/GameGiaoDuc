@@ -51,3 +51,21 @@ Helper tạo database QA riêng và dọn sau mỗi lần. Browser QA cần Play
 PLAYWRIGHT_MODULE hoặc runtime kiểm thử đã cấu hình, cùng Chromium. Các build
 WebGL hiện hành phải có trước khi chạy cả 5 trò. Không dùng tên database thật
 để thay database QA trong các bộ kiểm thử này.
+# UX before pilot — 2026-11-25
+
+Teacher History → Chơi tự chọn now includes per-set accuracy and questions to
+review. Accuracy uses only ANSWERED runs; Matching counts each pair. Difficult
+questions need five submitted answers in completed runs per revision, including
+repeats, and do not measure mastery. Pick a class and set then apply filters to
+compare current members with students who submitted answers. This is scoped to
+the applied dates/mode; capped reports do not label students as missing work.
+
+The existing GET /practice/reports adds `insights`: `learnerIds` (at least one
+stored answer), `bySet` (runs, completed, learners, correctUnits, totalUnits,
+accuracy), `difficultyMinimumAttempts`, and `difficultQuestions` (revisionId,
+text, attempts, correctUnits, totalUnits, accuracy). All use the same authorized,
+filtered latest-5000 rows as the existing report. No schema/scoring/auth change.
+
+Student practice results prioritize accuracy, review, replay and return-to-set.
+The shared CMS editor shows inline readiness and draft/publication guidance.
+Evidence: production/qa/evidence/pilot-ux/report.md.

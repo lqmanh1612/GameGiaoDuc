@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "reviewedAt": "2026-11-25T11:11:42.919Z",
+  "enlargedMapAnd18Pads": true,
+  "roundedLongRoutes": true,
+  "terrainSprites": true,
+  "highGroundAndGoalLabels": true,
+  "sixOwlRolesVisible": true,
+  "bombArcImpactBurnVisible": true,
+  "stormChainVisible": true,
+  "reviewed": [
+    "04-build-wave-1.png",
+    "09-six-roles-build-3.png",
+    "10-six-roles-combat-3.png",
+    "storm-12-chain-0.png"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-25T11:12:08.766Z",
+  "samePlayerAsQa": true,
+  "healthStatus": 200,
+  "checks": [
+    {
+      "file": "Build/DefenseTerrainVfx_20261125.data",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "file": "Build/DefenseTerrainVfx_20261125.framework.js",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "Build/DefenseTerrainVfx_20261125.loader.js",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "Build/DefenseTerrainVfx_20261125.wasm",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "application/wasm"
+    },
+    {
+      "file": "index.html",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc.exe",
+    "matches": true
+  },
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+    "matches": true
+  },
+  {
+    "file": "../Builds/DirectCurriculum20261123/Windows/GameGiaoDuc_Data/globalgamemanagers",
+    "matches": true
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/index.html",
+    "matches": true
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.data",
+    "matches": true
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.framework.js",
+    "matches": true
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.loader.js",
+    "matches": true
+  },
+  {
+    "file": "../Builds/ReleaseWebGL/Build/WebGL.wasm",
+    "matches": true
+  }
+]

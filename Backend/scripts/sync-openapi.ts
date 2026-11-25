@@ -176,5 +176,6 @@ for(const [file,prefix] of [['src/app.ts',''],['src/account.ts','/api/v1/account
   }
  }
 }
+paths['/practice/reports'].get.description+=' UX pilot: additive insights (learnerIds with stored answers, bySet completed-answer accuracy, difficultQuestions per revision with minimum5 completed samples). Same authorized/date-filtered latest5000 rows and truncated flag; repeats count separately; no answer keys.';
 fs.writeFileSync('../docs/architecture/openapi-learning-path.yaml', JSON.stringify(spec, null, 2)+'\n');
 console.log('OpenAPI JSON/YAML1.2 valid; actual Express route coverage verified: '+Object.keys(paths).length+' paths.');

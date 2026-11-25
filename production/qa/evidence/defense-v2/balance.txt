@@ -1,0 +1,9 @@
+meadow/relaxed smart=WON health=8 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 sentinel pad3;wave1 sentinel pad1;wave1 upgrade pad3;wave2 arrow pad0;wave2 frost pad4;wave2 upgrade pad0;wave3 arrow pad5;wave3 upgrade pad1
+meadow/standard smart=WON health=3 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 sentinel pad3;wave1 sentinel pad1;wave2 arrow pad4;wave2 arrow pad5;wave3 bomb pad6
+meadow/challenge smart=WON health=1 correct=9 seed=4 empty=LOST correct=3/3 plan=wave1 bomb pad5;wave1 bomb pad6;wave2 sentinel pad4;wave3 sentinel pad1
+desert/relaxed smart=WON health=8 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 bomb pad4;wave1 sentinel pad3;wave1 frost pad5;wave2 sentinel pad2;wave2 arrow pad6;wave3 upgrade pad3;wave3 upgrade pad2
+desert/standard smart=WON health=4 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 bomb pad4;wave1 sentinel pad3;wave2 bomb pad5;wave3 arrow pad2;wave3 upgrade pad3
+desert/challenge smart=WON health=2 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 bomb pad4;wave1 sentinel pad3;wave2 bomb pad5;wave3 arrow pad2;wave3 upgrade pad2
+crystal/relaxed smart=WON health=8 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 sentinel pad3;wave1 storm pad4;wave1 frost pad5;wave2 arrow pad0;wave2 arrow pad2;wave2 upgrade pad5;wave3 sentinel pad7
+crystal/standard smart=WON health=3 correct=9 seed=0 empty=LOST correct=3/3 plan=wave1 sentinel pad3;wave1 storm pad4;wave2 bomb pad5;wave3 arrow pad2;wave3 upgrade pad3
+crystal/challenge smart=WON health=1 correct=9 seed=8 empty=LOST correct=3/3 plan=wave1 storm pad4;wave1 bomb pad5;wave2 bomb pad2;wave3 arrow pad0

@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-25T13:50:50.429Z",
+  "cmsFilesMatch": true,
+  "healthStatus": 200,
+  "checks": [
+    {
+      "file": "index.html",
+      "status": 200,
+      "sha256": "86d2e2925fc6e1b761eb1975a9424791954afbc30f138a54cfa733754b239681"
+    },
+    {
+      "file": "app.js",
+      "status": 200,
+      "sha256": "2dcd5df1250b59437b21876b77e61f95225ce57ff83fdae7f6c2988b833b4bba"
+    },
+    {
+      "file": "app.css",
+      "status": 200,
+      "sha256": "97bc362dc09f7e2cf9709e8a2a5315dc3b4652ff7394197335e7b0b7907af060"
+    }
+  ]
+}

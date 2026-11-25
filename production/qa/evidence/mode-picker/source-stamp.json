@@ -1,0 +1,22 @@
+[
+  {
+    "file": "Backend/public/practice/practice.js",
+    "sha256": "3b88d0a90fae07f38a7344a464b51f6c33bb6472504eadea70bc2a1992c148fb"
+  },
+  {
+    "file": "Backend/public/practice/practice.css",
+    "sha256": "919cae75c78c41c3c117fedbfb7f461ac7dd8563e2e25c47d5f04e6a856f3545"
+  },
+  {
+    "file": "Backend/public/practice/art/classic-cover.png",
+    "sha256": "770be389555763e795a6cced44125342b8f89552f4e8e9ffc3938e55b35a8126"
+  },
+  {
+    "file": "Backend/public/practice/art/defense-cover.png",
+    "sha256": "339988444b69ae8abe1060724e8f3f2137b86afd172cc539ce2e54a2a5569623"
+  },
+  {
+    "file": "Backend/public/practice/art/brawl-cover.png",
+    "sha256": "4a9dec91fa6125368c400a6389478153a8b72cb47c51f6cefca5537ba0ff41c4"
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "entries": [
+    {
+      "url": "/practice/practice.js",
+      "file": "public/practice/practice.js",
+      "sha256": "17be1a80c66225ef79fce9f70bb4d99226a2eefff8318affd8a42f75ff67a4d4"
+    },
+    {
+      "url": "/practice/practice.css",
+      "file": "public/practice/practice.css",
+      "sha256": "7c63a12bb43e6390b4740d7e37ebe11b69cdeafc7a679343a3aa23ab863aad7a"
+    }
+  ]
+}

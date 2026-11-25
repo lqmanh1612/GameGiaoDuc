@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "wrongRoleLoginBlocked": [
+    "TEACHER",
+    "ADMIN"
+  ],
+  "studentLogin": true,
+  "teacherCookieBootBlocked": true,
+  "errors": []
+}

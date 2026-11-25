@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "actualWebGLCanvas": true,
+  "source": "QA CMS REST fixtures",
+  "results": [
+    {
+      "id": "ae6afa85-ab3a-40d0-b2b6-321acef8bd86",
+      "mode": "CLASSIC_QUIZ",
+      "score": 1614,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "f5307621-1dbf-4e76-a6d2-91ffaf01ab97",
+      "mode": "TRUE_FALSE",
+      "score": 1617,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "5c0cd0c4-1c65-40f6-a759-c034eca4ba9b",
+      "mode": "MATCHING_PAIRS",
+      "score": 2466,
+      "accuracy": 100,
+      "stars": 3
+    }
+  ],
+  "errors": []
+}

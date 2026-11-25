@@ -1,0 +1,56 @@
+[
+  {
+    "id": "ae6afa85-ab3a-40d0-b2b6-321acef8bd86",
+    "mode": "CLASSIC_QUIZ",
+    "status": "COMPLETED",
+    "score": 1614,
+    "accuracy": 90,
+    "stars": 3,
+    "submissions": 10
+  },
+  {
+    "id": "f5307621-1dbf-4e76-a6d2-91ffaf01ab97",
+    "mode": "TRUE_FALSE",
+    "status": "COMPLETED",
+    "score": 1617,
+    "accuracy": 90,
+    "stars": 3,
+    "submissions": 10
+  },
+  {
+    "id": "5c0cd0c4-1c65-40f6-a759-c034eca4ba9b",
+    "mode": "MATCHING_PAIRS",
+    "status": "COMPLETED",
+    "score": 2466,
+    "accuracy": 100,
+    "stars": 3,
+    "submissions": 5
+  },
+  {
+    "id": "a068d9fb-646b-4a65-96b8-b791ef8a786a",
+    "mode": "CLASSIC_QUIZ",
+    "status": "COMPLETED",
+    "score": 1494,
+    "accuracy": 90,
+    "stars": 3,
+    "submissions": 10
+  },
+  {
+    "id": "22ced490-4056-41ca-9293-ebd96e6febf7",
+    "mode": "TRUE_FALSE",
+    "status": "COMPLETED",
+    "score": 1495,
+    "accuracy": 90,
+    "stars": 3,
+    "submissions": 10
+  },
+  {
+    "id": "6d946434-0ad9-47f1-a037-b0b06e54c9c7",
+    "mode": "MATCHING_PAIRS",
+    "status": "ACTIVE",
+    "score": 100,
+    "accuracy": 0,
+    "stars": 0,
+    "submissions": 1
+  }
+]

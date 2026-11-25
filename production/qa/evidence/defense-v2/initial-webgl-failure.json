@@ -1,0 +1,43 @@
+{
+  "message": "Expected Welcome; last=[{\"phase\":\"Welcome\",\"wave\":1,\"coins\":100,\"health\":6,\"map\":\"meadow\",\"difficulty\":\"standard\"},{\"phase\":\"Welcome\",\"wave\":1,\"coins\":100,\"health\":6,\"map\":\"desert\",\"difficulty\":\"standard\"},{\"phase\":\"Welcome\",\"wave\":1,\"coins\":100,\"health\":6,\"map\":\"crystal\",\"difficulty\":\"standard\"}]",
+  "lastPhases": [
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "meadow",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "meadow",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "desert",
+      "difficulty": "standard"
+    },
+    {
+      "phase": "Welcome",
+      "wave": 1,
+      "coins": 100,
+      "health": 6,
+      "map": "crystal",
+      "difficulty": "standard"
+    }
+  ],
+  "pageErrors": [
+    "InvalidOperationException: Missing authored UI slot Map choice — crystal/114.4504,34.36061:0. Repair bindings in Editor; do not rebuild UI at runtime.\n  at GameGiaoDuc.Learning.AuthoredUiLayout.Resolve (UnityEngine.Transform parent, System.Single x, System.Single y, System.Func`1[TResult] create) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+    "InvalidOperationException: Missing authored UI slot Map choice — crystal/114.4504,34.36061:0. Repair bindings in Editor; do not rebuild UI at runtime.\n  at GameGiaoDuc.Learning.AuthoredUiLayout.Resolve (UnityEngine.Transform parent, System.Single x, System.Single y, System.Func`1[TResult] create) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+    "InvalidOperationException: Missing authored UI slot Map choice — crystal/114.4504,34.36061:0. Repair bindings in Editor; do not rebuild UI at runtime.\n  at GameGiaoDuc.Learning.AuthoredUiLayout.Resolve (UnityEngine.Transform parent, System.Single x, System.Single y, System.Func`1[TResult] create) [0x00000] in <00000000000000000000000000000000>:0 \n\n",
+    "InvalidOperationException: Missing authored UI slot Map choice — crystal/114.4504,34.36061:0. Repair bindings in Editor; do not rebuild UI at runtime.\n  at GameGiaoDuc.Learning.AuthoredUiLayout.Resolve (UnityEngine.Transform parent, System.Single x, System.Single y, System.Func`1[TResult] create) [0x00000] in <00000000000000000000000000000000>:0 \n\n"
+  ]
+}

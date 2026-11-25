@@ -74,6 +74,7 @@ public static class HierarchyAuthoring
   add("splash",ui.splash,false);add("login",ui.login,false);add("topics",ui.topics,false);add("classrooms",ui.topics,false);
   add("path",ui.path,false);add("question",ui.question,false);add("question",ui.trueFalse,false);add("board",ui.matching,false);
   add("feedback",ui.feedback,false);add("feedback",ui.matchingFeedback,false);add("result",ui.result,false);add("history",ui.history,false);
+  add("milestone",ui.milestone,false);
   foreach(var template in new[]{ui.detail,ui.leave,ui.error})add("modal",template,true);
   var login=screens.Get("login",ui.login);var loginControls=login.GetComponent<LearningSceneControls>();if(!loginControls)loginControls=login.gameObject.AddComponent<LearningSceneControls>();
   if(!loginControls.register)loginControls.register=UiKit.Button(login.transform,"Đăng ký học sinh",920,260,264,50,view.theme,null);
@@ -161,7 +162,9 @@ public static class HierarchyAuthoring
   var welcome=layout.screens.Find(s=>s.key=="Welcome").panel;
   var decoration=new GameObject("QA Artist Decoration",typeof(RectTransform));decoration.transform.SetParent(welcome,false);
   DrawPhase(screen,"Welcome");Check(decoration.activeSelf,"Unbound artist decoration was hidden.");UnityEngine.Object.DestroyImmediate(decoration);
-  welcome.GetComponentsInChildren<Button>().First(b=>b.isActiveAndEnabled).onClick.Invoke();
+  var start=welcome.GetComponentsInChildren<Button>().First(b=>b.isActiveAndEnabled &&
+   (!(screen is KnowledgeDefenseScreen)||b.GetComponentInChildren<TextMeshProUGUI>().text=="Vào trận →"));
+  start.onClick.Invoke();
   Check(Field(screen,"run").GetType().GetProperty("Phase").GetValue(Field(screen,"run")).ToString()=="Quiz","Start button not bound.");
   int correct=screen is MonsterBrawlScreen?((BrawlRun)Field(screen,"run")).Question.answer:((DefenseRun)Field(screen,"run")).Question.answer;
   var quiz=layout.screens.Find(s=>s.key=="Quiz").panel;quiz.GetComponentsInChildren<Button>().Where(b=>b.isActiveAndEnabled).ToArray()[correct].onClick.Invoke();
@@ -177,7 +180,7 @@ public static class HierarchyAuthoring
  {
   Check(Application.isPlaying,"Enter Play first.");var view=UnityEngine.Object.FindFirstObjectByType<LearningPathView>();Check(view,"Open LearningPath.");
   var controller=view.GetComponent<LearningPathController>();controller.StopAllCoroutines();controller.enabled=false;
-  var bindings=view.GetComponent<LearningSceneScreens>();Check(bindings.bindings.Count==(view.ui.home?16:15),"Unexpected screen/modal binding count.");
+  var bindings=view.GetComponent<LearningSceneScreens>();Check(bindings.bindings.Count==(view.ui.home?16:15)+(view.ui.milestone?1:0),"Unexpected screen/modal binding count.");
   var originals=bindings.bindings.Select(b=>b.instance.GetInstanceID()).ToArray();
   view.Login("http://localhost:3100/api/v1",(a,b,c)=>{});view.Login("http://localhost:3100/api/v1",(a,b,c)=>{});
   view.Topics(new TopicsDto{topics=new[]{new TopicDto{id="preview",title="Preview topic"}}},t=>{},()=>{},()=>{},()=>{});

@@ -1,0 +1,1 @@
+PASS six families flight/impact, area ring, slow/burn cue geometry; authored pool, no runtime object creation

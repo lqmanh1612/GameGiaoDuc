@@ -311,8 +311,26 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.KnowledgeDefense.KnowledgeDefenseScreen
   theme: {fileID: 11400000, guid: a885ba767bccace4a870fae3e2a445bd, type: 2}
-  sample: {fileID: 4900000, guid: 685004d733832d2458aa43e01351e25d, type: 3}
-  authored: {fileID: 5877898608918843927}
+  sample: {fileID: 4900000, guid: f63f8b7cb610cbe45b0401ae286b70fb, type: 3}
+  authored: {fileID: 8108719591321724934}
+  mapArt:
+  - {fileID: 21300000, guid: 56fe6d97e63735f4bbbff1fe40785da7, type: 3}
+  - {fileID: 21300000, guid: f946190bacd745d44aee9cf0a469a548, type: 3}
+  - {fileID: 21300000, guid: eee9de81817c95844bc17f5a3884dd66, type: 3}
+  towerArt:
+  - {fileID: 21300000, guid: 96d3b452c5957914691c35f86e5b2c95, type: 2}
+  - {fileID: 21300000, guid: 4583a09a9bdc1e24f98f7f2c7f388ba7, type: 2}
+  - {fileID: 21300000, guid: 6c8ce16ef4b633e4bb2d234638de451e, type: 2}
+  - {fileID: 21300000, guid: 23f85ef1a22cb164180054eab21a4b0f, type: 2}
+  - {fileID: 21300000, guid: af2ea79661225154486c7f44f5bca76f, type: 2}
+  - {fileID: 21300000, guid: 5847845e11abaac439c279d21050a2d9, type: 2}
+  terrainArt:
+  - {fileID: 21300000, guid: f8145e18402fc964ebe7bbf2016c9012, type: 2}
+  - {fileID: 21300000, guid: 12ac7c0137acd66469d18b07374c5405, type: 2}
+  - {fileID: 21300000, guid: 0b0e861d33163284290b7b57c386107e, type: 2}
+  - {fileID: 21300000, guid: 8b594479819eb95479bafeff6a3c990a, type: 2}
+  - {fileID: 21300000, guid: 47a31b97a803fd749b12878af9f2f3c5, type: 2}
+  - {fileID: 21300000, guid: 08b96115a59d1634a8c8b1fa54cec1dc, type: 2}
 --- !u!4 &1752165302
 Transform:
   m_ObjectHideFlags: 0
@@ -326,10 +344,10 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 5877898608918843928}
+  - {fileID: 8108719591321724935}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &5877898608918843926
+--- !u!1001 &8108719591321724933
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
@@ -417,51 +435,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1306603443392735623, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1438147446246680692, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: "T\u1EED s\u1ED1 c\u1EE7a ph\xE2n s\u1ED1 2/7 l\xE0 s\u1ED1 n\xE0o?"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3217636176225242676, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: "Ch\xEDnh x\xE1c! +30 xu"
-      objectReference: {fileID: 0}
-    - target: {fileID: 3943398081963401775, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: B.  7
-      objectReference: {fileID: 0}
-    - target: {fileID: 4055860308475443372, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: A.  A
-      objectReference: {fileID: 0}
-    - target: {fileID: 4119931811941141891, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: C.  9
-      objectReference: {fileID: 0}
-    - target: {fileID: 4409800977853727015, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: A.  2
-      objectReference: {fileID: 0}
     - target: {fileID: 4720919173431364304, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
       propertyPath: m_Name
       value: Knowledge Defense UI
-      objectReference: {fileID: 0}
-    - target: {fileID: 8063769580339308884, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-      propertyPath: m_text
-      value: "C\xC2U 2/9  \xB7  \u0110\u1EE2T 1"
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
---- !u!114 &5877898608918843927 stripped
+--- !u!114 &8108719591321724934 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3327068775463719171, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-  m_PrefabInstance: {fileID: 5877898608918843926}
+  m_PrefabInstance: {fileID: 8108719591321724933}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
@@ -469,10 +455,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71e258c13f54b8c4186f5134458c3fe5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.AuthoredUiLayout
---- !u!224 &5877898608918843928 stripped
+--- !u!224 &8108719591321724935 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 830968140728011802, guid: c334a60aa0c87e643a6cd6de1ca38001, type: 3}
-  m_PrefabInstance: {fileID: 5877898608918843926}
+  m_PrefabInstance: {fileID: 8108719591321724933}
   m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

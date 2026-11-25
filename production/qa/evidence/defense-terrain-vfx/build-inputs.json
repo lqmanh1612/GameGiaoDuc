@@ -1,0 +1,33 @@
+{
+  "capturedAt": "2026-11-25T10:51:13.814Z",
+  "sources": [
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseRun.cs",
+      "sha256": "e993e05d1cc72fc7e95918893893ad5e70de77824d247854d253e5ac5bd4d10a"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/KnowledgeDefenseScreen.cs",
+      "sha256": "8d9b44942aded1300d4a2a24c20d64c7dd1cece8262c308bb6fefddfb8828a10"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseVfxGraphic.cs",
+      "sha256": "1a818e2e053621c1a27c2c1ec067c7e9759ec81d334c8a9e3d2a76d60e55a8c4"
+    },
+    {
+      "file": "Assets/_Game/Resources/KnowledgeDefenseV2.json",
+      "sha256": "3936c9335ec54dbe2790f30f2de0e1ed00a16add3c8013452092c894e3f1ec94"
+    },
+    {
+      "file": "Assets/_Game/Editor/DefenseUpgradeBatch.cs",
+      "sha256": "280b6fd0a1ca2dee4dd0a2424689cf191faa8f87cd59fbb0eac8f1454cfad8c8"
+    },
+    {
+      "file": "Assets/_Game/Editor/HierarchyAuthoring.cs",
+      "sha256": "96f07f9cba76261c7ec4f3ff7dcc6557a23d92e23977281162dc5af472a77080"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Terrain.png",
+      "sha256": "930ecedd00c76259ba007eed494733a31c96da00b36480865e7e04b88e00ae0b"
+    }
+  ]
+}

@@ -47,6 +47,7 @@ try {
     defenseRoot:path.resolve(backendRoot,process.env.QA_STUDENT_BUILD_ROOT,'KnowledgeDefense'),
     brawlRoot:path.resolve(backendRoot,process.env.QA_STUDENT_BUILD_ROOT,'MonsterBrawl')
   });
+  if(process.env.QA_DEFENSE_BUILD_ROOT)Object.assign(config,{defenseRoot:path.resolve(backendRoot,process.env.QA_DEFENSE_BUILD_ROOT)});
   const { PrismaClient } = await import('@prisma/client');
   const { createApp } = await import('../src/app.js');
   const db = new PrismaClient({ datasourceUrl: qaUrl.href });

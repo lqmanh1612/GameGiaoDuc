@@ -1,0 +1,2 @@
+PASS presentation fixtures, existing UI callback/Matching regressions, authored roots, owl moods, animation/reduced motion, long text, result navigation. Not an API/end-to-end player test.
+2026-11-23T19:12:32.4016593Z

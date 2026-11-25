@@ -1,0 +1,4 @@
+
+System.Exception: Build failed: WebGL
+  at OwlLessonChecks.Build (UnityEditor.BuildTarget target, System.String relative) [0x001b3] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\OwlLessonChecks.cs:132 
+  at OwlLessonChecks.Tick () [0x0017a] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\OwlLessonChecks.cs:53 

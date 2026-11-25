@@ -6,6 +6,31 @@ Mở từng scene để chỉnh, không cần Play để thấy cấu trúc giao
 
 ## Learning Path
 
+### Câu hỏi, phản hồi và kết quả — 24/11/2026
+
+Các prefab QuizGameplayScreen, TrueFalseScreen, FeedbackScreen,
+MatchingFeedbackScreen và ResultScreen có `Owl companion/Artwork`.
+Trong component OwlCompanion, đổi `previewMood` để xem Question (đặt câu hỏi),
+Correct (vui mừng), Encourage (trả lời sai nhưng được động viên) ngay ở Edit Mode.
+Ba Sprite nằm trong Inspector; không đổi thứ tự các binding UiScreen.
+`idleBob` và `celebrationJump` điều chỉnh chuyển động trong Play; nút Hiệu ứng
+của game tắt chuyển động và các ngôi sao. Đây là chuyển động nhẹ của sprite,
+không phải bộ khung nhân vật hay hoạt hình nói theo âm thanh.
+
+Chỉnh `Question speech card`, `Owl question caption`, `Lesson progress track`,
+`Feedback summary/Bonus card`, `Explanation card`, `Result stat` và các nút
+ngay trong Hierarchy/Prefab Mode. AnswerButton vẫn là mẫu đáp án động.
+LessonVisuals chỉ gắn trạng thái/giá trị từ DTO và chiều cao nội dung cuộn;
+không tính điểm hoặc quyết định đúng sai. Phản hồi sai vẫn có chữ và lời giải,
+không dựa riêng vào màu hoặc biểu cảm. Matching giữ bảng ghép hiện tại, thêm
+cú nhỏ trong header và dùng màn phản hồi/kết quả mới.
+
+Menu `GameGiaoDuc/UI/Apply Owl Lesson UI` là công cụ authoring chủ động, có
+backup tại production/qa/evidence/owl-lesson-ui/backups; chạy lại sẽ áp lại bố
+cục chuẩn này. Không dùng menu để lưu sửa nhỏ của họa sĩ. Chỉnh và lưu prefab
+trực tiếp, không lưu trong Play. Bộ ảnh mới và prompt nguồn nằm trong
+Assets/_Game/UI và design/references/owl-lesson-expressions-prompts.json.
+
 Điều hướng mới ngày2026-11-23: sau đăng nhập hoặc khôi phục phiên, học sinh vào
 thẳng danh sách Giáo trình (TopicSelectScreen), không qua màn hai thẻ Home nữa.
 Nút header Giáo trình trở về danh sách; Lớp của tôi/Lịch sử giữ trên danh sách,
@@ -19,8 +44,9 @@ Student Home cập nhật binding header này; chỉ chạy khi muốn áp lại
 Bản lộ trình vui nhộn đã được người dùng duyệt ngày2026-11-23: các phần chỉnh
 là LearningPathScreen → Learning navigation / Progress card / Learning companion;
 UnitHeaderRow → Chapter banner; LevelNodeRow → Raised base / Next lesson hint /
-Achievement stars; ResultScreen → Lesson celebration; LevelDetailPanel → Lesson
-introduction. Đây là object/prefab thật, không phải ảnh chụp nguyên màn hình.
+Achievement stars; LevelDetailPanel → Lesson introduction. ResultScreen hiện
+dùng Owl companion và Result stat theo mục24/11 phía trên. Đây là object/prefab
+thật, không phải ảnh chụp nguyên màn hình.
 JoyfulPathScreen giữ các vị trí tương đối của nhóm5 bài, chiều cao nhóm và mẫu
 đường nối. Các bài API dài hơn5 tự xuống nhóm tiếp theo và cuộn trong viewport.
 JoyfulLevelNode chỉ gắn màu, biểu tượng và trạng thái theo dữ liệu API.
@@ -109,3 +135,22 @@ thiết kế đã duyệt, có backup; có thể ghi đè lựa chọn bố cụ
 chạy lại khi chỉ muốn chỉnh một nút. StudentWebStyleQueue/StudentUiBuildQueue
 không có request thì không tự sửa scene hay build. Các marker completed là lịch
 sử, không phải yêu cầu đang chờ. Tham chiếu Inspector và GUID prefab được giữ.
+
+## Màn khen thưởng trong bài học — 25/11/2026
+
+Trong scene `LearningPath`, chọn `milestone — Lesson encouragement` dưới Canvas
+body. Đối tượng mặc định tắt; bật trong Edit Mode để xem trước, rồi tắt lại trước
+khi lưu scene. Prefab dùng chung nằm tại
+`Assets/_Game/Prefabs/UI/Screens/LessonMilestoneScreen.prefab`.
+
+Component `LessonMilestoneScreen` tham chiếu tiêu đề, lời khen, số câu, thanh tiến
+trình, huy hiệu chuỗi đúng, hàng chấm nửa bài và `OwlCompanion`. Có thể chỉnh vị
+trí, font, màu, kích thước cú và nút Tiếp tục trong Hierarchy/Prefab Mode. Khi
+chạy, script chỉ gắn thông báo, tiến trình và trạng thái hiển thị, không dựng lại
+bố cục. Lời khen mới là “Bạn đang làm rất tốt!”. Các biến thể thông báo nằm trong
+`LessonMilestoneScreen.cs`; quy tắc ba câu đúng/nửa bài nằm trong
+`LessonMilestones.cs`. `LearningPathView` gắn hành động cho nút Tiếp tục.
+
+Menu `GameGiaoDuc/UI/Add Lesson Encouragement` chỉ tạo prefab/đối tượng còn thiếu,
+giữ lại prefab và bố cục đã chỉnh. Lệnh này không sửa các màn câu hỏi, phản hồi
+và kết quả hiện có.

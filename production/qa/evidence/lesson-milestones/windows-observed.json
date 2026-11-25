@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "actualProductionPlayer": true,
+  "mode": "CLASSIC_QUIZ",
+  "score": 1633,
+  "accuracy": 100,
+  "stars": 3,
+  "observed": [
+    "streak after answer3",
+    "midpoint after answer5",
+    "each once",
+    "reduced motion",
+    "next question starts with15seconds",
+    "double-click Continue",
+    "final answer goes directly to results"
+  ],
+  "dwellDatabaseEvidence": "windows-dwell-database.json",
+  "viewport": "1024x720",
+  "otherModes": "Covered in shared Editor UI checks; actual WebGL all three modes tested separately"
+}

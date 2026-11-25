@@ -23,6 +23,7 @@ namespace GameGiaoDuc.Learning
         private ResultDto result;
         private float deadline, scrollPosition=1;
         private string currentMode;
+        private readonly LessonMilestones milestones = new LessonMilestones();
         private void Start()
         {
             Application.runInBackground=true; view.Initialize();view.SetHomeAction(OpenHome);view.Splash();
@@ -50,7 +51,7 @@ namespace GameGiaoDuc.Learning
         private IEnumerator RunFlow(IEnumerator action,Action retry)
         {
             yield return action; busy=false;view.Busy(false);
-            if(lastError!=null)view.Error(Message(lastError),retry??ShowLogin,ShowLogin);
+            if(lastError!=null)view.Error(Message(lastError),retry??ShowLogin,ShowLogin,lastError=="LOGIN_PORTAL_MISMATCH"?"Không đúng khu vực đăng nhập":null);
         }
         private IEnumerator Call<T>(string route,string body,Action<T> success)
         {
@@ -62,6 +63,7 @@ namespace GameGiaoDuc.Learning
             {
                 case "LOGIN_REQUIRED": return "Phiên đăng nhập đã hết hạn. Hãy đăng nhập lại; kết quả đã lưu vẫn được giữ.";
                 case "INVALID_CREDENTIALS": return "Tên đăng nhập hoặc mật khẩu chưa đúng.";
+                case "LOGIN_PORTAL_MISMATCH": return "Đây là khu vực học sinh. Vui lòng dùng tài khoản học sinh; giáo viên và Admin đăng nhập trong CMS.";
                 case "LEVEL_LOCKED": return "Bạn cần hoàn thành bài trước để mở bài này.";
                 case "INSUFFICIENT_QUESTIONS": return "Bài học chưa có đủ câu hỏi. Vui lòng chọn bài khác.";
                 case "MODE_OR_CONTENT_UNAVAILABLE": return "Phiên bản game chưa hỗ trợ bài này hoặc nội dung đã ngừng phát hành.";
@@ -80,15 +82,16 @@ namespace GameGiaoDuc.Learning
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
             yield return Call<AuthReply>("/auth/me",null,r=>{role=r.user.role;displayName=r.user.displayName;});
             if(lastError=="LOGIN_REQUIRED"){lastError=null;ShowLogin();yield break;}
+            if(lastError==null&&role!="STUDENT"){ShowLogin();lastError="LOGIN_PORTAL_MISMATCH";yield break;}
             if(lastError==null){view.SetAccountAction(role=="STUDENT"?OpenAccount:null);yield return LoadTopics();}
         }
-        private void ShowLogin(){lastError=null;classroom=null;topic=null;showingClassrooms=false;view.SetAccountAction(null);view.Login(endpoint,Login);}
+        private void ShowLogin(){milestones.Clear();lastError=null;classroom=null;topic=null;showingClassrooms=false;view.SetAccountAction(null);view.Login(endpoint,Login);}
         private void Login(string username,string password,string url)
         {endpoint=url;api.BaseUrl=url;Run(LoginFlow(username,password),ShowLogin);}
         private IEnumerator LoginFlow(string username,string password)
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new LoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;displayName=r.user.displayName;});
+            yield return Call<AuthReply>("/auth/login",JsonUtility.ToJson(new PortalLoginBody{username=username,password=password}),r=>{api.Csrf=r.csrfToken;role=r.user.role;displayName=r.user.displayName;});
             if(lastError==null){view.SetAccountAction(role=="STUDENT"?OpenAccount:null);yield return LoadTopics();}
         }
         private IEnumerator LoadTopics()
@@ -157,7 +160,7 @@ namespace GameGiaoDuc.Learning
         }
         private IEnumerator StartFlow(string body)
         {
-            yield return Call<PathSessionDto>("/game-sessions",body,r=>{sessionId=r.id;currentMode=r.gameMode;if(r.gameMode!="CLASSIC_QUIZ"&&r.gameMode!="TRUE_FALSE"&&r.gameMode!="MATCHING_PAIRS")lastError="MODE_OR_CONTENT_UNAVAILABLE";});
+            yield return Call<PathSessionDto>("/game-sessions",body,r=>{sessionId=r.id;milestones.Begin(r.id);currentMode=r.gameMode;if(r.gameMode!="CLASSIC_QUIZ"&&r.gameMode!="TRUE_FALSE"&&r.gameMode!="MATCHING_PAIRS")lastError="MODE_OR_CONTENT_UNAVAILABLE";});
             if(lastError==null)yield return Current();
         }
         private void Next(){Run(Current(),Next);}
@@ -180,7 +183,22 @@ namespace GameGiaoDuc.Learning
         {
             if(busy)return;view.LockBoard();pendingItem=question.id;pendingAnswer=JsonUtility.ToJson(new MatchingSubmitDto{itemId=pendingItem,pairs=pairs});Run(Submit(false),()=>Run(Submit(true),()=>Run(Submit(true),ShowLogin)));
         }
-        private void ShowFeedback(PathFeedbackDto feedback){if(currentMode=="MATCHING_PAIRS")view.BoardFeedback(feedback,question,Next);else view.Feedback(feedback,Next);}
+        private void ShowFeedback(PathFeedbackDto feedback)
+        {
+            milestones.Observe(question.id,question.sequence,question.totalItems,feedback.correct&&!feedback.timedOut);
+            if(currentMode=="MATCHING_PAIRS")view.BoardFeedback(feedback,question,ContinueAfterFeedback);else view.Feedback(feedback,ContinueAfterFeedback);
+        }
+        private void ContinueAfterFeedback()
+        {
+            if(busy||view.Screen!="feedback")return;
+            var pending=milestones.Consume();
+            if(pending!=LessonMilestone.None)
+            {
+                view.Milestone(pending,milestones.Completed,milestones.Total,currentMode=="MATCHING_PAIRS",()=>{if(!busy&&view.Screen=="milestone")Next();});
+                return;
+            }
+            Next();
+        }
         private IEnumerator Submit(bool reconcile)
         {
             if(reconcile)

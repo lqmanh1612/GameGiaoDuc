@@ -1,0 +1,62 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: No response /game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/current-item",
+  "replies": [
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/552227f1-9959-4ecf-8b3d-586321289c10/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/f68c3f76-667a-489d-a414-527b26eaf639",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

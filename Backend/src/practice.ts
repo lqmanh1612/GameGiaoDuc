@@ -1,3 +1,4 @@
+import { practiceInsights } from './practice-insights.js';
 import { randomUUID } from 'node:crypto';
 import { Router } from 'express';
 import type { Prisma, PrismaClient } from '@prisma/client';
@@ -198,7 +199,7 @@ export function practiceRouter(db: PrismaClient) {
     const [runs,total]=await Promise.all([db.practiceRun.findMany({where,orderBy:[{createdAt:'desc'},{id:'desc'}],take:5000,include:{items:{orderBy:{index:'asc'},include:{answer:true}},classroom:{select:{name:true}},student:{select:{displayName:true}}}}),db.practiceRun.count({where})]);
     const rows=runs.map(summary),finished=rows.filter(row=>row.status==='ANSWERED');
     const correct=finished.reduce((sum,row)=>sum+row.correctUnits,0),units=finished.reduce((sum,row)=>sum+row.totalUnits,0);
-    res.json({runs:rows.slice(query.offset,query.offset+query.limit),total,limit:query.limit,offset:query.offset,summary:{observedRuns:rows.length,completedAnswerRuns:finished.length,distinctLearners:new Set(rows.map(row=>row.studentUserId)).size,correctUnits:correct,totalUnits:units,accuracy:units?100*correct/units:null},summaryLimit:5000,truncated:total>5000,scope:user.role==='ADMIN'?'SYSTEM':'OWN_SETS_AND_CLASSES',observedAt:new Date().toISOString()});
+    res.json({runs:rows.slice(query.offset,query.offset+query.limit),total,limit:query.limit,offset:query.offset,summary:{observedRuns:rows.length,completedAnswerRuns:finished.length,distinctLearners:new Set(rows.map(row=>row.studentUserId)).size,correctUnits:correct,totalUnits:units,accuracy:units?100*correct/units:null},insights:practiceInsights(runs),summaryLimit:5000,truncated:total>5000,scope:user.role==='ADMIN'?'SYSTEM':'OWN_SETS_AND_CLASSES',observedAt:new Date().toISOString()});
   });
 
   return router;

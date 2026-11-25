@@ -1,0 +1,16 @@
+{
+  "reviewedAt": "2026-11-25T10:02:30.024Z",
+  "passed": true,
+  "originalOwlMascotVariantsInShopAndMap": true,
+  "selectedDifficultyTextNoMissingGlyph": true,
+  "centeredEmptyPadMarker": true,
+  "legibleRankBadges": true,
+  "rangeClippedToBattlefield": true,
+  "screenshots": [
+    "02-crystal-selected.png",
+    "04-build-wave-1.png",
+    "04-build-wave-3.png",
+    "05-combat-wave-1.png",
+    "06-win.png"
+  ]
+}

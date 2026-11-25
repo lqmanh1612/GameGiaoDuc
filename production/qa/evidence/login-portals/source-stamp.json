@@ -1,0 +1,41 @@
+{
+  "head": "25a21d7acf998bf9b67918c6f439bca253a7c1cf",
+  "files": [
+    {
+      "file": "Backend/src/app.ts",
+      "sha256": "24a409fc6077c49ad473427bd68e51625103ceecb57d883fa8486bda213c1cbf"
+    },
+    {
+      "file": "CMS/src.tsx",
+      "sha256": "ec5ec50b8c02c2d9305b5f856c7df5ac812bfdcc1a55201952a1d0449beec2b4"
+    },
+    {
+      "file": "CMS/EntryAccess.tsx",
+      "sha256": "ee01ee1444bd4410033092c9e57ce95bb1e264f30de56d08510857919b02b218"
+    },
+    {
+      "file": "CMS/loginPortal.ts",
+      "sha256": "be57cbcae836b8c7dcb152d6c60084a3a82bcbbbfb1c5cc9729d7acd8f9968b3"
+    },
+    {
+      "file": "Assets/_Game/Scripts/SliceApi.cs",
+      "sha256": "b9d624618ba91f8dc3a89ad0419ea7b474c4fafc96142fe20e406ddad6d1f6cc"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LearningPathController.cs",
+      "sha256": "3532abb59a6a83af3e6c5e95dc59665bf0add12388381d8153ff5461daacd08e"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LearningPathView.cs",
+      "sha256": "cfb0044fd7a6343bf0e94eb6cabb29c2dee179bc4e1e72b06d6c12225e453261"
+    },
+    {
+      "file": "Assets/_Game/Scenes/LearningPath.unity",
+      "sha256": "1ab35aaab973f4da95964497db124145dc988e677c5554beeb1375d329db1ffc"
+    },
+    {
+      "file": "Assets/_Game/Prefabs/UI/Screens/LessonMilestoneScreen.prefab",
+      "sha256": "2ba00f57ee2b13dc932610a0c3506e2cedf8a48a39365cc7c60c10679c848bc4"
+    }
+  ]
+}

@@ -46,6 +46,8 @@ test('ADR0015 durable five-mode practice, concurrency, restart, scoped reports a
   }
   const history=await own('/practice/history'),report=await teacher.api('/practice/reports?quizSetId='+setId);
   assert.equal(history.value.runs.length,5);assert.equal(report.value.summary.completedAnswerRuns,5);assert.equal(report.value.summary.correctUnits,47);assert.equal(report.value.summary.totalUnits,47);assert.equal(report.value.summary.accuracy,100);
+  assert.equal(report.value.insights.bySet[0].correctUnits,47);assert.equal(report.value.insights.bySet[0].learners,1);assert.deepEqual(report.value.insights.learnerIds,[student.id]);
+  assert.deepEqual((await foreign.api('/practice/reports')).value.insights.bySet,[]);
   assert.equal((await foreign.api('/practice/reports')).value.runs.length,0);assert.equal((await own('/practice/reports')).status,403);
   assert.ok(!JSON.stringify(report.value).includes('answerKey'));assert.equal((await own('/practice/history?limit=101')).status,400);
   assert.equal(await db.gameSession.count({where:{userId:student.id}}),0);assert.equal(await db.userLevelProgress.count({where:{userId:student.id}}),0);

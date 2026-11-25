@@ -16,3 +16,21 @@
 
 # Generated delivery archives; source and packager remain versioned.
 production/releases/
+
+# Private local/deployment configuration; keep example files.
+**/.env
+**/.env.*
+!**/.env.example
+/deployment/https/api.env
+/deployment/https/backup.env
+/deployment/https/pgpass
+*.pid
+
+# Local recordings and recovery copies; reports/screenshots remain versioned.
+/production/qa/evidence/**/video/
+/production/qa/evidence/**/backups/
+/production/qa/evidence/**/*-pid.txt
+
+# Word authoring/render intermediates are local; retain the final report.
+/production/reports/product-design-20261126/*
+!/production/reports/product-design-20261126/Thiết kế sản phẩm.docx

@@ -1,0 +1,13 @@
+{
+  "createdDate": "2026-11-25",
+  "generator": "Built-in image_gen via imagegen skill",
+  "purpose": "Original illustrated covers for the three practice game families",
+  "style": "Friendly teal-and-cream owl, bold dark teal outlines, soft cel shading, landscape3:2, legible at card size, no embedded lettering; HTML provides titles",
+  "assets": [
+    {"path":"Backend/public/practice/art/classic-cover.png","subject":"Owl with pencil and open book, check/cross answer cards and matching shapes, mint and gold"},
+    {"path":"Backend/public/practice/art/defense-cover.png","subject":"Owl librarian, book/library tower and shield, winding path and distant tiny creatures, emerald and gold"},
+    {"path":"Backend/public/practice/art/brawl-cover.png","subject":"Owl adventurer with glowing staff, friendly rounded monsters and upgrade crystals, purple and coral"}
+  ],
+  "referenceUse": "User screenshot informed selection layout only; no Blooket logo or character asset was copied",
+  "sourceImagesPreserved": true
+}

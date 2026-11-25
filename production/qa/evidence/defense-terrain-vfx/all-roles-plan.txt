@@ -1,0 +1,1 @@
+meadow/relaxed smart=WON plan=wave1 sentinel pad11;wave1 arrow pad1;wave1 bomb pad3;wave2 frost pad7;wave2 storm pad12;wave3 ember pad0;wave3 frost pad5

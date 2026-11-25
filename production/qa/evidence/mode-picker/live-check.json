@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "files": [
+    "/practice/practice.js",
+    "/practice/practice.css",
+    "/practice/art/classic-cover.png",
+    "/practice/art/defense-cover.png",
+    "/practice/art/brawl-cover.png"
+  ]
+}

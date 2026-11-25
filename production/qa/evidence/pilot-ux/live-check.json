@@ -1,0 +1,10 @@
+{
+  "healthy": true,
+  "anonymousSessionAndCsrfPreserved": true,
+  "servedFilesMatch": [
+    "/practice/practice.js",
+    "/cms/app.js",
+    "/cms/app.css"
+  ],
+  "qaDatabasesRemaining": 0
+}

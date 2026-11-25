@@ -1,7 +1,7 @@
 param(
  [string]$Name = ('GameGiaoDuc-players-' + (Get-Date -Format 'yyyyMMdd-HHmmss')),
  # Explicit verified build; never infer release readiness from folder timestamps.
- [string]$WindowsBuild = 'DirectCurriculum20261123/Windows',
+ [string]$WindowsBuild = 'RolePortals20261125/Windows',
  [switch]$ValidateOnly
 )
 $ErrorActionPreference='Stop'

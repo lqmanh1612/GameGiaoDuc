@@ -1,0 +1,39 @@
+{
+  "checkedAt": "2026-11-25T10:03:17.297Z",
+  "passed": true,
+  "origin": "http://localhost:3100",
+  "samePlayerAsQa": true,
+  "healthStatus": 200,
+  "checks": [
+    {
+      "file": "Build/DefenseV2_20261125.data",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "application/octet-stream"
+    },
+    {
+      "file": "Build/DefenseV2_20261125.framework.js",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "Build/DefenseV2_20261125.loader.js",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "file": "Build/DefenseV2_20261125.wasm",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "application/wasm"
+    },
+    {
+      "file": "index.html",
+      "status": 200,
+      "hashMatched": true,
+      "contentType": "text/html; charset=utf-8"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "matrix": [
+    {
+      "existingRole": "STUDENT",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    },
+    {
+      "existingRole": "TEACHER",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    },
+    {
+      "existingRole": "ADMIN",
+      "wrongPortalsBlocked": true,
+      "reloadPreservesPortal": true,
+      "resumeCorrectPortal": true
+    }
+  ],
+  "errors": []
+}

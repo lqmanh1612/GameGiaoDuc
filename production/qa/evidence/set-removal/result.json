@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "cancelDoesNotWrite": true,
+  "unsavedEditorConfirmation": true,
+  "teacherOwnDraftAndSharedSet": true,
+  "networkFailurePreservesCard": true,
+  "forbiddenOtherTeacherAndStudent": true,
+  "adminCurriculumAndOtherOwner": true,
+  "revisionsAndMembershipAndAnswersPreserved": true,
+  "archivedSetUnavailableForNewRuns": true,
+  "activePracticeSubmissionRevoked": true,
+  "historyRetained": true,
+  "mobileNoOverflow": true
+}

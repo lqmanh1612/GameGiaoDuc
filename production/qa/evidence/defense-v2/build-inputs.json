@@ -1,0 +1,29 @@
+{
+  "capturedAt": "2026-11-25T09:58:06.841Z",
+  "sources": [
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/DefenseRun.cs",
+      "sha256": "1323b21462b9ef9c11ab28ad138058492ff6f9c34ff33dbe4f97a4c558dabb47"
+    },
+    {
+      "file": "Assets/_Game/Scripts/KnowledgeDefense/KnowledgeDefenseScreen.cs",
+      "sha256": "411105424b99545d21c5426375896ef041753721a5cfb3b7388c3007e6e47269"
+    },
+    {
+      "file": "Assets/_Game/Resources/KnowledgeDefenseV2.json",
+      "sha256": "6368331b12fc3f8f257475fad3b13d9ce824bca21fcc6069bcd60a969f061a56"
+    },
+    {
+      "file": "Assets/_Game/Editor/DefenseUpgradeBatch.cs",
+      "sha256": "e18f723d101b2be10d58a3addf7a8abf82d6708d58a694c34955f6de49a13139"
+    },
+    {
+      "file": "Assets/_Game/Editor/HierarchyAuthoring.cs",
+      "sha256": "96f07f9cba76261c7ec4f3ff7dcc6557a23d92e23977281162dc5af472a77080"
+    },
+    {
+      "file": "Assets/_Game/Art/DefenseV2/Towers.png",
+      "sha256": "31ea9b3d0a61751c827f4fd43ac7f421b702452de178add32627dea2b116ea5c"
+    }
+  ]
+}

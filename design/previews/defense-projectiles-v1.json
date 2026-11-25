@@ -1,0 +1,22 @@
+{
+  "date": "2026-11-25",
+  "status": "Approved by user2026-11-25; implementation in Story019",
+  "file": "design/previews/defense-projectiles-v1.png",
+  "sha256": "c4d2ca58e11b7e76e402c9f5df4db5a296083f6083358012a9301193a6435b67",
+  "generator": "Built-in image_gen",
+  "generationId": "1978ebc4-673e-4746-8e6b-ffecde061c91",
+  "exactPrompt": "design/previews/defense-projectiles-v1-prompt.txt",
+  "references": [
+    "Assets/_Game/Art/DefenseV2/Towers.png",
+    "production/qa/evidence/defense-v2/05-combat-wave-1.png"
+  ],
+  "proposals": [
+    "gold feather arrow and single-target spark",
+    "ice shard and temporary slow rim",
+    "lobbed bomb and localized splash ring",
+    "distinct chained lightning links with falloff",
+    "focused long-range energy pellet, single target",
+    "fireball, localized impact and burn flame"
+  ],
+  "scope": "Visual direction for existing combat only. Image is static and enlarged for review. No proposed damage/range/cost/rules change; no runtime asset, prefab, scene or live build change."
+}

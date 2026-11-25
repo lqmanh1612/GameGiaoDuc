@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "actualWebGLCanvas": true,
+  "results": [
+    {
+      "id": "5685dae3-ad55-4ad5-b4c9-8ce9c8af4b53",
+      "mode": "CLASSIC_QUIZ",
+      "score": 1612,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "9f87081d-8946-42f9-8439-9344cf3e6412",
+      "mode": "TRUE_FALSE",
+      "score": 1565,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "512383db-a6d8-4d7c-a0cf-7dc396df0c28",
+      "mode": "MATCHING_PAIRS",
+      "score": 2472,
+      "accuracy": 100,
+      "stars": 3
+    }
+  ],
+  "milestones": [
+    {
+      "mode": "CLASSIC_QUIZ",
+      "sequence": 4,
+      "kind": "streak",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    },
+    {
+      "mode": "CLASSIC_QUIZ",
+      "sequence": 5,
+      "kind": "halfway",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": false
+    },
+    {
+      "mode": "TRUE_FALSE",
+      "sequence": 5,
+      "kind": "combined",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    },
+    {
+      "mode": "MATCHING_PAIRS",
+      "sequence": 3,
+      "kind": "combined-matching",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    }
+  ],
+  "faults": [
+    "lost committed third-correct response reconciled once",
+    "next-item fetch retried without repeating dismissed milestone"
+  ],
+  "dwellSeconds": 16.5,
+  "errors": []
+}

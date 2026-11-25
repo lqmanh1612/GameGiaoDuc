@@ -1,0 +1,41 @@
+{
+  "head": "25a21d7acf998bf9b67918c6f439bca253a7c1cf",
+  "sourceHashes": [
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LessonMilestones.cs",
+      "sha256": "f8ad24357d69e25b3984bd5ed1dc55270629630604a6558e54b29be5d201f001"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LessonMilestoneScreen.cs",
+      "sha256": "1b90ff77b9d61020fff1051d123e3526d030456786ab49baed4395d7e0f08c7e"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LearningPathController.cs",
+      "sha256": "4bed332a125c7552e298d02c35353795e63998249006b511a8151bcbf624a1e3"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LearningPathView.cs",
+      "sha256": "e032d3ff07843855aa0acafaa03fff2dee0391b9acc0bd08ea270fc011dfc676"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/LearningUiCatalog.cs",
+      "sha256": "7c7884576fe6227a14f951f993150f1ec66dbee2dc1bb736303bd93b76ae8f01"
+    },
+    {
+      "file": "Assets/_Game/Scripts/LearningPath/OwlCompanion.cs",
+      "sha256": "973a6840feb246247e72daf89a4193badc4c5a0fc32764828516cb30f4cfc541"
+    },
+    {
+      "file": "Assets/_Game/Prefabs/UI/Screens/LessonMilestoneScreen.prefab",
+      "sha256": "2ba00f57ee2b13dc932610a0c3506e2cedf8a48a39365cc7c60c10679c848bc4"
+    },
+    {
+      "file": "Assets/_Game/Prefabs/UI/Screens/LearningUiCatalog.asset",
+      "sha256": "c80d610931f0d67dea8a33659106b02a1cfa7b11ace9669fe15dc0c2d595ff88"
+    },
+    {
+      "file": "Assets/_Game/Scenes/LearningPath.unity",
+      "sha256": "1ab35aaab973f4da95964497db124145dc988e677c5554beeb1375d329db1ffc"
+    }
+  ]
+}

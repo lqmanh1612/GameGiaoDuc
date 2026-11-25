@@ -1,0 +1,102 @@
+{
+  "passed": true,
+  "completed": [
+    {
+      "id": "7b3b95e6-5a9d-4b83-a49a-1ac15e6776c0",
+      "mode": "CLASSIC_QUIZ",
+      "platform": "windows",
+      "score": 1633,
+      "accuracy": 100,
+      "stars": 3
+    },
+    {
+      "id": "5685dae3-ad55-4ad5-b4c9-8ce9c8af4b53",
+      "mode": "CLASSIC_QUIZ",
+      "platform": "webgl",
+      "score": 1612,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "9f87081d-8946-42f9-8439-9344cf3e6412",
+      "mode": "TRUE_FALSE",
+      "platform": "webgl",
+      "score": 1565,
+      "accuracy": 90,
+      "stars": 3
+    },
+    {
+      "id": "512383db-a6d8-4d7c-a0cf-7dc396df0c28",
+      "mode": "MATCHING_PAIRS",
+      "platform": "webgl",
+      "score": 2472,
+      "accuracy": 100,
+      "stars": 3
+    }
+  ],
+  "noExtraRewards": true,
+  "webglMilestones": [
+    {
+      "mode": "CLASSIC_QUIZ",
+      "sequence": 4,
+      "kind": "streak",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    },
+    {
+      "mode": "CLASSIC_QUIZ",
+      "sequence": 5,
+      "kind": "halfway",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": false
+    },
+    {
+      "mode": "TRUE_FALSE",
+      "sequence": 5,
+      "kind": "combined",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    },
+    {
+      "mode": "MATCHING_PAIRS",
+      "sequence": 3,
+      "kind": "combined-matching",
+      "nextTimerUntouched": true,
+      "doubleClickGuard": true
+    }
+  ],
+  "buildHashes": [
+    {
+      "file": "Builds/LessonMilestones20261124/Windows/GameGiaoDuc.exe",
+      "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "9385b5111a2de815d90b1e9532c84901103878ca6f2962e6fe94c07bc42c8640"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/Windows/GameGiaoDuc_Data/globalgamemanagers",
+      "sha256": "17aeef8c6144052692f8c9dbd338d293ffa819142a036dd1591e5334db8de5a3"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/WebGL/index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/WebGL/Build/WebGL.data",
+      "sha256": "ef9dff90da625ad92da0dd935b8838adbb9ddfc906891d1ac738a9a972f9a97d"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/WebGL/Build/WebGL.framework.js",
+      "sha256": "b68ffd1e9f6b7f9b5a576fb2368de2f3a8b371254a6a03eef9181483b31342af"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/WebGL/Build/WebGL.loader.js",
+      "sha256": "7a813a34ccf7789c8f6c0f5e74f8fa7fe43ba8792c5f60d7c7b8cdf5a766e20d"
+    },
+    {
+      "file": "Builds/LessonMilestones20261124/WebGL/Build/WebGL.wasm",
+      "sha256": "14964799c11495636bd8a5c947e33b81d4f502fcc1f43aa3102b29a331497dd0"
+    }
+  ]
+}

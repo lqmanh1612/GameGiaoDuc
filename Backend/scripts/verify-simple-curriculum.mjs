@@ -12,7 +12,7 @@ process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
 const browser = await chromium.launch({ headless: true });
-const folder = path.resolve('../production/qa/evidence/simple-curriculum');
+const folder = path.resolve(process.env.CURRICULUM_EVIDENCE_DIR || '../production/qa/evidence/simple-curriculum');
 mkdirSync(folder, { recursive: true });
 const origin = 'http://localhost:3101', errors = [];
 function client(request) {

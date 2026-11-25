@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "command": "scripts/verify-set-removal.mjs",
+      "status": 0
+    }
+  ],
+  "qaStopped": true,
+  "passed": true
+}

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "threeIllustratedGroups": true,
+  "imagesLoaded": true,
+  "classicStartsAllThreeExistingModes": true,
+  "arcadeSelection": true,
+  "insufficientQuestionsBlocked": true,
+  "shortSetArcadeStillAvailable": true,
+  "mobileNoOverflow": true
+}

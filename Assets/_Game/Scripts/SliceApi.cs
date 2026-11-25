@@ -45,6 +45,7 @@ namespace GameGiaoDuc.Slice
     [Serializable] public class AuthReply { public string csrfToken; public UserDto user; }
     [Serializable] public class UserDto { public string id, displayName, role; }
     [Serializable] public class LoginBody { public string username, password; }
+    [Serializable] public class PortalLoginBody : LoginBody { public string portal = "STUDENT"; }
     [Serializable] public class LevelsReply { public LevelDto[] levels; }
     [Serializable] public class LevelDto { public string id, title; public bool isUnlocked; public int bestStars; }
     [Serializable] public class StartBody { public string levelId, mode = "CLASSIC_QUIZ", requestId; }

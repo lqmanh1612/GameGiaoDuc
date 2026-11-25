@@ -52,6 +52,11 @@ Admin chọn **Đăng nhập Admin**; sau đăng nhập mở ngay Quản trị �
 quản lý quyền/trạng thái, hoặc chuyển sang quản trị nội dung và báo cáo hệ thống.
 Quyền thật lấy từ server; chọn nút Admin không cấp thêm quyền cho tài khoản.
 
+Theo ADR-0019, các khu `#login/student`, `#login/teacher`, `#login/admin` chỉ
+đăng nhập tài khoản đúng vai trò. Sai vai trò hiện lỗi ngay trên form, không tự
+chuyển trang. Phiên sẵn có khác vai trò cũng giữ nguyên khu đang mở; có thể quay
+lại đúng khu hoặc đăng nhập tài khoản phù hợp. Cookie/CSRF và dữ liệu cũ giữ nguyên.
+
 Trong **Lớp học**, giáo viên tạo lớp, gắn chủ đề đã xuất bản, nhận mã, quản lý
 thành viên và xem báo cáo tổng hợp. Giao diện hiển thị mã khi tạo hoặc đổi mã.
 Sĩ số lớp và số học sinh có lượt hoàn thành được hiển thị riêng. Chi tiết API
@@ -152,3 +157,26 @@ blocks new sessions while active snapshots/history/progress remain.
 Technical verification:11backendgroups, CMS strictTS/build, actual browser flows;
 production/qa/evidence/dashboard-admin/report.md. Full GDD authoring/delivery
 acceptance is separate; published Topic/Unit metadata editing still deferred.
+
+
+### Xóa bộ câu hỏi
+
+Teacher: My Sets → Xóa bộ trên thẻ hoặc trong editor. Admin: Bộ câu hỏi giáo trình
+(trong quản lý nâng cao hoặc editor bài học) → Xóa bộ; Quiz Set nâng cao cho phép
+quản trị cả bộ của giáo viên khác theo quyền hiện có. Có xác nhận tên bộ và thay
+đổi chưa lưu; nút bị khóa trong lúc gửi. Lỗi không có xác nhận giữ thẻ để tải lại.
+
+Thao tác dùng POST /cms/quiz-sets/:id/archive hiện có (ADR0009/0013/0015/0018),
+không xóa hàng database, revision, câu hỏi dùng chung hay lịch sử. My Sets ẩn bộ
+ARCHIVED; màn nâng cao vẫn hiện trạng thái và nút Đã xóa bị khóa. Mở lại một bộ
+đã archive qua bài giáo trình hiển thị rõ trạng thái; phục hồi qua publication
+validation hiện có, không thêm nút toggle trạng thái.
+
+Không mở lượt mới từ bộ đã xóa. Lượt luyện tập đang chơi bị thu hồi quyền nộp
+thêm đáp án theo ADR0015, nhưng lịch sử/câu đã nộp giữ nguyên. Phiên giáo trình
+đã bắt đầu dùng snapshot hiện có theo ADR0009. Chủ đề, Level và các liên kết cũ
+không tự bị xóa; Admin cần gắn bộ khác cho bài nếu muốn tiếp tục mở lượt mới.
+
+Kiểm thử: từ Backend chạy node --import tsx scripts/verify-pilot-acceptance.mjs
+--set-removal; dùng database QA riêng và tự dọn. Evidence: production/qa/evidence/
+set-removal. Không cần build lại Unity hay áp migration.

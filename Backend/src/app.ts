@@ -82,7 +82,7 @@ export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
   app.use('/api/v1/auth',recovery.router);
   const attempts = new Map<string, { count: number; until: number }>();
   app.post('/api/v1/auth/login', async (req, res) => {
-    const body = z.object({ username: z.string().min(1).max(80), password: z.string().min(1).max(128) }).strict().parse(req.body);
+    const body = z.object({ username: z.string().min(1).max(80), password: z.string().min(1).max(128), portal: z.enum(['STUDENT','TEACHER','ADMIN']).optional() }).strict().parse(req.body);
     const now = Date.now();
     for (const [key, value] of attempts) if (value.until < now) attempts.delete(key);
     const key = req.ip || 'unknown';
@@ -97,6 +97,7 @@ export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
       const fresh = await tx.user.findUnique({where:{id:user.id}});
       if(!fresh?.isActive || fresh.passwordHash!==user.passwordHash)
         throw new ApiError(401,'INVALID_CREDENTIALS');
+      if(body.portal && fresh.role!==body.portal)throw new ApiError(403,'LOGIN_PORTAL_MISMATCH');
       await new Promise<void>((resolve, reject) => req.session.regenerate(e => e ? reject(e) : resolve()));
       req.session.userId = fresh.id;
       req.session.createdAt = now;

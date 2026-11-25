@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "productionPlayer": "Builds/RolePortals20261125/Windows/GameGiaoDuc.exe",
+  "wrongRoleLoginBlocked": [
+    "TEACHER",
+    "ADMIN"
+  ],
+  "studentLogin": true,
+  "correctRoleErrorTitle": true,
+  "returnedToSameLogin": true,
+  "actualApi": "http://localhost:3101/api/v1",
+  "viewport": "1024x720"
+}

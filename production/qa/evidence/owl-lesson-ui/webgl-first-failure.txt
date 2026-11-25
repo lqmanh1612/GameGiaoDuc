@@ -1,0 +1,1 @@
+Initial interactive build: IL2CPP_CodeGen failed with System.OutOfMemoryException and Insufficient quota writing Il2CppGenericMethodDefinitions.c. No runtime C# compile error. Windows build succeeded. Retrying separately with a lower-memory batch Editor.

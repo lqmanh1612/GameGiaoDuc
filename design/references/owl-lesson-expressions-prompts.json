@@ -1,0 +1,15 @@
+{
+  "tool": "built-in image_gen",
+  "reference": "Assets/_Game/UI/StudentPathCompanion.png",
+  "assets": [
+    {
+      "path": "Assets/_Game/UI/OwlQuestion.png",
+      "prompt": "Use case: identity-preserve. Asset type: transparent PNG mascot sprite for an educational Unity game. Input image is the exact character identity reference: the game's own teal baby owl with cream face/belly, orange beak/feet, pink cheeks and brown cross-body school satchel. Create ONE new full-body QUESTION/THINKING pose of this SAME owl. Keep the same proportions, ear tufts, satchel strap and color palette, clean polished soft 2D cartoon rendering and dark teal outlines. Both feet visible, body upright, large open curious eyes looking slightly toward the viewer's right where a question bubble will be placed; small friendly smile, one wing lightly pointing upward as if asking a question, the other relaxed. Calm, encouraging, curious rather than confused or frightened. Centered with generous transparent padding around all extremities, no ground plane, no cast ground shadow, no text, no letters, no question-mark graphics, no surrounding decorations or other characters. Genuine transparent alpha background. This is an original game mascot; do not reproduce Duolingo's owl or any other game's assets."
+    },
+    {
+      "path": "Assets/_Game/UI/OwlEncourage.png",
+      "prompt": "Use case: identity-preserve. Asset type: one transparent PNG full-body mascot sprite for incorrect-answer feedback in a children's educational Unity game. Input image is the exact identity reference: the game's own rounded teal baby owl with cream face and belly, orange beak/feet, pink cheeks, small ear tufts and brown cross-body school satchel with yellow button. Create ONE INCORRECT / LET'S TRY AGAIN pose of this SAME character. Keep the proportions, shapes, feather colors, satchel, soft polished 2D cartoon shading and dark teal outlines consistent with the reference. Eyes open with slightly raised inner eyebrows and a small sympathetic closed smile, head gently tilted, one wing resting near the chin in a thoughtful encouraging gesture, the other relaxed. Kindly and curious, never crying, angry, ashamed, shocked, scolding or defeated. Both feet fully visible; centered with transparent padding around all extremities, body facing viewer, modest head tilt only. No book, no other characters, no words, letters, question marks, X marks, background, ground plane or shadow. Genuine transparent alpha background. Original game mascot, not Duolingo or another brand."
+    }
+  ],
+  "correctStateUsesExisting": "Assets/_Game/UI/StudentPathCompanion.png"
+}

@@ -1,4 +1,337 @@
-# Session checkpoint — Production verification, 2026-11-22
+# Git snapshot and onboarding README — 2026-11-26
+
+User authorized saving the current project in Git and updating setup/run/build/
+technology instructions. Snapshot scope is local Git, not a remote push or public
+release. README now separates source-only API/CMS from full Unity players,
+documents Node>=22/pinned Unity/PostgreSQL/Prisma/React/esbuild, private account
+bootstrap, same-server data, exact production build entrypoints and the original
+workstation-only packaging junction requirement. Includes the final product Word
+report; local report render files, new recordings/recovery copies and process IDs
+are ignored and preserved on disk. No secrets/database/build outputs included.
+
+Verified: backend typecheck; CMS strict typecheck/build; 12 PowerShell README
+blocks parse and local links resolve. Isolated backend suite22/22 passed and QA
+database removed. Secret-value/JWT/private-key scan found no matches in changed
+candidate text files. Code/docs whitespace checks pass; Unity serialized assets
+retain their normal generated whitespace. No new Unity build or platform replay
+was performed for this documentation/Git task; earlier feature evidence follows.
+
+---
+
+# Teacher/Admin set removal — verified2026-11-25
+
+User requested delete question sets. Added Xóa bộ to shared My Sets card/editor,
+Admin curriculum and advanced Quiz Set. Reuses existing POST /cms/quiz-sets/:id/
+archive under accepted ADR0009/0013/0015/0018: hide from active list, stop new runs,
+preserve revisions/questions/history. Existing practice access revocation blocks
+more submissions after archive; official active sessions retain snapshots. UI
+confirmation distinguishes these; no backend/schema/auth or scoring change.
+Cancel does not write, unsaved changes confirmed once, network error retains card,
+busy/archived guards and clear status. Topics/Levels not implicitly removed.
+
+CMS typecheck/build and focused --set-removal browser/API QA PASS: Teacher own
+sets, unauthorized users403, Admin own curriculum/other owners, cancel,503 retry,
+revisions/membership/9 completed answers retained, practice catalogue/new run guard,
+active practice403, readable history, mobile390px. QA stopped/tempDB dropped.
+Report production/qa/evidence/set-removal/report.md. No real user content deleted;
+no migration, API restart, Unity build, ZIP/commit/push/public deployment. Refresh
+CMS to see controls. Preserve prior modified/untracked work and gates below.
+
+---
+
+# Story019 expanded tactical maps / approved VFX — complete2026-11-25
+
+User approved projectile preview and requested wider, more complex tactical maps.
+Implemented1600x900 canvas/1090x570 battlefield (~36% larger displayed area),3
+20-waypoint routes/18 pads each, original pond/grove/rock/ruin/crystal/oasis sprites,
+rounded paths and clamped destination. Marked high ground grants20 local range.
+Six native pooled projectile/impact families and slow/burn cues, Inspector tint
+and preview examples, pause/speed consistent. Cosmetic flight does not alter
+fixed-step damage timing. No auth/academic scoring/progression/API/schema changes.
+
+Final pinned Unity6000.3.12f1 release PASS errors0 bytes75501731, Editor32084 exited.
+Author925 nodes/Hierarchy bindings/positions/buttons PASS. Geometry/high-ground,
+combat guards, all9 smart-win/empty-loss plans, six-role affordable winning plan,
+six-family flight/impact/splash/status mesh checks PASS. Actual final WebGL/API
+normal win, empty-defense loss, new replay/all-six-role win,21 saved answers,
+pause equality,2x, same-set return PASS. Families0/1/2/4/5 rendered in mixed runs;
+Storm3 confirmed in focused entry-placement QA (+3 answers in separate QA DB).
+All6 families actually rendered across tests. Both helpers stopped/databases dropped.
+
+Promoted tested player with safe helper,58 source/asset +5 player hashes verified.
+Live3100 HTTP hashes/MIME/API health200 PASS. Previous live preserved at:
+D:/GameTTS/GameGiaoDuc/Builds/KnowledgeDefenseWebGL-before-terrain-vfx-20261125-181203.
+Stage Builds/DefenseTerrainVfx_20261125; Builds junction remains authorized D root.
+Evidence production/qa/evidence/defense-terrain-vfx/report.md and JSON/screenshots;
+owned Unity credential log lines redacted. Earlier failures retained, not used as
+acceptance. Story019 Done; spec and ADR0020 addendum updated. No framework/GDD edits.
+
+User should return to set and start a NEW Knowledge Defense run for update. Scene
+KnowledgeDefensePrototype / prefab UI/Arcade/KnowledgeDefenseUI contain all visual
+roots/templates. Guide docs/knowledge-defense-v2.md; terrain prompt/provenance under
+design/references. No remaining implementation for this scope. Human tactical
+balance/mobile/native testing remains follow-up; Windows lesson binary unchanged,
+practice still browser based. No whole-MVP shipping/ZIP/public deployment claim.
+Preserve unrelated modified/untracked source and earlier delivery gates below.
+
+---
+
+# Knowledge Defense v2 with owl defenders — verified2026-11-25
+
+User requested maps/difficulty, better art, more tower mechanics; then specifically
+replaced column towers with six owl mascot variants. Completed Story018/spec and
+ADR0020 local combat scope. Three maps/profiles, six roles (archer/frost/bomb/storm/
+far-sight/ember), ranks1–3, sell/priority/pause/speed. Original owl atlas from project
+mascot, alpha verified; original column sheet archived under design/references.
+Same IDs, nine API prompts/three waves, cookie/auth, academic scores/progress and
+persisted contracts unchanged. All persistent visuals authored in scene/prefab.
+
+Pinned Unity6000.3.12f1 release build PASS errors0 bytes74610721; final Editor
+PID39732 exited. Authored470 nodes and Hierarchy start/answer/continue/Inspector
+checks PASS. Actual C# rules +9 map/profile smart-win/empty-loss scenarios PASS.
+Real final WebGL/API PASS: open from set chooser, select all maps/difficulties,
+crystal standard9/9 win3HP, new replay, empty meadow challenge loss3/3correct,
+12 saved answers, official session/progress untouched, pause, same-set return.
+Screenshots reviewed for six owls/role labels, centered +, Lv badges, glyph fix,
+range clip. QA server stopped/database dropped; main3100 data never reset.
+
+Promoted tested staged player via scripts/promote-defense-v2.ps1 after proof.
+Live3100 HTTP5 files hashes/MIME match; API health200. Previous live retained at
+D:/GameTTS/GameGiaoDuc/Builds/KnowledgeDefenseWebGL-before-v2-20261125-170245.
+Builds junction verified to authorized D root. Source42/player5 hashes captured.
+Evidence production/qa/evidence/defense-v2/report.md, player-proof.json,
+webgl-result.json, live-proof.json, promotion.json and screenshots. Owned generated
+Unity credential/token log lines redacted. No external framework/GDD edits.
+
+User should refresh practice and start a new Knowledge Defense run to see upgrade.
+Edit guide docs/knowledge-defense-v2.md; scene KnowledgeDefensePrototype and prefab
+UI/Arcade/KnowledgeDefenseUI. Exact image prompt/provenance in design/references.
+No additional feature work pending for this scope. Human difficulty pilot remains,
+especially challenge; map/coins/towers are not resumed after reload. Windows lesson
+binary unchanged (practice still browser-based); no whole-MVP/ZIP/public deployment
+claim. Preserve previous unrelated modified/untracked source and delivery gates.
+
+---
+
+# Compact practice chooser v2 — verified 2026-11-25
+
+User requested further UI/UX improvement. Enlarged existing three covers in a
+horizontal row; compact launch panel below holds Classic subtype/play, no duplicate
+preview image. Shortened chooser breadcrumb and retained local subtype choice on
+family switch. Same API/rules/scoring/auth and assets; no Unity rebuild.
+
+Focused --mode-v2 browser PASS: desktop1366x768 play above fold, keyboard subtype
+change and family-switch retention, all3Classic API modes, arcade/short sets,
+390px no overflow. Screenshots visually checked. Live3100 JS/CSS hashes match;
+QA stopped and DB dropped. Report production/qa/evidence/mode-picker-v2/report.md.
+Refresh web practice tab to see it. No commit/ZIP/public deployment, human pilot
+and previous delivery acceptance gates remain. Preserve prior work.
+
+---
+
+# Illustrated mode picker — verified 2026-11-25
+
+User requested image/logo selection and grouping three quiz modes under Classic.
+Implemented original owl cover cards for Classic/Knowledge Defense/Monster Brawl,
+desktop detail panel, Classic three radio options and mobile layout. Same API mode
+IDs/rules/auth/scoring/storage preserved; no Unity rebuild. Assets in Backend/
+public/practice/art, provenance design/references/minigame-covers-v1.json.
+
+Focused browser PASS starts all three Classic modes, confirms API run mode,
+checks short-set/arcade compatibility, loaded art and mobile overflow. Existing
+My Sets/student flow+History/Admin editor browser regressions rerun PASS.
+Live3100 JS/CSS/three PNG hashes match; QA helpers stopped and DBs dropped.
+Report production/qa/evidence/mode-picker/report.md with screenshots/check JSON.
+An early mobile screenshot raced async decode; harness now awaits decode and
+latest captures show all images. No production workaround or dependency change.
+
+User can reload current practice tab. No ZIP/commit/push/Internet publication;
+real-user pilot and prior release gates remain. Preserve earlier unrelated work.
+
+---
+
+# Classroom navigation simplification — verified 2026-11-25
+
+User reported repeated Unity-to-web set selection. Web catalogue now resolves
+a topic link directly to game choice when exactly one authorized set matches;
+multiple sets remain selectable, empty topics never select elsewhere. Explicit
+back navigation goes to full class catalogue without loop. Duplicate web back
+buttons/breadcrumb wording removed. No Unity binary/API/auth/schema changes.
+
+Focused disposable browser PASS: actual API link, correct selected ID/reload,
+back, multi-set, empty topic and mobile. Live3100 static script hash matches.
+QA stopped/DB removed. Report production/qa/evidence/classroom-entry/report.md.
+Reload the web practice tab to receive it; no Unity rebuild needed. Native
+pointer steps not replayed; same URL contract inspected in Unity source.
+
+---
+
+# Pilot UX — local implementation verified, 2026-11-25
+
+User authorized first four recommendations before supervised user testing.
+Implemented web practice breadcrumbs/results/review guidance; student login
+explains native/browser session separation; shared Teacher/Admin editor readiness
+and draft/publication states; Teacher History per-set/difficult-question summaries
+and filtered current-member comparison. Read-only additive report insights reuse
+existing scoped 5000-row query. No schema/auth/scoring changes, no Unity player edits.
+
+Backend/CMS typechecks and CMS build PASS. Disposable QA:22/22 tests, My Sets,
+student recovery/review/navigation, teacher participation/capped report/mobile and
+Admin curriculum editor/preview/publication/network/mobile PASS. QA databases
+removed. Live API restarted with same config, PID50252 in Backend/.runtime/api.pid;
+health/session-CSRF continuity/bundle hashes PASS. Report:
+production/qa/evidence/pilot-ux/report.md; spec design/quick-specs/pilot-ux.md.
+
+Ready for scoped local UX review; user pilot has NOT occurred. No shipping ZIP,
+commit, push or Internet deployment. Earlier delivery audit and native final-build
+regression gates remain. Preserve original GDD, external framework and prior work.
+
+---
+
+# Session checkpoint — Production verification, 2026-11-25
+
+## Strict role login portals — COMPLETE 2026-11-25
+
+User explicitly requested denying wrong-role accounts in Student/Teacher/Admin
+login areas instead of auto-routing by account role. Accepted ADR0019 recorded
+before implementation. API accepts optional portal enum, checks database role
+under user row lock before session regeneration; legacy unscoped API retained.
+CMS sends selected portal; existing wrong-role cookie stays on correct form,
+does not load CMS data/redirect, resumes when switching to matched area. Unity
+LoginFlow sends STUDENT and Boot rejects existing Teacher/Admin cookies; role
+error has a specific title. Cookie/CSRF/TTL/scoring/schema unchanged.
+
+Backend/CMS typechecks and build PASS. Backend tests/login-portals.test.ts PASS:
+3x3 matrix, fixation/logout, mismatched anonymous/auth sessions preserved,
+bad password/inactive account/invalid portal/CSRF/legacy compatibility. Actual
+browser CMS matrix + existing-session/reload/hash-resume PASS in
+production/qa/evidence/login-portals/cms-result.json; six wrong-role screenshots.
+API3100 restarted from same Backend/.runtime/config.json; PID9220, .runtime/api.pid.
+Anonymous cookie+CSRF continuity and new portal contract verified api-restart.json.
+CMS/dist and main game WebGL now updated to the tested role-portal release below.
+
+Windows production build PASS, actual native Teacher/Admin rejected with correct
+role error title; Student authenticated and fetched curriculum. Evidence
+windows-observed.json + three screenshots; native QA player closed. CMS focused
+resume test also PASS (cms-resume-result.json), backend account/proxy tests PASS.
+Invalid URL/prototype role values ignored safely; portal tests rerun PASS and
+CMS rebuilt/typechecked after that bounded input fix.
+Production WebGL PASS, zero build errors; actual canvas denied Teacher/Admin,
+allowed Student and fetched curriculum. Same-browser Teacher cookie + game reload
+also stayed on Student login with role error/no topics. webgl-result.json PASS.
+Initial adapter assertion raced its async response array; awaited actual auth/me
+body instead; rerun PASS without runtime changes/rebuild. Exact player hashes in
+player-proof.json. Runtime/CMS source stamp verified stable before promotion.
+
+LIVE http://localhost:3100/game/ serves RolePortals20261125/WebGL; five core
+file hashes/MIME and three CMS bundle hashes + Teacher form/Unity startup PASS.
+Old live WebGL retained as Builds/ReleaseWebGL-before-portals-20261125-095501.
+Windows at Builds/RolePortals20261125/Windows/GameGiaoDuc.exe; package default
+updated accordingly, ValidateOnly206 files PASS, ZIPs NOT regenerated.
+Builds used one worker/DOTNET_PROCESSOR_COUNT/EMCC_CORES/BINARYEN_CORES1 only in
+subprocesses. No permanent ProjectSettings/package changes. All task batch
+Editors/native players/headless browsers closed. QA3101 stopped via exec49690
+and disposable DB gameduc_adr0011_ui_e06fa1b553124ed8931088ba37dbf827 removed;
+cleanup.json verified. Main API3100 remains available. No app database migration,
+seed, password/role edits, content or history changes.
+
+Report production/qa/evidence/login-portals/report.md. Accepted ADR0019/API docs
+updated. Private actors Backend/.runtime/login-portals.json retained only locally;
+never reveal them or Hub tokens in raw Unity logs. Refresh older browser tabs
+to load new clients; legacy builds/unscoped API retain their prior compatibility.
+No remaining work for this fix; separate overall handoff/other-machine/Internet/
+SMTP gates are unchanged. No ZIP, commit, push or Internet publication.
+Preserve existing owl/milestone work, user data, original GDD and framework.
+
+## Lesson encouragement interludes — COMPLETE 2026-11-25
+
+Historical milestone release; current live/packaging use RolePortals above.
+
+User approved preview design/references/encouragement-milestones-preview-v1.png,
+with “Bạn đang làm rất tốt!” replacing “Mình”. Scope: Unity official Learning
+Path Classic/TF/Matching; presentation only. Spec design/quick-specs/
+lesson-milestones.md. Added LessonMilestones transient, idempotent per-run tracker;
+controller routes confirmed feedback -> optional milestone -> fetch next item.
+Prefab LessonMilestoneScreen and inactive scene root authored via Editor; labels,
+owl, effects, badge, dots, progress and button inspectable before Play. No API,
+schema, auth, scoring or unlock changes. Same-run retries do not repeat milestones;
+merged milestones share one screen; final item goes straight to results.
+
+Editor batch checks PASS:26 new logic/presentation/controller assertions plus
+51 existing UI callback checks and Hierarchy regression. Evidence at
+production/qa/evidence/lesson-milestones. New production builds target
+Builds/LessonMilestones20261124 (authorized D junction). Production Windows build
+PASS, zero build errors; actual native Classic completed10/10,100%,3stars,1633.
+Both milestones once, reduced motion, double-click, full next timer and final
+result verified. windows-dwell-database.json shows item4 not started while on
+streak screen. Native TF/Matching not replayed this task; shared Editor checks
+cover bindings. Actual production WebGL all3 PASS: Classic1612/90%/3stars,
+TF1565/90%/3stars, Matching2472/100%/3stars. Separate/combined milestones,
+16.5second dwell before opening next deadline, duplicate-click and both recovery
+cases passed.4 completed sessions/35 submissions; score equals submission sum.
+One incomplete QA run from an initial wrong automation button coordinate is
+excluded; corrected test adapter passed without runtime source changes.
+
+Live http://localhost:3100/game/ now serves the exact tested new WebGL;5 core
+hashes and1280x720 fresh-browser bootstrap PASS. Old ReleaseWebGL retained as
+Builds/ReleaseWebGL-before-milestones-20261125-003338. Prior Windows unchanged;
+final-integrity.json records source hashes stable and archive integrity. Package
+default Windows now LessonMilestones20261124/Windows; ValidateOnly206 files PASS.
+ZIPs NOT regenerated. All batch Editors/native QA player/headless test browsers
+closed; Editor was initially closed and remains closed. QA3101 stopped through
+helper and database gameduc_adr0011_ui_591e7024de0a428bbd7f0c7af767e375 removed,
+verified cleanup.json. Private fixture Backend/.runtime/lesson-milestones.json
+retained locally only; do not publish. API3100 content/progress preserved.
+Full acceptance report: production/qa/evidence/lesson-milestones/report.md.
+No commit/push/Internet publication. No remaining work for this scoped UI change.
+Existing overall handoff/other-machine/SMTP/Internet gates remain separate.
+Unity startup logs may contain Hub tokens: never print/copy full logs into
+shareable reports; use scoped error excerpts. Dynamic TMP atlas caches may be
+regenerated by Unity; font choices/GUIDs/layout were not changed in this task.
+
+## Owl lesson UI — COMPLETE2026-11-24
+
+Historical build record; current live player is the milestone release above.
+
+User requested visual question/feedback/results with own owl3 moods and light
+animation. Implemented authored prefab/scene UI for Classic/TF/Matching; all
+static UI editable before Play. OwlCompanion and LessonVisuals bind sprites/
+movement/data. Question/explanation long text scrolls; result has score/accuracy/
+stars cards; last-level primary replays, next requires available/unlocked level.
+Spec design/quick-specs/owl-lesson-feedback.md; prompts design/references/
+owl-lesson-expressions-prompts.json; edit guide docs/unity-hierarchy-authoring.md.
+
+Verification COMPLETE:51 existing UI callbacks +18 presentation checks; exact
+production Windows and WebGL built/tested with actual API (3 modes each).
+Windows1494/1495/1501, accuracy90/90/86.7%, stars3/3/2. WebGL1614/1617/2466,
+90/90/100%,3/3/3.6 completions/50 submissions; shared history/best/progress intact.
+Native correct/wrong/timeout/particles/reduced-motion and next/back/replay/leave
+observed. One interrupted QA run and one abandoned replay excluded from6.
+Full evidence/report: production/qa/evidence/owl-lesson-ui/. player-proof.json
+captures database assertions/core hashes. Initial WebGL OOM resolved by separate
+batch (-nographics, worker1, DOTNET_PROCESSOR_COUNT/EMCC_CORES1 only subprocess).
+Build scripts/helpers remain opt-in. No API/schema/auth/scoring rule changes.
+
+LIVE http://localhost:3100/game/ serves exact tested new WebGL; live-smoke.json
+verifies5 core hashes and browser bootstrap1280x720. Source WebGL remains
+Builds/OwlLesson20261124/WebGL; Windows at sibling Windows/GameGiaoDuc.exe.
+Previous ReleaseWebGL preserved as Builds/ReleaseWebGL-before-owl-20261124-114126.
+Prior player hashes verified unchanged before promotion. Packaging default now
+OwlLesson20261124/Windows; ValidateOnly206 files passed. ZIPs NOT regenerated.
+Existing application content/progress preserved; API3100 remains running.
+Both temporary QA DBs dropped/verified (initial-cleanup.json,cleanup.json), QA3101
+stopped, native test player closed. Private fixtures only under Backend/.runtime.
+Unity normal Editor42344 reopened in LearningPath/Edit Mode after tests; window
+and active-scene path confirmed. MCP status can be stale during Editor startup.
+Font dynamic atlas caches cleared by Unity build were backed up/restored only,
+font/style/GUID choices are unchanged. Editor may regenerate dynamic cache data
+again on import/preview. Preserve unrelated user edits/commits.
+
+No commit/push or Internet deployment. Do not treat old final-build QA hashes as
+current ReleaseWebGL after this intentional promotion; old core is in backup.
+Do not copy whole Unity Hub Editor logs/CLI into evidence: they may contain an
+access token. Use scoped error excerpts only. Remaining overall handoff: new ZIPs
+when requested, other-machine/Internet/SMTP gates already documented separately.
 
 ## Final build acceptance — COMPLETE for tested local scope2026-11-24
 

@@ -190,6 +190,12 @@ Bản prototype độc lập có thể còn JSON mẫu; luồng tích hợp lấ
 
 ## 6. Auth, phân quyền và email
 
+ADR-0019: các form gửi `portal` theo khu Student/Teacher/Admin; database role phải
+khớp trước khi regenerate/save phiên. Sai vai trò trả403 LOGIN_PORTAL_MISMATCH,
+không tự chuyển khu hoặc hủy phiên khác đang có. CMS chặn tự điều hướng từ cookie
+khác vai trò; Unity chỉ nhận Student cả login và khôi phục phiên khi mở game.
+API chung không gửi portal giữ tương thích cũ; RBAC vẫn kiểm tra mỗi request.
+
 Cookie opaque signed gameduc.sid, PostgreSQL auth_sessions. Windows UnityWebRequest
 giữ cookie trong tiến trình; browser quản lý cookie same-origin. HttpOnly,
 SameSite Strict; Secure khi production. Idle 30 phút, absolute 8 giờ. Không JWT,
@@ -325,6 +331,7 @@ lịch sử là policy hiện tại.
 | [0016](adr-0016-https-deployment-proposed.md) | Accepted | Topology Linux/Caddy HTTPS, proxy loopback; chưa triển khai Internet |
 | [0017](adr-0017-account-recovery-proposed.md) | Accepted | Email xác minh/reset tự động, Settings Student; SMTP thật tạm hoãn |
 | [0018](adr-0018-admin-curriculum-editor-proposed.md) | Accepted | Editor Admin trong CURRICULUM; phát hành bộ, gắn nháp/preview/xuất bản từng Level tường minh; giữ revision/lịch sử |
+| [0019](adr-0019-login-portals.md) | Accepted | Form đúng vai trò; chặn trước tạo phiên; không tự chuyển khu khi có cookie khác vai trò |
 
 Không còn trạng thái “0 ADR Accepted/chưa có backend/chưa pin engine” như v0.2.
 Bảng này không cấp approval mới hoặc cho phép implementation vượt ADR đã duyệt.

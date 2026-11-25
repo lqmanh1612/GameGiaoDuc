@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "command": "scripts/verify-defense-v2.mjs",
+      "status": 0
+    }
+  ],
+  "qaStopped": true,
+  "passed": true
+}
