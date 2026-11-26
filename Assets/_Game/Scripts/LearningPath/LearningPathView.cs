@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using GameGiaoDuc.Slice;
+using GameGiaoDuc.Practice;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -11,6 +12,7 @@ namespace GameGiaoDuc.Learning
   public LearningTheme theme;
   public Button nodePrefab,answerPrefab;
   public LearningUiCatalog ui;
+  public LessonAudio lessonAudio;
   private UiShell shell;
   private LearningSceneScreens sceneScreens;
   private UiScreen current,modal;
@@ -28,7 +30,7 @@ namespace GameGiaoDuc.Learning
    foreach(Transform child in shell.overlay)child.gameObject.SetActive(false);
    shell.overlay.gameObject.SetActive(false);
    group=shell.body.GetComponent<CanvasGroup>();if(!group)group=shell.body.gameObject.AddComponent<CanvasGroup>();
-   Action motion=()=>{PlayerPrefs.SetInt("reducedMotion",PlayerPrefs.GetInt("reducedMotion",0)==0?1:0);PlayerPrefs.Save();RefreshMotionLabel();};
+   Action motion=()=>{PlayerPrefs.SetInt("reducedMotion",PlayerPrefs.GetInt("reducedMotion",0)==0?1:0);PlayerPrefs.Save();if(lessonAudio&&PlayerPrefs.GetInt("reducedMotion",0)!=0)lessonAudio.Silence();RefreshMotionLabel();};
    shell.motion.onClick.RemoveAllListeners();shell.motion.onClick.AddListener(()=>motion());
    RefreshMotionLabel();
   }
@@ -49,14 +51,16 @@ namespace GameGiaoDuc.Learning
   private UiScreen Show(string screen,UiScreen prefab)
   {
    CloseModal();if(current)current.gameObject.SetActive(false);Screen=screen;
-   if(shell.home)shell.home.gameObject.SetActive(screen!="login"&&screen!="home"&&screen!="splash"&&screen!="question"&&screen!="board"&&screen!="feedback"&&screen!="milestone");
-   if(shell.account)shell.account.gameObject.SetActive(accountAction!=null&&(screen=="topics"||screen=="classrooms"||screen=="history"));
+   if(shell.home)shell.home.gameObject.SetActive(screen!="login"&&screen!="home"&&screen!="splash"&&screen!="question"&&screen!="board"&&screen!="feedback"&&screen!="milestone"&&!screen.StartsWith("practice-")&&screen!="student-entry"&&screen!="student-register"&&screen!="student-forgot"&&screen!="student-reset"&&screen!="student-verify");
+   if(shell.account)shell.account.gameObject.SetActive(accountAction!=null&&(screen=="topics"||screen=="classrooms"||screen=="history"||screen.StartsWith("student-")&&screen!="student-account"));
    current=sceneScreens.Get(screen,prefab);current.ClearRuntime();current.gameObject.SetActive(true);return current;
   }
   private UiScreen Modal(UiScreen prefab){CloseModal();shell.overlay.gameObject.SetActive(true);modal=sceneScreens.Get("modal",prefab);modal.ClearRuntime();modal.gameObject.SetActive(true);return modal;}
   public void CloseModal(){if(modal){modal.gameObject.SetActive(false);modal=null;}if(shell)shell.overlay.gameObject.SetActive(false);}
   public void Splash(){Show("splash",ui.splash);}
-  public void Login(string url,Action<string,string,string> submit)
+  public UiScreen Student(string key,UiScreen template)=>Show(key,template);
+  public void HideForArcade(bool hidden){shell.GetComponent<Canvas>().enabled=!hidden;}
+  public void Login(string url,Action<string,string,string> submit,Action registerAction=null,Action recoveryAction=null,Action entryAction=null)
   {
    var s=Show("login",ui.login);s.inputs[0].text="";s.inputs[1].text="";s.inputs[2].text=url;
    var links=s.GetComponent<LoginPortalLinks>();
@@ -64,16 +68,16 @@ namespace GameGiaoDuc.Learning
    {
     links.Initialize(url);
     links.accountHelp.text="Chưa có tài khoản?";
-    var extras=s.GetComponent<StudentLoginExtras>();if(extras)extras.Initialize(url);
+    var extras=s.GetComponent<StudentLoginExtras>();if(extras){extras.Initialize(url);if(recoveryAction!=null){extras.recovery.onClick.RemoveAllListeners();extras.recovery.onClick.AddListener(()=>recoveryAction());}if(entryAction!=null){extras.back.onClick.RemoveAllListeners();extras.back.onClick.AddListener(()=>entryAction());}}
     foreach(var text in s.GetComponentsInChildren<TextMeshProUGUI>(true))
     {
      if(text.text=="Dùng tài khoản học sinh do Admin cấp.")text.text="Đăng nhập để học theo giáo trình hoặc vào lớp.";
-     if(text.text.StartsWith("Liên hệ Admin của đơn vị"))text.text="Tạo tài khoản học sinh trong trình duyệt, sau đó quay lại đây để đăng nhập.";
+     if(text.text.StartsWith("Liên hệ Admin của đơn vị")||text.text.StartsWith("Tạo tài khoản học sinh trong trình duyệt"))text.text="Tạo tài khoản học sinh để bắt đầu hành trình.";
     }
-    var register=s.GetComponent<LearningSceneControls>().register;register.onClick.RemoveAllListeners();register.onClick.AddListener(links.RegisterStudent);
+    var register=s.GetComponent<LearningSceneControls>().register;register.onClick.RemoveAllListeners();if(registerAction!=null)register.onClick.AddListener(()=>registerAction());else register.onClick.AddListener(links.RegisterStudent);
    }
    else s.inputs[2].gameObject.SetActive(Application.platform!=RuntimePlatform.WebGLPlayer);
-   s.Click(0,()=>submit(s.inputs[0].text,s.inputs[1].text,s.inputs[2].text));
+   s.Click(0,()=>{string password=s.inputs[1].text;s.inputs[1].text="";submit(s.inputs[0].text,password,s.inputs[2].text);});
   }
   public void Topics(TopicsDto data,Action<TopicDto> choose,Action history,Action logout,Action switchSection=null,string heading=null,string switchLabel="Lớp của tôi")
   {
@@ -165,6 +169,16 @@ namespace GameGiaoDuc.Learning
    var s=Show("board",ui.matching);s.Text(0,"Bảng "+item.sequence+" / "+item.totalItems);s.Text(1,"Điểm "+item.totalScore+"   ·   Chuỗi bảng hoàn hảo "+item.streak);s.Click(0,abandon);s.GetComponent<MatchingBoardView>().Initialize(item,submit);Timer(item.allowedSeconds,item.allowedSeconds);s.GetComponent<LessonVisuals>()?.Question(item);
   }
   public MatchingPairDto[] BoardPairs()=>current.GetComponent<MatchingBoardView>().GetPairs();
+  public void PracticeQuestion(PathQuestionDto item,Action<string> answer,Action back,bool tf)
+  {Question(item,answer,back,tf);Screen="practice-question";current.Text(1,"Luyện tập · không cộng điểm giáo trình");current.Text(2,"Không giới hạn thời gian");current.timerFill.gameObject.SetActive(false);}
+  public void PracticeBoard(PathQuestionDto item,Action<MatchingPairDto[]> submit,Action back)
+  {Board(item,submit,back);Screen="practice-board";current.Text(1,"Luyện tập · ghép đủ bảng rồi nộp");current.Text(2,"Không giới hạn thời gian");current.timerFill.gameObject.SetActive(false);}
+  public void PracticeFeedback(StudentPracticeFeedback f,PathQuestionDto item,bool matching,Action next)
+  {
+   var feedback=new PathFeedbackDto{correct=f.correct,correctAnswer=item.options?.FirstOrDefault(o=>o.id==f.correctOptionId)?.text,explanation=f.explanation,correctPairs=f.correctCount,totalPairs=f.total,correctMappings=f.correctPairs};
+   if(matching)BoardFeedback(feedback,item,next);else Feedback(feedback,next);
+   Screen="practice-feedback";current.GetComponent<LessonVisuals>()?.Practice(f.correctCount,f.total);
+  }
   public void LockBoard()=>current.GetComponent<MatchingBoardView>().Lock();
   public void SelectBoardPair(string left,string right){var board=current.GetComponent<MatchingBoardView>();board.SelectLeft(left);board.SelectRight(right);}
   public void BoardFeedback(PathFeedbackDto f,PathQuestionDto item,Action next)
@@ -174,7 +188,7 @@ namespace GameGiaoDuc.Learning
    var height=Mathf.Max(s.scrolls[0].viewport.rect.height,s.texts[2].GetPreferredValues(s.texts[2].text,s.texts[2].rectTransform.rect.width,0).y);s.texts[2].rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);s.scrolls[0].content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical,height);
    s.Text(3,"+"+f.awardedScore+" điểm · Tốc độ +"+f.speedBonus+"/cặp · Combo +"+f.comboBonus+"/cặp");s.Click(0,next);s.GetComponent<LessonVisuals>()?.Feedback(f);
   }
-  public void Timer(float seconds,float allowed){if((Screen!="question"&&Screen!="board")||!current)return;current.Text(2,"Còn "+Mathf.CeilToInt(Mathf.Max(0,seconds))+" giây"+(seconds<5?" — Sắp hết giờ":""));current.timerFill.fillAmount=Mathf.Clamp01(seconds/Mathf.Max(1,allowed));current.timerFill.color=seconds<5?theme.gold:theme.primary;}
+  public void Timer(float seconds,float allowed){if((Screen!="question"&&Screen!="board")||!current)return;current.timerFill.gameObject.SetActive(true);current.Text(2,"Còn "+Mathf.CeilToInt(Mathf.Max(0,seconds))+" giây"+(seconds<5?" — Sắp hết giờ":""));current.timerFill.fillAmount=Mathf.Clamp01(seconds/Mathf.Max(1,allowed));current.timerFill.color=seconds<5?theme.gold:theme.primary;}
   public void Milestone(LessonMilestone milestone,int completed,int total,bool matching,Action next)
   {
    var s=Show("milestone",ui.milestone);s.GetComponent<LessonMilestoneScreen>().Bind(milestone,completed,total,matching);s.Click(0,next);

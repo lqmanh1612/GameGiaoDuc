@@ -29,6 +29,12 @@ namespace GameGiaoDuc.Practice
         private string csrf;
         private string replayRequestId;
         public PracticeRunData Data { get; private set; }
+        private static PracticeRunClient native;
+        private Action nativeReturn;
+        public static void UseNative(string endpoint,string id,string mode,Action back)
+        {native=new PracticeRunClient(new Uri(endpoint),id,mode){nativeReturn=back};}
+        public static void ClearNative(){native=null;}
+        public static void ReturnNative(){native?.nativeReturn?.Invoke();}
 
 #if UNITY_WEBGL && !UNITY_EDITOR
         [DllImport("__Internal")]
@@ -37,6 +43,7 @@ namespace GameGiaoDuc.Practice
 
         public void ReturnToSet()
         {
+            if(nativeReturn!=null){nativeReturn();return;}
             var origin = new Uri(apiRoot).GetLeftPart(UriPartial.Authority);
             var url = origin + "/practice/";
             if (Data != null)
@@ -58,6 +65,7 @@ namespace GameGiaoDuc.Practice
 
         public static PracticeRunClient FromPage(string mode)
         {
+            if(native!=null&&native.mode==mode)return native;
             if (Application.platform != RuntimePlatform.WebGLPlayer ||
                 !Uri.TryCreate(Application.absoluteURL, UriKind.Absolute, out var uri)) return null;
             foreach (var entry in uri.Query.TrimStart('?').Split('&'))

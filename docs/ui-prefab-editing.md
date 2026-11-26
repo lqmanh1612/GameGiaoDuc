@@ -1,5 +1,13 @@
 # Chỉnh sửa UI bằng prefab
 
+ADR0021/Story020: mọi màn học sinh và gameplay phát hành nằm trong
+`Assets/_Game/Scenes/LearningPath.unity`. Các màn `student-*` ở Canvas/Body dùng
+prefab `Assets/_Game/Prefabs/UI/Student/`; ba thẻ có ảnh ở StudentGameChooser.
+Đăng ký, lớp/bộ, lịch sử/review, kết quả luyện tập và tài khoản đều sửa tại đây.
+Hai root `Student Knowledge Defense`/`Student Monster Brawl` trong scene chính
+chứa UI/gameplay arcade hiện hành. Các scene Prototype giữ để thử riêng; sửa
+chúng không tự áp dụng sang scene chính. Không chạy lại công cụ UI cũ để build.
+
 Story010: `AuthScreen.prefab` có hướng dẫn ba vai trò và component
 `LoginPortalLinks`. Giữ các tham chiếu Teacher/Admin/settings/endpoint/accountHelp
 khi chỉnh bố cục. API Windows nằm sau nút Cấu hình kết nối; WebGL ẩn nút này.
@@ -50,3 +58,29 @@ vùng đọc chi tiết và MatchingLines. Mỗi cột dùng VerticalLayoutGroup
 giữ đủ chiều cao cho hàng thứ6. Thẻ dài có ellipsis; chạm thẻ đọc nội dung đầy đủ
 trong scroll phía trên. Đường nối và tóm tắt số cặp bổ sung thông tin ngoài màu.
 Prepare Matching Prefabs chỉ tạo asset thiếu, không ghi đè bản đã chỉnh.
+
+Âm báo giáo trình: chọn `Lesson Audio` dưới LearningPathView trong Hierarchy,
+hoặc mở `Assets/_Game/Prefabs/UI/LessonAudio.prefab`. Component LessonAudio giữ
+năm clip Correct, Incorrect, Streak, Halfway, Complete và Volume (mặc định0.5).
+Clip nằm trong `Assets/_Game/Audio/Lessons/`; có thể thay từng clip ở Inspector.
+AudioSource là2D, không loop và không phát khi mở màn hình. Giữ đúng một
+AudioListener trong scene. Nút “Hiệu ứng: bật/tắt” cũng bật/tắt âm báo này.
+Âm thanh chỉ áp dụng giáo trình, không thay đổi luật điểm hoặc mở khóa. Sau khi
+đổi clip/âm lượng cần build lại cả Windows và WebGL để bản phân phối cập nhật.
+Năm WAV hiện tại được tổng hợp riêng bằng `Backend/scripts/generate-lesson-audio.mjs`,
+không dùng mẫu âm thanh của bên thứ ba.
+
+Knowledge Defense: trong LearningPath hoặc KnowledgeDefensePrototype, mở root
+KnowledgeDefense → UI → Defense Audio and Warning (nằm cạnh Battlefield). Component
+DefenseFeedback giữ Selection Music, danh sách Maps (ID → BGM), Owls (ID → Shot,
+Impact), Health Loss, Music Volume và Sfx Volume. Có thể thay từng clip WAV/MP3 ở
+Inspector. Asset mặc định nằm trong Assets/_Game/Audio/Defense; bốn BGM dài16giây
+được lặp. Không đổi ID meadow/desert/crystal hoặc ID loại cú khi chỉ thay âm thanh.
+
+Prefab riêng: Assets/_Game/Prefabs/UI/Arcade/DefenseFeedback.prefab. Map BGM và
+8SFX voices là AudioSource2D, không Play On Awake. Health border có bốn cạnh và
+CanvasGroup không chặn click. Hiệu ứng bật/tắt trong HUD dùng cùng tùy chọn với
+giáo trình: tắt âm, tắt nháy, giữ cảnh báo máu thấp tĩnh. Viền nháy nhẹ ở1máu khi
+còn sống; tạm dừng giữ tĩnh; kết thúc/chơi lại/thoát xóa cảnh báo. Giá trị mặc định
+Music Volume0.18, Sfx Volume0.38, Pulse Period1.8giây. Sau khi sửa cần build lại.
+Âm mẫu được tổng hợp riêng bằng Backend/scripts/generate-defense-audio.mjs.

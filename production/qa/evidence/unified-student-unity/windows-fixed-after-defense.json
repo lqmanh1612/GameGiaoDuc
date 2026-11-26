@@ -1,0 +1,116 @@
+{
+  "observedAt": "2026-11-26T14:27:27.705Z",
+  "runs": [
+    {
+      "id": "293aa7c6-b82a-4597-9495-d42e30906f3c",
+      "mode": "MONSTER_BRAWL",
+      "status": "ACTIVE",
+      "answers": 2,
+      "correct": 2
+    },
+    {
+      "id": "bb6df32c-dbd1-4dec-a00e-c937bad7709b",
+      "mode": "KNOWLEDGE_DEFENSE",
+      "status": "ANSWERED",
+      "answers": 9,
+      "correct": 9
+    },
+    {
+      "id": "7e28bd16-e73f-41d7-9a9d-40ed1fb95fe6",
+      "mode": "MATCHING_PAIRS",
+      "status": "ANSWERED",
+      "answers": 5,
+      "correct": 15
+    },
+    {
+      "id": "1b1a0248-9268-41f9-890c-c4420b4dfcfb",
+      "mode": "TRUE_FALSE",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    },
+    {
+      "id": "2ff7b638-9831-42d4-8faf-6a09e23cbe47",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 10
+    },
+    {
+      "id": "55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "mode": "MATCHING_PAIRS",
+      "status": "ANSWERED",
+      "answers": 5,
+      "correct": 15
+    },
+    {
+      "id": "6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "mode": "TRUE_FALSE",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 10
+    },
+    {
+      "id": "ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    },
+    {
+      "id": "8e7bcb7a-c9a0-4349-833e-60a1a2b7ff86",
+      "mode": "TRUE_FALSE",
+      "status": "EXPIRED",
+      "answers": 9,
+      "correct": 9
+    },
+    {
+      "id": "6fa792f6-22ba-49f0-8c5f-0d9435ef9226",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    },
+    {
+      "id": "22c12943-1388-4f0d-acbc-5938993908cf",
+      "mode": "MATCHING_PAIRS",
+      "status": "ANSWERED",
+      "answers": 5,
+      "correct": 15
+    },
+    {
+      "id": "89bb1b3e-942f-4788-8b25-a531765bcc26",
+      "mode": "TRUE_FALSE",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 10
+    },
+    {
+      "id": "4853656b-100b-4e30-a18f-7351789ca8ff",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    }
+  ],
+  "official": [
+    {
+      "id": "6c6433c4-fe50-47e4-86ab-956d4d0b6d5f",
+      "status": "COMPLETED",
+      "totalScore": 2472,
+      "earnedStars": 3
+    },
+    {
+      "id": "bf34ce12-ddae-45e1-bf71-e118e5344bdd",
+      "status": "COMPLETED",
+      "totalScore": 1814,
+      "earnedStars": 3
+    },
+    {
+      "id": "c142d024-59dc-4740-b933-109de0ac6ac6",
+      "status": "COMPLETED",
+      "totalScore": 1813,
+      "earnedStars": 3
+    }
+  ]
+}

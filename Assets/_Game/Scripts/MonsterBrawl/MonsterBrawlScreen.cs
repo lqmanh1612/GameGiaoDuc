@@ -40,7 +40,10 @@ namespace GameGiaoDuc.MonsterBrawl
         private TextMeshProUGUI practiceStatus;
         private TextMeshProUGUI subtitle;
 
-        private void Start()
+        private bool initialized;
+        private void Start(){initialized=true;InitializeStudentRun();}
+        private void OnEnable(){if(initialized){StopAllCoroutines();waiting=false;retryOption=null;accumulator=0;InitializeStudentRun();}}
+        private void InitializeStudentRun()
         {
             content = JsonUtility.FromJson<BrawlContent>(sample.text);
             if(!authored)throw new InvalidOperationException("Missing authored UI. Run Hierarchy Authoring setup in Editor.");

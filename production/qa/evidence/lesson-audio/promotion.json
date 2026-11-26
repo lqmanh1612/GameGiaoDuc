@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-26T16:21:28.6558837Z",
+  "platforms": [
+    {
+      "platform": "WebGL",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\LessonAudio20261126\\WebGL",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-incoming-lesson-audio-20261126-232117",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-before-lesson-audio-20261126-232117",
+      "promoted": true,
+      "archived": true
+    },
+    {
+      "platform": "Windows",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\LessonAudio20261126\\Windows",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-incoming-lesson-audio-20261126-232117",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-before-lesson-audio-20261126-232117",
+      "promoted": true,
+      "archived": true
+    }
+  ],
+  "verifiedFiles": 198,
+  "oldPlayersPreserved": true
+}

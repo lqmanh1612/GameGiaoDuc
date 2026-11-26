@@ -133,6 +133,14 @@ of `Assets/` so Unity does not import them.
 
 ## Architecture and implementation rules
 
+### Unified student application — user authorization2026-11-26
+
+All student UI and gameplay must run in Unity and share Windows/WebGL source.
+Use the latest accepted UI/UX (current web chooser/covers, playful path, owl
+feedback/milestones and expanded owl Defense); do not restore older UI. Teacher/
+Admin CMS remains web. Student navigation must not use Application.OpenURL.
+See ADR0021 and Story020. Existing auth/scoring/persistence approvals stay binding.
+
 ### Unity visual authoring — user requirement2026-11-23
 
 The user requires Unity work to be visible and editable through Hierarchy.

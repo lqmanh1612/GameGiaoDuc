@@ -22,12 +22,13 @@ namespace GameGiaoDuc.Learning
         }
         public void Feedback(PathFeedbackDto feedback)
         {
+            StatLabel(pointsValue,"ĐIỂM");StatLabel(speedValue,feedback.totalPairs>0?"TỐC ĐỘ / CẶP":"TỐC ĐỘ");StatLabel(comboValue,feedback.totalPairs>0?"COMBO / CẶP":"COMBO");
             companion.Show(feedback.correct ? OwlCompanion.Mood.Correct : OwlCompanion.Mood.Encourage);
             if (feedbackSurface) feedbackSurface.color = feedback.correct ? positive : retry;
             if (pointsValue) pointsValue.text = "+" + feedback.awardedScore;
             if (speedValue) speedValue.text = "+" + feedback.speedBonus;
             if (comboValue) comboValue.text = "+" + feedback.comboBonus;
-            if (subtitle) subtitle.text = feedback.correct ? "Giỏi lắm, mình tiếp tục nhé!" : "Mỗi lần thử, mình lại hiểu thêm một chút.";
+            if (subtitle) subtitle.text = feedback.correct ? "Giỏi lắm, bạn tiếp tục nhé!" : "Mỗi lần thử, bạn lại hiểu thêm một chút.";
             if (explanationScroll && explanation)
             {
                 float top = 0;
@@ -42,6 +43,13 @@ namespace GameGiaoDuc.Learning
                 explanation.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, h);
                 explanationScroll.content.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Max(explanationScroll.viewport.rect.height, top + h));
             }
+        }
+        static void StatLabel(TextMeshProUGUI value,string label)
+        {if(value){var t=value.transform.parent.Find("Label");if(t)t.GetComponent<TextMeshProUGUI>().text=label;}}
+        public void Practice(int correct,int total)
+        {
+            StatLabel(pointsValue,"ĐÚNG");StatLabel(speedValue,"TỔNG");StatLabel(comboValue,"CHÍNH XÁC");
+            if(pointsValue)pointsValue.text=correct.ToString();if(speedValue)speedValue.text=total.ToString();if(comboValue)comboValue.text=(total>0?100f*correct/total:0).ToString("0.#")+"%";
         }
         public void Result(ResultDto result)
         {

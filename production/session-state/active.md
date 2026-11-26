@@ -1,3 +1,169 @@
+# Current — Knowledge Defense audio/health warning delivered2026-11-27
+
+Requested26Nov, completed local integration27Nov (Asia/Saigon). Added4 original16s
+BGM loops (selection + meadow/desert/crystal),6 owl shot/impact pairs, health loss
+cue. DefenseFeedback prefab is authored BESIDE Battlefield (outside RectMask2D),
+with8 bounded SFX voices, music source, border/text and Effects HUD toggle. Clips,
+volumes/pulse editable in Inspector. Same Unity Windows/WebGL source; both standalone
+KnowledgeDefensePrototype and embedded LearningPath wired. No DefenseRun balance,
+auth/API/database/scoring/history contract changes. Curriculum audio preserved.
+
+Damage briefly tints map edges; live1HP pulses slowly. Pause/reduced effects uses
+static warning; Effects off mutes; death/results/replay/exit clears. Music keeps
+playing across questions/build/waves, pauses with game, stops at result/exit.
+
+Authoring and PlayMode routing/state checks PASS. Both final builds PASS0 errors
+(Windows166305021bytes; WebGL84342965bytes). Real WebGL six-owl3-wave win,4 BGM
+actual loops,11 distinct SFX buffers, health loss/1HP/pause/mute/death/replay PASS.
+Browser's final REST assertion used an omitted run-detail field; corrected runner
+and independently finalized saved browser observations via correct practice/history
+endpoint: WON,9 correct, zero official history. No browser exceptions. See report
+for exact scope and earlier attempt artifacts. Native Windows boot visually PASS;
+native combat/speaker listening remains manual, not claimed as verified.
+
+Verified builds Builds/DefenseAudio20261126 promoted to ReleaseWindows/ReleaseWebGL
+with old players archived, SHA256 guards/rollback. Local3100 index/data/wasm match
+new Release; health200. Evidence production/qa/evidence/defense-audio/report.md,
+webgl-proof.json, final-player-proof.json, promotion.json, served-proof.json.
+QA3101 server session77290 stopped cooperatively; disposable database dropped.
+Real local/Neon data unchanged. API3100/persistent Postgres left running. No active
+owned Unity batch or game test window. No commit/push/public deployment performed.
+User can refresh http://localhost:3100/game/ and test sounds on physical speakers.
+See docs/ui-prefab-editing.md and design/quick-specs/defense-audio-warning.md.
+
+---
+# Current — Curriculum audio integrated and locally delivered2026-11-26
+
+Added five original synthesized chimes for official curriculum correct/incorrect,
+three-correct streak, halfway and completion. Shared Unity Windows/WebGL source,
+authored Lesson Audio prefab/source/listener; clip/volume editable in Inspector.
+Effects toggle mutes/stops audio. No auth/API/scoring/progression/schema changes.
+Play Mode PASS11, five non-silent/unclipped imports PASS. Windows/WebGL release
+builds both Succeeded/errors0. WebGL actual WebAudio PASS all five cues and mute;
+all three official modes100%/3stars/sequential unlock, no browser exceptions.
+Windows boot visually verified; native speaker listening of all five cues remains
+manual (not claimed). Physical speaker comfort/volume also needs user listening.
+
+Verified players promoted from Builds/LessonAudio20261126 to ReleaseWindows and
+ReleaseWebGL, preserving previous players in dated archives (promotion.json).
+Local3100 index/data/wasm SHA256 all match new Release, health200. Browser refresh
+http://localhost:3100/game/ to use current audio build. No public deployment/push.
+QA3101 server session65455 stopped cooperatively and disposable DB cleaned; actual
+local/Neon database content preserved. Local3100/persistent Postgres left running.
+Evidence/report: production/qa/evidence/lesson-audio/report.md. See quick spec
+and docs/ui-prefab-editing.md for Inspector editing. No remaining audio code task.
+Neon/Render/SMTP prior follow-up below is independent and not executed here.
+
+---
+# Current — Neon Postgres integration verified2026-11-26
+
+User explicitly requested Neon init/deploy for org-silent-boat-83268415/project
+tiny-surf-44690112/production, Postgres only. CLI9.10 authenticated by user browser;
+init/deploy completed, ignored root .env.local has pooled/direct URLs. Root build
+passes; npm start uses Neon at3102, existing3100 unchanged.7 migrations rehearsed
+and applied, cloud PostgreSQL18.7, local17 preserved. ADR0022 records limited scope.
+No Better Auth/driver/scoring/auth-policy/schema rewrite, no public Render deployment.
+
+Live API health/WebGL200; pooled/direct agree, one existing production user kept
+(not proof/seed marker). Do not assume shared branch is empty anymore. Full QA
+suite22/24; interrupted run contamination affected bootstrap, background mail race
+affected email assertion. Fixed test's async wait and reran2 on clean DB:2/2 PASS.
+Real HTTP teacher register→CMS publish→Prisma read→restart persistence→logout PASS.
+QA branch br-damp-tree-bidrqcql deleted after evidence capture. No production demo
+seed or local user data import. Report production/qa/evidence/neon-setup/report.md.
+Local server session65329 was started with npm start; verify port3102 before reuse.
+Next task: Render packaging/proxy ADR and public browser acceptance; SMTP deferred.
+
+---
+
+# Previous — Story020 technical integration DONE2026-11-26
+
+Latest status supersedes the historical in-progress notes below. User required
+all student UI/gameplay in Unity Windows/WebGL with latest approved visuals;
+Teacher/Admin remain web. ADR0021 accepted, Standard/Guided from project.yaml.
+No schema/auth/CSRF/TTL/scoring/progression change.
+
+Both fixed release players Succeeded errors0: Windows166149997 bytes, WebGL82282172.
+Editor174 assertions and isolated backend24/24 PASS. Actual fixed WebGL all5 modes,
+official3-mode curriculum/unlocking/milestones and staff portals PASS. Actual fixed
+Windows all5 modes completed: Classic10/10 (WebGL1 answer→Windows9 answers), TF9/10,
+Matching15/15, Defense9/9 waves3 WON health8, Brawl3/3 seconds40 WON. Native return,
+wrong review, shared history, account and logout verified. Real expired pending
+regression passes both relogin/retry, old9 answers retained, no resubmission.
+
+197 staged player files SHA256 matched, promoted at14:30UTC into ReleaseWindows
+and ReleaseWebGL; previous outputs preserved in *-before-unified-20261126-212954.
+Builds junction to authorized D storage verified. Final proof, promotion record,
+live proof and report under production/qa/evidence/unified-student-unity.
+API3100 PID6736 serves ReleaseWebGL, CMS stays web. Seven migrations already applied,
+real data preserved. QA3101 stopped cooperatively through61909 and its a016366e...
+database removal verified. Windows QA app closed after logout; Editor remains
+closed after batch. No ZIP/commit/push/public deployment this turn.
+
+Report: production/qa/evidence/unified-student-unity/report.md. Story020 marked
+technical Done, not new customer sign-off. Future UI polish: very long Brawl
+explanation overflows existing sidebar text area (ShowQuestion, height69); add
+masked scrolling. Gameplay passed; do not claim every content length looks perfect.
+Real SMTP, Internet host/domain and another physical machine remain unverified.
+User can use http://localhost:3100/game/ or Builds/ReleaseWindows/GameGiaoDuc.exe.
+Edit Assets/_Game/Scenes/LearningPath.unity and Prefabs/UI/Student; no student web
+navigation remains in the normal flow. Staff entry alone may open web CMS.
+
+---
+
+# Archived — Story020 in-progress notes before final player acceptance
+
+RESUME UPDATE20:58: a long interruption expired the QA TF run naturally (9/10).
+Found and fixed pending-answer relogin/retry attempting to resubmit into closed
+practice runs. New source uses server CanResume guard and preserves saved results.
+Real expired-run regression PASS for BOTH relogin and direct retry, pending cleared,
+stored answers remain9; Editor cleanly exited4676. Batch job34515, PID2992 now
+rebuilds both exact release players with DOTNET_PROCESSOR_COUNT=EMCC_CORES=1.
+Fixed Windows succeeded errors0 bytes16614999713:58UTC, WebGL still running.
+Earlier binaries copied to Builds/UnifiedStudent20261126-before-expiry-fix and
+initial proofs copied to evidence/backups/before-expiry-fix. Do not use those R1
+proofs as final binary proof. Next: rerun WebGL scripts verify-unified-student,
+verify-unified-arcades, verify-unified-curriculum, verify-unified-portals against
+same QA API3101/new binaries, then finish Windows GUI, hashes, promotion/live smoke.
+Windows old QA window2033652 closed. Rediscover the new player via Computer Use
+@oai/sky; do not reuse old handles/screenshots. Runtime source changed after R1,
+so final acceptance still pending. No auth/scoring/schema/TTL policy changes.
+
+User requires all student UI/gameplay in Unity Windows/WebGL, latest approved
+visuals; Teacher/Admin remain web. ADR0021 accepted; no schema/auth/scoring change.
+Added twelve authored native screens, illustrated chooser, API-driven practice
+quizzes/history/review/resume/account/register/recovery, embedded latest Defense
+and Brawl roots; LearningPath scene saved. CMS legacy student routing now enters
+/game; old /practice indexes redirect while staff portals remain web.
+
+Backend isolated suite24/24 PASS (database removed), backend/CMS typecheck/build
+PASS. Unity Editor QA174 checks PASS. Release Windows166150191 bytes and
+WebGL82281895 bytes built successfully, errors0, batch exited0. Actual WebGL
+all5 practice modes PASS, Defense3 waves9 correct won, Brawl3 correct40s won;
+all return natively without popups. Official three-mode curriculum, lv1→2→3,
+stars/unlocking/milestones PASS. Staff React login/portal preservation PASS.
+Proofs in production/qa/evidence/unified-student-unity. Windows release GUI is
+IN PROGRESS: shared WebGL history shown; active Classic resumed and completed
+90%/9 of10, session revocation/relogin reconciled pending answer once (3→4),
+native return to chooser PASS. TF9/10 correct stored; interrupted before final.
+Continue actual Windows Matching/arcades, then final proof/promotion/live smoke.
+Editor recovery prompt accepted **preserve copies**, original
+LearningPath not overwritten. Keep new Assets/_Recovery files as local backups.
+
+QA API3101 runs against disposable gameduc_adr0011_ui_a016366e3e3a4c3ea6778db6d7c22b4c;
+private fixture Backend/.runtime/unified-student-fixture.json. Stop server through
+its stdin "stop" to remove tempDB. Database service55432 remains local persistent.
+QA server TTY61909 accepts stdin stop for cleanup; earlier Editor QA8c92 database
+was removed after persistence snapshot. Windows PID6420, actual app pathD Build
+junction/UnifiedStudent20261126/Windows, log windows-player.log. Computer Use
+sky window2033652 (rediscover before reuse); QA login endpoint3101. Secret fixture
+stays ignored. No debug hooks in either release. Previous delivery intact; new
+source/docs/package source choices updated, but ReleaseWebGL not promoted yet.
+Finish platform proof and local promotion before Story020 Done. No code changes
+inside Unity after these accepted staged binaries were built.
+
+---
+
 # Git snapshot and onboarding README — 2026-11-26
 
 User authorized saving the current project in Git and updating setup/run/build/

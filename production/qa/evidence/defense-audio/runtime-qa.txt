@@ -1,0 +1,2 @@
+PASS: selection/3 map music; all 6 shot+impact pairs; area no duplicate; health cue/flash; 1HP alive between waves; paused/reduced static; death/win/reset/exit; bounded 8 voices
+2026-11-26T16:55:46.4256541Z

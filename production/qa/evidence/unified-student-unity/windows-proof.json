@@ -1,0 +1,68 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-26T14:29:16.322Z",
+  "method": "Observed Windows release UI via Computer Use; real API and isolated database corroboration",
+  "runs": [
+    {
+      "id": "2ff7b638-9831-42d4-8faf-6a09e23cbe47",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 10,
+      "nativeAnswers": 9,
+      "clientOutcome": null
+    },
+    {
+      "id": "1b1a0248-9268-41f9-890c-c4420b4dfcfb",
+      "mode": "TRUE_FALSE",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9,
+      "nativeAnswers": 10,
+      "clientOutcome": null
+    },
+    {
+      "id": "7e28bd16-e73f-41d7-9a9d-40ed1fb95fe6",
+      "mode": "MATCHING_PAIRS",
+      "status": "ANSWERED",
+      "answers": 5,
+      "correct": 15,
+      "nativeAnswers": 5,
+      "clientOutcome": null
+    },
+    {
+      "id": "bb6df32c-dbd1-4dec-a00e-c937bad7709b",
+      "mode": "KNOWLEDGE_DEFENSE",
+      "status": "ANSWERED",
+      "answers": 9,
+      "correct": 9,
+      "nativeAnswers": 9,
+      "clientOutcome": "WON"
+    },
+    {
+      "id": "293aa7c6-b82a-4597-9495-d42e30906f3c",
+      "mode": "MONSTER_BRAWL",
+      "status": "ANSWERED",
+      "answers": 3,
+      "correct": 3,
+      "nativeAnswers": 3,
+      "clientOutcome": "WON"
+    }
+  ],
+  "officialUnchanged": true,
+  "expiredAnswersRetained": 9,
+  "screenshots": [
+    "windows-fixed-shared-history.png",
+    "windows-fixed-classic-results.png",
+    "windows-fixed-wrong-feedback.png",
+    "windows-fixed-tf-results.png",
+    "windows-fixed-review.png",
+    "windows-fixed-matching-results.png",
+    "windows-fixed-defense-welcome.png",
+    "windows-fixed-defense-build.png",
+    "windows-fixed-defense-won.png",
+    "windows-fixed-brawl-welcome.png",
+    "windows-fixed-brawl-won.png",
+    "windows-fixed-native-return.png"
+  ]
+}

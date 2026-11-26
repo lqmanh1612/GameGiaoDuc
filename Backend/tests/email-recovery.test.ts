@@ -27,7 +27,13 @@ test('ADR0017 verified email, one-use reset, expiry, concurrency, revocation, ge
   assert.equal((await anon('/auth/password-reset/complete',{token:expired,newPassword:password,confirmation:password})).status,400);
   // New account requests on a fresh app exercise send failure without exhausting prior IP limits.
   await db.emailToken.updateMany({where:{userId:user.id},data:{createdAt:new Date(0)}});fail=true;
-  const failure=await anon('/auth/password-reset/request',{identifier:username});assert.deepEqual(failure,unknown);const failed=await db.emailToken.findFirstOrThrow({where:{userId:user.id,purpose:'RESET_PASSWORD'},orderBy:{createdAt:'desc'}});assert.ok(failed.revokedAt);
+  const failure=await anon('/auth/password-reset/request',{identifier:username});assert.deepEqual(failure,unknown);
+  // Delivery failure is processed in the background; the generic response is not
+  // a completion signal. Observe the persisted revocation even with cloud latency.
+  let failed=await db.emailToken.findFirstOrThrow({where:{userId:user.id,purpose:'RESET_PASSWORD'},orderBy:{createdAt:'desc'}});
+  const revokeDeadline=Date.now()+10000;
+  while(!failed.revokedAt&&Date.now()<revokeDeadline){await new Promise(resolve=>setTimeout(resolve,100));failed=await db.emailToken.findUniqueOrThrow({where:{id:failed.id}});}
+  assert.ok(failed.revokedAt);
   const profile=await db.user.findUniqueOrThrow({where:{id:user.id}});assert.equal(await bcrypt.compare(newPassword,profile.passwordHash),true);assert.equal(profile.role,'STUDENT');assert.equal(await db.gameSession.count({where:{userId:user.id}}),0);
   assert.equal((await anon('/auth/password-reset/request',{identifier:username})).status,429);
   // Email uniqueness and security changes are verified via the real APIs.

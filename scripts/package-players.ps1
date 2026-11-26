@@ -1,7 +1,7 @@
 param(
  [string]$Name = ('GameGiaoDuc-players-' + (Get-Date -Format 'yyyyMMdd-HHmmss')),
  # Explicit verified build; never infer release readiness from folder timestamps.
- [string]$WindowsBuild = 'RolePortals20261125/Windows',
+ [string]$WindowsBuild = 'UnifiedStudent20261126/Windows',
  [switch]$ValidateOnly
 )
 $ErrorActionPreference='Stop'
@@ -15,9 +15,7 @@ $windowsRoot=[IO.Path]::GetFullPath((Join-Path $buildRoot $WindowsBuild))
 if(-not $windowsRoot.StartsWith($buildRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'WindowsBuild must stay inside Builds.'}
 $playerSources=@(
  [pscustomobject]@{source='ReleaseWebGL';destination='ReleaseWebGL'},
- [pscustomobject]@{source=$WindowsBuild;destination='ReleaseWindows'},
- [pscustomobject]@{source='KnowledgeDefenseWebGL';destination='KnowledgeDefenseWebGL'},
- [pscustomobject]@{source='MonsterBrawlWebGL';destination='MonsterBrawlWebGL'}
+ [pscustomobject]@{source=$WindowsBuild;destination='ReleaseWindows'}
 )
 $releaseRoot=Join-Path $projectRoot 'production/releases'
 $zipPath=Join-Path $releaseRoot ($Name+'.zip')

@@ -2,7 +2,7 @@
 
 ## 1. Trạng thái tài liệu và nguồn quyết định
 
-Phiên bản 0.3 — **mô tả hệ thống đã triển khai**, cập nhật 22/11/2026. Thay nội dung
+Phiên bản 0.4 — **mô tả source hiện hành**, cập nhật 26/11/2026 theo ADR0021. Thay nội dung
 đề xuất v0.2 ngày 28/10 bằng hiện trạng code/schema/ADR, không tạo quyết định mới.
 [project.yaml](../../project.yaml) hiện là **Production**, Rigor Standard,
 Automation Guided; review lean suy ra từ rigor. Production là giai đoạn làm việc,
@@ -17,8 +17,9 @@ theo [schema Prisma](../../Backend/prisma/schema.prisma),
 [OpenAPI](openapi-learning-path.yaml) là contract các route đã triển khai,
 không sử dụng bảng route đề xuất v1 làm API hiện hành.
 
-Lần này chỉ đồng bộ tài liệu, không đổi auth/scoring/schema/code/migration.
-Đối chiếu trực tiếp source và bằng chứng đã lưu; không tuyên bố chạy lại build/test.
+Đợt ADR0021 thống nhất ứng dụng học sinh trong Unity; CMS giáo viên/Admin giữ web.
+Không đổi auth/scoring/schema/migration. Bằng chứng hiện hành và giới hạn kiểm thử
+ở `production/qa/evidence/unified-student-unity/`, trạng thái theo Story020.
 Không có TR registry/control manifest chính thức; 40 ID provisional v0.2 được giữ
 để tra cứu ở §11, không tự nâng thành ID đã đăng ký hoặc tính coverage40/40.
 Các director gate cũ đã skipped ở lean; không có sign-off kiến trúc độc lập mới.
@@ -47,7 +48,7 @@ Các director gate cũ đã skipped ở lean; không có sign-off kiến trúc �
 ```mermaid
 flowchart LR
   W["Unity Windows"] -->|"Cookie + JSON /api/v1"| A["Express API và static assets"]
-  B["Browser: CMS / Practice / Unity WebGL"] -->|"Cục bộ cùng origin"| A
+  B["Browser: ứng dụng học sinh Unity WebGL / CMS giáo viên-Admin React"] -->|"Cục bộ cùng origin"| A
   B -.->|"Internet HTTPS: cấu hình đã duyệt"| C["Caddy trên Linux: chưa triển khai"]
   C -.->|"Loopback 127.0.0.1:3100"| A
   A -->|"Prisma + pg/session store"| D[("PostgreSQL")]
@@ -55,8 +56,10 @@ flowchart LR
 ```
 
 API là modular monolith, không phải các microservice độc lập. API phục vụ
-/cms (CMS/dist), /practice (web menu/quiz), /game (main Unity WebGL), hai player
-/practice/knowledge-defense và /practice/monster-brawl. Client không truy cập DB,
+/cms (CMS/dist) và /game (ứng dụng học sinh Unity WebGL thống nhất). Các trang
+/practice/ và hai URL arcade cũ chuyển về /game, giữ class/set/run ID hợp lệ.
+Trang vào và mọi màn học sinh ở Unity, cùng source Windows; chỉ nút staff mở CMS.
+CMS không còn là UI chính cho học sinh. Client không truy cập DB,
 không chứa credential DB, không quyết định quyền/đáp án/điểm/mở khóa.
 
 Cục bộ API nghe loopback 3100, PostgreSQL dev 55432; origin mặc định localhost3100.
@@ -98,9 +101,10 @@ Không tự nâng engine/dependency hoặc ghép node_modules Windows vào serve
 | Backend/src/cms.ts, path-drafts.ts, my-sets.ts | Ownership, draft/publish, preview, membership và My Sets |
 | Backend/src/registration.ts, account.ts, email-recovery.ts, admin.ts | Identity, roles, Settings, email và quản trị |
 | Backend/src/practice.ts, practice-questions.ts, reporting.ts | Practice snapshot/repeat/history/report và official metrics |
-| CMS/src.tsx, StudentHome.tsx, TeacherWorkspace.tsx | Cổng chung và giao diện theo vai trò |
+| CMS/src.tsx, TeacherWorkspace.tsx | Cổng giáo viên/Admin; chuyển liên kết học sinh cũ về Unity |
 | CMS/MySetsPanel.tsx, ClassroomsPanel.tsx, ReportsPanel.tsx, AdminPanel.tsx | Soạn/chia sẻ/lớp/dashboard/quản trị |
-| Backend/public/practice/ | Danh mục trò, ba quiz browser, resume và read-only review |
+| LearningPath/StudentWorkspaceView.cs, LearningPathStudentFlow.cs | Lớp/bộ/chooser, năm trò, lịch sử/review/resume, đăng ký và tài khoản trong Unity |
+| Backend/public/practice/ | Tài sản web cũ được giữ để tương thích; UI chính đã chuyển vào Unity |
 | Backend/prisma/, scripts/, production/qa/evidence/ | Schema/migration, vận hành và bằng chứng |
 
 Phân tầng trên là trách nhiệm, không phải các lớp repository/DI đã được tạo.
@@ -332,6 +336,8 @@ lịch sử là policy hiện tại.
 | [0017](adr-0017-account-recovery-proposed.md) | Accepted | Email xác minh/reset tự động, Settings Student; SMTP thật tạm hoãn |
 | [0018](adr-0018-admin-curriculum-editor-proposed.md) | Accepted | Editor Admin trong CURRICULUM; phát hành bộ, gắn nháp/preview/xuất bản từng Level tường minh; giữ revision/lịch sử |
 | [0019](adr-0019-login-portals.md) | Accepted | Form đúng vai trò; chặn trước tạo phiên; không tự chuyển khu khi có cookie khác vai trò |
+| [0020](adr-0020-defense-local-combat.md) | Accepted | Map/độ khó/sáu cú và chiến đấu Defense cục bộ; không đổi điểm học tập |
+| [0021](adr-0021-unified-student-unity.md) | Accepted | Mọi UI/gameplay học sinh dùng Unity Windows/WebGL và UI mới nhất; CMS staff giữ web |
 
 Không còn trạng thái “0 ADR Accepted/chưa có backend/chưa pin engine” như v0.2.
 Bảng này không cấp approval mới hoặc cho phép implementation vượt ADR đã duyệt.
@@ -381,7 +387,7 @@ Không dùng dẫn chiếu số mục GDD v1 để thay GDD v2 hiện hành.
 | TR-storage-001 | 29 models,7migration, seed, keys/unique/FK và backup/rehearsal | 0004/0005/0006/0010/0011/0015/0017 |
 | TR-security-001 | Cookie/RBAC/key privacy đã kiểm thử; cấu hình HTTPS được duyệt, TLS thật chưa kiểm chứng | 0002/0009/0016 |
 | TR-security-002 | Password hashing, bounded input, private config/backup; audit dependency còn follow-up | 0002/0014/0017 |
-| TR-ux-001 | Entry/StudentHome/MySets/lớp, quiz result/review/resume; theme Unity và web vẫn riêng | 0005/0013/0014/0015/0017 |
+| TR-ux-001 | Học sinh dùng UI Unity thống nhất, prefab trong Hierarchy; My Sets/CMS staff giữ web | 0005/0013/0014/0015/0017/0021 |
 | TR-quality-001 | Chưa có benchmark tải/thiết bị yếu; không chứng nhận mọi NFR hoặc latency<1s | 0001/0016 |
 | TR-quality-002 | LP01–20 có mapping cục bộ, Windows/WebGL và isolated setup; máy vật lý khác chưa thử | 0005/0008 |
 | TR-delivery-001 | Source/build/schema/OpenAPI/ERD/evidence có; Internet/SMTP còn hoãn, closure Story011/012 còn review | 0001/0015/0016/0017 |

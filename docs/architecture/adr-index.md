@@ -1,5 +1,13 @@
 # Architecture Decision Records
 
+[ADR0022](adr-0022-neon-trial-database.md) ACCEPTED2026-11-26 for user-selected
+Neon Postgres trial only; existing auth/scoring preserved, Render ingress pending.
+
+[ADR0021](adr-0021-unified-student-unity.md) ACCEPTED2026-11-26 by explicit user
+direction: all student UI/gameplay in Unity shared by Windows/WebGL using the
+latest approved UI; Teacher/Admin CMS stays web. Presentation/routing integration
+only; cookie/CSRF/scoring/progress/schema contracts remain unchanged. Story020.
+
 [ADR0020](adr-0020-defense-local-combat.md) ACCEPTED scope2026-11-25: user-authorized
 Knowledge Defense map/difficulty/tower upgrade. Local combat tuning only; existing
 nine server prompts, academic scoring/auth/schema/history stay unchanged.

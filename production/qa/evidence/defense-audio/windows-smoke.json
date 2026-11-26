@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "scope": "Windows native boot smoke, not native combat audio listening",
+  "source": "Builds/DefenseAudio20261126/Windows/GameGiaoDuc.exe",
+  "observedAt": "2026-11-26T17:17:46.2591317Z",
+  "physicalAudioVerified": false,
+  "windowsCombatAudioVerified": false,
+  "screenshot": "windows-boot.png"
+}

@@ -1,0 +1,306 @@
+{
+  "error": "AssertionError [ERR_ASSERTION]: Missing audible WebAudio cue 0.31",
+  "errors": [],
+  "calls": [
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/340650aa-fba2-444c-9425-32dbd11edcc8/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/d7b6b296-9ecd-43f2-b9db-8dbeeb8146e0/finish",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/340650aa-fba2-444c-9425-32dbd11edcc8/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/a0a0f9e7-509f-4f6c-b29f-5ced80a62e21/finish",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/340650aa-fba2-444c-9425-32dbd11edcc8/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/9185f97a-9c6a-4d95-9df5-3ffb2703e8e9/finish",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/340650aa-fba2-444c-9425-32dbd11edcc8/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/topics/340650aa-fba2-444c-9425-32dbd11edcc8/units",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/6cf42905-d95a-4d31-815b-3055757cc795/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/6cf42905-d95a-4d31-815b-3055757cc795/submissions",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/6cf42905-d95a-4d31-815b-3055757cc795/current-item",
+      "status": 200
+    },
+    {
+      "path": "/api/v1/game-sessions/6cf42905-d95a-4d31-815b-3055757cc795/submissions",
+      "status": 200
+    }
+  ]
+}

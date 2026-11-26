@@ -1,4 +1,5 @@
 import express from 'express';
+import {studentEntry} from './student-entry.js';
 import session from 'express-session';
 import connectPgSimple from 'connect-pg-simple';
 import pg from 'pg';
@@ -339,11 +340,12 @@ export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
   });
   app.use('/api', (_req, _res, next) => next(new ApiError(404, 'NOT_FOUND')));
   app.use('/game', express.static(config.webRoot));
+  app.get(['/practice','/practice/index.html','/practice/knowledge-defense','/practice/knowledge-defense/index.html','/practice/monster-brawl','/practice/monster-brawl/index.html'],(req,res)=>res.redirect(studentEntry(req.query)));
   app.use('/practice/knowledge-defense', express.static(config.defenseRoot));
   app.use('/practice/monster-brawl', express.static(config.brawlRoot));
   app.use('/practice', express.static(config.practiceRoot));
   app.use('/cms',express.static(config.cmsRoot));
-  app.get('/', (_req, res) => res.redirect('/cms/'));
+  app.get('/', (_req, res) => res.redirect('/game/?student=entry'));
   app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
     if (err instanceof ApiError) return res.status(err.status).json({ error: { code: err.code, ...(err.details?{details:err.details}:{}) } });
     if((err as {type?:string})?.type==='entity.too.large')return res.status(413).json({error:{code:'PAYLOAD_TOO_LARGE'}});

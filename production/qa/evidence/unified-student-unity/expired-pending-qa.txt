@@ -1,0 +1,16 @@
+PASS real expired API run, pending login reconciliation does not submit; stored=9
+request completed
+request completed
+student login
+password cleared after submit
+server confirms expired run
+request completed
+student login
+password cleared after submit
+expired pending cleared
+expired results remain read only
+expired answers retained
+request completed
+expired retry shows saved results without resubmission
+request completed
+expired result returns to same set

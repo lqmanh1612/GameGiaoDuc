@@ -1,0 +1,176 @@
+PASS 174 checks
+request completed
+request completed
+native student registration
+request completed
+wrong-role rejected
+password cleared after submit
+request completed
+student login
+password cleared after submit
+request completed
+request completed
+joined classroom retained
+request completed
+one-set class skips duplicate selection
+request completed
+API practice item 0/0
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/1
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/2
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/3
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/4
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/5
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/6
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/7
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/8
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 0/9
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+practice result native
+read-only wrong-answer review
+request completed
+result returns to native set
+request completed
+API practice item 1/0
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/1
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/2
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/3
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/4
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/5
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/6
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/7
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/8
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 1/9
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+practice result native
+request completed
+result returns to native set
+request completed
+API practice item 2/0
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 2/1
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 2/2
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 2/3
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+API practice item 2/4
+practice timer hidden
+request completed
+practice feedback screen
+practice has learning stats
+practice result native
+request completed
+result returns to native set
+request completed
+request completed
+request completed
+request completed
+request completed
+resume next unanswered item
+request completed
+request completed
+arcade embedded 1
+request completed
+arcade returns without browser 1
+request completed
+arcade embedded 2
+request completed
+arcade returns without browser 2
+request completed
+request completed
+profile edits authored instance
+request completed
+logout native login
+request completed
+native recovery generic response
+2026-11-26T09:43:06.2380069Z

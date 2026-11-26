@@ -1,0 +1,415 @@
+{
+  "passed": true,
+  "sounds": [
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.5108125,
+      "state": "running",
+      "firstHz": 587,
+      "peak": 0.310790479183197
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.3250416666666667,
+      "state": "running",
+      "firstHz": 659,
+      "peak": 0.31111598014831543
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.7197916666666667,
+      "state": "running",
+      "firstHz": 523,
+      "peak": 0.3112032115459442
+    },
+    {
+      "duration": 0.3714791666666667,
+      "state": "running",
+      "firstHz": 330,
+      "peak": 0.3108955919742584
+    },
+    {
+      "duration": 0.3714791666666667,
+      "state": "running",
+      "firstHz": 330,
+      "peak": 0.3108955919742584
+    }
+  ],
+  "mutedSuppressed": true,
+  "threeOfficialModes": true
+}

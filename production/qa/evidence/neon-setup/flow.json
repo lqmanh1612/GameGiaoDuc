@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checks": [
+    "teacher-register-login",
+    "CMS-question-create-publish",
+    "Prisma-read-revision",
+    "session-content-persist-after-API-restart",
+    "logout-revokes-session"
+  ],
+  "scope": "Only disposable Neon QA branch; no production fixtures"
+}

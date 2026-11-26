@@ -1,0 +1,2 @@
+PASS: five non-silent unclipped mono clips; authored source and prefab; 2D, no autoplay/loop
+2026-11-26T16:03:04.1800650Z

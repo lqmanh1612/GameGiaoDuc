@@ -11,6 +11,7 @@ namespace GameGiaoDuc.KnowledgeDefense
  {
   public LearningTheme theme; public TextAsset sample; public AuthoredUiLayout authored;
   public Sprite[] mapArt, towerArt, terrainArt;
+  public DefenseFeedback feedback;
   static readonly Color Ink=new Color32(36,63,73,255), Muted=new Color32(99,121,128,255), Indigo=new Color32(8,125,122,255), Frost=new Color32(31,108,151,255), Golden=new Color32(251,222,140,255);
   DefenseContent content;DefenseRun run;
   RectTransform root,map,controls;
@@ -20,8 +21,12 @@ namespace GameGiaoDuc.KnowledgeDefense
   bool[] seenFx=new bool[6]; int selectedMap,selectedDifficulty=1,selectedType,selectedPad=-1;float accumulator;int speed=1;bool paused;
   string buildNotice="";PracticeRunClient practice;bool waiting;int? retryOption;
   static readonly Color[] TowerColors={new Color32(8,125,122,255),new Color32(40,135,200,255),new Color32(180,92,38,255),new Color32(139,82,194,255),new Color32(66,113,78,255),new Color32(209,87,48,255)};
-  void Start()
+  bool initialized;
+  void Start(){initialized=true;InitializeStudentRun();}
+  void OnEnable(){if(initialized){StopAllCoroutines();waiting=false;retryOption=null;InitializeStudentRun();}}
+  void InitializeStudentRun()
   {
+   if(feedback)feedback.ResetRun();
    content=JsonUtility.FromJson<DefenseContent>(sample.text);run=new DefenseRun(content,selectedMap,selectedDifficulty);
    if(!authored)throw new InvalidOperationException("Missing authored defense UI");root=authored.root;authored.BeginPass();DrawShell();
    practice=PracticeRunClient.FromPage("KNOWLEDGE_DEFENSE");if(practice==null)StartOver();else StartCoroutine(LoadPractice(false));
@@ -75,11 +80,12 @@ namespace GameGiaoDuc.KnowledgeDefense
    if(authored.authoring){rt.pivot=new Vector2(0,.5f);rt.anchoredPosition=new Vector2(a.x,-a.y);rt.localRotation=Quaternion.Euler(0,0,-Mathf.Atan2(b.y-a.y,b.x-a.x)*Mathf.Rad2Deg);}
   }
   TextMeshProUGUI Counter(string title,int x,Color color){Panel(title,root,x,26,161,58,color);Label(root,title,x+13,46,65,20,17,Ink,true);return Label(root,"",x+74,41,83,32,24,Ink,true);}
-  void StartOver(){Array.Clear(seenFx,0,seenFx.Length);run=new DefenseRun(content,selectedMap,selectedDifficulty);selectedType=0;selectedPad=-1;accumulator=0;speed=1;paused=false;buildNotice="";Show();}
+  void StartOver(){if(feedback)feedback.ResetRun();Array.Clear(seenFx,0,seenFx.Length);run=new DefenseRun(content,selectedMap,selectedDifficulty);selectedType=0;selectedPad=-1;accumulator=0;speed=1;paused=false;buildNotice="";Show();}
   void Show()
   {
    Debug.Log($"KD_PHASE {run.Phase} wave={run.WaveNumber} coins={run.Coins} health={run.Health} map={run.Map.id} difficulty={run.Difficulty.id}");
    controls=authored.Show(run.Phase.ToString());RefreshMap();
+   if(Application.isPlaying&&feedback)feedback.Sync(run.Map.id,run.Phase,run.Health,paused);
    switch(run.Phase){
     case DefensePhase.Welcome:ShowWelcome();break;
     case DefensePhase.Quiz:case DefensePhase.Feedback:ShowQuestion();break;
@@ -250,16 +256,17 @@ namespace GameGiaoDuc.KnowledgeDefense
   void Update()
   {
    if(run==null)return;
+   if(feedback)feedback.Sync(run.Map.id,run.Phase,run.Health,paused);
    if(run.Phase==DefensePhase.Wave&&!paused)foreach(var fx in effects)if(fx.gameObject.activeSelf)fx.Advance(Mathf.Min(Time.unscaledDeltaTime,.2f)*speed);
    if(run.Phase!=DefensePhase.Wave||paused)return;accumulator+=Mathf.Min(Time.unscaledDeltaTime,.2f)*speed;
-   while(accumulator>=DefenseRun.Step&&run.Phase==DefensePhase.Wave){run.Tick();accumulator-=DefenseRun.Step;foreach(var hit in run.Hits)DrawHit(hit);}
+   while(accumulator>=DefenseRun.Step&&run.Phase==DefensePhase.Wave){int previousHealth=run.Health;run.Tick();accumulator-=DefenseRun.Step;foreach(var hit in run.Hits)DrawHit(hit);if(feedback){feedback.Hurt(previousHealth,run.Health);feedback.AdvanceCombat(DefenseRun.Step);}}
    if(run.Phase!=DefensePhase.Wave){selectedPad=-1;Show();return;}
    healthCounter.text=$"{run.Health}/{run.Difficulty.health}";mapCaption.text=$"{run.Map.label} · Đợt {run.WaveNumber} · Đã xử lý {run.ResolvedEnemies}/{content.waves[run.WaveNumber-1].count}";RefreshEnemies();
   }
   DefenseVfxGraphic Effect(Transform parent,float width,float height)
   {var rect=UiKit.Rect("Projectile / impact template",parent,0,0,width,height);var fx=rect.GetComponent<DefenseVfxGraphic>();if(!fx&&authored.authoring)fx=rect.gameObject.AddComponent<DefenseVfxGraphic>();if(!fx)throw new InvalidOperationException("Missing authored projectile graphic");fx.raycastTarget=false;fx.gameObject.SetActive(false);return fx;}
   void DrawHit(DefenseRun.Hit hit)
-  {foreach(var fx in effects)if(!fx.gameObject.activeSelf){fx.Begin(hit);if(!seenFx[hit.Type]){seenFx[hit.Type]=true;Debug.Log("KD_VFX_FAMILY "+hit.Type);}return;}}
+  {if(feedback)feedback.Shot(hit.Type,content.towers[hit.Type].id,hit.Area);foreach(var fx in effects)if(!fx.gameObject.activeSelf){fx.Begin(hit);if(!seenFx[hit.Type]){seenFx[hit.Type]=true;Debug.Log("KD_VFX_FAMILY "+hit.Type);}return;}}
   void DrawTerrain(Transform parent,DefenseMap data,int mapIndex)
   {
    if(data.terrain==null)return;

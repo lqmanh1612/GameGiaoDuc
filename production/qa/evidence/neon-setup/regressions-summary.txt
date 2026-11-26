@@ -1,0 +1,11 @@
+✔ Manual first-Admin bootstrap neither promotes existing users nor creates a second Admin (3084.1409ms)
+✔ ADR0017 verified email, one-use reset, expiry, concurrency, revocation, generic request and mail failure (19354.5643ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 24258.6545
+NEON_QA_MIGRATION_AND_API_PASS

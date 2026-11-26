@@ -1,0 +1,439 @@
+{
+  "passed": true,
+  "checks": [
+    "legacy-student-portals-enter-Unity",
+    "classic-0-answers-results-return",
+    "classic-1-answers-results-return",
+    "classic-2-answers-results-return",
+    "practice-does-not-award-official-progress",
+    "active-quiz-resume-after-reload"
+  ],
+  "popupCount": 0,
+  "errors": [],
+  "calls": [
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 401,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/login",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/topics",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/classrooms",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/quiz-sets",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/ba8c9fe7-7f61-4786-b92e-b9dc99c556ac",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/quiz-sets",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/6bf9bc62-3a2f-449c-8957-c7054e6211d4",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/quiz-sets",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/55530308-b2af-428d-a03f-15c7d7e6aee5",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/quiz-sets",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/2ff7b638-9831-42d4-8faf-6a09e23cbe47",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/2ff7b638-9831-42d4-8faf-6a09e23cbe47/answers",
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "path": "/api/v1/practice/runs/2ff7b638-9831-42d4-8faf-6a09e23cbe47",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/runs/2ff7b638-9831-42d4-8faf-6a09e23cbe47",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/csrf",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/auth/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/classrooms",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/practice/quiz-sets",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/v1/account",
+      "status": 200,
+      "method": "GET"
+    }
+  ],
+  "buildHashes": [
+    {
+      "file": "Builds/UnifiedStudent20261126/Windows/GameGiaoDuc.exe",
+      "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "eeaf6663ae3c641f96e35da4a1a99265e4c161078f7838e4c92fe59579bcc6c5"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/Windows/GameGiaoDuc_Data/globalgamemanagers",
+      "sha256": "3ffb1ef8f67c9ab92522d74560cb10b92d6c1d1d31361b18a57bbe3e818712b7"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/WebGL/index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/WebGL/Build/WebGL.data",
+      "sha256": "40576bddf2b7bd3a11f20ea59f6666d2d88c011e3a98308bfb8546f8dfaf8097"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/WebGL/Build/WebGL.framework.js",
+      "sha256": "6aa15e78493b0e1bbda4c69ac8b51acba0b116d64e3283af166a7d09c4f2e154"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/WebGL/Build/WebGL.loader.js",
+      "sha256": "cb29290870b5abc189251fc859be4280f4e787afa962c9cbd278d353bf8e693b"
+    },
+    {
+      "file": "Builds/UnifiedStudent20261126/WebGL/Build/WebGL.wasm",
+      "sha256": "b4b5781474a333aa62707954f049d327ac0ffd3a1daf06bff181c736e38112cb"
+    }
+  ]
+}

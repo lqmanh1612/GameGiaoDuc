@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "scope": "Actual browser observations + independent REST history verification",
+  "browserObservations": "webgl-audio-observed.json",
+  "checks": [
+    "six-owl-combat-three-wave-win",
+    "real-health-loss-1HP-pause-mute-death"
+  ],
+  "backgroundLoops": 4,
+  "sfxFingerprints": 11,
+  "errors": [],
+  "officialProgressUntouched": true,
+  "verifiedWinId": "58e9bf9c-be88-4f49-90b2-f11e642c121a",
+  "observedAt": "2026-11-26T17:27:20.655Z",
+  "note": "Browser run passed rendering/audio/health checks; final assertion originally read clientOutcome from run detail, which omits it. Verified correct practice/history endpoint here; main runner corrected."
+}

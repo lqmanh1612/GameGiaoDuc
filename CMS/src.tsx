@@ -6,7 +6,6 @@ import{AdminPanel}from'./AdminPanel';
 import{WorkspaceGuide}from'./RoleAccess';
 import {EntryAccess} from './EntryAccess';
 import {AccountRecovery,takeEmailLink} from './AccountRecovery';
-import {StudentHome} from './StudentHome';
 import {TeacherWorkspace} from './TeacherWorkspace';
 import {ClassroomsPanel} from './ClassroomsPanel';
 import {VisualLessonPreview} from './VisualLessonPreview';
@@ -14,7 +13,7 @@ import {PathMetadata,PathMoveButtons} from './PathDraftControls';
 import {MySetsPanel} from './MySetsPanel';
 import {confirmQuizSetRemoval,quizSetRemovedNotice} from './quizSetRemoval';
 import {CurriculumWorkspace} from './CurriculumWorkspace';
-import {studentLoginDestination} from './studentLoginDestination';
+import {studentLoginDestination,legacyStudentDestination,studentGameDestination} from './studentLoginDestination';
 import {requestedLoginPortal,portalMismatchMessage} from './loginPortal';
 type Content={topics:any[];questions:any[];quizSets:any[]};
 const tfOptions=[{id:'true',text:'Đúng'},{id:'false',text:'Sai'}];
@@ -69,7 +68,8 @@ function App(){
   setNotice('Đã thêm câu hỏi vào Quiz Set nháp. Bản đang phát hành chưa thay đổi.');
  }
 
- const studentPage=accessRoute==='#student/settings'||accessRoute==='#student/history';
+ const legacyStudent=legacyStudentDestination(location.search,accessRoute);
+ useEffect(()=>{if(legacyStudent&&!emailLink)location.replace(legacyStudent);},[legacyStudent,emailLink]);
  const portal=requestedLoginPortal(location.search,accessRoute);
  const portalMismatch=!!user&&!!portal&&portal!==user.role;
  useEffect(()=>{
@@ -78,11 +78,10 @@ function App(){
   return()=>{current=false;};
  },[user?.id,portalMismatch]);
  useEffect(()=>{if(user?.role==='STUDENT'&&!portalMismatch&&!emailLink&&accessRoute!=='#forgot'){
-  if(!studentPage){location.replace(studentLoginDestination(location.search));return;}
-  document.title=accessRoute==='#student/history'?'Tri thức · Lịch sử luyện tập':'Tri thức · Tài khoản học sinh';
- }},[user?.id,accessRoute,emailLink,studentPage,portalMismatch]);
+  location.replace(accessRoute==='#student/settings'?studentGameDestination('','settings'):accessRoute==='#student/history'?studentGameDestination('','history'):studentLoginDestination(location.search));
+ }},[user?.id,accessRoute,emailLink,portalMismatch]);
  if(emailLink||accessRoute==='#forgot')return <AccountRecovery key={emailLink?.token||accessRoute} api={api} link={emailLink} completed={()=>{setUser(null);csrf.current='';resetEditors();}}/>;
- if(user?.role==='STUDENT'&&!portalMismatch)return studentPage?<StudentHome updated={setUser} passwordChanged={()=>{setUser(null);csrf.current='';setNotice('Đã đổi mật khẩu. Hãy đăng nhập lại.');location.hash='login/student';}} api={api} name={user.displayName} busy={busy} error={error} logout={()=>void run(async()=>{await api('/auth/logout',{});setUser(null);setData({topics:[],questions:[],quizSets:[]});resetEditors();csrf.current='';history.replaceState(null,'','/cms/#login/student');setAccessRoute('#login/student');})}/>:<p role="status">Đang mở trang học…</p>;
+ if(legacyStudent||user?.role==='STUDENT'&&!portalMismatch)return <p role="status">Đang mở ứng dụng học sinh Unity…</p>;
  if(!user||portalMismatch)return <EntryAccess busy={busy} error={error||(portalMismatch?portalMismatchMessage:'')} notice={notice} username={username} setUsername={setUsername}
   login={(password,portal)=>run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;const r=await api('/auth/login',{username:username.trim(),password,portal});csrf.current=r.csrfToken;resetEditors();setUser(r.user);})}
   register={async body=>{let success=false;await run(async()=>{csrf.current=(await api('/auth/csrf')).csrfToken;const created=await api('/auth/register',body);setUsername(body.username);setNotice('Đã tạo tài khoản. Đăng nhập để bắt đầu.'+(created.emailVerificationSent===true?' Hãy kiểm tra thư để xác minh email.':created.emailVerificationSent===false?' Chưa gửi được thư xác minh; bổ sung email trong Settings sau.':''));success=true;});return success;}}/>;

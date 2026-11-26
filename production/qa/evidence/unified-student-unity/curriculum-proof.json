@@ -1,0 +1,60 @@
+{
+  "passed": true,
+  "results": [
+    {
+      "sessionId": "0a50addd-3aaa-4e46-b9b4-27a216afe00c",
+      "levelId": "b7b439db-0438-41aa-9317-d3e20a8088e5",
+      "score": 1813,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED"
+    },
+    {
+      "sessionId": "ad56a3bf-b901-4808-98c3-4a23ea178183",
+      "levelId": "548079c9-8ed1-4a74-865b-e9b318987cf9",
+      "score": 1812,
+      "correctUnits": 10,
+      "totalUnits": 10,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED"
+    },
+    {
+      "sessionId": "f8b10688-b493-4090-9d4a-059ce9fa8516",
+      "levelId": "6880f08b-5cf7-4108-9a27-5fc501f8dd8f",
+      "score": 2463,
+      "correctUnits": 15,
+      "totalUnits": 15,
+      "accuracy": 100,
+      "stars": 3,
+      "status": "COMPLETED"
+    }
+  ],
+  "milestones": [
+    {
+      "mode": 0,
+      "sequence": 3
+    },
+    {
+      "mode": 0,
+      "sequence": 5
+    },
+    {
+      "mode": 1,
+      "sequence": 3
+    },
+    {
+      "mode": 1,
+      "sequence": 5
+    },
+    {
+      "mode": 2,
+      "sequence": 3
+    }
+  ],
+  "sequentialUnlock": true,
+  "latestOwlUi": true,
+  "errors": []
+}

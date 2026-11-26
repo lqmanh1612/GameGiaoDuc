@@ -1,0 +1,35 @@
+✔ ADR0014 own profile, role restrictions, password concurrency, all-session revocation and rate limiting (11193.681ms)
+✔ Admin policy, scoped real 3-learner/3-mode reports, moderation and preserved history (233396.6515ms)
+✖ Manual first-Admin bootstrap neither promotes existing users nor creates a second Admin (2238.8089ms)
+✔ ADR-0011 registers immediate teachers and scopes lessons to active class members (67870.7731ms)
+✔ CMS Teacher content chain, ownership, draft isolation, immutable sessions and optimistic publish (60052.6343ms)
+✖ ADR0017 verified email, one-use reset, expiry, concurrency, revocation, generic request and mail failure (12775.402ms)
+✔ ADR0016 production cookie requires approved loopback TLS proxy and keeps CSRF/Origin checks (1932.6111ms)
+✔ PostgreSQL: auth, private snapshots, concurrent replay, deadline, finish, restart persistence (28668.0622ms)
+✔ GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinned revisions and auth expiry (71202.9438ms)
+✔ Login portals: 3x3 roles, anonymous/session preservation, validation and auth guards (8904.8608ms)
+✔ Matching grace exact boundaries, per-pair points and perfect-board streak (14.1665ms)
+✔ Matching immutable opaque session IDs, canonical replay and malformed board/pairs (1.8773ms)
+✔ Matching CMS validation, opaque snapshots, weighted accuracy, grace, replay and complete-body receipt (68060.5962ms)
+✔ real HTTP recovery: before-write 500, lost create response, submission timeout, lost finish response (18150.1142ms)
+✔ Practice insights weight matching pairs, require five completed samples and separate incomplete attempts (2.1075ms)
+✔ Editor catches blank and Unicode duplicate answers, missing correct key and ambiguous matching (1.5895ms)
+✔ ADR0015 durable five-mode practice, concurrency, restart, scoped reports and untouched official progress (76282.4339ms)
+✔ a single question supplies all required arcade prompts without mutating the source (3.6295ms)
+✔ question cycles exhaust the set before repeats and avoid adjacent repeats (2.0224ms)
+✔ server formula: time floor, clamping, combo cap, wrong reset (3.1864ms)
+✔ stars use accuracy including blanks, independent of points (0.495ms)
+✔ legacy practice URLs retain only valid IDs in the unified Unity application (2.868ms)
+✔ student entry/settings/history move to Unity while Teacher/Admin portals stay web (0.7173ms)
+✔ True/False mixed publication, per-mode count, boolean input, replay, timeout and mode-revision isolation (82146.4444ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 22
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 756444.6848
+✖ failing tests:
+✖ Manual first-Admin bootstrap neither promotes existing users nor creates a second Admin (2238.8089ms)
+✖ ADR0017 verified email, one-use reset, expiry, concurrency, revocation, generic request and mail failure (12775.402ms)

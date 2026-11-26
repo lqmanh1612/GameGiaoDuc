@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-26T14:30:06.7667781Z",
+  "platforms": [
+    {
+      "platform": "WebGL",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\UnifiedStudent20261126\\WebGL",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-incoming-unified-20261126-212954",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-before-unified-20261126-212954",
+      "promoted": true,
+      "archived": true
+    },
+    {
+      "platform": "Windows",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\UnifiedStudent20261126\\Windows",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-incoming-unified-20261126-212954",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-before-unified-20261126-212954",
+      "promoted": true,
+      "archived": true
+    }
+  ],
+  "verifiedFiles": 197,
+  "oldPlayersPreserved": true
+}

@@ -1,0 +1,53 @@
+{
+  "observedAt": "2026-11-26T10:12:38.464Z",
+  "runs": [
+    {
+      "id": "6fa792f6-22ba-49f0-8c5f-0d9435ef9226",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    },
+    {
+      "id": "22c12943-1388-4f0d-acbc-5938993908cf",
+      "mode": "MATCHING_PAIRS",
+      "status": "ANSWERED",
+      "answers": 5,
+      "correct": 15
+    },
+    {
+      "id": "89bb1b3e-942f-4788-8b25-a531765bcc26",
+      "mode": "TRUE_FALSE",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 10
+    },
+    {
+      "id": "4853656b-100b-4e30-a18f-7351789ca8ff",
+      "mode": "CLASSIC_QUIZ",
+      "status": "ANSWERED",
+      "answers": 10,
+      "correct": 9
+    }
+  ],
+  "official": [
+    {
+      "id": "c142d024-59dc-4740-b933-109de0ac6ac6",
+      "status": "COMPLETED",
+      "totalScore": 1813,
+      "earnedStars": 3
+    },
+    {
+      "id": "bf34ce12-ddae-45e1-bf71-e118e5344bdd",
+      "status": "COMPLETED",
+      "totalScore": 1814,
+      "earnedStars": 3
+    },
+    {
+      "id": "6c6433c4-fe50-47e4-86ab-956d4d0b6d5f",
+      "status": "COMPLETED",
+      "totalScore": 2472,
+      "earnedStars": 3
+    }
+  ]
+}

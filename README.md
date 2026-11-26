@@ -1,8 +1,25 @@
 # GameGiaoDuc — tri thức.
 
 Game học tập single-player với **Unity Windows/WebGL**, REST API và Web CMS.
+
+Kết nối Neon thử nghiệm: xem [hướng dẫn](deployment/neon/README.md) và
+[bằng chứng kiểm thử](production/qa/evidence/neon-setup/report.md).
+Tại thư mục gốc, `npm run build` kiểm tra Backend/CMS; `npm start` chạy profile
+Neon riêng ở cổng3102. Đây chưa phải bản ứng dụng đã công bố trên Internet.
+
+Bản học sinh Unity thống nhất đã được build và kiểm thử trên Windows/WebGL
+ngày 26/11/2026, đang phục vụ tại `/game/`. Xem
+[báo cáo kiểm chứng](production/qa/evidence/unified-student-unity/report.md)
+để biết phạm vi, bằng chứng và giới hạn còn lại.
 Giáo viên/Admin xuất bản nội dung trên CMS; game tải câu hỏi từ API, lưu kết quả
 và tiến độ trong PostgreSQL. Thay câu hỏi không cần build lại Unity.
+
+**Toàn bộ luồng học sinh dùng chung source Unity trên Windows và WebGL:**
+trang vào, đăng ký/đăng nhập, giáo trình, lớp/bộ, năm chế độ luyện tập, kết quả,
+ôn câu sai, tiếp tục lượt, lịch sử và tài khoản. CMS giáo viên/Admin giữ trên web.
+UI dùng bản mới nhất: tri thức., cú đồng hành, thẻ trò có ảnh và các map/cú phòng thủ.
+Quyết định và bằng chứng: [ADR0021](docs/architecture/adr-0021-unified-student-unity.md),
+[Story020](production/epics/learning-path-v2/story-020-unified-student-unity.md).
 
 ## Chức năng hiện có
 
@@ -146,8 +163,6 @@ GameGiaoDuc/
   Builds/
     ReleaseWebGL/index.html
     ReleaseWindows/GameGiaoDuc.exe
-    KnowledgeDefenseWebGL/index.html
-    MonsterBrawlWebGL/index.html
 ```
 
 Sau khi cài dependency và build CMS ở mục 2, có thể dùng script thay hai
@@ -165,9 +180,11 @@ tiến trình của dự án, không kill toàn bộ Node/PostgreSQL trên máy.
 
 | Địa chỉ hoặc file | Công dụng |
 | --- | --- |
-| [Trang vào](http://localhost:3100/cms/#home) | Chọn khu học sinh, giáo viên hoặc Admin |
-| [Unity WebGL](http://localhost:3100/game/) | Giáo trình chính thức |
-| [Chơi tự chọn](http://localhost:3100/practice/) | Bộ của lớp và minigame |
+| [Trang vào](http://localhost:3100/game/?student=entry) | Trang vào trong Unity, liên kết CMS cho giáo viên/Admin |
+| [Unity WebGL](http://localhost:3100/game/) | Toàn bộ ứng dụng học sinh |
+| [Lớp của tôi](http://localhost:3100/game/?student=classes) | Bộ của lớp và minigame trong cùng Unity |
+| [CMS giáo viên](http://localhost:3100/cms/#login/teacher) | My Sets, lớp, History, Settings |
+| [CMS Admin](http://localhost:3100/cms/#login/admin) | Quản trị tài khoản, nội dung và báo cáo |
 | `Builds/ReleaseWindows/GameGiaoDuc.exe` | Game Windows sau build/giải nén gói players |
 | `http://localhost:3100/api/v1` | REST API, không phải giao diện người dùng |
 
@@ -213,15 +230,21 @@ trường/nguồn WebGL. Script phát hiện cổng 3100 đang phục vụ `inde
 Nháp chưa publish không hiện cho học sinh. Revision mới không sửa lượt đang
 chơi/lịch sử cũ. **Xóa bộ** là archive, chặn lượt mới và giữ revision/kết quả.
 Cùng tài khoản, cùng server thì Windows/WebGL đọc cùng dữ liệu đã lưu.
-Windows/Editor và trình duyệt giữ cookie riêng nên có thể cần đăng nhập web
-một lần khi chuyển sang chức năng web; không truyền token qua URL.
+Windows/Editor và trình duyệt giữ cookie riêng nên đăng nhập một lần trên từng
+nền tảng. Luồng học sinh trong Windows không mở trình duyệt để chơi/lịch sử/
+tài khoản; chỉ nút dành cho giáo viên/Admin mở CMS. Không truyền token qua URL.
+Email khôi phục vẫn cần SMTP thật; trong Unity có thể dán liên kết từ thư vào
+màn xác minh/đặt lại. Kết quả đã lưu đồng bộ; trạng thái chiến đấu arcade chưa lưu.
 
 ## 6. Mở và chỉnh sửa trong Unity
 
 Unity Hub → Add project từ thư mục source → mở bằng **6000.3.12f1** → chờ import
 và compile → mở `Assets/_Game/Scenes/LearningPath.unity`. Chạy backend trước Play.
-Scene arcade là `KnowledgeDefensePrototype.unity` và `MonsterBrawlPrototype.unity`;
-mở riêng có thể dùng nội dung mẫu, còn vào từ lớp dùng câu hỏi API của giáo viên.
+Trong Hierarchy của scene chính, chỉnh các root `Student Knowledge Defense`,
+`Student Monster Brawl` và các màn `student-*` dưới Canvas/Body. Prefab các màn
+mới ở `Assets/_Game/Prefabs/UI/Student`; giao diện bài học/cú vẫn ở UI/Screens.
+Hai scene `KnowledgeDefensePrototype.unity`/`MonsterBrawlPrototype.unity` giữ
+để thử độc lập với nội dung mẫu; sửa chúng không tự cập nhật bản game chính.
 
 UI author trong scene/prefab, chỉnh ở Hierarchy/Inspector trước Play; không lưu
 layout đang chỉnh trong Play. Xem [sửa prefab](docs/ui-prefab-editing.md),
@@ -279,10 +302,11 @@ function Invoke-ProjectUnityBuild([string]$BuildMethod, [string]$LogName) {
 
 # Chờ từng build hoàn tất, không mở hai Editor cùng project.
 Invoke-ProjectUnityBuild 'ProductionBuild.Batch' 'production-build.log'
-Invoke-ProjectUnityBuild 'PracticeWebGlBuild.Build' 'practice-build.log'
 ```
 
-Output là bốn thư mục `Builds` ở mục 4. Các entrypoint dùng `BuildOptions.None`,
+Output là hai thư mục `Builds/ReleaseWindows` và `Builds/ReleaseWebGL`. Cả hai
+dùng cùng scene `Assets/_Game/Scenes/LearningPath.unity`, bao gồm các arcade.
+Các entrypoint dùng `BuildOptions.None`,
 không phải Development Build có QA hooks. Lệnh thay output release đã có;
 giữ bản cũ riêng nếu cần rollback. Không chạy authoring lại prefab chỉ để build.
 
@@ -303,7 +327,7 @@ powershell -File scripts/package-players.ps1 -WindowsBuild ReleaseWindows
 
 ZIP và manifest SHA256 ở `production/releases`, không commit Git.
 `package-players.ps1` hiện kiểm tra junction ổ D của **máy gốc**, chưa portable
-cho mọi máy. Mặc định ghim `RolePortals20261125/Windows`, không chọn theo ngày sửa
+cho mọi máy. Mặc định ghim `UnifiedStudent20261126/Windows`, không chọn theo ngày sửa
 thư mục. Vừa build bằng lệnh trên thì truyền `-WindowsBuild ReleaseWindows`.
 
 ## 8. Kiểm thử

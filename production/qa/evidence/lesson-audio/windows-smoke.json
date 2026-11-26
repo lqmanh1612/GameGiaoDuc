@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-26T16:18:51.4364836Z",
+  "scope": "Native Windows startup smoke only",
+  "windowTitle": "GameGiaoDuc",
+  "source": "Builds/LessonAudio20261126/Windows/GameGiaoDuc.exe",
+  "screenshot": "windows-boot.png",
+  "physicalAudioListeningVerified": false,
+  "note": "Five-cue routing is verified in shared-source Play Mode; native speaker listening remains manual."
+}

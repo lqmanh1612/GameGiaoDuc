@@ -1,0 +1,68 @@
+Prisma schema loaded from prisma\schema.prisma
+Datasource "db": PostgreSQL database "gameduc_tests_f48d889ac1f74b22a6933dbd6d7a655a", schema "public" at "127.0.0.1:55432"
+
+7 migrations found in prisma/migrations
+
+Applying migration `202610280001_vertical_slice`
+Applying migration `202610280002_learning_path`
+Applying migration `202610300003_cms_drafts`
+Applying migration `202611150004_registration_and_classrooms`
+Applying migration `202611160005_cms_path_drafts`
+Applying migration `202611220006_practice_history`
+Applying migration `202611220007_email_recovery`
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 202610280001_vertical_slice/
+    └─ migration.sql
+  └─ 202610280002_learning_path/
+    └─ migration.sql
+  └─ 202610300003_cms_drafts/
+    └─ migration.sql
+  └─ 202611150004_registration_and_classrooms/
+    └─ migration.sql
+  └─ 202611160005_cms_path_drafts/
+    └─ migration.sql
+  └─ 202611220006_practice_history/
+    └─ migration.sql
+  └─ 202611220007_email_recovery/
+    └─ migration.sql
+      
+All migrations have been successfully applied.
+Published demo content and account seeded. Existing revisions/results left unchanged.
+Learning Path: one complete Classic level (10 questions), pinned revisions; prior results untouched.
+✔ ADR0014 own profile, role restrictions, password concurrency, all-session revocation and rate limiting (5265.6982ms)
+✔ Admin policy, scoped real 3-learner/3-mode reports, moderation and preserved history (5388.1852ms)
+✔ Manual first-Admin bootstrap neither promotes existing users nor creates a second Admin (1144.5066ms)
+✔ ADR-0011 registers immediate teachers and scopes lessons to active class members (4795.5981ms)
+✔ CMS Teacher content chain, ownership, draft isolation, immutable sessions and optimistic publish (1861.8386ms)
+EMAIL_DELIVERY_FAILED
+✔ ADR0017 verified email, one-use reset, expiry, concurrency, revocation, generic request and mail failure (6607.8408ms)
+✔ ADR0016 production cookie requires approved loopback TLS proxy and keeps CSRF/Origin checks (253.0845ms)
+✔ PostgreSQL: auth, private snapshots, concurrent replay, deadline, finish, restart persistence (1152.2064ms)
+✔ GDD v2: 5/10 fails, 6/10 unlocks across Unit, replay preserves best, pinned revisions and auth expiry (1905.4242ms)
+✔ Login portals: 3x3 roles, anonymous/session preservation, validation and auth guards (473.4032ms)
+✔ Matching grace exact boundaries, per-pair points and perfect-board streak (50.2242ms)
+✔ Matching immutable opaque session IDs, canonical replay and malformed board/pairs (3.3209ms)
+✔ Matching CMS validation, opaque snapshots, weighted accuracy, grace, replay and complete-body receipt (4234.6351ms)
+✔ real HTTP recovery: before-write 500, lost create response, submission timeout, lost finish response (887.1016ms)
+✔ Practice insights weight matching pairs, require five completed samples and separate incomplete attempts (2.0564ms)
+✔ Editor catches blank and Unicode duplicate answers, missing correct key and ambiguous matching (1.7378ms)
+✔ ADR0015 durable five-mode practice, concurrency, restart, scoped reports and untouched official progress (3960.0718ms)
+✔ a single question supplies all required arcade prompts without mutating the source (1.8907ms)
+✔ question cycles exhaust the set before repeats and avoid adjacent repeats (1.2285ms)
+✔ server formula: time floor, clamping, combo cap, wrong reset (2.5738ms)
+✔ stars use accuracy including blanks, independent of points (0.4604ms)
+✔ legacy practice URLs retain only valid IDs in the unified Unity application (2.4166ms)
+✔ student entry/settings/history move to Unity while Teacher/Admin portals stay web (0.4316ms)
+✔ True/False mixed publication, per-mode count, boolean input, replay, timeout and mode-revision isolation (2569.9077ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 51515.5962
+ISOLATED_TEST_DATABASE_REMOVED

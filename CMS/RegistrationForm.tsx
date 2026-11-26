@@ -29,7 +29,7 @@ export function RegistrationForm({ initialRole, busy, submit }: {
     <p>Giáo viên có thể dùng CMS ngay sau khi đăng nhập. Học sinh đăng nhập trong game.</p>
     {error && <p role="alert" className="error">{error}</p>}
     <fieldset disabled={busy}>
-      <label>Vai trò đăng ký<select value={role} onChange={event => setRole(event.target.value as Role)}>
+      <label>Vai trò đăng ký<select value={role} onChange={event => {if(event.target.value==='STUDENT'){location.assign('/game/?student=register');return;}setRole('TEACHER');}}>
         <option value="STUDENT">Học sinh</option><option value="TEACHER">Giáo viên</option>
       </select></label>
       <label>Tên hiển thị<input required maxLength={160} autoComplete="nickname" value={displayName} onChange={event => setDisplayName(event.target.value)}/></label>

@@ -8,7 +8,7 @@ import {config} from '../src/config.js';
 import {requestedLoginPortal} from '../../CMS/loginPortal.js';
 
 test('Login portals: 3x3 roles, anonymous/session preservation, validation and auth guards',async()=>{
- assert.match(new URL(config.databaseUrl).pathname,/^\/gameduc_adr0011_ui_[a-f0-9]{32}$/,'Disposable QA DB required');
+ assert.match(new URL(config.databaseUrl).pathname,/^\/gameduc_(?:adr0011_ui|tests)_[a-f0-9]{32}$/,'Disposable QA DB required');
  const db=new PrismaClient(),service=createApp(db),server=service.app.listen(0,'127.0.0.1');await new Promise<void>(r=>server.once('listening',r));
  const origin='http://127.0.0.1:'+(server.address() as {port:number}).port+'/api/v1',password=randomUUID();const users:any[]=[];
  function client(){let cookie='',csrf='';const request=async(route:string,body?:unknown,override?:string)=>{const r=await fetch(origin+route,{method:body===undefined?'GET':'POST',headers:{Cookie:cookie,'Content-Type':'application/json','X-CSRF-Token':override??csrf},body:body===undefined?undefined:JSON.stringify(body)});for(const c of r.headers.getSetCookie())cookie=c.split(';')[0];const data=await r.json() as any;if(data.csrfToken)csrf=data.csrfToken;return {status:r.status,data,cookie,csrf};};return request;}

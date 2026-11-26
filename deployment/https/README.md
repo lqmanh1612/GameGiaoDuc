@@ -23,8 +23,10 @@ Giữ source trong thư mục release `/srv/gamegiaoduc/releases/<release>`, li�
 Builds cùng cấp. Builds trên server là thư mục thực, không cần junction ổ D:
 
 - `Builds/ReleaseWebGL/index.html` (main player không có Development/QA hooks)
-- `Builds/KnowledgeDefenseWebGL/index.html`
-- `Builds/MonsterBrawlWebGL/index.html`
+
+Từ ADR0021, main player chứa toàn bộ luồng học sinh và cả hai arcade. Không cần
+hai bản arcade WebGL riêng; các URL `/practice/` cũ chuyển về `/game/`. CMS giáo
+viên/Admin vẫn là React ở `/cms/`, dùng chung API/database.
 
 Trong Backend, chạy `npm ci` và `npm run generate` bằng lockfile. Trong CMS chạy
 `npm ci` và `npm run build`. Có thể chuyển bộ WebGL đã build/kiểm tra từ máy Unity;
@@ -33,8 +35,8 @@ Linux; generate client trên hệ điều hành đích. Không đưa Library, .r
 database phát triển vào gói production.
 
 Trên máy Unity, `ProductionBuild.Batch` tạo main WebGL và Windows với
-BuildOptions.None ở Builds/ReleaseWebGL và Builds/ReleaseWindows. Hai trò arcade
-đã dùng BuildOptions.None. GAME_WEB_ROOT trong api.env chỉ tới ReleaseWebGL;
+BuildOptions.None ở Builds/ReleaseWebGL và Builds/ReleaseWindows. GAME_WEB_ROOT
+trong api.env chỉ tới ReleaseWebGL;
 không công bố main Development player có biểu mẫu QA bên dưới canvas.
 
 ## Cấu hình và khởi động

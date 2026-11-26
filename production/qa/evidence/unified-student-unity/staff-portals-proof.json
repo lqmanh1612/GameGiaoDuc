@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "teacher-CMS-real-UI-and-wrong-portal-preserves-session",
+    "admin-CMS-real-UI-and-wrong-portal-preserves-session",
+    "legacy-practice-server-redirect"
+  ]
+}

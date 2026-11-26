@@ -6,6 +6,7 @@
 *.csproj
 *.sln
 /Backend/node_modules/
+/node_modules/
 /CMS/node_modules/
 /CMS/dist/
 /Backend/dist/
@@ -31,6 +32,19 @@ production/releases/
 /production/qa/evidence/**/backups/
 /production/qa/evidence/**/*-pid.txt
 
+# Preserve new Editor recovery/camera captures locally, outside delivery source.
+/Assets/_Recovery/
+/Assets/Screenshots/
+/Assets/Screenshots.meta
+/production/qa/evidence/unified-student-unity/qa.started-*
+/production/qa/evidence/unified-student-unity/qa.failed-*
+/production/qa/evidence/unified-student-unity/expired.started-*
+/production/qa/evidence/owl-lesson-ui/batch-exit.completed-*
+/production/qa/evidence/owl-lesson-ui/batch-exit.request.cancelled-unified-*
+
 # Word authoring/render intermediates are local; retain the final report.
 /production/reports/product-design-20261126/*
 !/production/reports/product-design-20261126/Thiết kế sản phẩm.docx
+.neon
+node_modules/
+.env.local

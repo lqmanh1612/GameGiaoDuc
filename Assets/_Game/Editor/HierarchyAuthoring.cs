@@ -180,7 +180,7 @@ public static class HierarchyAuthoring
  {
   Check(Application.isPlaying,"Enter Play first.");var view=UnityEngine.Object.FindFirstObjectByType<LearningPathView>();Check(view,"Open LearningPath.");
   var controller=view.GetComponent<LearningPathController>();controller.StopAllCoroutines();controller.enabled=false;
-  var bindings=view.GetComponent<LearningSceneScreens>();Check(bindings.bindings.Count==(view.ui.home?16:15)+(view.ui.milestone?1:0),"Unexpected screen/modal binding count.");
+  var bindings=view.GetComponent<LearningSceneScreens>();Check(bindings.bindings.Count(b=>!b.key.StartsWith("student-"))==(view.ui.home?16:15)+(view.ui.milestone?1:0),"Unexpected screen/modal binding count.");
   var originals=bindings.bindings.Select(b=>b.instance.GetInstanceID()).ToArray();
   view.Login("http://localhost:3100/api/v1",(a,b,c)=>{});view.Login("http://localhost:3100/api/v1",(a,b,c)=>{});
   view.Topics(new TopicsDto{topics=new[]{new TopicDto{id="preview",title="Preview topic"}}},t=>{},()=>{},()=>{},()=>{});

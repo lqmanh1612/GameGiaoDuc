@@ -12,7 +12,7 @@ const copy = {
 function readRoute() {
  const query = new URLSearchParams(location.search);
  const [page, option] = location.hash.slice(1).split('/');
- const role = (page==='student'?'student':['student','teacher','admin'].includes(option) ? option : query.get('portal') ?? query.get('register') ?? 'student') as Role;
+ const role = (page==='student'?'student':['student','teacher','admin'].includes(option) ? option : query.get('portal') ?? query.get('register') ?? 'teacher') as Role;
  return {role: Object.hasOwn(copy,role) ? role : 'student' as Role,
   page: page === 'home' ? 'home' : page?.startsWith('register') || page === 'cms-register' || query.has('register') && !page ? 'register' : 'login'};
 }

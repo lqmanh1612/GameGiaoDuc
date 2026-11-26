@@ -1,8 +1,10 @@
 # Chỉnh giao diện Unity trong Hierarchy
 
-Các scene đang dùng: Assets/_Game/Scenes/LearningPath.unity,
-KnowledgeDefensePrototype.unity, MonsterBrawlPrototype.unity.
-Mở từng scene để chỉnh, không cần Play để thấy cấu trúc giao diện.
+Scene phát hành thống nhất: `Assets/_Game/Scenes/LearningPath.unity`.
+Các màn `student-*` dưới Canvas/Body và hai root `Student Knowledge Defense`,
+`Student Monster Brawl` đều thấy được trước Play (có thể đang inactive).
+Các scene Prototype chỉ còn dành cho thử độc lập với nội dung mẫu; chỉnh chúng
+không tự cập nhật scene chính. CMS giáo viên/Admin vẫn ở source web riêng.
 
 ## Learning Path
 
