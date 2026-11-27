@@ -1,0 +1,2 @@
+PASS authored settings across three scenes; existing clip assignments preserved; three sliders + mute + motion + close; high sorting canvas; highlight controls
+2026-11-27T13:48:12.7257608Z

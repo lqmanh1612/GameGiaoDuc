@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-27T14:02:47.188Z",
+  "health": 200,
+  "checks": [
+    {
+      "file": "index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5",
+      "status": 200
+    },
+    {
+      "file": "Build/WebGL.data",
+      "sha256": "ea940f34807a6dfc8814c9b3421f33b752fabd8e8a140c327f4c6987b6cea861",
+      "status": 200
+    },
+    {
+      "file": "Build/WebGL.wasm",
+      "sha256": "2ad2cf89ec8e7f2069d207c58337d811b7a6c4f457a97865fd72d5398906790d",
+      "status": 200
+    }
+  ]
+}

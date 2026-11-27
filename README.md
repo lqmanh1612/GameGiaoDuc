@@ -1,100 +1,84 @@
-# GameGiaoDuc — tri thức.
+# GameGiaoDuc — Hướng dẫn cài đặt và vận hành
 
-Game học tập single-player với **Unity Windows/WebGL**, REST API và Web CMS.
+Game học tập dành cho học sinh, với ứng dụng **Windows/WebGL** và **Web CMS**
+dành cho giáo viên, quản trị viên. Game tải câu hỏi từ REST API; tài khoản,
+nội dung, kết quả và tiến độ được lưu trong PostgreSQL.
 
-Kết nối Neon thử nghiệm: xem [hướng dẫn](deployment/neon/README.md) và
-[bằng chứng kiểm thử](production/qa/evidence/neon-setup/report.md).
-Tại thư mục gốc, `npm run build` kiểm tra Backend/CMS; `npm start` chạy profile
-Neon riêng ở cổng3102. Đây chưa phải bản ứng dụng đã công bố trên Internet.
+## 1. Thành phần bàn giao
 
-Bản học sinh Unity thống nhất đã được build và kiểm thử trên Windows/WebGL
-ngày 26/11/2026, đang phục vụ tại `/game/`. Xem
-[báo cáo kiểm chứng](production/qa/evidence/unified-student-unity/report.md)
-để biết phạm vi, bằng chứng và giới hạn còn lại.
-Giáo viên/Admin xuất bản nội dung trên CMS; game tải câu hỏi từ API, lưu kết quả
-và tiến độ trong PostgreSQL. Thay câu hỏi không cần build lại Unity.
+| Thành phần | Nội dung |
+| --- | --- |
+| Source code Git | Unity project, Backend, CMS, schema và migration |
+| Bản Windows | Toàn bộ thư mục `ReleaseWindows`, gồm `.exe` và các tệp đi kèm |
+| Bản WebGL | Toàn bộ thư mục `ReleaseWebGL`, gồm `index.html`, `Build`, `TemplateData` |
+| Tài liệu kỹ thuật | [Kiến trúc](docs/architecture/architecture.md), [ERD](docs/architecture/learning-path-data.md), [REST API](docs/architecture/openapi-learning-path.yaml) |
 
-**Toàn bộ luồng học sinh dùng chung source Unity trên Windows và WebGL:**
-trang vào, đăng ký/đăng nhập, giáo trình, lớp/bộ, năm chế độ luyện tập, kết quả,
-ôn câu sai, tiếp tục lượt, lịch sử và tài khoản. CMS giáo viên/Admin giữ trên web.
-UI dùng bản mới nhất: tri thức., cú đồng hành, thẻ trò có ảnh và các map/cú phòng thủ.
-Quyết định và bằng chứng: [ADR0021](docs/architecture/adr-0021-unified-student-unity.md),
-[Story020](production/epics/learning-path-v2/story-020-unified-student-unity.md).
+Bản build được bàn giao riêng với source Git. Không tách riêng `GameGiaoDuc.exe`
+khỏi `GameGiaoDuc_Data`, `UnityPlayer.dll`, `MonoBleedingEdge` và các tệp đi kèm.
+Source Git không bao gồm database đang sử dụng, cấu hình bí mật, `node_modules`,
+cache Unity hoặc thư mục build. Dữ liệu nội dung đã soạn cần chuyển bằng backup
+và restore database riêng; clone Git không tự chuyển dữ liệu đó.
 
-## Chức năng hiện có
+## 2. Chọn cách sử dụng
 
-- **Giáo trình:** Chủ đề → Chương → Bài học; Classic Quiz, Đúng/Sai, Ghép cặp;
-  mở khóa tuần tự, điểm/sao và lịch sử do server xác nhận.
-- **Lớp học:** giáo viên tạo lớp, chia sẻ mã và bộ câu hỏi; học sinh gia nhập một
-  lần, chọn bộ và tự chọn minigame để luyện tập.
-- **Chơi tự chọn:** ba nhóm có ảnh đại diện: Classic (Trắc nghiệm, Đúng/Sai,
-  Ghép cặp), Knowledge Defense và Monster Brawl. Hai trò hành động có thể xáo
-  và lặp câu khi bộ có ít câu trắc nghiệm.
-- **Knowledge Defense:** ba map, ba độ khó, sáu cú phòng thủ, nâng cấp, bán,
-  ưu tiên mục tiêu và hiệu ứng đạn.
-- **CMS giáo viên:** My Sets để soạn/chỉnh sửa/chia sẻ bộ, History để xem kết quả
-  và câu cần ôn, Settings để quản lý tài khoản; có quản lý lớp.
-- **CMS Admin:** tài khoản/quyền/trạng thái, giáo trình, nội dung và dashboard;
-  editor giáo trình dùng chung cách soạn đơn giản với giáo viên.
-- **Tài khoản và UI:** học sinh/giáo viên tự đăng ký, đăng nhập đúng khu vai trò,
-  đổi mật khẩu, email khôi phục tùy chọn; cú đồng hành và màn động viên khi học.
+### Chạy game với hệ thống đã triển khai
 
-Luyện tập lưu **riêng** với điểm, sao và mở khóa giáo trình. Thắng/thua arcade
-là thông tin client chưa xác minh, không dùng làm điểm học tập. Trạng thái trận
-arcade chưa phục hồi sau reload. Multiplayer chưa có.
+- **Windows:** giải nén toàn bộ gói Windows và mở `GameGiaoDuc.exe`.
+  Tại màn đăng nhập, mở **Cấu hình kết nối** và nhập địa chỉ API do đơn vị vận hành
+  cung cấp, dạng `https://ten-mien-cua-ban/api/v1`, rồi đăng nhập.
+- **WebGL:** mở địa chỉ `/game/` trên website của hệ thống bằng trình duyệt.
+- **Giáo viên/Admin:** mở `/cms/` trên cùng website và chọn đúng khu đăng nhập.
 
-## Công nghệ sử dụng
+Người dùng chỉ chạy bản build với server đã có **không cần cài Unity, Node.js
+hay PostgreSQL**. Cần kết nối mạng tới server trong quá trình sử dụng.
+Windows và WebGL dùng cùng tài khoản, cùng API/database để đọc kết quả, tiến độ
+đã lưu. Mỗi ứng dụng/trình duyệt đăng nhập riêng.
 
-| Thành phần | Công nghệ | Trách nhiệm |
-| --- | --- | --- |
-| Game client | Unity **6000.3.12f1**, C#, uGUI, TextMeshPro | Windows x64/WebGL, gameplay, UI và UnityWebRequest |
-| Web CMS | React 19, TypeScript, esbuild | Nội dung, lớp, báo cáo và quản trị; build ra `CMS/dist` |
-| Backend | Node.js **>=22**, Express 5, TypeScript, tsx, Zod | REST `/api/v1`, validation, phân quyền và chấm điểm |
-| Database | PostgreSQL **17**, Prisma **6.19.3**, pg | Nội dung/revision, tài khoản, kết quả, tiến độ và migration |
-| Xác thực | express-session, connect-pg-simple, bcryptjs | Cookie server session, PostgreSQL session store, mật khẩu băm và CSRF |
-| Email tùy chọn | Nodemailer và SMTP | Xác minh email và liên kết đặt lại mật khẩu |
-| Triển khai dự kiến | Linux, systemd, Caddy HTTPS | Cùng public origin, API/DB chỉ nghe nội bộ |
+### Tự chạy toàn bộ hệ thống trên một máy
 
-Phiên bản chi tiết ở lockfile của Backend/CMS, `Packages/packages-lock.json` và
-`ProjectSettings/ProjectVersion.txt`. Dùng **npm ci**, giữ lockfile. Backend
-`npm run build` là **typecheck**, không tạo bundle JS; API chạy TypeScript bằng
-tsx. CMS dùng **esbuild**, không phải Vite.
+Thực hiện các mục 3–5 bên dưới. Backend và database phải chạy trước khi mở game.
+`localhost` luôn là máy đang chạy ứng dụng; nó không trỏ tới máy của bên bàn giao.
+Bản Windows mặc định kết nối `http://localhost:3100/api/v1`.
+WebGL tự dùng API cùng địa chỉ website đang phục vụ game.
 
-## 1. Chuẩn bị máy
+## 3. Chuẩn bị môi trường
 
-Hướng dẫn phát triển dưới đây dùng **Windows và PowerShell**.
+Hướng dẫn cục bộ sử dụng **Windows và PowerShell**.
 
-1. Cài Node.js **>=22** cùng npm. Môi trường kiểm chứng hiện tại dùng Node
-   24.15.0; không bắt buộc đúng Node 22 nếu bản khác đáp ứng yêu cầu. Mở lại
-   PowerShell sau khi cài rồi kiểm tra:
+| Phần mềm | Khi nào cần |
+| --- | --- |
+| Node.js **22 trở lên**, kèm npm | Chạy/build Backend và CMS |
+| Git | Clone và quản lý source; không cần nếu nhận source ZIP |
+| Unity Hub + Unity **6000.3.12f1** | Chỉnh sửa hoặc build game từ source |
+| WebGL Build Support của đúng bản Unity | Build WebGL |
+| Windows Build Support (IL2CPP), Visual Studio C++ và Windows SDK | Khi chọn backend IL2CPP cho Windows |
+| Trình duyệt hỗ trợ WebGL | Chơi bản WebGL và sử dụng CMS |
 
-   ```powershell
-   node --version
-   npm.cmd --version
-   ```
+Luồng chạy cục bộ sử dụng PostgreSQL từ dependency `embedded-postgres`, không
+cần cài thêm PostgreSQL service. Khi vận hành trên server, dùng PostgreSQL 17
+với database và tài khoản kết nối riêng. Cài dependency lần đầu cần Internet.
 
-2. Cài Git nếu clone; tải ZIP source thì không bắt buộc Git.
-3. Để **build/chỉnh sửa game**, cài Unity Hub và **6000.3.12f1**, kèm WebGL Build
-   Support và Windows Build Support (IL2CPP) cho target sử dụng. IL2CPP Windows
-   cần bộ công cụ C++ và Windows SDK tương ứng theo yêu cầu Unity.
-4. Chạy bản build có sẵn không cần Unity Editor. WebGL cần trình duyệt hỗ trợ.
-   Dành đủ RAM/dung lượng tạm cho build; chuyển output sang D không chuyển toàn
-   bộ cache `Library` và `Temp` khỏi ổ chứa source.
+Sau khi cài Node.js, mở lại PowerShell và kiểm tra:
 
-PostgreSQL dev được dependency `embedded-postgres` khởi chạy cục bộ; không cần
-cài database service riêng cho luồng mặc định. Cài dependency lần đầu cần
-Internet. Không chạy hai database cùng cổng 55432.
+```powershell
+node --version
+npm.cmd --version
+git --version
+```
 
-## 2. Lấy source và cài dependency
+Chỉ cần Git nếu sử dụng lệnh clone. Build Unity cần đủ RAM và dung lượng đĩa
+cho cả output lẫn thư mục import/cache của Editor.
+
+## 4. Cài đặt từ source và gói build
 
 ```powershell
 git clone https://github.com/lqmanh1612/GameGiaoDuc.git
 Set-Location .\GameGiaoDuc
+$projectRoot = (Get-Location).Path
 
-# Phải đứng tại thư mục chứa Assets, Backend, CMS, ProjectSettings.
+# Cả hai kết quả phải là True.
 Test-Path .\Backend\package.json
 Test-Path .\CMS\package.json
-$projectRoot = (Get-Location).Path
 
 Set-Location "$projectRoot\Backend"
 npm.cmd ci
@@ -106,31 +90,81 @@ npm.cmd ci
 npm.cmd run build
 ```
 
-Nếu tải ZIP GitHub, giải nén rồi vào thư mục có `Backend` và `CMS` (thường tên
-`GameGiaoDuc-main`), bỏ hai dòng clone/chuyển thư mục đầu. `Test-Path` phải trả
-`True`. Không chạy npm ở thư mục cha hoặc `Assets`. Lỗi không nhận `npm.cmd`
-nghĩa là Node/npm chưa cài đúng hoặc PowerShell chưa nhận PATH mới.
+Nếu nhận source ZIP: giải nén, vào thư mục chứa `Assets`, `Backend`, `CMS` và
+`ProjectSettings`, rồi bắt đầu từ dòng `$projectRoot = (Get-Location).Path`.
+Dùng `npm ci` để cài đúng phiên bản trong lockfile.
 
-`dev:setup` tạo `Backend/.runtime/config.json` riêng cho máy, gồm database URL,
-session secret và mật khẩu demo ngẫu nhiên; không ghi đè file đã tồn tại.
-Không commit hoặc gửi file này cho thành viên khác.
+Giải nén gói build vào thư mục source để có cấu trúc:
 
-## 3. Chạy backend và CMS từ source
+```text
+GameGiaoDuc/
+  Assets/
+  Packages/
+  ProjectSettings/
+  Backend/
+  CMS/
+  Builds/
+    ReleaseWindows/
+      GameGiaoDuc.exe
+      GameGiaoDuc_Data/
+      ...
+    ReleaseWebGL/
+      index.html
+      Build/
+      TemplateData/
+```
 
-Cách này dùng được **khi chưa có build Unity**, phù hợp thử tài khoản, soạn câu
-và API. Mỗi terminal chạy từ thư mục `Backend` của source.
+`Builds` có thể là thư mục thông thường ở vị trí source của khách hàng;
+không yêu cầu ổ D hay đường dẫn máy của bên bàn giao. Nếu tự tạo player từ
+source, thực hiện mục 8 để có hai thư mục release tương ứng.
 
-**Terminal 1 — PostgreSQL**
+`dev:setup` tạo cấu hình riêng tại `Backend/.runtime/config.json`, gồm URL
+PostgreSQL, mật khẩu database, session secret và tài khoản demo. File đã có
+không bị ghi đè. Giữ file này riêng tư và không đưa lên Git.
+
+## 5. Khởi động hệ thống cục bộ
+
+Sau khi hoàn tất mục 4, chạy từ thư mục `Backend`:
+
+```powershell
+Set-Location '<thu-muc-source>\Backend'
+powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
+```
+
+Script khởi động hoặc dùng lại database ở `127.0.0.1:55432`, áp dụng migration,
+nạp dữ liệu mẫu và khởi động API ở `127.0.0.1:3100`. Script yêu cầu có
+`Builds/ReleaseWebGL/index.html` và CMS đã được build.
+
+Kiểm tra và mở ứng dụng:
+
+```powershell
+Invoke-RestMethod http://localhost:3100/api/v1/health
+Start-Process 'http://localhost:3100/game/'
+```
+
+| Địa chỉ/file | Công dụng |
+| --- | --- |
+| `http://localhost:3100/game/` | Game học sinh trên trình duyệt |
+| `Builds/ReleaseWindows/GameGiaoDuc.exe` | Game học sinh trên Windows |
+| `http://localhost:3100/cms/#login/teacher` | CMS giáo viên |
+| `http://localhost:3100/cms/#login/admin` | CMS quản trị viên |
+| `http://localhost:3100/api/v1/health` | Kiểm tra API/database |
+
+Không mở WebGL bằng cách double-click `index.html`; cần phục vụ qua HTTP/HTTPS.
+Không chạy thêm một database khác trên cổng 55432.
+
+### Chạy từng dịch vụ bằng terminal
+
+Có thể dùng cách này thay cho `start-local.ps1`, kể cả khi chỉ làm việc với CMS/API.
+
+**Terminal 1:**
 
 ```powershell
 Set-Location '<thu-muc-source>\Backend'
 npm.cmd run dev:database
 ```
 
-Giữ terminal mở, chờ database sẵn sàng ở `127.0.0.1:55432`. Nếu database đã chạy
-qua `start-local.ps1`, không mở thêm một bản.
-
-**Terminal 2 — migration, dữ liệu mẫu và API**
+**Terminal 2**, sau khi database sẵn sàng:
 
 ```powershell
 Set-Location '<thu-muc-source>\Backend'
@@ -139,271 +173,177 @@ npm.cmd run seed
 npm.cmd run start
 ```
 
-Giữ terminal API mở. Từ PowerShell khác, kiểm tra:
+Giữ hai terminal mở; nhấn `Ctrl+C` để dừng đúng dịch vụ đã khởi động.
+Migration/seed ở đây dùng cho môi trường cục bộ. Dữ liệu mẫu không thay thế
+việc restore database nội dung được bàn giao. Không chạy seed demo trên server
+vận hành. Khi dùng script chạy nền, PID và log từng dịch vụ nằm trong
+`Backend/.runtime`; chỉ dừng tiến trình đúng dự án, không dừng toàn bộ Node/PostgreSQL.
 
-```powershell
-Invoke-RestMethod http://localhost:3100/api/v1/health
-```
+## 6. Tài khoản và sử dụng CMS
 
-Mở [CMS và trang vào](http://localhost:3100/cms/#home). Chưa có player Unity thì
-`/game/` và hai arcade chưa chạy; CMS/API vẫn dùng được. Nhấn `Ctrl+C` ở đúng
-terminal để dừng API/database do mình vừa chạy.
-
-## 4. Chạy đầy đủ hệ thống với các bản build
-
-Git **không chứa** `Builds`, database thật, `node_modules` hoặc cache Unity.
-Cần build theo mục 7 hoặc nhận gói players riêng. Nếu nhận source ZIP và players
-ZIP, giải nén cả hai vào cùng đích để có cấu trúc:
-
-```text
-GameGiaoDuc/
-  Assets/
-  Backend/
-  CMS/
-  Builds/
-    ReleaseWebGL/index.html
-    ReleaseWindows/GameGiaoDuc.exe
-```
-
-Sau khi cài dependency và build CMS ở mục 2, có thể dùng script thay hai
-terminal mục 3:
-
-```powershell
-Set-Location '<thu-muc-source>\Backend'
-powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
-```
-
-Script kiểm tra player, tạo cấu hình nếu thiếu, khởi chạy/dùng lại database và
-API, chạy migration và seed. Nó **yêu cầu có `ReleaseWebGL/index.html`**; thử
-CMS-only thì dùng mục 3. Log/PID nằm trong `Backend/.runtime`; chỉ dừng đúng
-tiến trình của dự án, không kill toàn bộ Node/PostgreSQL trên máy.
-
-| Địa chỉ hoặc file | Công dụng |
-| --- | --- |
-| [Trang vào](http://localhost:3100/game/?student=entry) | Trang vào trong Unity, liên kết CMS cho giáo viên/Admin |
-| [Unity WebGL](http://localhost:3100/game/) | Toàn bộ ứng dụng học sinh |
-| [Lớp của tôi](http://localhost:3100/game/?student=classes) | Bộ của lớp và minigame trong cùng Unity |
-| [CMS giáo viên](http://localhost:3100/cms/#login/teacher) | My Sets, lớp, History, Settings |
-| [CMS Admin](http://localhost:3100/cms/#login/admin) | Quản trị tài khoản, nội dung và báo cáo |
-| `Builds/ReleaseWindows/GameGiaoDuc.exe` | Game Windows sau build/giải nén gói players |
-| `http://localhost:3100/api/v1` | REST API, không phải giao diện người dùng |
-
-Không double-click WebGL `index.html`: phải phục vụ qua HTTP. WebGL dùng API
-cùng origin. Windows/Editor mặc định dùng `http://localhost:3100/api/v1`, đổi ở
-**Cấu hình kết nối** nếu cần. `localhost` luôn chỉ máy đang chạy client.
-
-`GAME_WEB_ROOT` mặc định `../Builds/ReleaseWebGL`, tính từ `Backend`. Nếu trước
-đó đặt override QA, bỏ trước khi khởi chạy lại API bàn giao:
-
-```powershell
-Remove-Item Env:GAME_WEB_ROOT -ErrorAction SilentlyContinue
-```
-
-API đang chạy giữ cấu hình cũ; dừng đúng API đó rồi chạy lại khi đổi biến môi
-trường/nguồn WebGL. Script phát hiện cổng 3100 đang phục vụ `index.html` khác.
-
-## 5. Tài khoản và thử chức năng
-
-- **Học sinh/Giáo viên:** tự đăng ký ở đúng khu trên trang vào. Giáo viên dùng CMS
-  ngay; Admin không có đăng ký công khai. Sai vai trò phải báo lỗi tại form.
-- **Demo học sinh:** seed tạo username `demo`; mật khẩu riêng ở `DEMO_*` trong
-  `Backend/.runtime/config.json`, không có mật khẩu chung trong README.
-- **Admin cục bộ:** khi DB và migration sẵn sàng, chạy tường minh từ `Backend`:
+- **Học sinh/Giáo viên:** chọn đúng vai trò và tự đăng ký trên trang vào.
+- **Demo học sinh cục bộ:** xem `DEMO_USERNAME` và `DEMO_PASSWORD` trong
+  `Backend/.runtime/config.json` sau khi nạp dữ liệu mẫu.
+- **Admin cục bộ:** khi database và migration đã sẵn sàng, chạy từ `Backend`:
 
   ```powershell
   node --import tsx scripts/seed-admin.ts
   ```
 
-  Xem `ADMIN_USERNAME` và `ADMIN_PASSWORD` trong config riêng. Script không ghi
-  đè/nâng quyền tài khoản sẵn có và không dùng trên production.
-  `seed-teacher.ts` là tùy chọn cấp giáo viên demo, không bắt buộc.
+  Xem `ADMIN_USERNAME` và `ADMIN_PASSWORD` trong cấu hình riêng nói trên.
+  Không có đăng ký Admin công khai. Script cấp Admin này chỉ dành cho cục bộ;
+  hướng dẫn bootstrap Admin trên server nằm ở mục 9.
 
-**Thử nội dung động:**
+### Luồng sử dụng
 
-1. Giáo viên: My Sets → Tạo bộ → thêm câu → Lưu câu → Chia sẻ cho lớp.
-2. Học sinh: nhập mã lớp một lần → chọn bộ → chọn trò → chơi → kết quả → ôn câu
-   sai/chơi lại/trở về đúng bộ.
-3. Giáo viên: History → Chơi tự chọn để xem kết quả trong phạm vi lớp/bộ của mình.
-4. Admin: Giáo trình → chương → Thêm bài → soạn bằng editor chung → Xem trước
-   và xuất bản → Xuất bản bài. Học sinh tải lại lộ trình để nhận nội dung mới.
+1. Giáo viên vào **My Sets**, tạo bộ, thêm/lưu câu hỏi và chia sẻ cho lớp.
+2. Giáo viên gửi mã lớp; học sinh nhập mã một lần để gia nhập.
+3. Học sinh chọn bộ câu hỏi và minigame để luyện tập; kết quả được lưu qua API.
+4. Giáo viên xem thống kê tại **History**.
+5. Admin quản lý tài khoản, trạng thái/quyền, giáo trình và dashboard.
+   Nội dung giáo trình cần xuất bản bộ và bài để học sinh nhìn thấy.
 
-Nháp chưa publish không hiện cho học sinh. Revision mới không sửa lượt đang
-chơi/lịch sử cũ. **Xóa bộ** là archive, chặn lượt mới và giữ revision/kết quả.
-Cùng tài khoản, cùng server thì Windows/WebGL đọc cùng dữ liệu đã lưu.
-Windows/Editor và trình duyệt giữ cookie riêng nên đăng nhập một lần trên từng
-nền tảng. Luồng học sinh trong Windows không mở trình duyệt để chơi/lịch sử/
-tài khoản; chỉ nút dành cho giáo viên/Admin mở CMS. Không truyền token qua URL.
-Email khôi phục vẫn cần SMTP thật; trong Unity có thể dán liên kết từ thư vào
-màn xác minh/đặt lại. Kết quả đã lưu đồng bộ; trạng thái chiến đấu arcade chưa lưu.
+Nháp chưa xuất bản không hiện trong game. Sau khi cập nhật nội dung, mở lượt
+chơi mới để lấy phiên bản mới. Việc soạn/xuất bản câu hỏi không yêu cầu build lại
+Unity. Điểm, sao và mở khóa giáo trình tách riêng với lịch sử luyện tập tự chọn.
 
-## 6. Mở và chỉnh sửa trong Unity
+## 7. Cấu hình kết nối và dữ liệu
 
-Unity Hub → Add project từ thư mục source → mở bằng **6000.3.12f1** → chờ import
-và compile → mở `Assets/_Game/Scenes/LearningPath.unity`. Chạy backend trước Play.
-Trong Hierarchy của scene chính, chỉnh các root `Student Knowledge Defense`,
-`Student Monster Brawl` và các màn `student-*` dưới Canvas/Body. Prefab các màn
-mới ở `Assets/_Game/Prefabs/UI/Student`; giao diện bài học/cú vẫn ở UI/Screens.
-Hai scene `KnowledgeDefensePrototype.unity`/`MonsterBrawlPrototype.unity` giữ
-để thử độc lập với nội dung mẫu; sửa chúng không tự cập nhật bản game chính.
+| Cấu hình | Ý nghĩa |
+| --- | --- |
+| `DATABASE_URL` | Kết nối PostgreSQL cho backend; không đưa vào Unity client |
+| `SESSION_SECRET` | Secret ngẫu nhiên ít nhất 32 ký tự; giữ ổn định giữa các lần restart |
+| `PORT` | Cổng API; mặc định `3100` |
+| `APP_ORIGIN` | Địa chỉ truy cập hệ thống, ví dụ `http://localhost:3100` hoặc tên miền HTTPS |
+| `GAME_WEB_ROOT` | Đường dẫn WebGL, mặc định `../Builds/ReleaseWebGL`, tính từ Backend |
+| `NODE_ENV` | `development` cho cục bộ, `production` cho server |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM` | Kết nối dịch vụ email xác minh/khôi phục tài khoản |
 
-UI author trong scene/prefab, chỉnh ở Hierarchy/Inspector trước Play; không lưu
-layout đang chỉnh trong Play. Xem [sửa prefab](docs/ui-prefab-editing.md),
-[Hierarchy](docs/unity-hierarchy-authoring.md), [Defense](docs/knowledge-defense-v2.md).
-Giữ `.meta`, GUID và binding khi thay asset.
+Xem mẫu tại [Backend/.env.example](Backend/.env.example). Ứng dụng không tự nạp
+`.env`; thiết lập biến môi trường cho tiến trình hoặc dùng cơ chế nạp env của
+Node/service manager. Luồng cục bộ đọc các giá trị riêng từ `.runtime/config.json`.
 
-MCP phát triển embedded trong `Packages/com.coplaydev.unity-mcp` cùng license;
-giữ khi chia sẻ source. Người chơi chạy build không cần MCP. Backend/CMS/game
-không cần checkout framework CCGS để chạy.
-
-## 7. Build từ source
-
-### CMS và backend
+Để sử dụng thư xác minh/khôi phục, cấu hình SMTP của nhà cung cấp và địa chỉ gửi
+hợp lệ trước khi khởi động API. Ví dụ trong terminal chạy API:
 
 ```powershell
-Set-Location '<thu-muc-source>\CMS'
-npm.cmd exec tsc -- --noEmit
+$env:SMTP_HOST = 'smtp.example.com'
+$env:SMTP_PORT = '587'
+$env:SMTP_USER = '<tai-khoan-smtp>'
+$env:SMTP_PASSWORD = '<mat-khau-hoac-khoa-smtp>'
+$env:SMTP_FROM = 'Tri thuc <noreply@ten-mien-cua-ban>'
+npm.cmd run start
+```
+
+Không ghi mật khẩu thật vào source hoặc gửi chung trong gói công khai.
+Sao lưu database trước khi nâng cấp; giữ cả lịch sử migration.
+Database cục bộ nằm trong `Backend/.runtime/postgres`: không xóa `.runtime`
+để xử lý lỗi kết nối khi còn dữ liệu cần giữ. Hướng dẫn backup/restore server
+được cung cấp trong tài liệu triển khai ở mục 9.
+
+## 8. Chỉnh sửa và build từ source
+
+### Backend và CMS
+
+```powershell
+Set-Location '<thu-muc-source>\Backend'
+npm.cmd run generate
 npm.cmd run build
 
-Set-Location '..\Backend'
-npm.cmd run generate
+Set-Location '..\CMS'
+npm.cmd exec tsc -- --noEmit
 npm.cmd run build
 ```
 
-Express phục vụ `CMS/dist`; sửa UI web cần build CMS rồi tải lại trang. Backend
-typecheck không tạo `Backend/dist`; chạy bằng `npm.cmd run start`. Sửa nội dung
-database hoặc CMS không yêu cầu build lại Unity.
+Backend `build` kiểm tra TypeScript, không tạo bundle; chạy API bằng
+`npm run start` trong Backend. CMS build ra `CMS/dist` và được Express phục vụ.
+Sau khi sửa CMS, build lại CMS và tải lại trang. Sau khi sửa backend/config,
+khởi động lại API.
 
 ### Unity Windows và WebGL
 
-Lưu scene và **đóng Unity Editor của dự án** trước khi batch để tránh khóa.
-Sửa hai đường dẫn cho máy của bạn; project phải có `Assets`/`ProjectSettings`.
+Unity Hub → Add project từ thư mục source → mở bằng **6000.3.12f1**.
+Scene chính: `Assets/_Game/Scenes/LearningPath.unity`. Khởi động backend trước Play.
+UI chỉnh được trong Hierarchy/Inspector và prefab; xem
+[hướng dẫn chỉnh UI](docs/ui-prefab-editing.md). Giữ các file `.meta` khi thay asset.
+
+Lưu và đóng Editor của dự án trước khi chạy batch. Sửa hai đường dẫn dưới đây
+cho máy đang sử dụng. Lệnh build sẽ ghi output vào hai thư mục release;
+sao lưu bản release trước nếu cần giữ lại.
 
 ```powershell
 $projectRoot = 'C:\duong-dan\GameGiaoDuc'
 $unityEditor = 'C:\Program Files\Unity\Hub\Editor\6000.3.12f1\Editor\Unity.exe'
 New-Item -ItemType Directory -Path "$projectRoot\Logs" -Force | Out-Null
-
-# Giảm song song cho máy ít RAM; build có thể lâu hơn.
 $env:DOTNET_PROCESSOR_COUNT = '1'
 $env:EMCC_CORES = '1'
-
-function Invoke-ProjectUnityBuild([string]$BuildMethod, [string]$LogName) {
-  $buildLog = Join-Path $projectRoot "Logs\$LogName"
-  $buildArguments = @(
-    '-batchmode', '-nographics', '-quit',
-    '-projectPath', ('"' + $projectRoot + '"'),
-    '-buildTarget', 'WebGL', '-job-worker-count', '1',
-    '-executeMethod', $BuildMethod, '-logFile', ('"' + $buildLog + '"')
-  )
-  $buildProcess = Start-Process -FilePath $unityEditor -WindowStyle Hidden `
-    -ArgumentList $buildArguments -Wait -PassThru
-  if ($buildProcess.ExitCode -ne 0) { throw "Build lỗi. Xem $buildLog" }
-}
-
-# Chờ từng build hoàn tất, không mở hai Editor cùng project.
-Invoke-ProjectUnityBuild 'ProductionBuild.Batch' 'production-build.log'
+$buildLog = Join-Path $projectRoot 'Logs\production-build.log'
+$buildArguments = @(
+  '-batchmode', '-nographics', '-quit',
+  '-projectPath', ('"' + $projectRoot + '"'),
+  '-buildTarget', 'WebGL', '-job-worker-count', '1',
+  '-executeMethod', 'ProductionBuild.Batch',
+  '-logFile', ('"' + $buildLog + '"')
+)
+$buildProcess = Start-Process -FilePath $unityEditor -WindowStyle Hidden `
+  -ArgumentList $buildArguments -Wait -PassThru
+if ($buildProcess.ExitCode -ne 0) { throw "Build lỗi. Xem $buildLog" }
 ```
 
-Output là hai thư mục `Builds/ReleaseWindows` và `Builds/ReleaseWebGL`. Cả hai
-dùng cùng scene `Assets/_Game/Scenes/LearningPath.unity`, bao gồm các arcade.
-Các entrypoint dùng `BuildOptions.None`,
-không phải Development Build có QA hooks. Lệnh thay output release đã có;
-giữ bản cũ riêng nếu cần rollback. Không chạy authoring lại prefab chỉ để build.
+Output:
 
-Máy phát triển gốc có `Builds` junction sang `D:\GameTTS\GameGiaoDuc\Builds`;
-**máy khác dùng Builds bình thường**, không phải tạo liên kết ổ D như máy gốc.
-Xem [lưu build](docs/build-storage.md).
+- `Builds/ReleaseWindows/GameGiaoDuc.exe` và các tệp đi kèm.
+- `Builds/ReleaseWebGL/index.html` và các tệp đi kèm.
 
-### Đóng gói trên máy phát triển gốc
+Hai nền tảng dùng chung source Unity và scene chính, gồm toàn bộ luồng học sinh.
+Sau khi sửa UI/gameplay Unity, cần build lại từng nền tảng và thay gói player
+trên máy/server. WebGL đã triển khai không tự cập nhật khi chỉ sửa trong Editor.
 
-```powershell
-Set-Location '<thu-muc-source>'
-powershell -File scripts/package-source.ps1
+## 9. Triển khai trên server
 
-# Sau khi build và kiểm chứng ReleaseWindows mới, chọn nguồn tường minh.
-powershell -File scripts/package-players.ps1 -WindowsBuild ReleaseWindows -ValidateOnly
-powershell -File scripts/package-players.ps1 -WindowsBuild ReleaseWindows
-```
+Với hệ thống truy cập qua Internet, triển khai API, PostgreSQL, CMS và WebGL
+trên server với HTTPS. Người dùng Windows cấu hình URL API của server; người dùng
+web mở website tương ứng. Chỉ server cần truy cập database.
 
-ZIP và manifest SHA256 ở `production/releases`, không commit Git.
-`package-players.ps1` hiện kiểm tra junction ổ D của **máy gốc**, chưa portable
-cho mọi máy. Mặc định ghim `UnifiedStudent20261126/Windows`, không chọn theo ngày sửa
-thư mục. Vừa build bằng lệnh trên thì truyền `-WindowsBuild ReleaseWindows`.
+[Hướng dẫn triển khai HTTPS](deployment/https/README.md) cung cấp cấu hình
+Linux/systemd/Caddy, biến môi trường, migration, cấp Admin ban đầu, SMTP và backup.
+Nếu sử dụng PostgreSQL Neon, xem [hướng dẫn kết nối Neon](deployment/neon/README.md).
+Không dùng script khởi tạo/seed demo cục bộ để vận hành production.
 
-## 8. Kiểm thử
+## 10. Xử lý lỗi thường gặp
 
-Typecheck bằng mục 7. Khi PostgreSQL dev đang chạy, kiểm thử backend trên
-**database QA dùng một lần**, không database có dữ liệu người dùng:
-
-```powershell
-Set-Location '<thu-muc-source>\Backend'
-node --import tsx scripts/verify-completion.mjs
-```
-
-Helper tạo/dọn DB riêng; cần cổng 3101 trống và quyền tạo database của môi trường
-dev. Không chạy trên production. Browser QA còn cần Playwright/Chromium cấu hình
-riêng và các player tương ứng, không tự có qua `npm ci` của backend.
-
-Báo cáo ở `production/qa/evidence` gồm ba mode, đồng bộ Windows/WebGL, phục hồi
-mạng, UI cú/mốc động viên, My Sets và Defense. Kết quả chỉ áp dụng phiên bản và
-phạm vi từng báo cáo. Xem [checklist máy khác](docs/verify-on-another-machine.md).
-
-## 9. Dữ liệu và lỗi thường gặp
-
-| Vấn đề | Cách kiểm tra |
+| Hiện tượng | Cách xử lý |
 | --- | --- |
-| Không có Backend | Sai cấp thư mục hoặc nhận thiếu source; kiểm tra `Backend/package.json` |
-| Không nhận npm.cmd | Cài Node/npm, mở lại PowerShell và kiểm tra PATH |
-| Editor/Windows không kết nối | API đang chạy, health thành công, endpoint đúng; localhost chỉ máy hiện tại |
-| Port 3100/55432 đã dùng | Kiểm tra đúng dịch vụ, không mở thêm API/DB hoặc kill toàn bộ Node |
-| Thiếu ReleaseWebGL/index.html | Nhận players hoặc build mục 7; CMS-only dùng mục 3 |
-| CMS chưa cập nhật UI | Build CMS, tải lại trang; server phục vụ dist, không TSX trực tiếp |
-| Game chưa có câu mới | Lưu/publish/chia sẻ đúng bộ; curriculum cần xuất bản bài; mở lượt mới |
-| Máy khác thiếu bộ đã soạn | Source/seed không mang dữ liệu CMS máy gốc; cần backup/restore riêng |
-| Không nhận email reset | Cần email đã xác minh và SMTP thật; SMTP thật hiện chưa cấu hình |
+| Không tìm thấy thư mục Backend | Vào đúng thư mục chứa Assets, Backend và CMS sau khi clone/giải nén |
+| Không nhận `npm.cmd` | Cài Node.js kèm npm, mở lại terminal và kiểm tra PATH |
+| Windows không đăng nhập/tải câu hỏi | Kiểm tra API health và URL trong Cấu hình kết nối; localhost chỉ máy hiện tại |
+| Cổng 3100 hoặc 55432 đã dùng | Kiểm tra dịch vụ đang chạy, không mở thêm bản trùng cổng |
+| Script báo không tìm thấy WebGL player | Kiểm tra `Builds/ReleaseWebGL/index.html` hoặc `GAME_WEB_ROOT` |
+| CMS không hiện thay đổi | Build lại CMS và tải lại trình duyệt |
+| Câu hỏi mới không hiện trong game | Kiểm tra lưu/xuất bản/chia sẻ đúng lớp hoặc xuất bản bài giáo trình, rồi mở lượt mới |
+| Không nhận thư xác minh/đặt lại mật khẩu | Kiểm tra cấu hình SMTP, địa chỉ gửi và log API; khôi phục cần email đã xác minh |
+| Unity báo dự án đang mở | Lưu và đóng Editor đang dùng cùng thư mục trước khi batch build |
 
-- Schema/migration ở `Backend/prisma`; DB local ở `Backend/.runtime/postgres`.
-  Không xóa `.runtime` để sửa kết nối khi còn dữ liệu cần giữ.
-- `Backend/.env.example` mô tả biến môi trường; app **không tự load .env**.
-  Dev đọc config riêng; server triển khai dùng biến môi trường.
-- Thay schema cần migration/backup; không thay migration đã áp dụng bằng
-  `prisma db push`, không restore backup cũ đè kết quả mới.
-- Không đưa private config, database dump, token hay log thô lên Git hoặc gói
-  khách hàng. Log Unity có thể chứa thông tin xác thực của công cụ.
+## 11. Công nghệ và cấu trúc source
 
-## 10. Triển khai Internet và giới hạn
-
-[Hướng dẫn HTTPS](deployment/https/README.md) có mẫu Linux/systemd/Caddy,
-bootstrap Admin đầu tiên, SMTP và backup theo ADR-0016. **Chưa xác nhận triển
-khai máy chủ/tên miền thật**. Không mở cổng DB hoặc dùng cấu hình local cho Internet.
-
-SMTP thật đang tạm hoãn; hộp thư QA không chứng minh gửi thư thật. Dựng source trên
-máy vật lý khác và cân bằng với nhóm học sinh vẫn cần xác nhận. MVP đã từng được
-chấp nhận phạm vi cục bộ có ngoại lệ này; không suy ra mọi cập nhật sau đó đã
-được nghiệm thu khách hàng.
-
-## Cấu trúc và tài liệu
+| Thành phần | Công nghệ |
+| --- | --- |
+| Game | Unity 6000.3.12f1, C#, uGUI, TextMeshPro, UnityWebRequest |
+| CMS | React 19, TypeScript, esbuild |
+| API | Node.js, Express 5, TypeScript, tsx, Zod |
+| Database | PostgreSQL 17, Prisma 6.19.3 |
+| Xác thực | Cookie server session, express-session, PostgreSQL session store, bcryptjs, CSRF |
+| Email | Nodemailer, SMTP |
 
 | Thư mục | Nội dung |
 | --- | --- |
-| `Assets/_Game` | Unity scripts, scenes, prefabs, UI/art; giữ .meta |
-| `Packages`, `ProjectSettings` | Dependency và thiết lập Unity |
-| `Backend` | REST API, DB, migration, seed và tests |
-| `CMS` | Source React/TypeScript và build web |
-| `docs/architecture` | Kiến trúc, ERD, OpenAPI, ADR 0001–0020 |
-| `design` | Đặc tả, hình tham chiếu và thiết kế |
-| `deployment/https` | Mẫu và hướng dẫn triển khai |
-| `production/epics`, `production/qa/evidence` | Story và báo cáo kiểm thử |
+| `Assets/_Game` | Scripts, scenes, prefabs, UI, hình ảnh và âm thanh Unity |
+| `Packages`, `ProjectSettings` | Dependency và cấu hình Unity |
+| `Backend/src` | REST API và nghiệp vụ |
+| `Backend/prisma` | Schema, migration và dữ liệu mẫu |
+| `CMS` | Source Web CMS |
+| `deployment` | Cấu hình và hướng dẫn triển khai |
+| `docs/architecture` | Kiến trúc, ERD và tài liệu API |
 
-- [Kiến trúc](docs/architecture/architecture.md)
-- [Schema và ERD](docs/architecture/learning-path-data.md)
-- [OpenAPI](docs/architecture/openapi-learning-path.yaml)
-- [ADR](docs/architecture/adr-index.md)
-- [CMS](CMS/README.md)
-- [Lịch sử luyện tập](docs/practice-history.md)
-- [Khôi phục tài khoản](docs/account-recovery.md)
-- [Thiết kế sản phẩm](production/reports/product-design-20261126/Thiết%20kế%20sản%20phẩm.docx)
-
-GDD gốc v2.0 và framework CCGS được giữ ngoài repository ứng dụng. Các quyết
-định cookie session, scoring, revision và phân quyền nằm trong ADR; không tự
-đổi khi dựng trên máy mới.
+Các phiên bản dependency được quản lý bằng lockfile. Giữ lockfile khi bàn giao
+và dùng `npm ci` để cài lại môi trường.

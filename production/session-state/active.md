@@ -1,3 +1,38 @@
+# Current — Game audio settings locally delivered —2026-11-27
+
+User resumed final builds/tests after source handoff. Completed scoped audio settings.
+Master/Music/SFX sliders0–100%, mute/restore, motion independent, local prefs;
+main/Defense entry + Brawl shortcut. Authored three scenes/prefab. Minigame sim/input
+freezes behind settings; official timer continues with note. Custom Map_1/2/3 BGM
+preserved; no installer/reset/auth/schema/scoring changes. UI editing guide unchanged.
+
+Fixed final vertical stretch via Fill/Handle areas and unpack ONLY Settings prefab
+instance before reparent/save/reconnect. Initial batch QA caught prefab reparent error;
+fixed then authoring/PlayMode PASS (13:48:19Z), final batch EXIT0. Windows Succeeded0
+errors166558157bytes, WebGL Succeeded0 errors84408798bytes. Reports/final-build.log in
+production/qa/evidence/game-settings. Do not confuse retained prior attempt failures.
+
+Real WebGL PASS: reload/local sliders, keyboard, actual music gain25→50% doubles,
+master actual gain0/restore, independent motion, Escape; Defense freeze and Brawl
+question→arena freeze/time+health while settings open. Inspected screenshots. Windows
+native pointer UI/mute/close/restart40/25/60 PASS; before-QA audio prefs restored.
+Native keyboard/combat and physical speaker listening not claimed. Windows initial
+Curl7 was API stopped, resolved after restarting existing local DB/API. Scoped UI
+regression only, not full MVP reacceptance. See report.md/windows-proof/webgl-proof.
+
+198 verified player hashes, guarded promote-game-settings.ps1 completed to
+ReleaseWindows/ReleaseWebGL; previous players preserved in before-game-settings
+archives. First sandbox copy denied through D junction; escalated authorized path
+retry succeeded. Local3100 health200 and actual index/data/wasm hashes match final
+release (delivery-proof.json). Refresh http://localhost:3100/game/ for Cài đặt.
+
+QA48014 stopped, temporary database7c2bc6c307124879b2796e8005a896dc confirmed removed.
+Existing real Postgres started PID992, API3100 PID4076 left running; no real reset/seed.
+Owned native tests20200/3936 closed. User Editor20996 saved/quit safely; batch22428
+exited0, Editor left closed to avoid memory pressure. Preserve user uncommitted BGM,
+font/scene work. No commit/push/public deploy. Next requests can edit Game Settings
+in scene/prefab; build/test again if source changes. Scope report has all limitations.
+---
 # Current — Interaction highlight locally delivered2026-11-27
 
 Added static gold/dark inset rounded/circle border for clickable Unity student

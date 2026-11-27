@@ -30,11 +30,11 @@ namespace GameGiaoDuc.Learning
    foreach(Transform child in shell.overlay)child.gameObject.SetActive(false);
    shell.overlay.gameObject.SetActive(false);
    group=shell.body.GetComponent<CanvasGroup>();if(!group)group=shell.body.gameObject.AddComponent<CanvasGroup>();
-   Action motion=()=>{PlayerPrefs.SetInt("reducedMotion",PlayerPrefs.GetInt("reducedMotion",0)==0?1:0);PlayerPrefs.Save();if(lessonAudio&&PlayerPrefs.GetInt("reducedMotion",0)!=0)lessonAudio.Silence();RefreshMotionLabel();};
+   Action motion=()=>{if(GameSettingsPanel.Instance)GameSettingsPanel.Instance.Open();};
    shell.motion.onClick.RemoveAllListeners();shell.motion.onClick.AddListener(()=>motion());
    RefreshMotionLabel();
   }
-  private void RefreshMotionLabel(){shell.motion.GetComponentInChildren<TextMeshProUGUI>().text="Hiệu ứng: "+(PlayerPrefs.GetInt("reducedMotion",0)==0?"bật":"tắt");}
+  private void RefreshMotionLabel(){shell.motion.GetComponentInChildren<TextMeshProUGUI>().text="Cài đặt";}
   public void Busy(bool value){group.interactable=!value;if(modal){foreach(var b in modal.buttons)b.interactable=!value;}shell.status.text=value?"Đang tải…":"";}
   public void SetHomeAction(Action action){shell.home.onClick.RemoveAllListeners();shell.home.onClick.AddListener(()=>action());}
   public void SetAccountAction(Action action)

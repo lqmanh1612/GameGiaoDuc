@@ -1,0 +1,801 @@
+{
+  "passed": true,
+  "nativeAuthenticatedCombatRetested": false,
+  "observedAt": "2026-11-27T14:01:37.5688948Z",
+  "speakerListeningVerified": false,
+  "buildHashes": [
+    {
+      "file": "Builds/GameSettings20261127/WebGL/index.html",
+      "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+    },
+    {
+      "file": "Builds/GameSettings20261127/WebGL/Build/WebGL.data",
+      "sha256": "ea940f34807a6dfc8814c9b3421f33b752fabd8e8a140c327f4c6987b6cea861"
+    },
+    {
+      "file": "Builds/GameSettings20261127/WebGL/Build/WebGL.framework.js",
+      "sha256": "2891e2dcc8655419f2f10d1291c972e3e793f19be64c1189707bdd02dbae9e9f"
+    },
+    {
+      "file": "Builds/GameSettings20261127/WebGL/Build/WebGL.loader.js",
+      "sha256": "3eeb82c7d22b06e851b2c2a6f8731046499bdcda52a6eb0d3ec70627cb0b2911"
+    },
+    {
+      "file": "Builds/GameSettings20261127/WebGL/Build/WebGL.wasm",
+      "sha256": "2ad2cf89ec8e7f2069d207c58337d811b7a6c4f457a97865fd72d5398906790d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/DirectML.dll",
+      "sha256": "5ab77cc5db8e1544d386fd28586598317da8dcbef098fb86d8d8a60e739e0e5d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc.exe",
+      "sha256": "b89b1e4d3d8ec95d9f6d600e4a852d95ddeae61f5572a9e7e22d7da5a7838f43"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/UnityCrashHandler64.exe",
+      "sha256": "f30245944c1d4ee9a688d3ebdf3d02105f3175642007e4b718009766ef0b4f83"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/UnityPlayer.dll",
+      "sha256": "3012ee458aad4412a1fe6149ce8edee8143debd39716596ad27570a739515328"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/D3D12/D3D12Core.dll",
+      "sha256": "625bd40005b1c3708695d5256ecf230d278e6b8edba5a88af70f3d91324f3052"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_BurstDebugInformation_DoNotShip/Data/Plugins/x86_64/lib_burst_generated.txt",
+      "sha256": "02d45caa17adb8b9fe9e8a9e45ad8a90f87f4a7b752a0b0d7d33c152efc3d39b"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/app.info",
+      "sha256": "0cd56a5901918b2c64204cd37e30790e5666991916c3e56b61a94c4c2b1d65f1"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/boot.config",
+      "sha256": "b1f1ba61d1e1206a456619622d021810b7e01b88746517b0d5c2bdaafe65ef11"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/globalgamemanagers",
+      "sha256": "fa4330d916907264203217bb50219db9b4cb36c0b3223884d8aa220cdf005e3c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/globalgamemanagers.assets",
+      "sha256": "c91f7c759f23c5e69c5da29ff97945c550978646775e4343a74ba160c957ae18"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/globalgamemanagers.assets.resS",
+      "sha256": "f2e891f1a2eca090fd71651b299b57c89b6f16599aee6dd338e290ba791e314b"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/level0",
+      "sha256": "a813ad1cf80ef2735e27b91ed86fea85e40b3becf69574db84350b408caad2e1"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/resources.assets",
+      "sha256": "0320cd0ea470e7b5c9d851dc3266032d309358b7a0f95c7fd3d65021979e1742"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/resources.assets.resS",
+      "sha256": "808f02056a04261794cd8ccf0da41839cf75dda62134a27eb762f3ac6a293225"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/RuntimeInitializeOnLoads.json",
+      "sha256": "00863bbdd5efc74aabccb162051c1c59c49b56623aa5314e69f048b5a8d3771e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/ScriptingAssemblies.json",
+      "sha256": "6a24b30b1864d8bc069fa7141ebe85f8880f644595bb77dab81fa01fbe5670e0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/sharedassets0.assets",
+      "sha256": "f5cdac31cbff2b7fac621cbbc4d85f3bbd402597bfc6971aab4bfc6efb126c92"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/sharedassets0.assets.resS",
+      "sha256": "698c908097264e384a445de456145ed324b30e51afc132de2bf25502e1b6c6cb"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/sharedassets0.resource",
+      "sha256": "837da404653e0b5ebef4e0a1264a3f786eb75a109e0d117f518f529996365030"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Assembly-CSharp.dll",
+      "sha256": "38aaf9366628b4006dfe829f52a975cea03b2e1a250f378e35707f9de8fcc6af"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/MCPForUnity.Runtime.dll",
+      "sha256": "3087102305105c561009156c276524325f3d64135626ea531f668adc9d85419e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Mono.Security.dll",
+      "sha256": "618009319dbf3ae374f9b5dc0d0522e1e1bdd172200c120a5471747b7991a584"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/mscorlib.dll",
+      "sha256": "6c76e06e6d44cf0f39bf59e6a90770968b70093ad4c1572dfbc5e46e431c5fbf"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/netstandard.dll",
+      "sha256": "6ae62e082dc494a2433984177f60ca4db5fae69b1f360a8b33754172b310b8c5"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Newtonsoft.Json.dll",
+      "sha256": "a56146202232958f46bd6a28b5a7da166aea123ee0d646735a46e5c341dfbf1f"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.ComponentModel.Composition.dll",
+      "sha256": "0c3e81771a5fe9657bea02887996de72606c3cb247e4fbe413f743f40e2af244"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Configuration.dll",
+      "sha256": "04907729e87a101e62d3a5c93cfa16688bee745d05440d6daa0c541964be27ab"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Core.dll",
+      "sha256": "a5e7d47313da0eca0b92a901a30498f5e970916faf63b70b74dd62b09760ed72"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Data.DataSetExtensions.dll",
+      "sha256": "498f14c37d83f946a47a79e01de777e62f269ee9c3820f2026b59ab1c1b9222f"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Data.dll",
+      "sha256": "427478545ce66b632414ca838088ea073f250ed16b21c70005f48cb571350e47"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.dll",
+      "sha256": "7019d6b6dbfa07cf30f62e7d3ccb969f70cbf001fd72112938ffb535c7f75d81"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Drawing.dll",
+      "sha256": "e182e688223acedb8135227e8fbff17d5ed22f47f81141aa9cb96ef1ab9926fc"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.EnterpriseServices.dll",
+      "sha256": "84af394ad863e31407eb2b9555ca7e96a9f1966630f5d7f0eec54f0011f6babc"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.IO.Compression.dll",
+      "sha256": "80421a67b4162a5f1b4aad6a8327c6d1fb4b04dedd39dae14a770b812594fae2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.IO.Compression.FileSystem.dll",
+      "sha256": "2730d2a27f9362259a406ea14727e5f0a71bc21a6825be94f8623a84bd9f9c79"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.IO.Hashing.dll",
+      "sha256": "ac7ac3e83805b0b621c48b90543dc733c9a89106835278618357d6187e3da74e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Memory.dll",
+      "sha256": "c4f030a2cba7da7cdcf493257c24560e203d355904aee490d645a935842f834a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Net.Http.dll",
+      "sha256": "3cd3ac19050d5031c13644cd87958ad8029b79ce16c7747faf3d0542e7fb45a3"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Numerics.dll",
+      "sha256": "ac9224b32355a09f09b706cab568384f64cf8116825c5911cef1e13221c61c38"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Runtime.CompilerServices.Unsafe.dll",
+      "sha256": "01748200f2400c742aa689f1f5101bd6298efdfd92c00c18f4fa473847235ba9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Runtime.dll",
+      "sha256": "e0a7334b7ba419aaab6bd3bb6992d693e689341a9178172c9bf99c2aa6a085bd"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Runtime.Serialization.dll",
+      "sha256": "1152ef687dbe39e0ccb6b9a68f6501004415a729072df29abab3bc7c66840217"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Security.dll",
+      "sha256": "2101a4dd4475285f96b1ac3ba1715a52aa8067690709e675cc49a9eb8ed901a4"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.ServiceModel.Internals.dll",
+      "sha256": "888ec94a59c127854871b76afa49fdcefdf723c0f0b6fd78e87f73a8495b63b5"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Transactions.dll",
+      "sha256": "f65dbc257d26a361dcc01edd58bf3e542d186c8ee492a4f7a62b0dd7d59f7050"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Xml.dll",
+      "sha256": "79194220adfcf027a334c87b1adcc6d07b9660a4061e04b3d9500c10d30f7d49"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/System.Xml.Linq.dll",
+      "sha256": "4f5d6bf313cbf091e7bff83d07dd03ed93d0ecb3ddb025ae786aadd6b5f477fb"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.2D.Animation.Runtime.dll",
+      "sha256": "76977ec4dba91a221f649d870e1276c1086da02898cfe5119b8cc0aeff0f931f"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.2D.Common.Runtime.dll",
+      "sha256": "2d214ae812daa0673566ada162ad259974f85a5725f681e7ced3680bea412a35"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.2D.IK.Runtime.dll",
+      "sha256": "98b7793745e8559424cfe0184aaf7f783fa47e7bab916096c0fca979899f5180"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.2D.SpriteShape.Runtime.dll",
+      "sha256": "486b0abbfc3a38101f5580f27c03f75e8291c6dcbf10fc99e0249f700cc7e674"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.2D.Tilemap.Extras.dll",
+      "sha256": "b9df222b93e021946212669e700d455ffc985bf521c91c61b9d23b0ee762d412"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.AI.MCP.Runtime.dll",
+      "sha256": "c57ea5a5d2507267cd735b99ae0dc2b08e84c8d3321a09ce97da844cd06df9a1"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.AI.Tracing.dll",
+      "sha256": "228583c9bf058b13815fea16d36d4546ae23b2bed395fee74df963ccba8f1264"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Burst.dll",
+      "sha256": "df3f185a6e431ea6ad5a5c5af72f0041d1220a29bb30de27db5e2a4b75e209d0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Burst.Unsafe.dll",
+      "sha256": "9d9c1ff52411decbee5d9f0d1cd61ebeaa222077aa77a52101ea3debafae98e2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Collections.dll",
+      "sha256": "90957389a696dd128e9437d79bec1a16ecce0760f85da375f7b97def762f4e33"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Collections.LowLevel.ILSupport.dll",
+      "sha256": "ff50383f807f9692e4913b97e47d86fefcb8faa33d6d48cd3e3fd6fc7ffb448d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InferenceEngine.dll",
+      "sha256": "126fe934d843ab75ff5f2fbcae34eebbcb27710a70ed1e52b5c933fef914dbac"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InferenceEngine.Tokenization.dll",
+      "sha256": "eec3af084515ee073c314a5a96bd7877850df37e0231049c92a4bb4538cc6ac3"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InputSystem.dll",
+      "sha256": "f7222d6835fcdc10e0250d6671ca1aa733cec4efcf750b06564f1869afe97ca1"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InputSystem.ForUI.dll",
+      "sha256": "abc57517aac472076f8689b4135056f1d5a27b3aea3caf046b79ecca5bd9c282"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InternalAPIEngineBridge.001.dll",
+      "sha256": "ec6787ebd4f14e5db0e864a1589bb338627306c4efd3a2bf3165e2b73cbe3cfb"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.InternalAPIEngineBridge.004.dll",
+      "sha256": "91f621e34fa86cb950b26ffb84d1d99001f2fcd94cba7992b76b37045b08f82e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Mathematics.dll",
+      "sha256": "9bb05e803e1c547ed15e5d0340f134491d9fdab8b91e61cd1af826394d3cce44"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Multiplayer.Center.Common.dll",
+      "sha256": "650324adc16ae2129a175f3e1e1a42cf6d8f96fc693f45f4ad067481e1249d0c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Pipeline.Attributes.dll",
+      "sha256": "506c7e396f4229f38d4f34243324d9507c09198744e71f4a8f669207f08f28c9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipeline.Universal.ShaderLibrary.dll",
+      "sha256": "626acbb7c2eccd4001eddee61674ecf5e0ea6f2f2e2a3422eed9d822e32215e9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Core.Runtime.dll",
+      "sha256": "fba818468eaf7a9580e1ee5d9dbcebfef7c85c7e9cd88823cdc4ef462f0dafe3"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Core.Runtime.Shared.dll",
+      "sha256": "ba50b97851bb1c58dc9bc48eede190061986a2f1461fbc7e23051f916b3ed7b3"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Core.ShaderLibrary.dll",
+      "sha256": "7c027759aa681dae4f67122b84fef192dae17a165a19f3abf9a356a7f3fa56b7"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.GPUDriven.Runtime.dll",
+      "sha256": "25cdc9958d867889118b613cd1a5991466153c918f9bfc0ea80d3ea04472d238"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.dll",
+      "sha256": "75c091689ecd1bed40be3001db0f3fcc3ab07f54e7c667da0f64cfee5a4749a9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Universal.2D.Runtime.dll",
+      "sha256": "aadae04515007aed11df0916ee1a948d1f3319cc1c84098ebe0e8ad054a3dc04"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Universal.Config.Runtime.dll",
+      "sha256": "77ad014a212cfb523224936351b2a4879231b345314314b29f24f6d80d0c8f95"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Universal.Runtime.dll",
+      "sha256": "63f7b71947047315ef38e391b9d188e9f061313723c99fe9bc0d3ce4e1cc612c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.RenderPipelines.Universal.Shaders.dll",
+      "sha256": "81b91be8f370d61334ff2190cb3d9ae023563ca164605ce069f58b72ce9e1a85"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.TextMeshPro.dll",
+      "sha256": "aa32849f1ee344397dc676abc9f20694d26f55ce6b6ddc92bf67da53aef9891e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.Timeline.dll",
+      "sha256": "9e112d97a90432c2c88ec6339561910d1523a7e2d73b113ecc8fae243e0eb83e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.UnifiedRayTracing.Runtime.dll",
+      "sha256": "1588f60c90b70db1e5e0ebbab05c3280f810ece5605b4d1b3cdde1392322f84f"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.VisualScripting.Antlr3.Runtime.dll",
+      "sha256": "ed7ce205f66eafe39bbb5d084d42e7fe11cb4b386ff208e5d5110891be0b7b37"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.VisualScripting.Core.dll",
+      "sha256": "9eb0f1fb0243f39ed13f72b337cc10e1e133781ae50e5a38fa41e09ea23ff3c0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.VisualScripting.DocCodeExamples.dll",
+      "sha256": "c8d7170a62c6d8aa619cd276568f003b23a553671194419a9381145c2dabfa42"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.VisualScripting.Flow.dll",
+      "sha256": "d43d8f524bf5661078d41d5a912b40792aaa023d4872697c3f904fe39eb5a423"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/Unity.VisualScripting.State.dll",
+      "sha256": "b536b899ef06174c655d3fbb91e2fb47c332b535e34d2d1fdaa6282aa1c60d4e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AccessibilityModule.dll",
+      "sha256": "8711ef4f7e751559f1a1098412045e351e8021e5eab157d591ed2ef3232dfe4d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AdaptivePerformanceModule.dll",
+      "sha256": "66826ee7ed189c472c261e918ddacdc0209e2a301031abe7019a50da4c88ffdf"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AIModule.dll",
+      "sha256": "6aa3a8de3fe0321c87d9e05e7294f116f985378bfa80ee02a855783fbaa99566"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AMDModule.dll",
+      "sha256": "811e4f69f2c6109243f7491561ef1d075785d4ef8b8fd0aa540e10bc97fa48be"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AndroidJNIModule.dll",
+      "sha256": "1bb305bfedcee8ac1c6ab6e9a12b0b6ac943913ca6b70773581ee4063bd1fbec"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AnimationModule.dll",
+      "sha256": "3806c797bb808bce1566e6f5f2d19579ee76d5ac10191ebdcd32c3ba85055025"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ARModule.dll",
+      "sha256": "899afa436347f827e5d55e868c94cc52e59d7b3de534871e8084b7f06c974e07"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AssetBundleModule.dll",
+      "sha256": "4f8f2e230918da852fdb0d53e182b63bb66c5c6872ba665df455f8dc7239716e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.AudioModule.dll",
+      "sha256": "0e1ba881c7ad47799b860c368ed617e420144a54757a91304d4268dc15c64d0a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ClothModule.dll",
+      "sha256": "a09b7085bfca51633ecded49a0dfc873a826b615a91de706242a0d7951e35597"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ClusterInputModule.dll",
+      "sha256": "df75ac6228ea60d7e4d5223dad560f34c3797944e134daabe29e800c21e36c98"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ClusterRendererModule.dll",
+      "sha256": "2624c1223e566a0dbbc4c7f11940e3998b318ddd604b6224577ff2ee3068f504"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ContentLoadModule.dll",
+      "sha256": "5859a0eb0f68f8958920289c395bc7aa6c44facc1beddb757feb057b5930dd0a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.CoreModule.dll",
+      "sha256": "0106d389a6f4db7e1c5c77312294ceb81684184d70a075776d9915c14acf59aa"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.CrashReportingModule.dll",
+      "sha256": "4bbb4abf2a721dee083d08583a4dbe9135ab919679c0ded6e431300f4421039b"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.DirectorModule.dll",
+      "sha256": "002d7b48f0aa8803f560681f2291d7b350ecc294a7ce6d919f94ded200325a26"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.dll",
+      "sha256": "3038c79fa504d4a69388b859ef80dccd7826ed1d765e08f7e007078a181214c2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.DSPGraphModule.dll",
+      "sha256": "9c4689d4aa82bf69757de1f9df274b0b246324ce1d2392faf83aed3f1bc3cc11"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.GameCenterModule.dll",
+      "sha256": "9eff182681b7266126b7e272a093afff1efbe68637349e51d8b4f2b984eb0d21"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.GIModule.dll",
+      "sha256": "0d897317bb67e94da6e9dd4050f20e524c12963fac46838be2379b16f7d26dda"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.GraphicsStateCollectionSerializerModule.dll",
+      "sha256": "b3f21461b8900a1f314e8a6758981bd9d203db49f863b0ad3daf00884cc4c99a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.GridModule.dll",
+      "sha256": "98342091f178396c946392888a1a0e2415b336e1edfa7511d2bf37492c925b5d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.HierarchyCoreModule.dll",
+      "sha256": "d6716a786c091c8e088be802a03b37deb5d6dda4c48955f6a363db1151496f22"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.HierarchyModule.dll",
+      "sha256": "944312f5d96485b83ef27365bb65efeee595500513a7c9aaf22ff22aa3a27d84"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.HotReloadModule.dll",
+      "sha256": "1e0144d70c4748db7dd821e27540b01502bb8e814b8e79083418ca5ff9aada35"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.IdentifiersModule.dll",
+      "sha256": "5996d6a2d7c99ca406b8c45371e22927a62e0ec566035c9c55c90a1941380ac5"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ImageConversionModule.dll",
+      "sha256": "55d757c54e1d8d102bc0ef18caec67928adf529f1b1131a7eec86f6e940ca701"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.IMGUIModule.dll",
+      "sha256": "c77ad969057d5e7ba3b573739eba936e56d6e45d85b86804521c59ad60bed4be"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.InputForUIModule.dll",
+      "sha256": "f13f871d88cbf233b8b36493298587cba662300bf5ce7f70620bbd40a5e7b7ee"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.InputLegacyModule.dll",
+      "sha256": "8942c2c94267f4494f4e3da89be7ef91c9c5fe1e5aeadfa3b55fd6b68b438331"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.InputModule.dll",
+      "sha256": "1aab89b50703681774601f23c76c1494a392329252e5502c8b25aa9ad65173ca"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.InsightsModule.dll",
+      "sha256": "af78ffd9b87a08fbd85d5268b79e0afbcc3376fa2ba5fc5b01ae38f3b84fab74"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.JSONSerializeModule.dll",
+      "sha256": "d6c8a70c3bb7fa8b9371695938adc276379b9797a77fd82e63f2b0cb041990e2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.LocalizationModule.dll",
+      "sha256": "1cdd5bc16a0db79538dfe9a9e4dd9c1e2f314794b7311e26ceea9fb7726bd2c0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.MarshallingModule.dll",
+      "sha256": "3028d8b5276e738a748fe67aafc0f03e573ef4940755d5917702169cc332195e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.MultiplayerModule.dll",
+      "sha256": "a3db6b4c9d416245eee57b392c4517756a71531111126945dc2f660e9d9913ad"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.NVIDIAModule.dll",
+      "sha256": "8e29adedc0fe9285805a97bbd2221f23b7ab160f32a5b5a98e884fd103376605"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ParticleSystemModule.dll",
+      "sha256": "7809b3952d1f43f8feb348d2320b6686c93a2612e2ace1bd9a42fd48db03f618"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.PerformanceReportingModule.dll",
+      "sha256": "ccb84555b307c91dc18747419226396241ad7cb6ad36e38606dcd3f920d73a1d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.Physics2DModule.dll",
+      "sha256": "8b68495a227afd7f47d811fbeed25ee470dfe92447c9b8136d16d2f7e676cc26"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.PhysicsBackendPhysXModule.dll",
+      "sha256": "3a4667dfff1998d2ac39809cc52f2a21169513564a7ffa06441fed0e6730a512"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.PhysicsModule.dll",
+      "sha256": "efd2ead74bd9a3d32412c87321dafd2dbaf74aedcf6ce778e7bfd650381b279e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.PropertiesModule.dll",
+      "sha256": "f535ad9fe0b6d68b9b3b90e5da3f2cc6dbea6870b126813799f4f79dc8cf7eaa"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.RenderAs2DModule.dll",
+      "sha256": "2f0dbf35e0866f79f2970d6caafe1d23c0c8570402974b15230c4c5c6c5f5488"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll",
+      "sha256": "09fd78012c8eff3b1b7cd899863e00670444778a9312c28d393a63aef3cd45c0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ScreenCaptureModule.dll",
+      "sha256": "8800aa1d2defbbae928dbc850222c6a855a0510f8206cfc751290d415d7b09bc"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ShaderRuntimeModule.dll",
+      "sha256": "90717a76c4ea2336b2a89ffb8f65b25113e8726a8fb748780e96900f802d2286"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.ShaderVariantAnalyticsModule.dll",
+      "sha256": "60866a48ca5428a55511a38657caee9031f24080a7c5e3d1f9ba906fe25af7ab"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.SharedInternalsModule.dll",
+      "sha256": "791e9ac25f3de1890fba2a9d45c98d77978fb026e9f57b1bb0f937399d00d444"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.SpriteMaskModule.dll",
+      "sha256": "8a4a755135c7a0aac3b2ec229ec264e45369f03dc5f47fd6472930d8692d95e3"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.SpriteShapeModule.dll",
+      "sha256": "beac045e55592d5f0a5f4dd14bda51c3702f3fb4a66615ae16f26c78bcbc021c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.StreamingModule.dll",
+      "sha256": "263fd2a2f050dceecc276af99f2b556f6d60cdc275c3e52bf461122ca5c68463"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.SubstanceModule.dll",
+      "sha256": "77bd41d173e71d73b83d2804d0dadb3274cb5c6fb7a64aa52fd5da66964c6c61"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.SubsystemsModule.dll",
+      "sha256": "db51967236013e95f7604ad7f786997eb3040def87654872e8f94ad5b2ce1684"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TerrainModule.dll",
+      "sha256": "81294ca8f593109e7d59b0370d8af44c20409751c2c4dac48be02b1bb56e42f7"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TerrainPhysicsModule.dll",
+      "sha256": "ec839aabda64744c2304356467d3c331ed195e7ed4b6f2d13f32f85f3afa0070"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TextCoreFontEngineModule.dll",
+      "sha256": "26ddf1bf60619cc808a9d3eb90a26831a02932da6f0192169a6d0f4190be2413"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TextCoreTextEngineModule.dll",
+      "sha256": "47fc03ae9f307b331742d1a617aa815d4b408433beb1fc12013868b816a9b259"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TextRenderingModule.dll",
+      "sha256": "057517b4b408001789bfa7c9122f5b0aaed6630b150805a0361a2cde24dd25ec"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TilemapModule.dll",
+      "sha256": "2478d9ec5747d34ef398ffafa89b797553adcb7c0b9944fa364a3ba523a112bf"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.TLSModule.dll",
+      "sha256": "8566e4288f5b75c6e446fa419b972c7e6a9776f24703a37902c41b584352d0b9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UI.dll",
+      "sha256": "0588f7c093aaf6d60c83f5cf537685c15528543163ec77fa0aa0043f4d0e178c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UIElementsModule.dll",
+      "sha256": "77d66e52ff6923b51951d58517c5244ac34f777608963a8b94d39d63ebdf6e00"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UIModule.dll",
+      "sha256": "23c978757e286f24aa9414d51f5bd2f0ae78654720c0501daa86f4fc741e4a05"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UmbraModule.dll",
+      "sha256": "1caafe69b3e53f236f5200654f08cdbb12334201b649099265f4221dee0fe077"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityAnalyticsCommonModule.dll",
+      "sha256": "4e878e7571a6f820764d1cd4ba76d3d3902a79c579e5bc2f6c3b22642159135e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityAnalyticsModule.dll",
+      "sha256": "35246f45eb77e93d1506a1439e11c5b7496ab74e2deedca3515bada6d8028c2c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityConnectModule.dll",
+      "sha256": "e43f27935e9ae1ff4e9e0c530dc0739e8c630227bdc331830f6e4c99848084be"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityConsentModule.dll",
+      "sha256": "4ec234665602388ee2abc6cd782720be79faa2274b6f0243de8038353e77b8b0"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityCurlModule.dll",
+      "sha256": "304cf07b9ac9602cdf1ce33334412bb3b968bde133187be54ec624db924f6294"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityWebRequestAssetBundleModule.dll",
+      "sha256": "d5312f7714b6503c6c9c4fdd1f300e7f6b2e05dc6cb96679177813d2d6c8bc43"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityWebRequestAudioModule.dll",
+      "sha256": "6d572b264e7ec8eddccacfb00c13da9de11c3a84e824d629428875ce977de5e2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityWebRequestModule.dll",
+      "sha256": "544fc2bd32ac75ebb2d82e733994ca1cef44b84c1542fb67b2d4ef52a701d535"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityWebRequestTextureModule.dll",
+      "sha256": "07dbad8997b9e4b89a1fcb49390bf914f250000fe5750f5244793f5fcdc5f521"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.UnityWebRequestWWWModule.dll",
+      "sha256": "0574c52deeb810ea3308ee0d8d519aa74b61be3fd24b342b88d5912816e98e79"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VectorGraphicsModule.dll",
+      "sha256": "124f2f906c4e88a6565d3f448665b4c3d9bec61501b4865cf0978c6906dfdf0d"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VehiclesModule.dll",
+      "sha256": "0de8faac8885c24a37118340c3746d7116d4c5e6997a88a054a07dddda83faa8"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VFXModule.dll",
+      "sha256": "fa855f05268bab9b7022455dbae23c33ce56e50e2605ec6d92049c99c07a613e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VideoModule.dll",
+      "sha256": "41b96e56896dfb2907c02a03fca72dd992e22a48f329543f6d711e3eb613e4ef"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VirtualTexturingModule.dll",
+      "sha256": "fa87fe8c197e769a86eaa810aff60c4a2de5dd8df895f11940e32b97fbc4df75"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.VRModule.dll",
+      "sha256": "6adde511157daf83feb70361188f8f7d7de116f04e360038061808b166efe096"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.WindModule.dll",
+      "sha256": "8f2fc6fe11b4cd6035e029cc39466ce032c31db15b24239b2a8cbf72acf1e77c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Managed/UnityEngine.XRModule.dll",
+      "sha256": "6527555f9b0a2bb239096402aea7f9aae2b436dcecc7eb678dec1534adf53ebe"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Plugins/ARM64/AppUINativePlugin.dll",
+      "sha256": "aa5481f1838e3392757a8661927fd61a90417491f17a9a24d753be0dfd62c9ad"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Plugins/x86_64/AppUINativePlugin.dll",
+      "sha256": "f2227af57d2c01cae8a2ec2d14bc5b32c4c2ff163b4be22db26e2397e22ebbf5"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Plugins/x86_64/lib_burst_generated.dll",
+      "sha256": "2909b5c90dedabe93d81f52f69dec8b13f277cbda2c97f46f003e568aca043b9"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Resources/unity default resources",
+      "sha256": "fb2492cd1ad7c38dda8a4ce5f1a1fb57edcff44e3ae250b263e44beae3660ec4"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/GameGiaoDuc_Data/Resources/unity_builtin_extra",
+      "sha256": "fb496be06c4cd612cf549b0ba4c7b10ca99855be867775fa4aac74ed91487a98"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/EmbedRuntime/mono-2.0-bdwgc.dll",
+      "sha256": "9c2d06dfbaf5a0ddf3d7c61d2cb9732ce0339d92a80773676167e72c31d12f70"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/EmbedRuntime/MonoPosixHelper.dll",
+      "sha256": "a3072e0efb4da0a8486fac0c5276d743d4b03d85d23062f309d26862de06da9e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/browscap.ini",
+      "sha256": "4ddd50f31fb968f30bedefc253a46dc3f2890192d05cdaa9e0a64a056eee807e"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/config",
+      "sha256": "5776169973a26a387b8b3e5c0f2301a7ab9a6dd7c7d3efa22a96abc47fbf8662"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/2.0/DefaultWsdlHelpGenerator.aspx",
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/2.0/machine.config",
+      "sha256": "e91782a27fa39fc6c1d6ee8b08529f5d35052310d0006034b878eb04b8f2af30"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/2.0/settings.map",
+      "sha256": "49c6160f9d54af4270a3b4e997fc4a8301f79b9e2070118fa46ddbcbbc44f9a2"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/2.0/web.config",
+      "sha256": "cf2b54339e069b9e42f7d6795eecbf562c50c1011f4ca8f65f578fe52d97ff92"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/2.0/Browsers/Compat.browser",
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.0/DefaultWsdlHelpGenerator.aspx",
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.0/machine.config",
+      "sha256": "e60aec2c5115d65b3acb3c55ea21576dbd770f579166c017125571e46ae560ed"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.0/settings.map",
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.0/web.config",
+      "sha256": "e38bb8cc68fe5b4edecdfd288d094b9e8ced7629039b2a347682aba0d8bd7492"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.0/Browsers/Compat.browser",
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.5/DefaultWsdlHelpGenerator.aspx",
+      "sha256": "751861040b69ea63a3827507b7c8da9c7f549dc181c1c8af4b7ca78cc97d710a"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.5/machine.config",
+      "sha256": "ee950004b576fb28dc85f4b0435ed04bf96612de2e8b53be84d07afe85a0de6c"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.5/settings.map",
+      "sha256": "ce1db1ad8a9512073164e3eccdc193f7eda036e1a9733caec4635de21b2865c8"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.5/web.config",
+      "sha256": "c4cbddd4fd9347b58cc5a72b36dc4ba1ad2bb699e65869d05cd3fb9865f0d824"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/4.5/Browsers/Compat.browser",
+      "sha256": "8a1082057ac5681dcd4e9c227ed7fb8eb42ac1618963b5de3b65739dd77e2741"
+    },
+    {
+      "file": "Builds/GameSettings20261127/Windows/MonoBleedingEdge/etc/mono/mconfig/config.xml",
+      "sha256": "0c56e34c69124510fa8c19e7b4c2ca6c1c4ff460ae19f798dd0ca035809e396d"
+    }
+  ],
+  "scope": "Audio settings: authored PlayMode QA; WebGL actual gains/persistence/Defense+Brawl modal pause; native Windows pointer/mute/restart persistence"
+}

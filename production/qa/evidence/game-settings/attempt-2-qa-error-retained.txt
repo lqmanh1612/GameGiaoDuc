@@ -1,0 +1,2 @@
+System.Exception: Slider vertical geometry bounded
+  at GameSettingsQa.Tick () [0x0029c] in C:\GameTTS\GameGiaoDuc\Assets\_Game\Editor\GameSettingsQa.cs:18 

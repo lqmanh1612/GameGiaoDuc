@@ -64,7 +64,7 @@ hoặc mở `Assets/_Game/Prefabs/UI/LessonAudio.prefab`. Component LessonAudio 
 năm clip Correct, Incorrect, Streak, Halfway, Complete và Volume (mặc định0.5).
 Clip nằm trong `Assets/_Game/Audio/Lessons/`; có thể thay từng clip ở Inspector.
 AudioSource là2D, không loop và không phát khi mở màn hình. Giữ đúng một
-AudioListener trong scene. Nút “Hiệu ứng: bật/tắt” cũng bật/tắt âm báo này.
+AudioListener trong scene. Nút Cài đặt mở các thanh âm lượng chung/nhạc/âm hiệu ứng; chuyển động được chỉnh riêng.
 Âm thanh chỉ áp dụng giáo trình, không thay đổi luật điểm hoặc mở khóa. Sau khi
 đổi clip/âm lượng cần build lại cả Windows và WebGL để bản phân phối cập nhật.
 Năm WAV hiện tại được tổng hợp riêng bằng `Backend/scripts/generate-lesson-audio.mjs`,
@@ -79,8 +79,7 @@ Inspector. Asset mặc định nằm trong Assets/_Game/Audio/Defense; bốn BGM
 
 Prefab riêng: Assets/_Game/Prefabs/UI/Arcade/DefenseFeedback.prefab. Map BGM và
 8SFX voices là AudioSource2D, không Play On Awake. Health border có bốn cạnh và
-CanvasGroup không chặn click. Hiệu ứng bật/tắt trong HUD dùng cùng tùy chọn với
-giáo trình: tắt âm, tắt nháy, giữ cảnh báo máu thấp tĩnh. Viền nháy nhẹ ở1máu khi
+CanvasGroup không chặn click. Cài đặt trong HUD dùng cùng âm lượng với giáo trình; chuyển động được chỉnh riêng. Viền nháy nhẹ ở1máu khi
 còn sống; tạm dừng giữ tĩnh; kết thúc/chơi lại/thoát xóa cảnh báo. Giá trị mặc định
 Music Volume0.18, Sfx Volume0.38, Pulse Period1.8giây. Sau khi sửa cần build lại.
 Âm mẫu được tổng hợp riêng bằng Backend/scripts/generate-defense-audio.mjs.
@@ -95,3 +94,16 @@ focus giả. Trường nhập giữ viền khi đang soạn. Đây là phản h�
 tắt hiệu ứng. Muốn preview trong Edit Mode có thể bật component InteractionFrame;
 khi chạy, InteractionHighlight sẽ tự quản lý hiển thị. Menu Install Interaction
 Highlights chỉ bổ sung cho control chưa có, không dựng lại UI hay đổi BGM.
+
+Cài đặt âm lượng: root **Game Settings** trong cả3scene, prefab
+`Assets/_Game/Prefabs/UI/GameSettings.prefab`. Canvas riêng sorting1000 giữ bảng
+hiện trên giáo trình và minigame. Settings dialog chứa3slider Master/Music/SFX,
+nút Tắt/Bật tiếng, Chuyển động và Xong. Đóng bằng Escape hoặc Xong; minigame tạm
+dừng trong lúc mở, còn đồng hồ giáo trình vẫn tiếp tục. Không xây UI ở runtime.
+Các nút Hiệu ứng cũ trên header nay mở Cài đặt; Monster Brawl có shortcut riêng.
+
+Master áp dụng qua AudioListener.volume; Music/SFX nhân với âm lượng gốc trong
+Inspector nên không thay clip hay base volume bạn chọn. Preferences lưu trên
+thiết bị/browser đang dùng, không đồng bộ tài khoản. Lần đầu: nếu Hiệu ứng cũ đang
+tắt thì Master khởi đầu0 để giữ trạng thái yên lặng; sau đó âm lượng và chuyển động
+hoàn toàn độc lập. Nút Bật tiếng trả về âm lượng trước khi tắt, không đặt lại100%.

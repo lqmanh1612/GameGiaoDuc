@@ -1,0 +1,18 @@
+{
+  "error": "Error: Missing Arena got Quiz",
+  "logs": [
+    "GAME_AUDIO audio.master=40",
+    "GAME_AUDIO audio.music=25",
+    "GAME_AUDIO audio.sfx=60",
+    "GAME_AUDIO audio.master=50",
+    "GAME_AUDIO audio.master=40",
+    "GAME_AUDIO audio.music=50",
+    "GAME_AUDIO audio.music=0",
+    "GAME_AUDIO audio.music=25",
+    "GAME_AUDIO audio.master=0",
+    "GAME_AUDIO audio.master=40"
+  ],
+  "errors": [],
+  "phase": "Quiz",
+  "gains": []
+}

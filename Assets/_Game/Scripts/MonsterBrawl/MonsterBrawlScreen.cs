@@ -302,6 +302,7 @@ namespace GameGiaoDuc.MonsterBrawl
 
         private void Update()
         {
+            if(GameSettingsPanel.IsOpen)return;
             if (run == null || run.Phase != BrawlPhase.Arena) return;
             accumulator += Mathf.Min(Time.unscaledDeltaTime, .2f);
             Vector2 move = Movement(out bool pointer);

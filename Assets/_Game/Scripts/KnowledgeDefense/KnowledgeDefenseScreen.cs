@@ -257,6 +257,7 @@ namespace GameGiaoDuc.KnowledgeDefense
   {
    if(run==null)return;
    if(feedback)feedback.Sync(run.Map.id,run.Phase,run.Health,paused);
+   if(GameSettingsPanel.IsOpen)return;
    if(run.Phase==DefensePhase.Wave&&!paused)foreach(var fx in effects)if(fx.gameObject.activeSelf)fx.Advance(Mathf.Min(Time.unscaledDeltaTime,.2f)*speed);
    if(run.Phase!=DefensePhase.Wave||paused)return;accumulator+=Mathf.Min(Time.unscaledDeltaTime,.2f)*speed;
    while(accumulator>=DefenseRun.Step&&run.Phase==DefensePhase.Wave){int previousHealth=run.Health;run.Tick();accumulator-=DefenseRun.Step;foreach(var hit in run.Hits)DrawHit(hit);if(feedback){feedback.Hurt(previousHealth,run.Health);feedback.AdvanceCombat(DefenseRun.Step);}}

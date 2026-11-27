@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-27T13:58:26.4347512Z",
+  "scope": "Native Windows settings pointer UI, mute/restore, close, restart persistence; no native authenticated combat or speaker listening assertion",
+  "slidersPercent": {
+    "music": 25,
+    "master": 40,
+    "sfx": 60
+  },
+  "muteRestore": true,
+  "restartPersistence": true,
+  "visibleLayout": true,
+  "beforePreferencesRestored": true,
+  "keyboardVerified": false,
+  "startupConnectionFailure": "Local API was stopped; restarted existing API/Postgres, retry succeeded",
+  "runtimeExceptions": []
+}

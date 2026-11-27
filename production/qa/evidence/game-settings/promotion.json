@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "observedAt": "2026-11-27T14:02:11.5185683Z",
+  "platforms": [
+    {
+      "platform": "WebGL",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\GameSettings20261127\\WebGL",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-incoming-game-settings-20261127-210201",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWebGL-before-game-settings-20261127-210201",
+      "promoted": true,
+      "archived": true
+    },
+    {
+      "platform": "Windows",
+      "source": "C:\\GameTTS\\GameGiaoDuc\\Builds\\GameSettings20261127\\Windows",
+      "live": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows",
+      "incoming": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-incoming-game-settings-20261127-210201",
+      "backup": "C:\\GameTTS\\GameGiaoDuc\\Builds\\ReleaseWindows-before-game-settings-20261127-210201",
+      "promoted": true,
+      "archived": true
+    }
+  ],
+  "verifiedFiles": 198,
+  "oldPlayersPreserved": true
+}

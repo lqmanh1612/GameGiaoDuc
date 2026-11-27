@@ -20,11 +20,13 @@ namespace GameGiaoDuc.Learning
         private bool Play(string key, AudioClip clip)
         {
             if (!source || !clip || !isActiveAndEnabled || !played.Add(key)) return false;
-            if (PlayerPrefs.GetInt("reducedMotion", 0) != 0) return false;
+            if (GameAudioPreferences.Master<=0||GameAudioPreferences.Sfx<=0) return false;
+            source.volume=GameAudioPreferences.Sfx;
             source.Stop(); // A fast Continue never stacks answer and milestone sounds.
             source.PlayOneShot(clip, volume);
             return true;
         }
         private void OnDisable() => Silence();
+        private void Update(){if(source)source.volume=GameAudioPreferences.Sfx;}
     }
 }

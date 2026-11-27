@@ -2,6 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using GameGiaoDuc.Learning;
 
 namespace GameGiaoDuc.KnowledgeDefense
 {
@@ -28,9 +29,10 @@ namespace GameGiaoDuc.KnowledgeDefense
         bool stopped=true, paused;
         AudioClip wanted;
         public float WarningAlpha => warning ? warning.alpha : 0;
-        bool Muted => PlayerPrefs.GetInt("reducedMotion",0)!=0;
+        bool Muted => GameAudioPreferences.Master<=0||GameAudioPreferences.Sfx<=0;
+        bool Reduced => PlayerPrefs.GetInt("reducedMotion",0)!=0;
         void Awake(){if(effectsToggle)effectsToggle.onClick.AddListener(ToggleEffects);}
-        void ToggleEffects(){PlayerPrefs.SetInt("reducedMotion",Muted?0:1);PlayerPrefs.Save();}
+        void ToggleEffects(){if(GameSettingsPanel.Instance)GameSettingsPanel.Instance.Open();}
         void OnDestroy(){if(effectsToggle)effectsToggle.onClick.RemoveListener(ToggleEffects);}
 
         public void ResetRun()
@@ -48,19 +50,19 @@ namespace GameGiaoDuc.KnowledgeDefense
             if(ended)wanted=null;
             if(music){
                 if(music.clip!=wanted){music.Stop();music.clip=wanted;Debug.Log("KD_BGM "+(wanted?wanted.name:"stopped"));}
-                music.volume=musicVolume;
-                if(Muted||pause){music.Pause();SilenceVoices();pendingCount=0;}
+                music.volume=musicVolume*GameAudioPreferences.Music;
+                if(pause){music.Pause();SilenceVoices();pendingCount=0;}
                 else if(ended){music.Stop();pendingCount=0;}
                 else if(wanted&&!music.isPlaying){music.UnPause();if(!music.isPlaying)music.Play();}
             }
             bool live=health>0&&phase!=DefensePhase.Welcome&&!ended;
             float alpha=0;
             if(live){
-                if(health<=1)alpha=Muted||pause?.16f:.12f+.10f*(.5f+.5f*Mathf.Sin(Time.unscaledTime*2*Mathf.PI/pulsePeriod));
-                if(!Muted&&!pause)alpha=Mathf.Max(alpha,.32f*Mathf.Clamp01(1-hurtAge/.55f));
+                if(health<=1)alpha=Reduced||pause?.16f:.12f+.10f*(.5f+.5f*Mathf.Sin(Time.unscaledTime*2*Mathf.PI/pulsePeriod));
+                if(!Reduced&&!pause)alpha=Mathf.Max(alpha,.32f*Mathf.Clamp01(1-hurtAge/.55f));
             }
             if(warning)warning.alpha=alpha;
-            if(effectsLabel)effectsLabel.text=Muted?"Hiệu ứng: tắt":"Hiệu ứng: bật";
+            if(effectsLabel)effectsLabel.text="Cài đặt";
         }
         public void Hurt(int previous,int current)
         {
@@ -90,9 +92,9 @@ namespace GameGiaoDuc.KnowledgeDefense
             if(!clip||Muted||paused||voices==null||voices.Length==0)return false;
             AudioSource free=null;foreach(var voice in voices)if(voice&&!voice.isPlaying){free=voice;break;}
             if(!free&&priority)free=voices[0];if(!free)return false;
-            free.Stop();free.clip=clip;free.volume=sfxVolume;free.Play();return true;
+            free.Stop();free.clip=clip;free.volume=sfxVolume*GameAudioPreferences.Sfx;free.Play();return true;
         }
-        void Update(){hurtAge+=Time.unscaledDeltaTime;}
+        void Update(){hurtAge+=Time.unscaledDeltaTime;if(voices!=null)foreach(var v in voices)if(v)v.volume=sfxVolume*GameAudioPreferences.Sfx;}
         void SilenceVoices(){if(voices!=null)foreach(var v in voices)if(v)v.Stop();}
         public void StopAll(){if(music)music.Stop();SilenceVoices();pendingCount=0;if(warning)warning.alpha=0;}
         void OnDisable(){StopAll();}
