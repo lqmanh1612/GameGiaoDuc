@@ -129,9 +129,14 @@ Dịch vụ API nhận các giá trị này qua biến môi trường. Mẫu c�
 
 Bước này dành cho người muốn tự tạo gói Windows và WebGL. Trong **Unity Hub**, cài **Unity 6000.3.12f1** cùng **WebGL Build Support**. Nếu chọn IL2CPP cho Windows, cài thêm **Windows Build Support (IL2CPP)**, công cụ C++ của Visual Studio và Windows SDK.
 
-1. Trong Unity Hub, chọn **Add**, mở thư mục chứa `Assets` và `ProjectSettings`. Scene chính là `Assets/_Game/Scenes/LearningPath.unity`. Để chỉnh giao diện, xem [hướng dẫn chỉnh UI trong Unity](docs/ui-prefab-editing.md).
-2. Lưu thay đổi và đóng Editor. Nếu muốn giữ bản trước, sao chép hai thư mục release sang nơi lưu trữ trước khi build.
-3. Trong Unity Hub, tìm vị trí cài của phiên bản Editor trên. Chạy khối lệnh sau từ thư mục chứa README. Khi PowerShell hỏi, nhập đường dẫn đầy đủ đến tệp `Unity.exe` trong thư mục `Editor` của phiên bản đó.
+Trong Unity Hub, chọn **Add** rồi mở thư mục chứa `Assets` và `ProjectSettings`. Để thử trong Editor, mở `Assets/_Game/Scenes/LearningPath.unity` rồi nhấn **Play**. Xem thêm [hướng dẫn chỉnh UI trong Unity](docs/ui-prefab-editing.md).
+
+**Chạy thử bản Windows trong Unity:** mở **File → Build Profiles**, chọn **Windows** làm nền tảng đang hoạt động. Trong **Scene List** của cấu hình đang dùng, kiểm tra `LearningPath` là scene được bật ở vị trí đầu tiên. Nếu bản mã nguồn đang liệt kê `SampleScene`, bỏ chọn scene đó, mở `LearningPath.unity` rồi nhấn **Add Open Scenes** và bật `LearningPath`. Chọn **Build And Run** và một thư mục đầu ra. Để đăng nhập và tải bài học, khởi động API và PostgreSQL theo bước 4 hoặc kết nối đến API của trường.
+
+**Tạo cả hai gói để phân phối**
+
+1. Lưu thay đổi và đóng Editor. Nếu muốn giữ bản trước, sao chép hai thư mục release sang nơi lưu trữ trước khi build.
+2. Trong Unity Hub, tìm vị trí cài của phiên bản Editor trên. Chạy khối lệnh sau từ thư mục chứa README. Khi PowerShell hỏi, nhập đường dẫn đầy đủ đến tệp `Unity.exe` trong thư mục `Editor` của phiên bản đó.
 
 ```powershell
 $unityEditor = (Read-Host 'Đường dẫn đến Unity.exe').Trim('"')
