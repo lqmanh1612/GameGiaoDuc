@@ -84,3 +84,14 @@ giáo trình: tắt âm, tắt nháy, giữ cảnh báo máu thấp tĩnh. Viề
 còn sống; tạm dừng giữ tĩnh; kết thúc/chơi lại/thoát xóa cảnh báo. Giá trị mặc định
 Music Volume0.18, Sfx Volume0.38, Pulse Period1.8giây. Sau khi sửa cần build lại.
 Âm mẫu được tổng hợp riêng bằng Backend/scripts/generate-defense-audio.mjs.
+
+Viền hover/focus: mỗi nút/ô nhập có component InteractionHighlight và một con
+`Interaction highlight` chứa InteractionFrame. Chọn child này trong Hierarchy
+hoặc Prefab Mode để chỉnh Color, Rim, Thickness, Radius; Ellipse dùng cho nút
+tròn/ô đặt cú. Frame nằm trong mép nút nên không bị scroll/map mask cắt; không
+chặn raycast và không tham gia layout. Khi Play, viền hiện khi rê chuột/chọn bằng
+bàn phím, tắt khi rời chuột, ẩn hoặc vô hiệu hóa. Click bằng chuột không giữ viền
+focus giả. Trường nhập giữ viền khi đang soạn. Đây là phản hồi tĩnh, vẫn hiện khi
+tắt hiệu ứng. Muốn preview trong Edit Mode có thể bật component InteractionFrame;
+khi chạy, InteractionHighlight sẽ tự quản lý hiển thị. Menu Install Interaction
+Highlights chỉ bổ sung cho control chưa có, không dựng lại UI hay đổi BGM.

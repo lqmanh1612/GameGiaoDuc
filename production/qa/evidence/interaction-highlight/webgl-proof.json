@@ -1,0 +1,100 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "entry-student",
+      "before": 0,
+      "during": 2016,
+      "after": 0,
+      "enabled": true
+    },
+    {
+      "name": "minigame-defense-card",
+      "before": 11128,
+      "during": 11728,
+      "after": 11128,
+      "enabled": true
+    },
+    {
+      "name": "map-choice",
+      "before": 760,
+      "during": 3654,
+      "after": 760,
+      "enabled": true
+    },
+    {
+      "name": "difficulty",
+      "before": 0,
+      "during": 846,
+      "after": 0,
+      "enabled": true
+    },
+    {
+      "name": "answer",
+      "before": 0,
+      "during": 1548,
+      "after": 0,
+      "enabled": true
+    },
+    {
+      "name": "owl-0",
+      "before": 129,
+      "during": 1084,
+      "after": 129,
+      "enabled": true
+    },
+    {
+      "name": "owl-1",
+      "before": 16,
+      "during": 971,
+      "after": 16,
+      "enabled": true
+    },
+    {
+      "name": "owl-2",
+      "before": 212,
+      "during": 1095,
+      "after": 212,
+      "enabled": true
+    },
+    {
+      "name": "owl-3",
+      "before": 130,
+      "during": 1085,
+      "after": 130,
+      "enabled": true
+    },
+    {
+      "name": "owl-4",
+      "before": 56,
+      "during": 1011,
+      "after": 56,
+      "enabled": true
+    },
+    {
+      "name": "owl-5",
+      "before": 398,
+      "during": 1337,
+      "after": 398,
+      "enabled": true
+    },
+    {
+      "name": "empty-build-pad",
+      "before": 0,
+      "during": 289,
+      "after": 0,
+      "enabled": true
+    },
+    {
+      "name": "unaffordable-upgrade",
+      "before": 0,
+      "during": 0,
+      "after": 0,
+      "enabled": false
+    }
+  ],
+  "errors": [],
+  "actualMouseInteractions": true,
+  "serverGradedAnswers": 3,
+  "inspectorAuthoredFrames": true
+}

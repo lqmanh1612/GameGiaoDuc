@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "scope": "Native Windows boot and entry navigation smoke only",
+  "source": "Builds/InteractionHighlight20261127/Windows/GameGiaoDuc.exe",
+  "observedAt": "2026-11-27T03:18:17.7766931Z",
+  "nativeHoverVisualVerified": false,
+  "note": "Pointer action navigated to student login; no credentials entered. Hover visual validation is PlayMode plus13 real WebGL pixel checks."
+}

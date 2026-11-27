@@ -1121,6 +1121,186 @@ MonoBehaviour:
   answerHeading: {fileID: 0}
   positive: {r: 0.90588236, g: 0.9764706, b: 0.94509804, a: 1}
   retry: {r: 1, g: 0.9490196, b: 0.8901961, a: 1}
+--- !u!1 &4277029636577899424
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 875465674341703781}
+  - component: {fileID: 1722939655509289746}
+  - component: {fileID: 5094642185720079080}
+  - component: {fileID: 1604791487305891003}
+  m_Layer: 0
+  m_Name: Interaction highlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &875465674341703781
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4277029636577899424}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1431947375956332736}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &1722939655509289746
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4277029636577899424}
+  m_CullTransparentMesh: 1
+--- !u!114 &5094642185720079080
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4277029636577899424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+--- !u!114 &1604791487305891003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4277029636577899424}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc14b204da647b4c9f080fd1fca9348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.InteractionFrame
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.8117647, b: 0.29803923, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  ellipse: 0
+  radius: 14
+  thickness: 3
+  rim: {r: 0.11372549, g: 0.22352941, b: 0.25882354, a: 1}
+--- !u!1 &4842472152589177853
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5146890211427063061}
+  - component: {fileID: 7111797176697358602}
+  - component: {fileID: 254004721860737450}
+  - component: {fileID: 1362555170512403387}
+  m_Layer: 0
+  m_Name: Interaction highlight
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &5146890211427063061
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4842472152589177853}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 802099298753082390}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &7111797176697358602
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4842472152589177853}
+  m_CullTransparentMesh: 1
+--- !u!114 &254004721860737450
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4842472152589177853}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 1
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: -1
+  m_FlexibleWidth: -1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+--- !u!114 &1362555170512403387
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4842472152589177853}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5dc14b204da647b4c9f080fd1fca9348, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.InteractionFrame
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 0.8117647, b: 0.29803923, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  ellipse: 0
+  radius: 14
+  thickness: 3
+  rim: {r: 0.11372549, g: 0.22352941, b: 0.25882354, a: 1}
 --- !u!1 &5066835208673057195
 GameObject:
   m_ObjectHideFlags: 0
@@ -2233,6 +2413,7 @@ GameObject:
   - component: {fileID: 8842238248982040402}
   - component: {fileID: 7664293465631977908}
   - component: {fileID: 1454972780036644611}
+  - component: {fileID: 3705253653290997751}
   m_Layer: 0
   m_Name: "N\u1ED9p b\u1EA3ng"
   m_TagString: Untagged
@@ -2253,6 +2434,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4261142712543466648}
+  - {fileID: 5146890211427063061}
   m_Father: {fileID: 8517423117116779809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -2354,6 +2536,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43922ac02812896489a60f9fa5386b19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.UiPress
+--- !u!114 &3705253653290997751
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7972748790598059179}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6a2d0adc7ae7e74a8ac9ff8bd5c5acf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.InteractionHighlight
+  control: {fileID: 7664293465631977908}
+  frame: {fileID: 1362555170512403387}
 --- !u!1 &8024166808258555057
 GameObject:
   m_ObjectHideFlags: 0
@@ -2553,6 +2749,7 @@ GameObject:
   - component: {fileID: 8675772028923866989}
   - component: {fileID: 5626111981825000976}
   - component: {fileID: 3733688903927465686}
+  - component: {fileID: 9059243403481175874}
   m_Layer: 0
   m_Name: "R\u1EDDi b\xE0i"
   m_TagString: Untagged
@@ -2573,6 +2770,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5812041924408800547}
+  - {fileID: 875465674341703781}
   m_Father: {fileID: 8517423117116779809}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
@@ -2674,6 +2872,20 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 43922ac02812896489a60f9fa5386b19, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.UiPress
+--- !u!114 &9059243403481175874
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8287564687603217180}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e6a2d0adc7ae7e74a8ac9ff8bd5c5acf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameGiaoDuc.Learning.InteractionHighlight
+  control: {fileID: 5626111981825000976}
+  frame: {fileID: 1604791487305891003}
 --- !u!1 &8959190670563266129
 GameObject:
   m_ObjectHideFlags: 0

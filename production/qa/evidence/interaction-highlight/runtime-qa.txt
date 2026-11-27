@@ -1,0 +1,2 @@
+PASS hover/exit, keyboard/deselect, mouse not sticky, disabled/component/CanvasGroup, reenable/hide/reuse, rendered border geometry, raycast/layout unchanged
+2026-11-27T03:01:31.1092407Z

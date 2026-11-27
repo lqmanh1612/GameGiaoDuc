@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "hover": {
+    "color": "rgb(215, 154, 0)",
+    "width": "3px"
+  },
+  "disabled": {
+    "style": "none",
+    "width": "3px"
+  },
+  "focus": {
+    "visible": true,
+    "width": "3px"
+  },
+  "noLoginOrAccountMutation": true
+}

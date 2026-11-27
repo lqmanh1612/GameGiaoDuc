@@ -1,3 +1,38 @@
+# Current — Interaction highlight locally delivered2026-11-27
+
+Added static gold/dark inset rounded/circle border for clickable Unity student
+controls, including owl tiles/build pads. InteractionHighlight handles hover/exit,
+keyboard/deselect/input focus, disabled/component/CanvasGroup, hide/reuse; mouse
+click does not leave sticky focus. InteractionFrame is an authored raycast-off,
+layout-ignored child.331 initial additions across source prefabs/current scenes;
+dynamic cards/answers inherit. CMS gets enabled-only CSS hover/focus outlines.
+No auth/API/schema/gameplay/scoring changes. Preserve user pre-existing scene/font
+edits and Audio/BGM_Audio assets; no audio installers/reverts ran. Authoring verified
+layout and audio references preserved; backups retained in local evidence/backups.
+
+MCP save of current dirty scene succeeded before install; user later explicitly
+saved/closed Editor. PlayMode QA PASS. Initial harness issues fixed (CanvasGroup
+reenable, exact VertexHelper reflection overload). Windows/WebGL builds both
+Succeeded/errors0 (166525805/84391213bytes).13 real WebGL pixel checks PASS including
+all6 owl choices, circle pad, disabled upgrade; no runtime errors. CMS hover/focus/
+disabled PASS. Windows native boot/entry navigation PASS, native hover not separately
+visually verified. No credentials entered in native test. All scope limitations in
+production/qa/evidence/interaction-highlight/report.md; final-player-proof.json.
+
+Promoted exact Builds/InteractionHighlight20261127 players to ReleaseWindows and
+ReleaseWebGL with SHA256/rollback guards and old players retained (promotion.json).
+Local3100 index/data/wasm hash matches new Release; health200. Existing PostgreSQL
+and API had been stopped; restarted existing directory without reset/seed. QA3101
+session56434 stopped cooperatively and disposable DB dropped. Local API/Postgres
+left running; owned Unity batch/native test window closed. User Editor left closed
+as requested for batch; can reopen to inspect Interaction highlight child/Inspector.
+
+Refresh http://localhost:3100/game/ and /cms/ for current versions. Editing guide:
+docs/ui-prefab-editing.md. User subsequently requested Git save, including custom BGM assets. Use git log/status
+for the resulting commit and synchronization state. No public deployment; private
+environment settings, runtime databases and generated players remain excluded.
+
+---
 # Current — Knowledge Defense audio/health warning delivered2026-11-27
 
 Requested26Nov, completed local integration27Nov (Asia/Saigon). Added4 original16s

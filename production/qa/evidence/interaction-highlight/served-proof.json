@@ -1,0 +1,20 @@
+[
+  {
+    "file": "index.html",
+    "status": 200,
+    "matches": true,
+    "sha256": "5eacdb152d4cbd411c1e4fceb2e707543ee90f39bf6a84b42088104912a6fde5"
+  },
+  {
+    "file": "Build/WebGL.data",
+    "status": 200,
+    "matches": true,
+    "sha256": "3514373d01db7dcc313adefaa1aa80e62e6761abc734982c8d4a093093176cbe"
+  },
+  {
+    "file": "Build/WebGL.wasm",
+    "status": 200,
+    "matches": true,
+    "sha256": "078185ff10341177f169c5145625418481041eb6aba1a1cba64506366bd64a78"
+  }
+]

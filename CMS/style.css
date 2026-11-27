@@ -16,3 +16,15 @@
 .advanced-tools{align-self:center}.advanced-tools summary,details>summary{cursor:pointer;padding:12px;border-radius:8px;background:#e8f0ec}.advanced-tools>div{display:flex;flex-wrap:wrap;max-width:650px}.curriculum-chapter{padding:8px 0 20px}.curriculum-chapter h4{font-size:20px;margin:0}.curriculum-lesson{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0;border-bottom:1px solid #edf0f4}.curriculum-lesson span{overflow-wrap:anywhere;min-width:0}.curriculum-lesson small{display:inline-block;margin-left:10px;background:#edf5ef;border-radius:6px;padding:5px 8px}.editor-save-state{background:#e8f3ee;border-radius:10px;padding:12px 16px;color:#21583a}@media(max-width:600px){.curriculum-lesson{align-items:flex-start;flex-direction:column}.curriculum-workspace .card{padding:16px}.mysets-title{flex-wrap:wrap}}
 
 button.set-delete.secondary{background:#fbe8e8;color:#982929;border:1px solid #e7b9b9}button.set-delete.secondary:hover{background:#f5d6d6}.mysets-heading{flex-wrap:wrap}
+
+/* Shared interaction affordance: inset ring preserves layout and existing shadows. */
+@media (hover: hover) {
+ body :is(button,input,select,textarea):enabled:not([aria-disabled="true"]):hover,
+ body :is(a[href],summary,[role="button"]):not([aria-disabled="true"]):hover {
+  outline:3px solid #d79a00;outline-offset:-3px;
+ }
+}
+body :is(button,input,select,textarea):enabled:not([aria-disabled="true"]):focus-visible,
+body :is(a[href],summary,[role="button"]):not([aria-disabled="true"]):focus-visible {
+ outline:3px solid #d79a00;outline-offset:-3px;
+}
