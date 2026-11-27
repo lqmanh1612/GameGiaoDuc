@@ -1,103 +1,63 @@
-# Chuẩn bị triển khai Internet/HTTPS
+# Triển khai GameGiaoDuc trên Linux với HTTPS
 
-Đích dự kiến theo ADR-0016: một máy chủ Linux chạy systemd, Caddy, Node và PostgreSQL.
-Hiện chưa có máy chủ/tên miền. Những tệp này là cấu hình bàn giao, chưa phải dịch vụ
-đã công bố hoặc đã kiểm chứng trên Linux. Không dùng database/secret demo cục bộ.
+Hướng dẫn này dành cho quản trị viên triển khai game và CMS trên cùng một tên miền. Caddy nhận kết nối HTTPS và chuyển yêu cầu đến API. API phục vụ cả bản WebGL ở `/game/` và CMS ở `/cms/`. Máy người chơi chỉ cần truy cập được tên miền này.
 
-## Trước khi triển khai
+## Chuẩn bị máy chủ
 
-1. Có máy chủ, tên miền và quyền vận hành. Cài Node tương thích `engines`/lockfiles,
-   PostgreSQL 17 và Caddy từ hướng dẫn chính thức của từng sản phẩm. Kiểm tra đường
-   dẫn Node thực tế; sửa `ExecStart` nếu khác `/usr/bin/node`.
-2. Tạo tài khoản dịch vụ không đặc quyền `gamegiaoduc`. PostgreSQL chỉ nghe local;
-   tạo DB/role riêng, không dùng role superuser để chạy API. Public chỉ mở 80/443
-   cho Caddy; SSH giới hạn theo phương thức quản trị. Không mở 3100/5432 ra Internet.
-3. DNS A/AAAA phải trỏ đúng máy chủ. Thay `quiz.example.com` trong Caddyfile và
-   APP_ORIGIN bằng tên thật. Caddy tự cấp/gia hạn chứng chỉ khi DNS/cổng/ổ lưu đáp ứng
-   [điều kiện HTTPS](https://caddyserver.com/docs/automatic-https).
+- Chuẩn bị một máy Linux dùng systemd, Node.js 22 trở lên kèm npm, PostgreSQL 17 và Caddy.
+- Trỏ DNS của tên miền về máy chủ. Cho phép kết nối đến Caddy trên cổng 80 và 443. Giữ API và PostgreSQL trên mạng nội bộ. [Điều kiện cấp chứng chỉ HTTPS của Caddy](https://caddyserver.com/docs/automatic-https)
+- Tạo tài khoản hệ điều hành `gamegiaoduc` cho dịch vụ, một cơ sở dữ liệu PostgreSQL và tài khoản PostgreSQL có quyền sở hữu schema ứng dụng. Lưu thông tin kết nối trong cấu hình riêng.
 
-## Source và build
+## Cài mã nguồn và bản WebGL
 
-Giữ source trong thư mục release `/srv/gamegiaoduc/releases/<release>`, liên kết
-`/srv/gamegiaoduc/current` tới release đã kiểm tra. Cấu trúc cần có Backend, CMS và
-Builds cùng cấp. Builds trên server là thư mục thực, không cần junction ổ D:
+Mẫu systemd sử dụng `/srv/gamegiaoduc/current` làm thư mục dự án. Bạn có thể dùng đường dẫn này làm liên kết đến thư mục chứa phiên bản muốn chạy. Nếu dùng vị trí khác, sửa `WorkingDirectory` trong [tệp dịch vụ](gamegiaoduc.service) và đường dẫn script trong [dịch vụ sao lưu](gamegiaoduc-backup.service).
 
-- `Builds/ReleaseWebGL/index.html` (main player không có Development/QA hooks)
+1. Đặt mã nguồn trong thư mục dự án. Giải nén bản WebGL để tệp khởi động nằm tại `Builds/ReleaseWebGL/index.html`. Thư mục `Builds` nằm cạnh `Backend` và `CMS`. Nếu cần tự tạo bản WebGL bằng Unity, xem phần **Tạo bản game từ mã nguồn** trong [README chính](../../README.md).
+2. Từ thư mục dự án trên Linux, chạy các lệnh sau để cài thư viện theo lockfile, tạo Prisma Client cho máy chủ và biên dịch CMS. Giữ cả các thư viện dùng khi build đến khi lệnh cuối hoàn tất.
 
-Từ ADR0021, main player chứa toàn bộ luồng học sinh và cả hai arcade. Không cần
-hai bản arcade WebGL riêng; các URL `/practice/` cũ chuyển về `/game/`. CMS giáo
-viên/Admin vẫn là React ở `/cms/`, dùng chung API/database.
+```bash
+npm --prefix Backend ci
+npm --prefix Backend run generate
+npm --prefix CMS ci --include=dev
+npm --prefix CMS run build
+```
 
-Trong Backend, chạy `npm ci` và `npm run generate` bằng lockfile. Trong CMS chạy
-`npm ci` và `npm run build`. Có thể chuyển bộ WebGL đã build/kiểm tra từ máy Unity;
-server không cần Unity Editor. Không chuyển DLL Prisma/`node_modules` Windows sang
-Linux; generate client trên hệ điều hành đích. Không đưa Library, .runtime hoặc
-database phát triển vào gói production.
+## Cấu hình API và khởi tạo dữ liệu
 
-Trên máy Unity, `ProductionBuild.Batch` tạo main WebGL và Windows với
-BuildOptions.None ở Builds/ReleaseWebGL và Builds/ReleaseWindows. GAME_WEB_ROOT
-trong api.env chỉ tới ReleaseWebGL;
-không công bố main Development player có biểu mẫu QA bên dưới canvas.
+1. Tạo `/etc/gamegiaoduc/api.env` từ [mẫu cấu hình API](api.env.example). Điền `DATABASE_URL` của cơ sở dữ liệu vừa tạo và `SESSION_SECRET` ngẫu nhiên ít nhất 32 ký tự. Mã hóa URL các ký tự đặc biệt trong mật khẩu nằm trong chuỗi kết nối. Đặt `APP_ORIGIN` bằng địa chỉ HTTPS của trường, ví dụ `https://quiz.example.edu`. Giá trị này chỉ gồm giao thức, tên miền và cổng nếu có.
+2. Giữ `NODE_ENV=production` và `TRUST_PROXY_LOOPBACK=true` khi Caddy và API chạy trên cùng máy như cấu hình mẫu. Để bật email, điền các biến `SMTP_*` với thông tin nhà cung cấp của bạn. Tệp môi trường chỉ dành cho quản trị hệ thống, đặt quyền đọc/ghi `0600`. systemd nạp tệp này qua `EnvironmentFile`.
+3. Khi cài mới, dùng cơ sở dữ liệu trống. Khi chuyển hệ thống, khôi phục bản sao lưu vào cơ sở dữ liệu đích để giữ tài khoản, nội dung và kết quả. Trong thư mục `Backend`, dùng tài khoản có quyền đọc cấu hình để chạy lệnh migration sau. Với hệ thống đang sử dụng, hãy sao lưu, kiểm tra migration trên bản sao rồi tạm dừng tác vụ ghi trước khi nâng cấp.
 
-## Cấu hình và khởi động
+```bash
+node --env-file=/etc/gamegiaoduc/api.env --import tsx scripts/migrate-local.ts
+```
 
-Tạo `/etc/gamegiaoduc/api.env` riêng từ api.env.example, đặt secret thật, quyền
-đọc tối thiểu (0600, root quản lý). DATABASE_URL dùng mật khẩu được URL-encode.
-SESSION_SECRET phải ngẫu nhiên ít nhất 32 ký tự và ổn định giữa các lần restart.
-Ứng dụng không tự đọc `.env`; systemd EnvironmentFile cấp biến cho tiến trình.
+4. **Lần cài đầu**, tạo tệp riêng `/etc/gamegiaoduc/first-admin.env` với quyền `0600`, gồm `BOOTSTRAP_ADMIN_USERNAME`, `BOOTSTRAP_ADMIN_DISPLAY_NAME` và `BOOTSTRAP_ADMIN_PASSWORD`. Chọn mật khẩu từ 12 ký tự và tối đa 72 byte UTF-8. Trong thư mục `Backend`, chạy lệnh sau để tạo quản trị viên. Khi hoàn tất, cất thông tin đăng nhập theo quy trình của đơn vị và gỡ tệp mật khẩu tạm khỏi máy chủ.
 
-Đưa gamegiaoduc.service vào systemd sau khi sửa đường dẫn. Caddy phải chạy cùng
-host, proxy đến 127.0.0.1:3100 và ghi đè các header đã nêu trong mẫu. Chỉ bật
-TRUST_PROXY_LOOPBACK=true cho đúng topology này; không dùng `trust proxy=true`.
-[Express hướng dẫn](https://expressjs.com/en/guide/behind-proxies/) giải thích
-việc khớp cấu hình proxy với các header thực sự được tin cậy.
+```bash
+node --env-file=/etc/gamegiaoduc/api.env --env-file=/etc/gamegiaoduc/first-admin.env --import tsx scripts/bootstrap-first-admin.ts --first-admin
+```
 
-Trước mỗi lần nâng cấp: dừng ghi, sao lưu DB, thử migration trên bản sao, rồi chạy
-`node --import tsx scripts/migrate-local.ts` với env production của DB đích. Lệnh
-chỉ deploy migration; KHÔNG chạy `scripts/start-local.ps1`, `dev:setup`, seed demo
-hay local seed-admin trên production. Tài khoản Admin đầu tiên phải được cấp bằng
-thao tác bootstrap được vận hành rõ ràng, không tự tạo khi API khởi động:
+Nếu cơ sở dữ liệu đã có quản trị viên, dùng tài khoản đó để đăng nhập CMS và quản lý người dùng.
 
-Tạo tệp riêng 0600 chứa BOOTSTRAP_ADMIN_USERNAME, BOOTSTRAP_ADMIN_DISPLAY_NAME,
-BOOTSTRAP_ADMIN_PASSWORD. Trên server, nạp api.env cùng tệp bootstrap bằng tùy chọn
-`node --env-file=<api-env> --env-file=<bootstrap-env> --import tsx scripts/bootstrap-first-admin.ts --first-admin`
-từ Backend. Script chỉ tạo Admin đầu tiên, từ chối nếu đã có Admin hoặc username,
-không nâng quyền tài khoản cũ và không in/lưu mật khẩu. Sau đó bỏ tệp bootstrap
-khỏi nơi vận hành theo quy trình giữ bí mật của đơn vị; không commit hay đóng gói nó.
+## Mở dịch vụ
 
-Sau đó validate Caddyfile bằng `caddy validate --config <đường-dẫn-Caddyfile>` trước
-khi nạp lại cấu hình. Khởi động API bằng service, kiểm tra
-`https://<tên-miền>/api/v1/health` trả 200. Với 503, kiểm tra kết nối DB và nhật ký
-dịch vụ; endpoint không trả mật khẩu, cookie hoặc thông tin bảng.
+1. Đặt `gamegiaoduc.service` vào `/etc/systemd/system/`. Đối chiếu `ExecStart` với kết quả `command -v node` và bảo đảm tài khoản dịch vụ đọc được mã nguồn, thư mục CMS và bản WebGL. Chạy `systemctl daemon-reload`, sau đó `systemctl enable --now gamegiaoduc.service` với quyền quản trị. Sau mỗi lần triển khai phiên bản mới, dùng `systemctl restart gamegiaoduc.service`.
+2. Thêm khối cấu hình từ [mẫu Caddyfile](Caddyfile.example) vào Caddyfile đang sử dụng. Thay tên miền mẫu và giữ đích proxy là `127.0.0.1:3100`, khớp cổng API. Với Caddyfile ở vị trí mặc định, chạy `caddy validate --config /etc/caddy/Caddyfile`, sau đó `systemctl reload caddy` khi dịch vụ Caddy đang chạy.
+3. Mở `/api/v1/health` trên tên miền HTTPS của bạn. Khi API truy cập được PostgreSQL, phản hồi là `{"status":"ok"}`. Nếu nhận HTTP 503, kiểm tra kết nối database và nhật ký bằng `journalctl -u gamegiaoduc.service`.
 
-## Sao lưu và vận hành
+## Kiểm tra sau cài đặt
 
-Email tự động theo ADR0017 cần cấu hình SMTP thật từ api.env.example. Xác minh
-email trước khi quên mật khẩu, single-use15m reset và24h verify; dữ liệu/token hash
-ở PostgreSQL. Xem docs/account-recovery.md. Không công bố chức năng gửi thư là đã
-hoạt động chỉ vì QA mailbox đạt. Không đưa mailbox QA hoặc credential vào release.
+- Mở `/cms/#login/admin`, đăng nhập, tạo và xuất bản một bài giáo trình.
+- Mở `/game/` bằng tài khoản học sinh, hoàn thành bài và kiểm tra kết quả. Trên Windows, nhập địa chỉ API cùng tên miền, có đuôi `/api/v1`, để truy cập cùng nội dung.
+- Đăng nhập CMS giáo viên, chia sẻ một bộ câu hỏi cho lớp. Cho học sinh nhập mã lớp, chơi bộ câu hỏi rồi kiểm tra **History** trong CMS giáo viên.
+- Khi dùng SMTP, thử nhận thư xác minh và thư đặt lại mật khẩu với một hộp thư có thể truy cập. Tài khoản cần có email đã xác minh để khôi phục mật khẩu.
 
-backup.sh và timer/service kèm theo tạo dump riêng tư mỗi ngày lúc **02:00 UTC
-(09:00 Việt Nam)**. Tạo backup.env từ mẫu cùng pgpass 0600, thư mục backup cho
-đúng tài khoản dịch vụ; pg_dump/pg_restore phải tương thích PostgreSQL 17.
-Script tạo catalog/hash, không tự xóa backup. Copy bản mã hóa ra ngoài máy chủ.
-Kiểm tra khôi phục vào DB thử độc lập định kỳ; kiểm tra archive catalog không thay
-thế một lần restore thực tế. Đặt cảnh báo khi DB/API lỗi, dung lượng gần đầy,
-backup quá hạn hoặc tỷ lệ 5xx tăng. Không log request body/password/session token.
+## Sao lưu và khôi phục
 
-Rollback ứng dụng bằng release cũ đã chứng minh tương thích schema hiện tại.
-Giữ nguyên bảng mới; không DROP hoặc restore đè DB đang có kết quả mới.
+[Mẫu lịch sao lưu](gamegiaoduc-backup.timer) chạy mỗi ngày lúc 02:00 UTC (09:00 giờ Việt Nam). Thực hiện các bước sau để bật lịch.
 
-## Cổng nghiệm thu trước khi cho học sinh dùng
-
-- DNS, chứng chỉ tin cậy, redirect HTTP→HTTPS, reload và gia hạn TLS.
-- Đăng ký học sinh/giáo viên, login/logout; cookie Secure/HttpOnly/SameSite Strict,
-  Origin/CSRF và đổi mật khẩu thu hồi mọi phiên. Kiểm thử header spoof qua Caddy thật.
-- CMS tạo bộ/chia sẻ lớp → học sinh chọn cả 5 trò → lịch sử luyện tập bền vững →
-  giáo viên xem đúng lớp/bộ/người học, không thấy dữ liệu của giáo viên khác.
-- Giáo trình ba mode, điểm/sao/mở khóa và kết quả cũ không thay đổi.
-- Restart dịch vụ giữ dữ liệu/phiên theo chính sách; khôi phục backup trên DB khác.
-- Kiểm thử máy và trình duyệt của người dùng thật, đo tải/dung lượng theo số học sinh.
-
-Các kiểm thử HTTP giả lập proxy trên Windows chỉ chứng minh phía ứng dụng; không
-được dùng để đánh dấu các cổng DNS/TLS/Caddy/Linux ở trên là đã đạt.
+1. Tạo `/etc/gamegiaoduc/backup.env` từ [mẫu cấu hình sao lưu](backup.env.example), điền cơ sở dữ liệu và thư mục lưu. Tạo tệp `pgpass` riêng với quyền `0600` cho tài khoản dịch vụ và cấp cho tài khoản đó quyền ghi thư mục sao lưu.
+2. Cài `gamegiaoduc-backup.service` và `gamegiaoduc-backup.timer` vào `/etc/systemd/system/`. Chạy `systemctl daemon-reload` rồi `systemctl enable --now gamegiaoduc-backup.timer`. Có thể kiểm tra ngay bằng `systemctl start gamegiaoduc-backup.service`.
+3. [Script sao lưu](backup.sh) dùng `pg_dump` dạng custom và tạo tệp danh mục cùng mã SHA-256. Giữ bản sao mã hóa ở nơi lưu trữ độc lập. Kiểm tra định kỳ bằng cách dùng `pg_restore` vào một cơ sở dữ liệu trống riêng và đối chiếu tài khoản, bài học, kết quả.
+4. Khi cần quay lại phiên bản ứng dụng trước, chọn bản tương thích với schema hiện tại để bảo toàn các lượt chơi mới.
