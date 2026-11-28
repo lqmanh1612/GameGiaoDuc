@@ -27,7 +27,15 @@ git clone https://github.com/lqmanh1612/GameGiaoDuc.git
 Set-Location .\GameGiaoDuc
 ```
 
-Các lệnh PowerShell bên dưới đều bắt đầu tại thư mục chứa README. Kiểm tra Node.js và npm trong cửa sổ này trước khi tiếp tục.
+Nếu bạn đang ở thư mục chứa `GameGiaoDuc.exe` và thấy thư mục con `GameGiaoDuc-main` vừa giải nén từ GitHub, chạy `Set-Location .\GameGiaoDuc-main`. Nếu bạn chỉ nhận gói Windows, hãy dùng địa chỉ API do đơn vị vận hành cung cấp theo mục **Sử dụng khi trường đã có máy chủ**. Để tự chạy máy chủ, bạn cần thêm gói mã nguồn.
+
+Các lệnh PowerShell bên dưới đều bắt đầu tại thư mục chứa README. Chạy lệnh sau và kiểm tra kết quả là `True` trước khi cài đặt.
+
+```powershell
+Test-Path -LiteralPath .\Backend\scripts\start-local.ps1
+```
+
+Kiểm tra Node.js và npm trong cùng cửa sổ.
 
 ```powershell
 node --version
@@ -58,6 +66,8 @@ npm.cmd --prefix .\CMS run build
 Bước này tạo cấu hình riêng cho lần cài đặt tại `Backend/.runtime/config.json` và tạo giao diện CMS tại `CMS/dist`.
 
 ### 4. Khởi động và kiểm tra
+
+Nếu chỉ có gói Windows và mã nguồn, làm theo mục **Nếu bạn chỉ muốn chạy CMS hoặc dùng gói Windows mà chưa tải gói WebGL** bên dưới. Nếu đã đặt gói WebGL ở bước 2, chạy lệnh sau.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Backend\scripts\start-local.ps1
@@ -90,7 +100,7 @@ npm.cmd --prefix .\Backend run seed
 npm.cmd --prefix .\Backend run start
 ```
 
-Giữ cả hai cửa sổ mở khi sử dụng. Mở CMS tại các địa chỉ ở trên hoặc mở `GameGiaoDuc.exe` trong gói Windows đã giải nén. Khi muốn dừng hệ thống, nhấn Ctrl+C ở cửa sổ API trước, rồi ở cửa sổ PostgreSQL.
+Giữ cả hai cửa sổ mở khi sử dụng. Kiểm tra API bằng lệnh ở bước 4 trong một cửa sổ khác. Khi thấy `ok`, mở `GameGiaoDuc.exe` trong gói Windows, chọn **Cấu hình kết nối** ở màn đăng nhập, nhập `http://localhost:3100/api/v1` rồi đăng nhập. Để dùng CMS, mở địa chỉ CMS tương ứng ở trên. Khi muốn dừng hệ thống, nhấn Ctrl+C ở cửa sổ API trước, rồi ở cửa sổ PostgreSQL.
 
 </details>
 
