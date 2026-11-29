@@ -27,6 +27,22 @@ test('Login portals: 3x3 roles, anonymous/session preservation, validation and a
   await db.user.update({where:{id:teacher.id},data:{isActive:false}});assert.equal((await api('/auth/login',{username:teacher.username,password,portal:'TEACHER'})).data.error.code,'INVALID_CREDENTIALS');await db.user.update({where:{id:teacher.id},data:{isActive:true}});
   assert.equal((await api('/auth/login',{username:teacher.username,password,portal:'TEACHER'})).data.user.id,teacher.id);
   assert.equal((await api('/auth/login',{username:users[2].username,password})).data.user.role,'ADMIN','Legacy general API remains compatible');
+  for (const active of [true, false]) {
+    await db.user.update({where:{id:teacher.id},data:{isActive:true}});
+    await api('/auth/csrf');
+    assert.equal((await api('/auth/login',{username:teacher.username,password,portal:'TEACHER'})).status,200);
+    const account={username:'registration-'+randomUUID(),displayName:'Học sinh',password,role:'STUDENT'};
+    if (!active) await db.user.update({where:{id:teacher.id},data:{isActive:false}});
+    assert.equal((await api('/auth/register',account)).data.error.code,'ALREADY_AUTHENTICATED');
+    await api('/auth/csrf');
+    assert.equal((await api('/auth/logout',{},'invalid')).status,403);
+    assert.equal((await api('/auth/logout',{})).status,200);
+    await api('/auth/csrf');
+    const created=await api('/auth/register',account);
+    assert.equal(created.status,201);
+    users.push(created.data.user);
+    assert.equal((await api('/auth/login',{username:account.username,password,portal:'STUDENT'})).data.user.id,created.data.user.id);
+  }
   for(const role of ['student','teacher','admin']){assert.equal(requestedLoginPortal('?portal=admin','#login/'+role),role.toUpperCase());assert.equal(requestedLoginPortal('?portal='+role,''),role.toUpperCase());}
   assert.equal(requestedLoginPortal('?portal=teacher','#student/settings'),'STUDENT');assert.equal(requestedLoginPortal('?portal=teacher','#home'),null);
   assert.equal(requestedLoginPortal('?portal=__proto__','#login/constructor'),null);assert.equal(requestedLoginPortal('?portal=invalid','#login/invalid'),null);

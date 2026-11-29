@@ -15,7 +15,7 @@ GameGiaoDuc là game hỏi đáp cho học sinh trên Windows và trình duyệt
 
 ## Cài đặt trên một máy Windows
 
-Dùng cách này để chạy game, CMS và cơ sở dữ liệu trên cùng một máy. Cài **Node.js 22 trở lên** kèm npm, rồi chuẩn bị **mã nguồn** và **gói WebGL**. Chuẩn bị thêm gói Windows nếu muốn chơi bằng `.exe`. PostgreSQL được cài cùng các thư viện của dự án. Nếu bạn chỉ có mã nguồn và muốn chơi trên trình duyệt, hãy làm thêm bước **Tạo bản game từ mã nguồn** trước khi khởi động hệ thống.
+Dùng cách này để chạy game, CMS và cơ sở dữ liệu trên cùng một máy. Chọn **Code → Download ZIP** trên GitHub hoặc dùng Git để lấy dự án. Cả hai cách đều cung cấp mã nguồn và hai bản Unity đã build cho Windows và trình duyệt. Cài **Node.js 22 trở lên** kèm npm để chạy máy chủ cục bộ. PostgreSQL được cài cùng các thư viện của dự án.
 
 ### 1. Mở thư mục dự án
 
@@ -42,9 +42,9 @@ node --version
 npm.cmd --version
 ```
 
-### 2. Đặt các bản game vào dự án
+### 2. Kiểm tra hai bản game có sẵn
 
-Tạo thư mục `Builds` bên cạnh `Backend` và `CMS`. Giải nén gói WebGL rồi đặt **cả thư mục** `ReleaseWebGL` vào `Builds`. Nếu có gói Windows, đặt `ReleaseWindows` cạnh `ReleaseWebGL`. Sau khi giải nén, bạn sẽ thấy các tệp ở những vị trí sau.
+Trong thư mục chứa README, mở `Builds`. Giữ nguyên hai thư mục bên trong và tiếp tục bước 3. Nếu nhận bản game dưới dạng gói riêng, đặt hai thư mục đã giải nén vào các vị trí tương ứng trong bảng.
 
 | Bản game | Tệp cần tìm |
 | --- | --- |

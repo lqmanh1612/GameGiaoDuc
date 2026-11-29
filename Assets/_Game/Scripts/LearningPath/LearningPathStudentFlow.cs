@@ -221,14 +221,45 @@ namespace GameGiaoDuc.Learning
             if(!StudentPracticeRules.Password(s.inputs[3].text)||s.inputs[3].text!=s.inputs[4].text||string.IsNullOrWhiteSpace(s.inputs[0].text)||string.IsNullOrWhiteSpace(s.inputs[1].text)){workspace.Notice(s,"Nhập tên đăng nhập, tên hiển thị; mật khẩu 12–72 ký tự và xác nhận khớp, tối đa 72 byte UTF-8.",true);return;}
             var body=new StudentEmailRegistration{username=s.inputs[0].text.Trim(),displayName=s.inputs[1].text.Trim(),password=s.inputs[3].text,email=s.inputs[2].text.Trim()};
             string payload=body.email.Length>0?JsonUtility.ToJson(body):JsonUtility.ToJson(new StudentRegistration{username=body.username,displayName=body.displayName,password=body.password});
-            workspace.ClearSecrets();Run(StudentRegistrationFlow(payload,s),StudentRegister);
+            Run(StudentRegistrationFlow(payload,s),()=>StudentRegisterSubmit(s));
         }
         private IEnumerator StudentRegistrationFlow(string body,UiScreen s)
         {
             yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);if(lastError!=null)yield break;
-            yield return Call<StudentOk>("/auth/register",body,_=>{});if(lastError!=null)yield break;
+            yield return Call<StudentOk>("/auth/register",body,_=>{});
+            if(lastError=="ALREADY_AUTHENTICATED")
+            {
+                lastError=null;
+                workspace.Notice(s,"Đang có tài khoản đăng nhập. Để tạo tài khoản mới, hãy đăng xuất phiên hiện tại.",true);
+                s.buttons[0].GetComponentInChildren<TMPro.TextMeshProUGUI>().text="Đăng xuất để đăng ký";
+                s.Click(0,()=>SwitchToRegistration(s));
+                yield break;
+            }
+            if(lastError=="USERNAME_EXISTS"||lastError=="INVALID_REQUEST"||lastError=="REGISTRATION_RATE_LIMIT")
+            {
+                workspace.Notice(s,Message(lastError),true);
+                lastError=null;
+                yield break;
+            }
+            if(lastError!=null)yield break;
             foreach(var input in s.inputs){input.text="";input.interactable=false;}
             workspace.Notice(s,"Đã tạo tài khoản học sinh. Hãy đăng nhập để bắt đầu.");s.buttons[0].GetComponentInChildren<TMPro.TextMeshProUGUI>().text="Đăng nhập";s.Click(0,ShowLogin);
+        }
+        private void SwitchToRegistration(UiScreen form)
+        {
+            Run(EndSessionForRegistration(form),()=>SwitchToRegistration(form));
+        }
+        private IEnumerator EndSessionForRegistration(UiScreen form)
+        {
+            yield return Call<AuthReply>("/auth/csrf",null,r=>api.Csrf=r.csrfToken);
+            if(lastError!=null)yield break;
+            yield return Call<AuthReply>("/auth/logout","{}",_=>{});
+            if(lastError!=null&&lastError!="LOGIN_REQUIRED")yield break;
+            lastError=null;
+            ClearSignedInState();
+            form.buttons[0].GetComponentInChildren<TMPro.TextMeshProUGUI>().text="Tạo tài khoản";
+            form.Click(0,()=>StudentRegisterSubmit(form));
+            workspace.Notice(form,"Bạn có thể tạo tài khoản học sinh với thông tin đang điền.");
         }
         private void StudentForgot()
         {

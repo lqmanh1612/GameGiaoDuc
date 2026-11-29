@@ -12,7 +12,12 @@
 /Backend/dist/
 /Backend/.runtime/
 /Backend/.env
-/Builds/
+/Builds/*
+!/Builds/ReleaseWindows/
+!/Builds/ReleaseWebGL/
+/Builds/ReleaseWindows/*_DoNotShip/
+/Builds/ReleaseWindows/*_ButDontShipItWithYourGame/
+/Builds/ReleaseWindows/**/*.pdb
 *.log
 
 # Generated delivery archives; source and packager remain versioned.

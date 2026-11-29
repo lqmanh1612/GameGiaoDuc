@@ -76,6 +76,7 @@ namespace GameGiaoDuc.Learning
                 case "CLASS_JOIN_RATE_LIMIT": return "Bạn đã thử quá nhiều lần. Hãy chờ rồi thử lại.";
                 case "CURRENT_PASSWORD_INVALID": return "Mật khẩu hiện tại chưa đúng. Hãy kiểm tra và nhập lại.";
                 case "USERNAME_EXISTS": return "Tên đăng nhập đã được sử dụng. Hãy chọn tên khác.";
+                case "REGISTRATION_RATE_LIMIT": return "Bạn đã gửi nhiều yêu cầu đăng ký. Vui lòng chờ 10 phút rồi thử lại.";
                 case "INVALID_REQUEST": return "Thông tin chưa hợp lệ. Kiểm tra lại các trường vừa nhập.";
                 case "EMAIL_LINK_INVALID": return "Liên kết không hợp lệ, đã dùng hoặc đã hết hạn. Hãy yêu cầu liên kết mới.";
                 case "EMAIL_UNAVAILABLE": return "Máy chủ chưa gửi được email. Vui lòng thử lại sau khi dịch vụ gửi thư được cấu hình.";
@@ -251,7 +252,14 @@ namespace GameGiaoDuc.Learning
             yield return Call<HistoryReply>("/history",null,r=>view.History(r,()=>{if(topic!=null)RefreshPath();else if(showingClassrooms)OpenClassrooms();else if(view.ui.home)OpenHome();else BackToTopics();}));
         }
         private void Logout(){Run(LogoutFlow(),Logout);}
-        private IEnumerator LogoutFlow(){yield return Call<AuthReply>("/auth/logout","{}",_=>{});if(lastError==null){api.Csrf=null;sessionId=null;topic=null;studentRunId=null;studentPending=null;studentAccountId=null;ShowLogin();}}
+        private void ClearSignedInState()
+        {
+            api.Csrf=null;sessionId=null;topic=null;classroom=null;role=null;displayName=null;
+            studentRunId=null;studentPending=null;studentAccountId=null;
+            initialClass=null;initialRun=null;initialSet=null;initialStudentRoute=null;
+            view.SetAccountAction(null);
+        }
+        private IEnumerator LogoutFlow(){yield return Call<AuthReply>("/auth/logout","{}",_=>{});if(lastError==null){ClearSignedInState();ShowLogin();}}
         private void Abandon()
         {
             view.ConfirmLeave(()=>Run(AbandonFlow(),RefreshPath));

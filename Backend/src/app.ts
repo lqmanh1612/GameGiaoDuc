@@ -108,6 +108,14 @@ export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
     });
     res.json({ user: publicUser(current), csrfToken: req.session.csrf });
   });
+  // A signed-in session that has expired or lost its account can still be discarded.
+  // This route stays behind the same origin and CSRF checks as other writes.
+  app.post('/api/v1/auth/logout', async (req, res) => {
+    if (!req.session.userId) throw new ApiError(401, 'LOGIN_REQUIRED');
+    await new Promise<void>((resolve, reject) => req.session.destroy(e => e ? reject(e) : resolve()));
+    res.clearCookie('gameduc.sid', { httpOnly: true, sameSite: 'strict', secure: config.production });
+    res.json({ ok: true });
+  });
   app.use('/api/v1', async (req, res, next) => {
     if (!req.session.userId || !req.session.createdAt || Date.now() - req.session.createdAt > 8 * 3600000)
       throw new ApiError(401, 'LOGIN_REQUIRED');
@@ -118,11 +126,6 @@ export function createApp(db: PrismaClient,options:{sendEmail?:SendEmail}={}) {
   });
   app.use('/api/v1/account',accountRouter(db,recovery.requestVerification));
   app.get('/api/v1/auth/me', (_req, res) => res.json({ user: publicUser(res.locals.user) }));
-  app.post('/api/v1/auth/logout', async (req, res) => {
-    await new Promise<void>((resolve, reject) => req.session.destroy(e => e ? reject(e) : resolve()));
-    res.clearCookie('gameduc.sid', { httpOnly: true, sameSite: 'strict', secure: config.production });
-    res.json({ ok: true });
-  });
   app.use('/api/v1/classrooms', classroomRouter(db));
   app.use('/api/v1/practice', practiceRouter(db));
   app.get(['/api/v1/levels', '/api/v1/me/progress'], async (req, res) => {

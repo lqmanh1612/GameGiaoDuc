@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Hành trình tri thức</title>
+<style>body{margin:0;background:#ffffff;font:16px system-ui;color:#243f49}main{max-width:1440px;margin:auto}canvas{display:block;width:100%;height:100vh;min-height:540px;background:#ffffff;outline:none}#status{padding:12px;text-align:center}details{margin:12px;padding:12px;background:white;border-radius:12px}input,button{padding:10px;margin:6px;border:1px solid #bcc;border-radius:8px}button{background:#087d7a;color:white;cursor:pointer}</style></head>
+<body><main><div id="status">Đang tải bài học…</div><canvas id="unity-canvas" width="1280" height="720" tabindex="0" aria-label="Game học tập Unity"></canvas>
+</main><script src="Build/WebGL.loader.js"></script><script>
+let game;
+createUnityInstance(document.querySelector('#unity-canvas'),{
+dataUrl:'Build/WebGL.data',frameworkUrl:'Build/WebGL.framework.js',codeUrl:'Build/WebGL.wasm',streamingAssetsUrl:'StreamingAssets',devicePixelRatio:1,companyName:"DefaultCompany",productName:"GameGiaoDuc",productVersion:"1.0"
+},p=>document.querySelector('#status').textContent='Đang tải bài học… '+Math.round(p*100)+'%').then(instance=>{
+game=instance;document.querySelector('#status').hidden=true;
+}).catch(error=>document.querySelector('#status').textContent='Không tải được game: '+error.message);
+</script></body></html>
