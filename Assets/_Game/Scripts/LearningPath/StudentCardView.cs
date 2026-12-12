@@ -10,12 +10,17 @@ namespace GameGiaoDuc.Learning
         public TextMeshProUGUI title, details, badge;
         public Image artwork;
         public Button action;
+
         public void Bind(string heading, string body, string state, string label, Action click)
         {
-            title.text = heading; details.text = body; badge.text = state;
+            title.text = heading;
+            details.text = body;
+            badge.text = state;
             action.GetComponentInChildren<TextMeshProUGUI>(true).text = label;
-            action.onClick.RemoveAllListeners(); action.interactable = click != null;
-            if (click != null) action.onClick.AddListener(() => click());
+            action.onClick.RemoveAllListeners();
+            action.interactable = click != null;
+            if (click != null)
+                action.onClick.AddListener(() => click());
         }
     }
 }

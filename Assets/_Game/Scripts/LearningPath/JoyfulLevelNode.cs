@@ -8,13 +8,18 @@ namespace GameGiaoDuc.Learning
     public sealed class JoyfulLevelNode : MonoBehaviour
     {
         public Image pedestal, check;
-        public Color readyColor = new Color32(0,159,142,255), completeColor = new Color32(249,190,41,255), lockedColor = new Color32(185,198,203,255);
+        public Color readyColor = new Color32(0, 159, 142, 255),
+            completeColor = new Color32(249, 190, 41, 255),
+            lockedColor = new Color32(185, 198, 203, 255);
         public GameObject readyHint;
         public Image[] stars;
+
         public void Bind(PathLevelDto level, LearningTheme theme)
         {
-            var color = !level.available || !level.isUnlocked ? lockedColor : level.completed ? completeColor : readyColor;
-            GetComponent<UiScreen>().buttons[0].image.color=color;
+            var color = !level.available || !level.isUnlocked
+                ? lockedColor
+                : level.completed ? completeColor : readyColor;
+            GetComponent<UiScreen>().buttons[0].image.color = color;
             pedestal.color = new Color(color.r * .75f, color.g * .75f, color.b * .75f, 1);
             check.gameObject.SetActive(level.completed && level.isUnlocked);
             GetComponent<UiScreen>().buttons[0].GetComponentInChildren<TextMeshProUGUI>(true).gameObject.SetActive(!level.completed);

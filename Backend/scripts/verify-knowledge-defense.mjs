@@ -5,19 +5,29 @@ import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
-  'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(
+  process.env.PLAYWRIGHT_MODULE ||
+    'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright',
+);
 const evidence = path.resolve('../production/qa/evidence/knowledge-defense-prototype');
 mkdirSync(evidence, { recursive: true });
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 const pageErrors = [];
 const results = [];
-page.on('pageerror', error => pageErrors.push(error.message));
-page.on('console', message => {
-  const result = message.text().match(/KD_RESULT (\w+) correct=(\d+) answered=(\d+) waves=(\d+) health=(\d+)/);
+page.on('pageerror', (error) => pageErrors.push(error.message));
+page.on('console', (message) => {
+  const result = message
+    .text()
+    .match(/KD_RESULT (\w+) correct=(\d+) answered=(\d+) waves=(\d+) health=(\d+)/);
   if (!result) return;
-  results.push({ outcome: result[1], correct: +result[2], answered: +result[3], waves: +result[4], health: +result[5] });
+  results.push({
+    outcome: result[1],
+    correct: +result[2],
+    answered: +result[3],
+    waves: +result[4],
+    health: +result[5],
+  });
 });
 
 async function click(x, y) {
@@ -27,13 +37,13 @@ async function click(x, y) {
 }
 
 const primary = () => click(1030, 624);
-const shot = name => page.screenshot({ path: path.join(evidence, name + '.png') });
+const shot = (name) => page.screenshot({ path: path.join(evidence, name + '.png') });
 
 async function waitForButton(x, y, waitMs = 35000) {
   const end = Date.now() + waitMs;
   while (Date.now() < end) {
     const screenshot = await page.screenshot({ clip: { x, y, width: 1, height: 1 } });
-    const isIndigo = await page.evaluate(async base64 => {
+    const isIndigo = await page.evaluate(async (base64) => {
       const response = await fetch('data:image/png;base64,' + base64);
       const bmp = await createImageBitmap(await response.blob());
       const canvas = new OffscreenCanvas(1, 1);
@@ -77,7 +87,8 @@ try {
   await waitForButton(875, 620, 20000);
   await shot('01-welcome');
   await primary();
-  for (const [index, option] of [1, 0, 2].entries()) await answer(option, index === 0 && '02-correct');
+  for (const [index, option] of [1, 0, 2].entries())
+    await answer(option, index === 0 && '02-correct');
   await click(177, 382);
   await click(338, 357);
   await shot('03-build');
@@ -114,7 +125,10 @@ try {
   assert.deepEqual(results[1], { outcome: 'lost', correct: 0, answered: 3, waves: 0, health: 0 });
   await shot('09-loss');
   assert.deepEqual(pageErrors, []);
-  writeFileSync(path.join(evidence, 'browser-result.json'), JSON.stringify({ passed: true, results, pageErrors }, null, 2));
+  writeFileSync(
+    path.join(evidence, 'browser-result.json'),
+    JSON.stringify({ passed: true, results, pageErrors }, null, 2),
+  );
   console.log('KNOWLEDGE_DEFENSE_BROWSER_PASS');
 } catch (error) {
   await shot('browser-failure').catch(() => {});

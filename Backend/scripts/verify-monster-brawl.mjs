@@ -5,29 +5,51 @@ import path from 'node:path';
 
 const require = createRequire(import.meta.url);
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.resolve('.runtime/browsers');
-const { chromium } = require(process.env.PLAYWRIGHT_MODULE ||
-  'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright');
+const { chromium } = require(
+  process.env.PLAYWRIGHT_MODULE ||
+    'C:/Users/gicha/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright',
+);
 const evidence = path.resolve('../production/qa/evidence/monster-brawl-prototype');
 mkdirSync(evidence, { recursive: true });
 
 const browser = await chromium.launch({ headless: true, args: ['--enable-unsafe-swiftshader'] });
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-const phases = [], results = [], upgrades = [], pageErrors = [];
+const phases = [],
+  results = [],
+  upgrades = [],
+  pageErrors = [];
 const inputs = new Set();
-page.on('pageerror', error => pageErrors.push(error.message));
-page.on('console', message => {
+page.on('pageerror', (error) => pageErrors.push(error.message));
+page.on('console', (message) => {
   const body = message.text();
   const phase = body.match(/MB_PHASE (\w+) time=([\d.,]+) xp=(\d+) correct=(\d+) answered=(\d+)/);
-  if (phase) phases.push({ name: phase[1], time: +phase[2].replace(',', '.'), xp: +phase[3], correct: +phase[4], answered: +phase[5] });
-  const result = body.match(/MB_RESULT (\w+) correct=(\d+) answered=(\d+) xp=(\d+) seconds=(\d+) health=(\d+)/);
-  if (result) results.push({ outcome: result[1], correct: +result[2], answered: +result[3], xp: +result[4], seconds: +result[5], health: +result[6] });
+  if (phase)
+    phases.push({
+      name: phase[1],
+      time: +phase[2].replace(',', '.'),
+      xp: +phase[3],
+      correct: +phase[4],
+      answered: +phase[5],
+    });
+  const result = body.match(
+    /MB_RESULT (\w+) correct=(\d+) answered=(\d+) xp=(\d+) seconds=(\d+) health=(\d+)/,
+  );
+  if (result)
+    results.push({
+      outcome: result[1],
+      correct: +result[2],
+      answered: +result[3],
+      xp: +result[4],
+      seconds: +result[5],
+      health: +result[6],
+    });
   const upgrade = body.match(/MB_UPGRADE (\d+) rank=(\d+)/);
   if (upgrade) upgrades.push({ type: +upgrade[1], rank: +upgrade[2] });
   const input = body.match(/MB_MOVE (\w+)/);
   if (input) inputs.add(input[1]);
 });
 
-const shot = name => page.screenshot({ path: path.join(evidence, name + '.png') });
+const shot = (name) => page.screenshot({ path: path.join(evidence, name + '.png') });
 const click = (x, y) => page.mouse.click(x, y);
 const primary = () => click(1062, 589);
 
@@ -42,7 +64,7 @@ async function waitFor(check, description, timeout = 20000) {
 }
 
 function after(index, name) {
-  return waitFor(() => phases.slice(index).find(phase => phase.name === name), name);
+  return waitFor(() => phases.slice(index).find((phase) => phase.name === name), name);
 }
 
 async function answer(quiz, option, correct, capture) {
@@ -85,8 +107,14 @@ try {
   await page.waitForTimeout(1250);
   await shot('03-arena');
 
-  for (const [question, option] of [[1, 0], [2, 2]]) {
-    quiz = await waitFor(() => phases.find(phase => phase.name === 'Quiz' && phase.answered === question), 'XP gate');
+  for (const [question, option] of [
+    [1, 0],
+    [2, 2],
+  ]) {
+    quiz = await waitFor(
+      () => phases.find((phase) => phase.name === 'Quiz' && phase.answered === question),
+      'XP gate',
+    );
     assert.ok(quiz.xp >= (question === 1 ? 2 : 5));
     await page.waitForTimeout(1100);
     if (question === 1) await shot('04-xp-question');
@@ -98,7 +126,10 @@ try {
   assert.equal(won.correct, 3);
   assert.equal(won.answered, 3);
   assert.ok(won.seconds >= 40 && won.health > 0);
-  assert.deepEqual(upgrades, [1, 2, 3].map(rank => ({ type: 0, rank })));
+  assert.deepEqual(
+    upgrades,
+    [1, 2, 3].map((rank) => ({ type: 0, rank })),
+  );
   await shot('05-win');
 
   index = phases.length;
@@ -109,7 +140,11 @@ try {
   await primary();
   await after(index, 'Quiz');
   for (const [question, option] of [0, 1, 0].entries()) {
-    quiz = await waitFor(() => phases.slice(index).find(phase => phase.name === 'Quiz' && phase.answered === question), 'retry question');
+    quiz = await waitFor(
+      () =>
+        phases.slice(index).find((phase) => phase.name === 'Quiz' && phase.answered === question),
+      'retry question',
+    );
     await answer(quiz, option, false, question === 0 && '06-wrong');
   }
 
@@ -120,9 +155,21 @@ try {
   assert.equal(upgrades.length, 3);
   await shot('07-loss');
   assert.deepEqual(pageErrors, []);
-  writeFileSync(path.join(evidence, 'browser-result.json'), JSON.stringify({
-    passed: true, results, inputs: [...inputs], upgrades, phases, pageErrors
-  }, null, 2));
+  writeFileSync(
+    path.join(evidence, 'browser-result.json'),
+    JSON.stringify(
+      {
+        passed: true,
+        results,
+        inputs: [...inputs],
+        upgrades,
+        phases,
+        pageErrors,
+      },
+      null,
+      2,
+    ),
+  );
   console.log('MONSTER_BRAWL_BROWSER_PASS');
 } catch (error) {
   await shot('browser-failure').catch(() => {});
