@@ -16,10 +16,12 @@ public static class MonsterBrawlBuild
 
     private static void PrepareScene()
     {
-        if (File.Exists(ScenePath)) return;
+        if (File.Exists(ScenePath))
+            return;
         var theme = AssetDatabase.LoadAssetAtPath<LearningTheme>("Assets/_Game/UI/LearningTheme.asset");
         var sample = AssetDatabase.LoadAssetAtPath<TextAsset>("Assets/_Game/Resources/MonsterBrawlV1.json");
-        if (!theme || !sample) throw new InvalidOperationException("Monster Brawl assets are missing.");
+        if (!theme || !sample)
+            throw new InvalidOperationException("Monster Brawl assets are missing.");
         var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         var camera = new GameObject("Camera").AddComponent<Camera>();
         camera.clearFlags = CameraClearFlags.SolidColor;
@@ -49,7 +51,8 @@ public static class MonsterBrawlBuild
                 options = BuildOptions.None
             });
             var summary = report.summary;
-            Debug.Log($"MB_BUILD {summary.result} errors={summary.totalErrors} warnings={summary.totalWarnings} bytes={summary.totalSize}");
+            Debug.Log(
+                $"MB_BUILD {summary.result} errors={summary.totalErrors} warnings={summary.totalWarnings} bytes={summary.totalSize}");
             if (summary.result != BuildResult.Succeeded || summary.totalErrors != 0 ||
                 !File.Exists(Path.Combine(OutputPath, "index.html")))
                 throw new InvalidOperationException("Monster Brawl WebGL build failed.");

@@ -1,3 +1,18 @@
+# Current — Source formatting pass —2026-12-12
+
+Whitespace-only reformat of project-owned source for readability; no behaviour change.
+- Web (Backend src/tests/scripts/prisma *.ts, Backend/public, CMS, neon.ts, package.json):
+  Prettier 3 (.prettierrc.json: width 100, single quotes, trailing commas). Checked per
+  file: esbuild-minified output before/after identical (JSX text-node split and CSS
+  custom-property spacing normalised); Backend tsc error set unchanged (only the
+  pre-existing missing generated Prisma client); CMS build OK; rules/matching-rules tests PASS.
+- Unity C# (Assets/_Game/**/*.cs, 92 files): Roslyn formatter, 4 spaces, Allman braces,
+  one statement per line, wrapping at 120. Checked under UNITY_EDITOR/DEVELOPMENT_BUILD and
+  UNITY_WEBGL symbol sets: identical syntax tree and tokens, identical non-whitespace text.
+- Not touched: production/ (recovery copies, QA evidence), design/, docs/, Packages/,
+  TextMesh Pro, Builds/, *.ps1, *.prisma, *.html. Unity Editor compile not run here.
+- .editorconfig, .prettierrc.json and .prettierignore added to keep the style.
+
 # Current — Game audio settings locally delivered —2026-11-27
 
 User resumed final builds/tests after source handoff. Completed scoped audio settings.

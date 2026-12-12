@@ -16,23 +16,33 @@ cloneUrl.pathname = '/' + database;
 const source = new pg.Client({ connectionString: sourceUrl.href });
 const clone = new pg.Client({ connectionString: cloneUrl.href });
 const quote = (id: string) => '"' + id.replaceAll('"', '""') + '"';
-const mapping = readFileSync(path.resolve(backendRoot, '../docs/architecture/adr-0011-legacy-topic-mapping.md'), 'utf8');
-const mappingRows = [...mapping.matchAll(/^\| `([a-f0-9-]{36})` \| .* \| (Giáo trình|Nội dung lớp[^|]*) \|$/gm)];
-const expected = mappingRows.map(row => ({
-  id: row[1],
-  distribution: row[2] === 'Giáo trình' ? 'CURRICULUM' : 'CLASSROOM'
-})).sort((a, b) => a.id.localeCompare(b.id));
-assert.ok(expected.length > 0 && new Set(expected.map(row => row.id)).size === expected.length);
+const mapping = readFileSync(
+  path.resolve(backendRoot, '../docs/architecture/adr-0011-legacy-topic-mapping.md'),
+  'utf8',
+);
+const mappingRows = [
+  ...mapping.matchAll(/^\| `([a-f0-9-]{36})` \| .* \| (Giáo trình|Nội dung lớp[^|]*) \|$/gm),
+];
+const expected = mappingRows
+  .map((row) => ({
+    id: row[1],
+    distribution: row[2] === 'Giáo trình' ? 'CURRICULUM' : 'CLASSROOM',
+  }))
+  .sort((a, b) => a.id.localeCompare(b.id));
+assert.ok(expected.length > 0 && new Set(expected.map((row) => row.id)).size === expected.length);
 const migrationName = '202611150004_registration_and_classrooms';
 const migrationsPath = path.join(backendRoot, 'prisma/migrations');
 const migration = readFileSync(path.join(migrationsPath, migrationName, 'migration.sql'), 'utf8');
-const addedColumns: Record<string, string[]> = { Topic: ['distribution'], GameSession: ['classroomId'] };
+const addedColumns: Record<string, string[]> = {
+  Topic: ['distribution'],
+  GameSession: ['classroomId'],
+};
 const newTables = ['ClassEnrollment', 'ClassTopic', 'Classroom'];
 const digest = (rows: string[]) => createHash('sha256').update(JSON.stringify(rows)).digest('hex');
 
 async function tables(client: pg.Client): Promise<string[]> {
   const result = await client.query("SELECT tablename FROM pg_tables WHERE schemaname = 'public'");
-  return result.rows.map(row => String(row.tablename)).sort();
+  return result.rows.map((row) => String(row.tablename)).sort();
 }
 
 async function readRows(client: pg.Client, table: string, omit: string[] = []): Promise<string[]> {
@@ -40,44 +50,70 @@ async function readRows(client: pg.Client, table: string, omit: string[] = []): 
   // precision, including values nested inside snapshots or revisions.
   const result = await client.query(
     'SELECT (to_jsonb(t) - $1::text[])::text AS value FROM public.' + quote(table) + ' AS t',
-    [omit]
+    [omit],
   );
-  return result.rows.map(row => String(row.value)).sort();
+  return result.rows.map((row) => String(row.value)).sort();
 }
 
 let created = false;
 let cloneConnected = false;
 let staging: string | undefined;
 function deploy(schema: string) {
-  execFileSync(process.execPath, ['node_modules/prisma/build/index.js', 'migrate', 'deploy', '--schema', schema], {
-    cwd: backendRoot, env: { ...process.env, DATABASE_URL: cloneUrl.href }, stdio: 'pipe'
-  });
+  execFileSync(
+    process.execPath,
+    ['node_modules/prisma/build/index.js', 'migrate', 'deploy', '--schema', schema],
+    {
+      cwd: backendRoot,
+      env: { ...process.env, DATABASE_URL: cloneUrl.href },
+      stdio: 'pipe',
+    },
+  );
 }
 try {
   await source.connect();
   await source.query('BEGIN ISOLATION LEVEL REPEATABLE READ READ ONLY');
-  const topics = (await source.query('SELECT id FROM "Topic" ORDER BY id')).rows.map(row => String(row.id));
-  const approvedIds = expected.map(row => row.id);
-  const added = topics.filter(id => !approvedIds.includes(id));
-  const missing = approvedIds.filter(id => !topics.includes(id));
-  assert.ok(!added.length && !missing.length, 'Topic UUID drift: ' + JSON.stringify({ added, missing }));
+  const topics = (await source.query('SELECT id FROM "Topic" ORDER BY id')).rows.map((row) =>
+    String(row.id),
+  );
+  const approvedIds = expected.map((row) => row.id);
+  const added = topics.filter((id) => !approvedIds.includes(id));
+  const missing = approvedIds.filter((id) => !topics.includes(id));
+  assert.ok(
+    !added.length && !missing.length,
+    'Topic UUID drift: ' + JSON.stringify({ added, missing }),
+  );
   const baseline = new Map<string, string[]>();
   for (const table of await tables(source)) baseline.set(table, await readRows(source, table));
   await source.query('COMMIT');
 
-  await source.query('CREATE DATABASE ' + quote(database) + " TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C'");
+  await source.query(
+    'CREATE DATABASE ' +
+      quote(database) +
+      " TEMPLATE template0 ENCODING 'UTF8' LC_COLLATE 'C' LC_CTYPE 'C'",
+  );
   created = true;
-  const baselineMigrations = baseline.get('_prisma_migrations')!.map(row => JSON.parse(row).migration_name as string);
-  assert.ok(!baselineMigrations.includes(migrationName), 'Source already has the ADR-0011 migration');
+  const baselineMigrations = baseline
+    .get('_prisma_migrations')!
+    .map((row) => JSON.parse(row).migration_name as string);
+  assert.ok(
+    !baselineMigrations.includes(migrationName),
+    'Source already has the ADR-0011 migration',
+  );
   staging = mkdtempSync(path.join(backendRoot, '.runtime/adr0011-baseline-'));
   const stagingSchema = path.join(staging, 'schema.prisma');
   copyFileSync(path.join(backendRoot, 'prisma/schema.prisma'), stagingSchema);
   mkdirSync(path.join(staging, 'migrations'));
-  copyFileSync(path.join(migrationsPath, 'migration_lock.toml'), path.join(staging, 'migrations/migration_lock.toml'));
+  copyFileSync(
+    path.join(migrationsPath, 'migration_lock.toml'),
+    path.join(staging, 'migrations/migration_lock.toml'),
+  );
   for (const name of new Set(baselineMigrations)) {
     assert.match(name, /^\d{12}_[a-z_]+$/);
     mkdirSync(path.join(staging, 'migrations', name));
-    copyFileSync(path.join(migrationsPath, name, 'migration.sql'), path.join(staging, 'migrations', name, 'migration.sql'));
+    copyFileSync(
+      path.join(migrationsPath, name, 'migration.sql'),
+      path.join(staging, 'migrations', name, 'migration.sql'),
+    );
   }
   deploy(stagingSchema);
   await clone.connect();
@@ -86,11 +122,17 @@ try {
   assert.deepEqual(await tables(clone), [...baseline.keys()], 'Baseline schema table list differs');
   await clone.query('BEGIN');
   await clone.query("SET LOCAL session_replication_role = 'replica'");
-  await clone.query('TRUNCATE ' + [...baseline.keys()].map(table => 'public.' + quote(table)).join(', '));
+  await clone.query(
+    'TRUNCATE ' + [...baseline.keys()].map((table) => 'public.' + quote(table)).join(', '),
+  );
   for (const [table, rows] of baseline) {
     await clone.query(
-      'INSERT INTO public.' + quote(table) + ' SELECT * FROM jsonb_populate_recordset(NULL::public.' + quote(table) + ', $1::jsonb)',
-      ['[' + rows.join(',') + ']']
+      'INSERT INTO public.' +
+        quote(table) +
+        ' SELECT * FROM jsonb_populate_recordset(NULL::public.' +
+        quote(table) +
+        ', $1::jsonb)',
+      ['[' + rows.join(',') + ']'],
     );
   }
   await clone.query('COMMIT');
@@ -98,18 +140,34 @@ try {
     assert.ok(digest(await readRows(clone, table)) === digest(rows), 'Copy differs: ' + table);
   }
   deploy(path.join(backendRoot, 'prisma/schema.prisma'));
-  const status = await clone.query('SELECT finished_at, rolled_back_at FROM "_prisma_migrations" WHERE migration_name=$1', [migrationName]);
+  const status = await clone.query(
+    'SELECT finished_at, rolled_back_at FROM "_prisma_migrations" WHERE migration_name=$1',
+    [migrationName],
+  );
   assert.ok(status.rowCount === 1 && status.rows[0].finished_at && !status.rows[0].rolled_back_at);
-  const migrationRows = await clone.query('SELECT to_jsonb(m)::text AS value FROM "_prisma_migrations" m WHERE migration_name<>$1', [migrationName]);
+  const migrationRows = await clone.query(
+    'SELECT to_jsonb(m)::text AS value FROM "_prisma_migrations" m WHERE migration_name<>$1',
+    [migrationName],
+  );
   assert.deepEqual(await tables(clone), [...baseline.keys(), ...newTables].sort());
-  assert.deepEqual((await clone.query('SELECT id, distribution FROM "Topic" ORDER BY id')).rows, expected);
-  assert.equal(Number((await clone.query('SELECT count(*) FROM "GameSession" WHERE "classroomId" IS NOT NULL')).rows[0].count), 0);
+  assert.deepEqual(
+    (await clone.query('SELECT id, distribution FROM "Topic" ORDER BY id')).rows,
+    expected,
+  );
+  assert.equal(
+    Number(
+      (await clone.query('SELECT count(*) FROM "GameSession" WHERE "classroomId" IS NOT NULL'))
+        .rows[0].count,
+    ),
+    0,
+  );
 
   const preserved: Record<string, { beforeRows: number; afterRows: number; sha256: string }> = {};
   for (const [table, rows] of baseline) {
-    const after = table === '_prisma_migrations'
-      ? migrationRows.rows.map(row => String(row.value)).sort()
-      : await readRows(clone, table, addedColumns[table]);
+    const after =
+      table === '_prisma_migrations'
+        ? migrationRows.rows.map((row) => String(row.value)).sort()
+        : await readRows(clone, table, addedColumns[table]);
     const sha256 = digest(rows);
     assert.ok(digest(after) === sha256, 'Legacy rows changed: ' + table);
     preserved[table] = { beforeRows: rows.length, afterRows: after.length, sha256 };
@@ -130,24 +188,29 @@ try {
     preserved,
     newTablesEmpty: newTables,
     historicalSessionsWithClassroom: 0,
-    isolatedCopyRemoved: true
+    isolatedCopyRemoved: true,
   };
   const output = path.resolve(backendRoot, '../production/qa/evidence/adr-0011');
   mkdirSync(output, { recursive: true });
-  writeFileSync(path.join(output, 'migration-rehearsal.json'), JSON.stringify(evidence, null, 2) + '\n');
-  console.log(JSON.stringify({
-    result: evidence.result,
-    topics: topics.length,
-    tablesCompared: baseline.size,
-    levels: preserved.Level.beforeRows,
-    levelRevisions: preserved.LevelRevision.beforeRows,
-    questionRevisions: preserved.QuestionRevision.beforeRows,
-    quizSetRevisions: preserved.QuizSetRevision.beforeRows,
-    sessions: preserved.GameSession.beforeRows,
-    submissions: preserved.Submission.beforeRows,
-    progress: preserved.UserLevelProgress.beforeRows,
-    modeBests: preserved.UserModeBest.beforeRows
-  }));
+  writeFileSync(
+    path.join(output, 'migration-rehearsal.json'),
+    JSON.stringify(evidence, null, 2) + '\n',
+  );
+  console.log(
+    JSON.stringify({
+      result: evidence.result,
+      topics: topics.length,
+      tablesCompared: baseline.size,
+      levels: preserved.Level.beforeRows,
+      levelRevisions: preserved.LevelRevision.beforeRows,
+      questionRevisions: preserved.QuestionRevision.beforeRows,
+      quizSetRevisions: preserved.QuizSetRevision.beforeRows,
+      sessions: preserved.GameSession.beforeRows,
+      submissions: preserved.Submission.beforeRows,
+      progress: preserved.UserLevelProgress.beforeRows,
+      modeBests: preserved.UserModeBest.beforeRows,
+    }),
+  );
 } finally {
   if (cloneConnected) await clone.end();
   if (created) await source.query('DROP DATABASE ' + quote(database));

@@ -29,7 +29,10 @@ namespace GameGiaoDuc.MonsterBrawl
         public int answer;
     }
 
-    public enum BrawlPhase { Welcome, Quiz, Feedback, Upgrade, Arena, Won, Lost }
+    public enum BrawlPhase
+    {
+        Welcome, Quiz, Feedback, Upgrade, Arena, Won, Lost
+    }
 
     public sealed class BrawlRun
     {
@@ -64,9 +67,13 @@ namespace GameGiaoDuc.MonsterBrawl
         public int Answered { get; private set; }
         public int SelectedAnswer { get; private set; }
         public int[] UpgradeRanks { get; } = new int[3];
+
         public int QuestionIndex => Phase == BrawlPhase.Quiz ? Answered : Answered - 1;
+
         public BrawlQuestion Question => Content.questions[QuestionIndex];
+
         public IReadOnlyList<Monster> Monsters => monsters;
+
         public IReadOnlyList<Vector2> Crystals => crystals;
 
         public BrawlRun(BrawlContent content)
@@ -79,27 +86,32 @@ namespace GameGiaoDuc.MonsterBrawl
 
         public void Begin()
         {
-            if (Phase == BrawlPhase.Welcome) Phase = BrawlPhase.Quiz;
+            if (Phase == BrawlPhase.Welcome)
+                Phase = BrawlPhase.Quiz;
         }
 
         public void Answer(int option)
         {
-            if (Phase != BrawlPhase.Quiz || option < 0 || option >= Question.choices.Length) return;
+            if (Phase != BrawlPhase.Quiz || option < 0 || option >= Question.choices.Length)
+                return;
             SelectedAnswer = option;
-            if (option == Question.answer) Correct++;
+            if (option == Question.answer)
+                Correct++;
             Answered++;
             Phase = BrawlPhase.Feedback;
         }
 
         public void Acknowledge()
         {
-            if (Phase != BrawlPhase.Feedback) return;
+            if (Phase != BrawlPhase.Feedback)
+                return;
             Phase = SelectedAnswer == Question.answer ? BrawlPhase.Upgrade : BrawlPhase.Arena;
         }
 
         public void Upgrade(int type)
         {
-            if (Phase != BrawlPhase.Upgrade || type < 0 || type >= UpgradeRanks.Length) return;
+            if (Phase != BrawlPhase.Upgrade || type < 0 || type >= UpgradeRanks.Length)
+                return;
             int value = Content.upgrades[type].value;
             UpgradeRanks[type]++;
             switch (type)
@@ -120,7 +132,8 @@ namespace GameGiaoDuc.MonsterBrawl
 
         public void Tick(Vector2 movement)
         {
-            if (Phase != BrawlPhase.Arena) return;
+            if (Phase != BrawlPhase.Arena)
+                return;
             TimeAlive += Step;
             invulnerable -= Step;
             AttackFlash -= Step;
@@ -145,7 +158,8 @@ namespace GameGiaoDuc.MonsterBrawl
         private void Spawn()
         {
             spawnIn -= Step;
-            if (spawnIn > 0 || monsters.Count >= MaxMonsters) return;
+            if (spawnIn > 0 || monsters.Count >= MaxMonsters)
+                return;
             float at = .25f + ((spawned / 4 * 37) % 51) * .01f;
             Vector2 position = (spawned % 4) switch
             {
@@ -169,25 +183,30 @@ namespace GameGiaoDuc.MonsterBrawl
         private void Attack()
         {
             attackIn -= Step;
-            if (attackIn > 0) return;
+            if (attackIn > 0)
+                return;
             int nearest = -1;
             float distance = Content.attackRange * Content.attackRange;
             for (int i = 0; i < monsters.Count; i++)
             {
                 float candidate = (monsters[i].Position - Player).sqrMagnitude;
-                if (candidate >= distance) continue;
+                if (candidate >= distance)
+                    continue;
                 nearest = i;
                 distance = candidate;
             }
-            if (nearest < 0) return;
+            if (nearest < 0)
+                return;
             var monster = monsters[nearest];
             AttackTarget = monster.Position;
             AttackFlash = .12f;
             attackIn = Content.attackDelay;
             monster.Health -= damage;
-            if (monster.Health > 0) return;
+            if (monster.Health > 0)
+                return;
             Kills++;
-            if (crystals.Count == MaxCrystals) crystals.RemoveAt(0);
+            if (crystals.Count == MaxCrystals)
+                crystals.RemoveAt(0);
             crystals.Add(monster.Position);
             monsters.RemoveAt(nearest);
         }
@@ -197,7 +216,8 @@ namespace GameGiaoDuc.MonsterBrawl
             foreach (var monster in monsters)
             {
                 monster.Position = Vector2.MoveTowards(monster.Position, Player, monster.Speed * Step);
-                if (invulnerable > 0 || (monster.Position - Player).sqrMagnitude > 29 * 29) continue;
+                if (invulnerable > 0 || (monster.Position - Player).sqrMagnitude > 29 * 29)
+                    continue;
                 Health--;
                 invulnerable = 0.82f;
             }
@@ -208,9 +228,11 @@ namespace GameGiaoDuc.MonsterBrawl
             for (int i = crystals.Count - 1; i >= 0; i--)
             {
                 Vector2 p = crystals[i];
-                if ((p - Player).sqrMagnitude > Content.pickupRadius * Content.pickupRadius) continue;
+                if ((p - Player).sqrMagnitude > Content.pickupRadius * Content.pickupRadius)
+                    continue;
                 crystals[i] = Vector2.MoveTowards(p, Player, 260 * Step);
-                if ((crystals[i] - Player).sqrMagnitude > 18 * 18) continue;
+                if ((crystals[i] - Player).sqrMagnitude > 18 * 18)
+                    continue;
                 crystals.RemoveAt(i);
                 Xp++;
             }

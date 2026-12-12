@@ -1,0 +1,17 @@
+# Only project-owned web source is formatted (Backend, CMS, root scripts).
+**/node_modules/
+**/dist/
+**/package-lock.json
+Assets/
+Packages/
+ProjectSettings/
+Library/
+Builds/
+production/
+design/
+docs/
+deployment/
+Backend/prisma/migrations/
+Backend/.runtime/
+*.html
+*.md

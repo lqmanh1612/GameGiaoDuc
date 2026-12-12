@@ -11,10 +11,18 @@ namespace GameGiaoDuc.Learning
         public float maximumScale = 1;
         private CanvasScaler scaler;
         private int width;
-        private void OnEnable() { scaler = GetComponent<CanvasScaler>(); width = -1; Update(); }
+
+        private void OnEnable()
+        {
+            scaler = GetComponent<CanvasScaler>();
+            width = -1;
+            Update();
+        }
+
         private void Update()
         {
-            if (width == Screen.width) return;
+            if (width == Screen.width)
+                return;
             width = Screen.width;
             scaler.scaleFactor = Mathf.Min(maximumScale, Mathf.Max(1, width) / Mathf.Max(1, designWidth));
         }

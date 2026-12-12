@@ -15,6 +15,10 @@ test('question cycles exhaust the set before repeats and avoid adjacent repeats'
     assert.equal(selected.length, 8);
     assert.equal(new Set(selected.slice(0, 3)).size, 3);
     assert.equal(new Set(selected.slice(3, 6)).size, 3);
-    assert.ok(selected.every((item, index) => source.includes(item) && (index === 0 || item !== selected[index - 1])));
+    assert.ok(
+      selected.every(
+        (item, index) => source.includes(item) && (index === 0 || item !== selected[index - 1]),
+      ),
+    );
   }
 });
